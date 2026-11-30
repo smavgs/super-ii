@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: '1.26.x'
           cache: false
@@ -28,20 +28,24 @@ jobs:
       - run: python -m pip install uv==0.11.24
       - run: rustup toolchain install 1.97.0 --profile minimal --component rustfmt,clippy
       - run: npm ci
+        env:
+          # Browser inference uses WASM/WebGPU; native CUDA installer downloads are unnecessary.
+          ONNXRUNTIME_NODE_INSTALL: skip
       - run: npm audit --omit=dev
+      - run: python tools/check-python-locks.py
       - run: python tools/audit_python_locks.py
       - run: npm run check
       - run: npm run db:check
       - run: npm run db:test
-      - run: uv sync --directory sdk/python --extra test --frozen
-      - run: uv run --directory sdk/python ruff format --check .
-      - run: uv run --directory sdk/python ruff check .
-      - run: uv run --directory sdk/python pytest
+      - run: uv sync --directory sdk/python --extra test --locked
+      - run: uv run --directory sdk/python --locked ruff format --check .
+      - run: uv run --directory sdk/python --locked ruff check .
+      - run: uv run --directory sdk/python --locked pytest
       - run: uv build --directory sdk/python
-      - run: uv sync --directory runtime --extra test --frozen
-      - run: uv run --directory runtime ruff format --check .
-      - run: uv run --directory runtime ruff check .
-      - run: uv run --directory runtime pytest
+      - run: uv sync --directory runtime --extra test --locked
+      - run: uv run --directory runtime --locked ruff format --check .
+      - run: uv run --directory runtime --locked ruff check .
+      - run: uv run --directory runtime --locked pytest
       - run: runtime/.venv/bin/python tools/check_publication_service.py
       - run: uv lock --directory runtime/space-image --check
       - run: uv lock --directory runtime/notebook-image --check
@@ -70,7 +74,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install uv==0.11.24
-      - run: uv sync --directory sdk/python --extra test --frozen
+      - run: uv sync --directory sdk/python --extra test --locked
       - run: uv pip install --python sdk/python/.venv/bin/python --index-url https://download.pytorch.org/whl/cpu torch==2.14.0
       - run: uv pip install --python sdk/python/.venv/bin/python -e 'sdk/python[rag,train,serve,observe]' transformers==5.16.1 peft==0.20.0 trl==1.12.0 faiss-cpu==1.15.0 numpy==2.5.2 gradio==6.32.0 langchain-core==1.6.2
       - run: sdk/python/.venv/bin/python -m pytest sdk/python/tests/test_recipes.py -q
