@@ -26,8 +26,8 @@ if [[ -f .dev.vars ]]; then
   mv .dev.vars "$dev_vars_backup"
 fi
 
-npm run validate
 node tools/copy-browser-ai-assets.mjs
+npm run validate
 npx astro build
 node tools/check-built-security.mjs
 

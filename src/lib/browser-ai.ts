@@ -1,3 +1,5 @@
+import { configureLocalBrowserWasm } from './browser-wasm';
+
 export type BrowserAiTask =
   | 'audio-classification'
   | 'automatic-speech-recognition'
@@ -41,7 +43,7 @@ export async function createBrowserAiRunner(
   transformers.env.localModelPath = '/api/browser-models/';
   const wasmBackend = transformers.env.backends.onnx.wasm;
   if (!wasmBackend) throw new Error('Local ONNX WASM backend is unavailable.');
-  wasmBackend.wasmPaths = '/runtime-assets/wasm/';
+  await configureLocalBrowserWasm(wasmBackend);
 
   const preferredDevice = 'gpu' in navigator ? 'webgpu' : 'wasm';
   let device: 'webgpu' | 'wasm' = preferredDevice;

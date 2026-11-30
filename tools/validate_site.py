@@ -623,7 +623,7 @@ def main() -> int:
     wasm_files = sorted((ROOT / "public" / "runtime-assets" / "wasm").glob("*.wasm"))
     if not wasm_files:
         errors.append("browser inference release must contain checked-in WASM assets")
-    for wasm_file in wasm_files:
+    for wasm_file in (ROOT / "public" / "runtime-assets" / "wasm").iterdir():
         if wasm_file.stat().st_size > MAX_WASM_BYTES:
             errors.append(
                 f"browser WASM asset exceeds the 25 MiB release ceiling: {wasm_file.name}"

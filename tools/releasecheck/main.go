@@ -354,7 +354,7 @@ func main() {
 		}
 	}
 
-	wasmFiles, globErr := filepath.Glob(filepath.Join(root, "public", "runtime-assets", "wasm", "*.wasm"))
+	wasmFiles, globErr := filepath.Glob(filepath.Join(root, "public", "runtime-assets", "wasm", "*"))
 	if globErr != nil || len(wasmFiles) == 0 {
 		errors = append(errors, "browser inference release has no WASM assets")
 	}
