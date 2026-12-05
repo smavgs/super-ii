@@ -14,6 +14,9 @@ interface ImportMetaEnv {
   readonly DATABASE_PUBLISHING_CONTEXT_KEY_ID?: string;
   readonly DATABASE_PUBLISHING_CONTEXT_SECRET?: string;
   readonly CONTACT_HASH_SALT?: string;
+  readonly CONTACT_EMAIL_FROM?: string;
+  readonly CONTACT_EMAIL_TO?: string;
+  readonly CONTACT_EMAIL_REPLY_TO?: string;
   readonly RUNTIME_URL?: string;
   readonly RUNTIME_TOKEN?: string;
   readonly NOWPAYMENTS_API_KEY?: string;

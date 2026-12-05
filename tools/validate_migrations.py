@@ -21,6 +21,7 @@ REQUIRED_TABLES = {
     "repositories",
     "waitlist",
     "contact_submissions",
+    "contact_deliveries",
     "audit_events",
     "repository_revisions",
     "repository_files",

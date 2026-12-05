@@ -1,17 +1,9 @@
 import type { APIRoute } from 'astro';
 import { runtimeValue, sqlClient } from '@/lib/db';
-
-const allowedInterests = new Set([
-  'founding-circle',
-  'founding-team',
-  'creator',
-  'pro',
-  'team',
-  'enterprise',
-  'security',
-  'privacy',
-  'feedback',
-]);
+import { sameOrigin } from '@/lib/auth';
+import { readBoundedJsonObject } from '@/lib/bounded-json';
+import { contactTopics, deliverContactMail } from '@/lib/contact-email';
+const allowedInterests = new Set(Object.keys(contactTopics));
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -27,7 +19,7 @@ function json(body: Record<string, unknown>, status: number, extraHeaders: Heade
 }
 
 function text(value: unknown, max: number): string {
-  return typeof value === 'string' ? value.trim().slice(0, max) : '';
+  return typeof value === 'string' && value.trim().length <= max ? value.trim() : '';
 }
 
 async function digest(value: string): Promise<string> {
@@ -37,26 +29,27 @@ async function digest(value: string): Promise<string> {
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
-  const contentLength = Number(request.headers.get('content-length') || 0);
-  if (contentLength > 12_000) return json({ message: 'Message is too large.' }, 413);
-  if (!request.headers.get('content-type')?.toLowerCase().includes('application/json')) {
-    return json({ message: 'Expected a JSON request.' }, 415);
-  }
-
+  if (!sameOrigin(request)) return json({ message: 'Please send this form from Super ii.' }, 403);
   let payload: Record<string, unknown>;
   try {
-    payload = await request.json();
+    const body = await readBoundedJsonObject(request, 20_000);
+    if (!body.ok) return json({ message: 'The request could not be read.' }, body.status);
+    payload = body.value;
   } catch {
     return json({ message: 'The request could not be read.' }, 400);
   }
 
   // Honeypot: return success without storing bot submissions.
-  if (text(payload.website, 200)) return json({ ok: true }, 202);
+  if (typeof payload.website === 'string' && payload.website.trim()) return json({ ok: true }, 202);
 
   const name = text(payload.name, 100);
   const email = text(payload.email, 254).toLowerCase();
   const interest = text(payload.interest, 40);
   const message = text(payload.message, 4000);
+  const requestId = payload.request_id ?? crypto.randomUUID();
+  if (typeof requestId !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(requestId)) {
+    return json({ message: 'Please reload the form and try again.' }, 422);
+  }
 
   if (name.length < 2 || !emailPattern.test(email) || !allowedInterests.has(interest) || message.length < 10) {
     return json({ message: 'Please complete every field with a valid email and a little more detail.' }, 422);
@@ -74,7 +67,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   try {
     const rows = await sql`
-      select app.submit_contact(
+      select app.submit_contact_request(
+        ${requestId}::uuid,
         ${name},
         ${email},
         ${interest},
@@ -84,23 +78,22 @@ export const POST: APIRoute = async ({ request, locals }) => {
       ) as submission_id
     `;
 
-    const waitlistInterests = new Set(['founding-circle', 'founding-team', 'creator', 'pro', 'team', 'enterprise']);
-    if (waitlistInterests.has(interest)) {
-      await sql`
-        insert into app.waitlist (email, interest, source)
-        values (${email}, ${interest}, 'contact-form')
-        on conflict (email, interest)
-        do update set updated_at = now()
-      `;
-    }
-
-    return json({ ok: true, id: rows[0]?.submission_id }, 201);
+    const id = rows[0]?.submission_id;
+    if (typeof id !== 'string') throw new Error('contact_reference_missing');
+    // The DB transaction has committed. Delivery errors must never turn this
+    // into a failed save; the existing hourly worker will pick up due jobs.
+    const delivery = deliverContactMail(locals, id).catch(() => console.warn('contact_delivery_worker_deferred'));
+    const context = (locals as App.Locals & { cfContext?: { waitUntil(promise: Promise<unknown>): void } }).cfContext;
+    if (context) context.waitUntil(delivery);
+    else await delivery;
+    return json({ ok: true, id }, 201);
   } catch (error) {
     const detail = error instanceof Error ? error.message : '';
     if (detail.includes('rate_limited')) {
       return json({ message: 'Please wait a few minutes before sending another message.' }, 429, { 'retry-after': '300' });
     }
-    console.error('contact_submission_failed', { interest, error: detail.slice(0, 160) });
+    if (detail.includes('contact_request_conflict')) return json({ message: 'This retry contains different details. Please reload the form before sending it.' }, 409);
+    console.error('contact_submission_failed', { interest });
     return json({ message: 'We could not store your message. Please try again.' }, 500);
   }
 };

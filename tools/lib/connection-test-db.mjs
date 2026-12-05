@@ -110,3 +110,6 @@ export function runtimeValue(locals, key) {
 }
 export const paymentSqlClient = sqlClient;
 export const publishingServiceSqlClient = sqlClient;
+export function contactMailSqlClient(locals) {
+  return sqlClient({ ...locals, __testActor: { actorKind: 'contact-mailer' } });
+}
