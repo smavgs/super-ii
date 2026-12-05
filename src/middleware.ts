@@ -216,7 +216,9 @@ function secure(response: Response, request: Request, locale: SiteLocale = local
       ? "default-src 'none'; frame-ancestors 'self'"
       : strictPolicy);
   headers.set('cross-origin-opener-policy', 'same-origin-allow-popups');
-  headers.set('cross-origin-resource-policy', isolatedSpaceFrame ? 'cross-origin' : 'same-origin');
+  const emailLogo = url.pathname === '/brand/super-ii-logo.png'
+    && response.status === 200 && contentType.startsWith('image/png');
+  headers.set('cross-origin-resource-policy', isolatedSpaceFrame || emailLogo ? 'cross-origin' : 'same-origin');
   headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=(), payment=(self)');
   headers.set('referrer-policy', /^\/c\/[^/]+(?:\/|$)/.test(url.pathname)
     ? 'no-referrer'
