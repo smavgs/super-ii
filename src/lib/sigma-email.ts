@@ -1,4 +1,5 @@
 import { runtimeValue } from "./db";
+import { brandedEmail } from "./email-brand";
 import { sigmaCopy } from "./sigma-copy";
 import {
   escapeSigmaHtml as esc,
@@ -78,7 +79,7 @@ export class SigmaMailError extends Error {
   }
 }
 export async function sendSigmaMail(
-  config: SigmaMailConfig,
+  config: Pick<SigmaMailConfig, 'key' | 'from'>,
   mail: {
     to: string;
     subject: string;
@@ -86,12 +87,14 @@ export async function sendSigmaMail(
     text: string;
     key: string;
     unsubscribe?: string;
+    replyTo?: string;
   },
   fetcher: typeof fetch = fetch,
+  timeoutMs = 15_000,
 ) {
   const response = await fetcher("https://api.resend.com/emails", {
     method: "POST",
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(timeoutMs),
     headers: {
       authorization: `Bearer ${config.key}`,
       "content-type": "application/json",
@@ -103,6 +106,7 @@ export async function sendSigmaMail(
       subject: mail.subject,
       html: mail.html,
       text: mail.text,
+      ...(mail.replyTo ? { reply_to: mail.replyTo } : {}),
       ...(mail.unsubscribe
         ? {
             headers: {
@@ -124,7 +128,7 @@ export async function sendSigmaMail(
   return result.id;
 }
 function frame(body: string, footer: string) {
-  return `<!doctype html><html><body style="margin:0;background:#f5f3ed;color:#20344b;font-family:Arial,sans-serif"><div style="max-width:580px;margin:32px auto;padding:28px;background:#fffdf6;border:2px solid #20344b"><div style="background:#c2ff38;padding:16px;font-size:24px;font-weight:bold">👾 Super ii · Sigma News</div>${body}<hr><p style="font-size:13px">${footer}</p></div></body></html>`;
+  return brandedEmail('Sigma News', body, footer);
 }
 export function sigmaConfirmation(locale: SigmaLocale, href: string) {
   const c = sigmaCopy(locale);

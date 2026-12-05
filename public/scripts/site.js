@@ -248,6 +248,7 @@
 
   const contactForm = document.querySelector('[data-contact-form]');
   if (contactForm instanceof HTMLFormElement) {
+    let pendingContact = null;
     const interest = new URLSearchParams(location.search).get('interest');
     const interestSelect = contactForm.elements.namedItem('interest');
     if (interest && interestSelect instanceof HTMLSelectElement) {
@@ -261,6 +262,11 @@
       const status = contactForm.querySelector('[data-form-status]');
       const formData = new FormData(contactForm);
       const payload = Object.fromEntries(formData.entries());
+      const contents = JSON.stringify(payload);
+      if (!pendingContact || pendingContact.contents !== contents) {
+        pendingContact = { contents, id: crypto.randomUUID() };
+      }
+      payload.request_id = pendingContact.id;
 
       if (submit instanceof HTMLButtonElement) {
         submit.disabled = true;
@@ -285,9 +291,12 @@
         if (!response.ok) throw new Error(result.message || 'We could not send your message. Please try again.');
 
         contactForm.reset();
+        pendingContact = null;
         if (status instanceof HTMLElement) {
           status.dataset.state = 'success';
-          status.textContent = 'Message received. Thank you—we will review it as soon as possible.';
+          status.textContent = result.id
+            ? `Message received. Thank you—we will review it as soon as possible. Reference: ${result.id}. Please check your email for a confirmation.`
+            : 'Message received. Thank you—we will review it as soon as possible.';
         }
       } catch (error) {
         if (status instanceof HTMLElement) {

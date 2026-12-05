@@ -85,7 +85,9 @@
     "@modelcontextprotocol/client": "$@modelcontextprotocol/client",
     "@modelcontextprotocol/sdk": "$@modelcontextprotocol/sdk",
     "sharp": "0.35.5",
-    "vite": "8.2.4"
+    "vite": "8.2.4",
+    "ws": "8.23.1",
+    "cross-spawn": "7.1.1"
   },
   "allowScripts": {
     "esbuild": true,

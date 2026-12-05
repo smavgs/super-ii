@@ -6,7 +6,7 @@ import * as schema from './schema';
 export type DatabasePurpose = 'web' | 'payment' | 'publishing';
 
 export type DatabaseActorContext = {
-  actorKind: 'public' | 'clerk' | 'agent' | 'scoped' | 'social' | 'commerce' | 'payment-webhook' | 'publishing-oidc';
+  actorKind: 'public' | 'clerk' | 'agent' | 'scoped' | 'social' | 'commerce' | 'payment-webhook' | 'publishing-oidc' | 'contact-mailer';
   clerkUserId: string | null;
   clerkOrganizationId: string | null;
   profileId: string | null;
@@ -280,6 +280,16 @@ export function sqlClient(locals: App.Locals): NeonQueryFunction<false, false> |
 
 export function paymentSqlClient(locals: App.Locals): NeonQueryFunction<false, false> | null {
   return contextualSqlClient(locals, 'payment');
+}
+
+// Server-only mail worker identity. Never selected from request input and never
+// reused as the caller's normal client. Public/clerk contexts cannot read jobs.
+export function contactMailSqlClient(locals: App.Locals): NeonQueryFunction<false, false> | null {
+  return contextualSqlClient(locals, 'web', {
+    actorKind: 'contact-mailer', clerkUserId: null, clerkOrganizationId: null,
+    profileId: null, organizationId: null, agentIdentityId: null,
+    socialAgentId: null, isAdmin: false,
+  });
 }
 
 export function paymentWebhookSqlClient(locals: App.Locals): NeonQueryFunction<false, false> | null {

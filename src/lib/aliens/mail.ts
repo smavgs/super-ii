@@ -1,5 +1,6 @@
 import {sqlClient,runtimeValue} from '../db';
 import {sigmaMailConfig,sendSigmaMail} from '../sigma-email';
+import {brandedEmail,escapeEmailHtml as esc} from '../email-brand';
 export function alienMailConfig(locals:App.Locals) {
  const existing=sigmaMailConfig(locals);if(!existing)return null;
  const from=runtimeValue(locals,'ALIENS_EMAIL_FROM')??existing.from.replace(/^[^<]+</,'Super ii <');
@@ -25,7 +26,7 @@ export async function maintainAliens(locals:App.Locals) {
   const inbox=`${config.origin}/aliens-list/mine`;
   try{await sendSigmaMail(config,{to:d.email,key:`aliens-digest-${d.id}`,subject:'Your Aliens List updates',
    text:`There are unread Aliens List updates in your Super ii account. Open your messages, saved searches and listings: ${inbox}\n\nTurn off Aliens List email alerts: ${unsubscribe}`,
-   html:`<h1>Aliens List 👾</h1><p>There are unread updates in your Super ii account.</p><p><a href="${inbox}">Open Aliens List</a></p><p><a href="${unsubscribe}">Turn off email alerts</a></p>`});
+   html:brandedEmail('Aliens List 👾',`<h1>Your Aliens List updates</h1><p>There are unread updates in your Super ii account.</p><p><a href="${esc(inbox)}">Open Aliens List</a></p>`,`<a href="${esc(unsubscribe)}">Turn off email alerts</a>`)});
    await sql`select app.alien_digest_sent(${d.id}::uuid)`;
   }catch{console.warn('Aliens List digest delivery deferred');}
  }
