@@ -12,6 +12,7 @@ import { getOllamaListing, ollamaFiles, parseOllamaManifest, resolveOllamaVersio
 import { sqlClient } from '@/lib/db';
 import { consumeRateLimit } from '@/lib/rate-limit';
 import { formOriginDenied } from '@/lib/form-origin';
+import { verifyAlienEmailToken } from '@/lib/aliens/mail';
 import { sigmaMailConfig, verifySigmaToken } from '@/lib/sigma-email';
 import {
   isLocalizablePath,
@@ -359,8 +360,9 @@ function secure(response: Response, request: Request, locale: SiteLocale = local
 }
 
 export const onRequest = defineMiddleware(async (context, next) => {
-  if (await formOriginDenied(context.request, async (token) => {
+  if (await formOriginDenied(context.request, async (token,path) => {
     const config = sigmaMailConfig(context.locals);
+    if(path==='/api/aliens-list/email')return Boolean(config&&await verifyAlienEmailToken(config.secret,token));
     return Boolean(config && await verifySigmaToken(config.secret, 'manage', token));
   })) {
     return secure(new Response('Cross-site form submissions are forbidden', { status: 403 }), context.request);

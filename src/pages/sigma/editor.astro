@@ -36,6 +36,8 @@ type Edition = {
   sent?: number;
   remaining?: number;
   failed?: number;
+  scheduled_for?: string|null;
+  cancelled_at?: string|null;
 };
 let editions: Edition[] = [];
 if (sql)
@@ -191,7 +193,10 @@ Astro.response.headers.set("cache-control", "private, no-store");
                       <b data-delivery-failed>{edition.failed ?? 0}</b>
                     </span>
                   </div>
-                  {access.admin && (
+                  {edition.scheduled_for && <p>{c.scheduled} {new Date(edition.scheduled_for).toLocaleString(locale)}</p>}
+                  {edition.cancelled_at && <p>{c.cancelled}</p>}
+                  {access.admin && !edition.cancelled_at && (
+                   <div class="button-row">
                     <button
                       class="button button--dark"
                       type="button"
@@ -199,6 +204,9 @@ Astro.response.headers.set("cache-control", "private, no-store");
                     >
                       {c.send}
                     </button>
+                    {!edition.started_at && <button class="button button--secondary" type="button" data-schedule-edition>{c.scheduleDaily}</button>}
+                    <button class="button button--secondary" type="button" data-cancel-edition>{c.cancelEdition}</button>
+                   </div>
                   )}
                   <p class="sigma-status" data-delivery-status role="status" />
                 </section>

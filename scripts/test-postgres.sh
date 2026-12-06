@@ -176,7 +176,7 @@ docker exec "$container_name" psql -v ON_ERROR_STOP=1 -U postgres -d superii_tes
 counts=$(docker exec "$container_name" psql -v ON_ERROR_STOP=1 -U postgres -d superii_test -Atc \
   "select count(*) || ':' || (select count(*) from app.repositories) from information_schema.tables where table_schema = 'app'")
 
-if [ "$counts" != "146:0" ]; then
+if [ "$counts" != "152:0" ]; then
   echo "ERROR: unexpected post-test database state: $counts" >&2
   exit 1
 fi
@@ -206,5 +206,6 @@ SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-noti
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-sigma-flows.mjs"
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-contact-flows.mjs"
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-aliens-flows.mjs"
+SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-communications-reliability.mjs"
 
 echo "OK: PostgreSQL 17 migrations are rerunnable and the transactional integration test passed."

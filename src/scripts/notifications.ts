@@ -1,3 +1,4 @@
+import {notificationCopy} from '../lib/notification-copy';
 type Notice = {id:string;title:string;body:string;href:string|null;read_at:string|null;created_at:string;needs_action:boolean};
 type Cursor = {before:string;before_id:string}|null;
 type Feed = {unread:number;needs_action:number;latest:string|null;items:Notice[];next:Cursor};
@@ -5,6 +6,7 @@ type Feed = {unread:number;needs_action:number;latest:string|null;items:Notice[]
 function mount(root: HTMLElement) {
   if (root.dataset.mounted) return;
   root.dataset.mounted = 'true';
+  const c=notificationCopy(root.dataset.notificationLocale);
   const get = <T extends HTMLElement>(selector:string) => root.querySelector<T>(selector)!;
   const bell=get<HTMLButtonElement>('[data-notification-toggle]'), panel=get<HTMLElement>('[data-notification-panel]'), count=get<HTMLElement>('[data-notification-count]');
   const list=get<HTMLOListElement>('[data-notification-list]'), status=get<HTMLElement>('[data-notification-status]'), more=get<HTMLButtonElement>('[data-notification-more]');
@@ -19,12 +21,12 @@ function mount(root: HTMLElement) {
     for (const group of groups.values()) {
       const item=group[0], unread=group.filter(n=>!n.read_at), li=element('li');
       li.dataset.unread=String(unread.length>0);
-      li.appendChild(element('strong',item.title + (group.length>1 ? ` · ${group.length} updates` : '')));li.appendChild(element('p',item.body));
+      li.appendChild(element('strong',item.title + (group.length>1 ? ` · ${group.length} ${c.updates}` : '')));li.appendChild(element('p',item.body));
       const time=element('time',new Date(item.created_at).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}));time.dateTime=item.created_at;li.appendChild(time);
       const actions=element('div');actions.className='notification-row-actions';
-      if(item.href && /^\/(?!\/)/.test(item.href)) { const link=element('a','Open ↗');link.href=item.href;actions.appendChild(link); }
+      if(item.href && /^\/(?!\/)/.test(item.href)) { const link=element('a',c.open);link.href=item.href;actions.appendChild(link); }
       if(unread.length) {
-        const read=element('button',unread.length>30?'Mark 30 read':'Mark read');read.type='button';
+        const read=element('button',unread.length>30?c.read30:c.read);read.type='button';
         read.addEventListener('click',async()=>{
           read.disabled=true;
           try {
@@ -33,9 +35,9 @@ function mount(root: HTMLElement) {
             const result=await response.json() as {marked:string[]};
             items=items.map(n=>result.marked.includes(n.id)?{...n,read_at:new Date().toISOString()}:n);
             if(filter==='unread') items=items.filter(n=>!n.read_at);
-            render();status.textContent='Marked as read.';bell.focus();
+            render();status.textContent=c.marked;bell.focus();
             channel?.postMessage('refresh');void refresh(false,true);
-          } catch {status.textContent='Could not mark this update as read. Try again.';read.disabled=false;}
+          } catch {status.textContent=c.readError;read.disabled=false;}
         });actions.appendChild(read);
       }
       li.appendChild(actions);list.appendChild(li);
@@ -48,30 +50,30 @@ function mount(root: HTMLElement) {
     const params=new URLSearchParams({filter});
     if(summary)params.set('summary','1');
     if(append && cursor){params.set('before',cursor.before);params.set('before_id',cursor.before_id);}
-    if(!summary) status.textContent='Refreshing…';
+    if(!summary) status.textContent=c.refreshing;
     more.disabled=true;
     try {
       const response=await fetch(`/api/notifications?${params}`,{cache:'no-store',signal:AbortSignal.timeout(15000)});
-      if(response.status===401){count.hidden=true;bell.classList.remove('has-unread');items=[];list.replaceChildren();status.textContent='Sign in again to see your notifications.';return;}
+      if(response.status===401){count.hidden=true;bell.classList.remove('has-unread');items=[];list.replaceChildren();status.textContent=c.signIn;return;}
       if(!response.ok)throw new Error();
       const feed=await response.json() as Feed;
       if(version!==generation)return;
       count.textContent=feed.unread>99?'99+':String(feed.unread);count.hidden=feed.unread===0;
-      bell.classList.toggle('has-unread',feed.unread>0);bell.setAttribute('aria-label',feed.unread?`Notifications, ${feed.unread} unread`:'Notifications, all read');
+      bell.classList.toggle('has-unread',feed.unread>0);bell.setAttribute('aria-label',feed.unread?c.unreadLabel.replace('{n}',String(feed.unread)):c.allRead);
       if(latest!==undefined && latest!==feed.latest && feed.unread>0){
         bell.classList.remove('is-ringing');requestAnimationFrame(()=>bell.classList.add('is-ringing'));
-        get<HTMLElement>('[data-notification-announcement]').textContent='New activity in your work.';
+        get<HTMLElement>('[data-notification-announcement]').textContent=c.newActivity;
       }
       latest=feed.latest;
       if(!summary){
         items=append?[...items,...feed.items.filter(n=>!items.some(old=>old.id===n.id))]:feed.items;cursor=feed.next;render();
-        status.textContent=items.length ? `${feed.unread} unread · ${feed.needs_action} need your attention` : filter==='action'?'Nothing needs your attention.':filter==='unread'?'You’re all caught up.':'No notifications yet. Your work updates will appear here.';
+        status.textContent=items.length ? c.counts.replace('{n}',String(feed.unread)).replace('{a}',String(feed.needs_action)) : filter==='action'?c.noAction:filter==='unread'?c.caughtUp:c.empty;
       }
       bell.removeAttribute('data-refresh-failed');
     } catch {
       if(version!==generation)return;
-      bell.dataset.refreshFailed='true';bell.setAttribute('aria-label','Notifications, refresh unavailable');
-      status.textContent='Could not refresh. Your saved updates are still here. Try Refresh.';
+      bell.dataset.refreshFailed='true';bell.setAttribute('aria-label',c.unavailable);
+      status.textContent=c.refreshError;
     } finally {if(version===generation){pending=false;more.disabled=false;}}
   }
   bell.addEventListener('animationend',()=>bell.classList.remove('is-ringing'));
