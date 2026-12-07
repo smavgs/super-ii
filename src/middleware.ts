@@ -317,15 +317,16 @@ function secure(response: Response, request: Request, locale: SiteLocale = local
     'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta',
     'param', 'source', 'track', 'wbr',
   ]);
-  for (const selector of ['script', 'style', 'pre', 'code', 'samp', 'kbd', 'textarea', 'template', 'svg', '[data-no-translate]']) {
-    rewriter = rewriter.on(selector, {
-      element(element) {
-        if (voidElements.has(element.tagName.toLowerCase())) return;
-        excludedDepth += 1;
-        element.onEndTag(() => { excludedDepth = Math.max(0, excludedDepth - 1); });
-      },
-    });
-  }
+  // Match each excluded element once. Overlapping handlers (for example a
+  // code element with data-no-translate) replace the same end-tag callback,
+  // leaving translation disabled for every element that follows it.
+  rewriter = rewriter.on('script, style, pre, code, samp, kbd, textarea, template, svg, [data-no-translate]', {
+    element(element) {
+      if (voidElements.has(element.tagName.toLowerCase())) return;
+      excludedDepth += 1;
+      element.onEndTag(() => { excludedDepth = Math.max(0, excludedDepth - 1); });
+    },
+  });
   rewriter = rewriter
     .on('meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[property="og:image:alt"], meta[name="twitter:title"], meta[name="twitter:description"], meta[name="twitter:image:alt"]', {
       element(element) {

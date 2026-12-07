@@ -137,7 +137,7 @@ const [middleware, astroConfig, staticHeaders, searchRoute, healthRoute, mcpServ
   read('src/pages/api/health.ts'),
   read('src/lib/mcp-server.ts'),
   read('src/lib/a2a.ts'),
-  read('src/lib/catalog.ts'),
+  read('src/lib/catalog-discovery.ts'),
   read('src/pages/openapi.json.ts'),
   read('src/lib/site.ts'),
   read('src/lib/runtime.ts'),

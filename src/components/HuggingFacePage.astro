@@ -2,6 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CreatorLink from '@/components/CreatorLink.astro';
 import BrandMark from '@/components/BrandMark.astro';
+import LinkedWorkFacts from '@/components/LinkedWorkFacts.astro';
+import { linkedFacts } from '@/lib/catalog-presentation';
 import DetailNavigation from '@/components/DetailNavigation.astro';
 import { ensureAuthenticatedProfile } from '@/lib/auth';
 import { sqlClient } from '@/lib/db';
@@ -21,6 +23,7 @@ if (!canEdit && actor && item.owner_organization_id && sql) {
   canEdit = rows[0]?.allowed === true;
 }
 canEdit = Boolean(canEdit && item.is_curated);
+const facts = linkedFacts(item);
 const model = item.kind === 'model';
 const app = item.kind === 'space';
 const externalAppUrl = hfAppExternalUrl(item);
@@ -64,6 +67,7 @@ const kindLabel = model ? 'Model' : app ? 'App' : 'Dataset';
         <h2>{model ? 'About this model' : app ? 'About this app' : 'About this dataset'}</h2>
         <p class="repository-summary" data-no-translate>{item.summary}</p>
         <div class="hf-source-line"><BrandMark brand="huggingface" size="xs" /><code data-no-translate>{item.provider_repo_id}</code><span>Source checked</span><time data-no-translate>{String(metadata.checked_at ?? item.last_checked_at ?? item.updated_at).slice(0,10)}</time></div>
+        <LinkedWorkFacts item={item} />
         {item.card_markdown && <details class="hf-description"><summary>More details</summary><article class="repository-card-markdown notebook-markdown" data-no-translate set:html={renderRepositoryMarkdown(item.card_markdown,{sourceUrl:item.source_url})} /></details>}
         <div class="detail-route-list">
           <a href={app ? '#app' : '#files'}><i class:list={['ph',app ? 'ph-play' : 'ph-download-simple']} aria-hidden="true"></i><span><strong>{app ? 'Run the hosted app' : 'Choose the files you need'}</strong><small>{externalAppUrl ? 'This app runs on its own website.' : app ? 'Launch the Hugging Face app inside this page.' : 'Explore folders, inspect file sizes and download directly.'}</small></span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
@@ -91,7 +95,7 @@ const kindLabel = model ? 'Model' : app ? 'App' : 'Dataset';
         <p class="hf-note"><span>File snapshot</span>: <code data-no-translate>{item.source_revision?.slice(0,12)}</code>. <span>Individual downloads do not install an app or fetch a whole dataset. See Use locally for the complete snapshot.</span></p>
         <noscript><a href={`${item.source_url}/tree/${item.source_revision}`} target="_blank" rel="noopener noreferrer">Browse files on Hugging Face ↗</a></noscript>
       </section>
-      <section class="repository-section" id="use" data-detail-panel="use"><h2>Use locally</h2><p>With the Hugging Face CLI installed, download this exact source snapshot:</p><pre data-no-translate><code>{command}</code></pre><p>{model ? 'Model weights need a compatible runtime and sufficient memory. Check the original model card for its architecture, companion files and usage instructions.' : 'For large datasets, choose individual files or add an include pattern in the CLI. Check available disk space first.'}</p>{app && <p>App source files need the runtime, dependencies and any services described by the original creator. Downloading them does not install or launch the app.</p>}<p>Gated sources require your own Hugging Face account and access approval.</p><a href="https://huggingface.co/docs/huggingface_hub/guides/cli" target="_blank" rel="noopener noreferrer">Hugging Face CLI guide ↗</a></section>
+      <section class="repository-section" id="use" data-detail-panel="use"><h2>Use locally</h2><p>{facts.guidance}</p><p>With the Hugging Face CLI installed, download this exact source snapshot:</p><pre data-no-translate><code>{command}</code></pre><button type="button" class="button button--secondary" data-hf-copy={command}>Copy download command</button><p role="status" aria-live="polite" data-hf-copy-status></p><p>{model ? 'Model weights need a compatible runtime and sufficient memory. Check the original model card for its architecture, companion files and usage instructions.' : 'For large datasets, choose individual files or add an include pattern in the CLI. Check available disk space first.'}</p>{app && <p>App source files need the runtime, dependencies and any services described by the original creator. Downloading them does not install or launch the app.</p>}<p>Gated sources require your own Hugging Face account and access approval.</p><a href="https://huggingface.co/docs/huggingface_hub/guides/cli" target="_blank" rel="noopener noreferrer">Hugging Face CLI guide ↗</a></section>
       {canEdit && <section class="repository-section" id="edit" data-detail-panel="edit"><h2>Edit your listing</h2><form data-hf-editor class="hf-editor"><label>Title<input name="title" maxlength="200" required value={item.title} /></label><label>Summary<textarea name="summary" maxlength="2000" rows="3">{item.summary}</textarea></label><label>Description · Markdown<textarea name="card_markdown" rows="12" maxlength="100000">{item.card_markdown}</textarea></label><button class="button hf-primary" type="submit">Save listing</button><p role="status" data-hf-editor-status></p></form></section>}
     </div><aside class="repository-context" aria-label="Source details"><div class="repository-context__card"><p class="eyebrow">Source &amp; credit</p><h2 class="brand-inline"><BrandMark brand="huggingface" size="sm" />Hugging Face</h2><p><span>Source publisher</span>: <strong data-no-translate>{item.provider_namespace}</strong></p><p>{item.is_curated ? 'Curated descriptions and source links. Original creators retain their rights; source licenses and access rules apply.' : 'Linked from the source publisher. Original authors, licenses and access rules remain with the source.'}</p><dl class="hf-metrics">{item.provider_downloads !== null && <><dt>HF monthly downloads</dt><dd data-no-translate>{Number(item.provider_downloads).toLocaleString('en')}</dd></>}{item.provider_likes !== null && <><dt>HF likes</dt><dd data-no-translate>{Number(item.provider_likes).toLocaleString('en')}</dd></>}<dt>License</dt><dd>{item.license ? <span data-no-translate>{item.license}</span> : <span>Not specified by source</span>}</dd></dl><p class="hf-note">Source figures are a dated snapshot. Inclusion is not an execution or quality review by Super ii.</p></div></aside></div>
   </div>

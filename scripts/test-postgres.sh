@@ -194,6 +194,7 @@ SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-crea
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-quick-share-flows.mjs"
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-ollama-flows.mjs"
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-hf-catalogue-flows.mjs"
+SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-catalog-discovery-flows.mjs"
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-product-flows.mjs"
 
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-workroom-flows.mjs"

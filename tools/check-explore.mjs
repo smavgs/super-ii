@@ -1,6 +1,29 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { optionalBytes } from '../src/lib/explore-presentation.ts';
+import { catalogBytes, linkedFacts, sourceDate } from '../src/lib/catalog-presentation.ts';
+import { parseCatalogRestSearchParams } from '../src/lib/catalog-search.ts';
+
+const external = {kind:'model',provider:'huggingface',file_count:0,total_size_bytes:'0',source_metadata:{tags:['safetensors']}};
+assert.equal(linkedFacts(external).candidate,false,'Safetensors alone is not runtime evidence');
+assert.equal(linkedFacts(external).size,'','Unknown source size is not a zero-byte download');
+assert.equal(linkedFacts({...external,source_metadata:{format:'gguf, safetensors'}}).candidate,true);
+assert.equal(linkedFacts({...external,kind:'dataset',source_metadata:{tags:['format:parquet']}}).format,'parquet');
+assert.equal(linkedFacts({...external,source_metadata:{tags:'gguf'}}).format,null,'Malformed tags do not become evidence');
+const ollamaFiles = {...external,provider:'ollama',file_count:1,total_size_bytes:'1024'};
+assert.equal(linkedFacts({...ollamaFiles,source_metadata:{manifest:{layers:[{mediaType:'application/vnd.ollama.image.license'}]}}}).size,'','License-only files are not a model download size');
+assert.equal(linkedFacts({...ollamaFiles,source_metadata:{manifest:{layers:[{mediaType:'application/vnd.ollama.image.model'}]}}}).size,'1.0 KiB');
+assert.equal(sourceDate('2026-02-30'),null);
+assert.equal(sourceDate('bad-date'),null);
+assert.equal(sourceDate('2026-12-06T10:30:00Z'),'2026-12-06');
+assert.equal(catalogBytes(1024 ** 3),'1.0 GiB');
+assert.equal(catalogBytes(null),'');
+const params = new URLSearchParams('kind=model&sort=size-asc&format=gguf&include_unknown=1&card_details=documented&created_after=2026-01-01');
+const parsed = parseCatalogRestSearchParams(params);
+assert.equal(parsed.success,true);
+assert.equal(parsed.data.filters.includeUnknown,true);
+params.set('include_unknown','true'); assert.equal(parseCatalogRestSearchParams(params).success,false);
+params.set('include_unknown','0');params.set('created_after','2026-02-30');assert.equal(parseCatalogRestSearchParams(params).success,false);
 
 // Empty GET fields must never become a zero-byte storage or memory constraint.
 for (const value of [null, '', '  ', 'bad', '-1', 'Infinity', '1e100']) assert.equal(optionalBytes(value), undefined);

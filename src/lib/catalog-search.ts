@@ -4,7 +4,7 @@ import type { CatalogFilters, RepositoryKind } from './catalog';
 export const repositoryKindSchema = z.enum(['model', 'dataset', 'space']);
 export const catalogHardwareSchema = z.enum(['apple-silicon', 'nvidia', 'amd', 'cpu', 'browser', 'llama-cpp']);
 export const catalogOperatingSystemSchema = z.enum(['macos', 'linux', 'windows', 'browser']);
-export const catalogSortSchema = z.enum(['relevance', 'trending', 'downloads', 'likes', 'updated']);
+export const catalogSortSchema = z.enum(['relevance', 'trending', 'downloads', 'likes', 'updated', 'created', 'size-asc', 'size-desc']);
 
 const querySchema = z.string().trim().max(300);
 const filterTextSchema = z.string().trim().max(120);
@@ -15,11 +15,15 @@ export const catalogOffsetSchema = z.number().int().min(0).max(100);
 
 export const catalogSearchInputShape = {
   query: querySchema.optional(),
+  include_unknown: z.boolean().optional(),
   task: filterTextSchema.optional(),
   library: filterTextSchema.optional(),
   license: filterTextSchema.optional(),
   modality: filterTextSchema.optional(),
   author: filterTextSchema.optional(),
+  format: filterTextSchema.optional(),
+  card_details: z.enum(['documented', 'incomplete']).optional(),
+  created_after: dateSchema.optional(),
   max_size_bytes: byteCountSchema.optional(),
   updated_after: dateSchema.optional(),
   hardware: catalogHardwareSchema.optional(),
@@ -46,11 +50,15 @@ const unsignedIntegerQuerySchema = z.string()
 const restSearchSchema = z.object({
   kind: repositoryKindSchema,
   q: querySchema.optional(),
+  include_unknown: z.enum(['0','1']).transform(value => value === '1').optional(),
   task: filterTextSchema.optional(),
   library: filterTextSchema.optional(),
   license: filterTextSchema.optional(),
   modality: filterTextSchema.optional(),
   author: filterTextSchema.optional(),
+  format: filterTextSchema.optional(),
+  card_details: z.enum(['documented', 'incomplete']).optional(),
+  created_after: dateSchema.optional(),
   max_size: unsignedIntegerQuerySchema.optional(),
   updated_after: dateSchema.optional(),
   hardware: catalogHardwareSchema.optional(),
@@ -84,6 +92,10 @@ export function catalogFiltersFromInput(input: CatalogSearchInput): CatalogFilte
     license: input.license,
     modality: input.modality,
     author: input.author,
+    format: input.format,
+    cardDetails: input.card_details,
+    createdAfter: input.created_after,
+    includeUnknown: input.include_unknown,
     maxSizeBytes: input.max_size_bytes,
     updatedAfter: input.updated_after,
     hardware: input.hardware,
@@ -133,6 +145,10 @@ export function parseCatalogRestSearchParams(searchParams: URLSearchParams):
     license: parsed.data.license,
     modality: parsed.data.modality,
     author: parsed.data.author,
+    format: parsed.data.format,
+    card_details: parsed.data.card_details,
+    created_after: parsed.data.created_after,
+    include_unknown: parsed.data.include_unknown,
     max_size_bytes: parsed.data.max_size,
     updated_after: parsed.data.updated_after,
     hardware: parsed.data.hardware,

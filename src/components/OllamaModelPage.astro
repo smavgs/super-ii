@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CreatorLink from '@/components/CreatorLink.astro';
 import BrandMark from '@/components/BrandMark.astro';
+import LinkedWorkFacts from '@/components/LinkedWorkFacts.astro';
 import DetailNavigation from '@/components/DetailNavigation.astro';
 import { ensureAuthenticatedProfile } from '@/lib/auth';
 import { sqlClient } from '@/lib/db';
@@ -72,6 +73,7 @@ Astro.response.headers.set('cache-control','private, no-store');
       <section class="repository-section repository-overview" id="overview" data-detail-panel="overview">
         <p class="eyebrow">From the Ollama library</p><h2>About this model</h2>
         <p class="repository-summary" data-no-translate>{item.summary}</p>
+        <LinkedWorkFacts item={item} />
         <div class="detail-route-list">
           <a href="#card"><i class="ph ph-article" aria-hidden="true"></i><span><strong>Read the model card</strong><small>Overview, source attribution and usage notes.</small></span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           <a href="#files"><i class="ph ph-folder" aria-hidden="true"></i><span><strong>{files.length} source files{weights.length ? ` · ${ollamaFileSize(weights.reduce((n,f)=>n+f.size,0))} of weights` : ''}</strong><small>Choose a version; inspect filenames, sizes and checksums.</small></span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
