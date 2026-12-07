@@ -15,6 +15,7 @@ const definitions = {
   subscription: "src/pages/api/sigma/subscription.ts",
   editions: "src/pages/api/sigma/editions.ts",
   email: "src/lib/sigma-email.ts",
+  communications: "src/lib/communications.ts",
   input: "src/lib/sigma-input.ts",
   markdown: "src/lib/repository-markdown.ts",
 };
@@ -103,6 +104,7 @@ async function ok(response) {
   return response.json();
 }
 let providerMode = "ok";
+const accepted = new Map();
 globalThis.fetch = async (url, init) => {
   assert.equal(
     url,
@@ -111,9 +113,12 @@ globalThis.fetch = async (url, init) => {
   );
   const mail = JSON.parse(init.body);
   emails.push({ mail, key: init.headers["Idempotency-Key"] });
+  const effect = init.headers["Idempotency-Key"];
+  if (accepted.has(effect)) assert.deepEqual(mail, accepted.get(effect).mail);
+  else accepted.set(effect, {mail, id: randomUUID()});
   if (providerMode === "timeout")
     throw new Error("simulated ambiguous timeout");
-  return Response.json({ id: `mock-${emails.length}` });
+  return Response.json({ id: accepted.get(effect).id });
 };
 try {
   for (const name of names) {
@@ -191,6 +196,8 @@ try {
   await assert.rejects(() => db(`select app.sigma_story_engagement('${id}',true)`));
   assert.deepEqual(await ok(await post("likes", other, { id, active: true })), { liked: true, likes_count: 1 });
   assert.deepEqual(await ok(await post("likes", other, { id, active: true })), { liked: true, likes_count: 1 }, "retries do not add duplicate hearts");
+  const hearts=await db(`select event_type,title,body,href from app.notifications where event_type='sigma.liked'`,actors[author]);
+  assert.equal(hearts.length,1);assert(hearts[0].href.includes('/sigma/'+author+'/'));assert(!JSON.stringify(hearts).includes(other),'private liker identity is not disclosed');
   assert.deepEqual((await db(`select app.sigma_story_engagement('${id}') as result`))[0].result, { liked: false, likes_count: 1 }, "anonymous readers see a count, never another member's state");
   assert.deepEqual((await db(`select app.sigma_story_engagement('${id}') as result`, actors[other]))[0].result, { liked: true, likes_count: 1 });
   assert.deepEqual(await ok(await post("likes", other, { id, active: false })), { liked: false, likes_count: 0 });
@@ -452,6 +459,33 @@ try {
     }),
   );
   assert.equal(emails.length, 2, "duplicate send must not send again");
+  // An approved future edition waits for its due time, then the server sends
+  // it without another browser/admin request. Cancellation is checked again.
+  const scheduled = randomUUID(), cancelled = randomUUID();
+  for (const pending of [scheduled,cancelled]) {
+    await ok(await post('editions',admin,{action:'prepare',id:pending,stories:[id]}));
+    await ok(await post('editions',admin,{action:'schedule',id:pending,confirmation:pending,at:new Date(Date.now()+3600000).toISOString()}));
+  }
+  let scheduledCount=emails.length;
+  assert.equal(await r.communications.deliverScheduledSigma(locals(null),scheduled),0);
+  assert.equal(emails.length,scheduledCount);
+  await ok(await post('editions',admin,{action:'cancel',id:cancelled,confirmation:cancelled}));
+  await owner(`update app.sigma_editions set scheduled_for=now()-interval '1 minute' where id in ('${scheduled}','${cancelled}') returning id`);
+  assert.equal(await r.communications.deliverScheduledSigma(locals(null),cancelled),0);
+  assert.equal(await r.communications.deliverScheduledSigma(locals(null),scheduled),1);
+  assert.equal(emails.length,scheduledCount+1);
+  assert.equal(emails.at(-1).mail.reply_to,'hello@superii.site');
+  assert.equal(await r.communications.deliverScheduledSigma(locals(null),scheduled),0);
+  // Cancellation or unsubscription after leasing, before provider submission,
+  // invalidates the send even though the delivery was already claimed.
+  const claimedEdition=randomUUID();
+  await ok(await post('editions',admin,{action:'prepare',id:claimedEdition,stories:[id]}));
+  await db(`select app.sigma_authorize_edition('${claimedEdition}',null,false)`,actors[admin]);
+  const [{jobs}]=await db(`select app.communication_sigma_claim('${claimedEdition}') jobs`,{actorKind:'contact-mailer'});
+  assert.equal(jobs.length,1);
+  await ok(await post('editions',admin,{action:'cancel',id:claimedEdition,confirmation:claimedEdition}));
+  assert.equal((await db(`select app.communication_sigma_allowed('${jobs[0].id}','${jobs[0].lease}') allowed`,{actorKind:'contact-mailer'}))[0].allowed,false);
+  await db(`select app.communication_sigma_finish('${jobs[0].id}','${jobs[0].lease}',null,'permission_changed')`,{actorKind:'contact-mailer'});
   const ambiguous = randomUUID();
   await ok(
     await post("editions", admin, {
@@ -470,7 +504,7 @@ try {
   );
   const firstKey = emails.at(-1).key;
   await owner(
-    `update app.sigma_deliveries set claimed_at=now()-interval '3 minutes' where edition_id='${ambiguous}' returning id`,
+    `update app.sigma_deliveries set claimed_at=now()-interval '3 minutes',available_at=now()-interval '1 minute' where edition_id='${ambiguous}' returning id`,
   );
   providerMode = "ok";
   await ok(

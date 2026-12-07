@@ -129,6 +129,8 @@ try{
  draft=(await db(`select app.company_product_draft('${saved}') as d`,actor(actors[0])))[0].d;
  await db(`select app.publish_company_product('${saved}',${draft.version},${draft.company_version},true)`,actor(actors[0]));
  const maintained=await ok(await r.explore.GET(context(null,null,`/api/robots/explore?id=${product}`,'GET')));assert.equal(maintained.source,'company');assert.equal(maintained.country,'KR');assert.equal(maintained.id,product);checks+=3;
+ await ok(await r.engagement.POST(context(actors[1],{id:product,action:'like',liked:true},'/api/robots/engagement')));
+ const productNotices=await db(`select href from app.notifications where event_type='product.liked'`,actor(actors[0]));assert.equal(productNotices.length,1);assert(productNotices[0].href.endsWith(product));checks+=2;
  assert(r.products.companyDocumentSchema.safeParse({...draft.company,country:'KR'}).success);assert(!r.products.companyDocumentSchema.safeParse({...draft.company,country:'ZZ'}).success);checks+=2;
  const access=(await ok(await r.company.POST(context(actors[2],{...req,handle:'unused-'+runKey})))).result;
  await status(await r.company.POST(context(actors[2],{action:'review',request_id:access.id,approve:true,reason:'Attempt to grant access to myself'})),403);

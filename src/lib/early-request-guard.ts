@@ -8,6 +8,7 @@ export type EarlyGuardEnv = {
 };
 
 export function protocolBodyLimit(path: string): number | null {
+  if (path === '/api/communications/resend') return 65_536;
   if (path === '/api/handles/check') return 256;
   if (path === '/api/experience/events') return 512;
   if (path === '/mcp' || path.startsWith('/mcp/')) return 1_048_576;

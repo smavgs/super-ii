@@ -74,14 +74,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
         ${interest},
         ${message},
         ${networkHash},
-        ${userAgent}
+        ${userAgent},
+        ${locals.locale ?? 'en'}
       ) as submission_id
     `;
 
     const id = rows[0]?.submission_id;
     if (typeof id !== 'string') throw new Error('contact_reference_missing');
     // The DB transaction has committed. Delivery errors must never turn this
-    // into a failed save; the existing hourly worker will pick up due jobs.
+    // into a failed save; the scheduled worker will pick up due jobs.
     const delivery = deliverContactMail(locals, id).catch(() => console.warn('contact_delivery_worker_deferred'));
     const context = (locals as App.Locals & { cfContext?: { waitUntil(promise: Promise<unknown>): void } }).cfContext;
     if (context) context.waitUntil(delivery);

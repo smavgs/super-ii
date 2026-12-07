@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {sqlClient,runtimeValue} from '@/lib/db';
+import {ensureAuthenticatedProfile} from '@/lib/auth';
+import {isPlatformAdmin} from '@/lib/creator';
+import {z} from 'zod';
+import '@/styles/pixel-controls.css';
+Astro.response.headers.set('cache-control','private, no-store');
+const sql=sqlClient(Astro.locals);let dashboard:any=null,review:any=null,error=false;
+try{
+ if(!sql)throw new Error();
+ const profile=await ensureAuthenticatedProfile(Astro.locals,sql);
+ if(!profile)return Astro.redirect('/sign-in?redirect_url=%2Fworkspace%2Fcommunications');
+ if(!isPlatformAdmin(Astro.locals,profile.clerkUserId))return new Response('Not found',{status:404});
+ const rows=await sql`select app.communication_dashboard() as dashboard`;dashboard=rows[0].dashboard;
+ const id=Astro.url.searchParams.get('review');if(id&&z.uuid().safeParse(id).success){const details=await sql`select app.communication_review_detail(${id}::uuid) as review`;review=details[0].review;}
+}catch{error=true;Astro.response.status=503;}
+const webhookConfigured=Boolean(runtimeValue(Astro.locals,'RESEND_WEBHOOK_SECRET'));
+---
+<BaseLayout title="Team communications" noindex preferLight>
+ <section class="shell section workspace-skin">
+  <nav class="button-row"><a class="button button--secondary" href="/account#communications">← Workspace</a><a class="button button--secondary" href="/workspace/communications">Refresh</a></nav>
+  <p class="eyebrow">👾 TEAM / COMMUNICATIONS</p><h1>Keep every conversation moving</h1>
+  <p>Company contact messages arrive at <a href="mailto:hello@superii.site">hello@superii.site</a>. Private member conversations remain with their participants.</p>
+  {error?<p role="alert">The communications desk could not be loaded. Please refresh.</p>:<>
+   <div class="comm-counts"><p><strong>{dashboard.reviews.length}</strong> reviews waiting</p><p><strong>{dashboard.queued}</strong> notification emails queued</p><p><strong>{dashboard.delivery_issues}</strong> delivery issues this week</p><p><strong>{dashboard.budget_used}/{dashboard.budget_limit}</strong> daily sending capacity used</p></div>
+   <h2>Requests needing review</h2>
+   {review&&<section class="account-card"><h3>{review.kind.replaceAll('-',' ')}</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{JSON.stringify(review.details,null,2)}</pre>
+    {review.details.url&&<p><a href={review.details.url}>Open reported work ↗</a></p>}
+    {!review.resolved&&<form data-team-review data-id={review.id}><label>Review note<textarea name="note" maxlength="2000" rows="3" required minlength="5"></textarea></label><div class="button-row">{review.kind==='component-maintenance'?<><button class="button button--dark" name="action" value="approved">Approve proposal</button><button class="button button--secondary" name="action" value="rejected">Reject proposal</button></>:<><button class="button button--dark" name="action" value="actioned">Mark handled</button><button class="button button--secondary" name="action" value="dismissed">Dismiss report</button></>}</div><p role="status" data-review-status></p></form>}
+    {review.kind==='component-maintenance'&&<p>This records the maintenance decision. Publishing catalogue changes is a separate action.</p>}
+   </section>}
+   {dashboard.reviews.length?<ul class="comm-list">{dashboard.reviews.map((r:any)=><li><a href={r.href}>{r.kind.replaceAll('-',' ')} ↗</a><time>{new Date(r.created_at).toLocaleString()}</time><small>Reference: {r.reference_id}</small></li>)}</ul>:<p>No requests are waiting in these review queues.</p>}
+   <h2>Newsletter</h2><p>{dashboard.active_subscribers} confirmed readers · {dashboard.pending_confirmations} pending confirmations</p><p><a class="button button--secondary" href="/sigma/editor?tab=editions">Review and schedule an edition ↗</a></p>
+   <h2>Email delivery</h2><p>{webhookConfigured?'Delivery feedback is configured.':'Delivery feedback is not yet configured.'} {dashboard.last_provider_event?`Last received: ${new Date(dashboard.last_provider_event).toLocaleString()}`:'No provider delivery events have been received yet.'}</p>
+   <p>Accepted means the email provider took the request. Delivered means the receiving mail server accepted it. Neither indicates that a person has read it.</p>
+   {dashboard.mail.length?<div class="comm-table"><table><thead><tr><th>Reference</th><th>State</th><th>Delivery result</th><th>Attempts</th><th>Time</th></tr></thead><tbody>{dashboard.mail.map((m:any)=><tr><td><code>{m.effect_key}</code></td><td>{m.state}</td><td>{m.terminal_event??(m.delivered_at?'Delivered':m.delayed_at?'Delivery delayed':m.last_error??'Awaiting delivery feedback')}</td><td>{m.attempts}</td><td>{new Date(m.first_attempt_at).toLocaleString()}</td></tr>)}</tbody></table></div>:<p>No emails have been recorded by the shared delivery service yet.</p>}
+  </>}
+ </section>
+</BaseLayout>
+<script>
+const review=document.querySelector<HTMLFormElement>('[data-team-review]');
+review?.addEventListener('submit',async event=>{event.preventDefault();const submitter=(event as SubmitEvent).submitter as HTMLButtonElement,status=review.querySelector<HTMLElement>('[data-review-status]')!;const buttons=review.querySelectorAll<HTMLButtonElement>('button');buttons.forEach(b=>b.disabled=true);try{const response=await fetch('/api/communications/review',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:review.dataset.id,action:submitter.value,note:new FormData(review).get('note')})});if(!response.ok)throw new Error();status.textContent='Review recorded. Refresh to see the updated queue.';window.dispatchEvent(new Event('superii:notifications-changed'));}catch{status.textContent='Could not save the review. Try again.';buttons.forEach(b=>b.disabled=false);}});
+</script>
+<style>.comm-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0}.comm-counts p{padding:1rem;border:1px solid var(--line);border-radius:4px}.comm-counts strong{display:block;font-size:1.8rem}.comm-list{list-style:none;padding:0}.comm-list li{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid var(--line)}.comm-list small{overflow-wrap:anywhere}.comm-table{max-width:100%;overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.75rem;border-bottom:1px solid var(--line);font-size:.85rem}code{overflow-wrap:anywhere}h2{margin-top:2rem}</style>

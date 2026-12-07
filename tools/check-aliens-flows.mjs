@@ -7,11 +7,11 @@ import {pathToFileURL} from 'node:url';
 import sharp from 'sharp';
 import {queryDatabase as db} from './lib/connection-test-db.mjs';
 const root=resolve(import.meta.dirname,'..'),bundle=join(root,'node_modules',`.aliens-test-${process.pid}.mjs`);
-const definitions={listings:'src/pages/api/aliens-list/listings.ts',member:'src/pages/api/aliens-list/member.ts',upload:'src/pages/api/aliens-list/media/[id]/index.ts',photo:'src/pages/api/aliens-list/media/[id]/[file].ts',input:'src/lib/aliens/input.ts',mail:'src/lib/aliens/mail.ts',time:'src/lib/aliens/event-time.ts'};
+const definitions={listings:'src/pages/api/aliens-list/listings.ts',member:'src/pages/api/aliens-list/member.ts',upload:'src/pages/api/aliens-list/media/[id]/index.ts',photo:'src/pages/api/aliens-list/media/[id]/[file].ts',input:'src/lib/aliens/input.ts',mail:'src/lib/aliens/mail.ts',time:'src/lib/aliens/event-time.ts',unsubscribe:'src/pages/api/aliens-list/email.ts',formOrigin:'src/lib/form-origin.ts'};
 globalThis.__alienTestBucket=new Map();
 await build({stdin:{resolveDir:root,contents:Object.entries(definitions).map(([key,path])=>`export * as ${key} from ${JSON.stringify(resolve(root,path))};`).join('\n')},outfile:bundle,bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'silent',plugins:[{name:'isolated-services',setup(b){b.onResolve({filter:/^(?:@\/lib\/db|\.\.\/db|\.\/db)$/},()=>({path:join(root,'tools/lib/connection-test-db.mjs')}));b.onResolve({filter:/^cloudflare:workers$/},()=>({path:'cloudflare-test',namespace:'test'}));b.onLoad({filter:/.*/,namespace:'test'},()=>({contents:`export const env={SHOWCASE_MEDIA:{put:async(k,v)=>globalThis.__alienTestBucket.set(k,v),get:async(k)=>{const value=globalThis.__alienTestBucket.get(k);return value?{body:value,size:value.length}:null;}}};`}));}}]});
 const r=await import(pathToFileURL(bundle).href),run=randomUUID().slice(0,8),names=['seller','buyer','other','admin'].map(n=>`aliens-${n}-${run}`),actors={};
-const env={RESEND_API_KEY:'test-only-key',SIGMA_EMAIL_FROM:'Super ii <test@example.test>',SIGMA_TOKEN_SECRET:'isolated-aliens-token-secret-at-least-32-characters',SIGMA_PUBLIC_ORIGIN:'https://example.test'};
+const env={RESEND_API_KEY:'test-only-key',CLERK_SECRET_KEY:'test-only-clerk',SIGMA_EMAIL_FROM:'Super ii <test@example.test>',SIGMA_TOKEN_SECRET:'isolated-aliens-token-secret-at-least-32-characters',SIGMA_PUBLIC_ORIGIN:'https://example.test'};
 const origin='https://example.test',quote=v=>"'"+String(v).replaceAll("'","''")+"'",owner=q=>db(q,null,true);
 function locals(name){return {__testActor:actors[name]??{actorKind:'public'},__testEnv:env,auth:()=>({userId:name??null}),currentUser:async()=>name?{id:name,username:name,firstName:'Aliens',lastName:'Fixture',imageUrl:null,primaryEmailAddressId:'email',emailAddresses:[{id:'email',emailAddress:name+'@example.test',verification:{status:'verified'}}]}:null};}
 async function call(route,name,body,opts={}){const url=new URL(opts.path??`/api/aliens-list/${route}`,origin);const request=new Request(url,{method:body===undefined?'GET':'POST',headers:{origin:opts.origin??origin,'content-type':opts.type??'application/json'},...(body===undefined?{}:{body:opts.raw??JSON.stringify(body)})});return r[route][body===undefined?'GET':'POST']({locals:locals(name),request,url,params:opts.params??{}});}
@@ -23,7 +23,10 @@ const draft=(patch={})=>r.input.listingDocument.parse({kind:'sale',title:`Workst
 const requestMessage=(who,listing,thread,body='Is it available?',id=randomUUID())=>post(who,{action:'message',listing,thread,body,id});
 let checks=0;const expectStatus=async(p,n)=>{const response=await p;assert.equal(response.status,n,await response.clone().text());checks++;return response;};
 const originalFetch=globalThis.fetch;const sent=[];
-globalThis.fetch=async(url,init)=>{assert.equal(url,'https://api.resend.com/emails','No external network in integration tests');sent.push({body:JSON.parse(init.body),key:init.headers['Idempotency-Key']});return Response.json({id:'mock-'+sent.length});};
+globalThis.fetch=async(url,init)=>{
+ if(String(url).startsWith('https://api.clerk.com/v1/users/')){const id=decodeURIComponent(String(url).split('/').at(-1));assert(names.includes(id));return Response.json({id,primary_email_address_id:'email',email_addresses:[{id:'email',email_address:id+'@example.test',verification:{status:'verified'}}]});}
+ assert.equal(url,'https://api.resend.com/emails','No external network in integration tests');sent.push({body:JSON.parse(init.body),key:init.headers['Idempotency-Key']});return Response.json({id:randomUUID()});
+};
 try{
  for(const name of names){const rows=await db(`select app.ensure_profile(${quote(name)},${quote(name)},'Aliens fixture',null) as id`,{actorKind:'clerk',clerkUserId:name});actors[name]={actorKind:'clerk',clerkUserId:name,profileId:rows[0].id,isAdmin:name===names[3]};}
  const [seller,buyer,other,admin]=names,id=randomUUID();let d=draft();
@@ -100,6 +103,13 @@ try{
  await requestMessage(seller,null,message.thread_id,'An unread update for the digest.');
  await r.mail.maintainAliens(locals(null));assert.equal(sent.length,1);assert.equal(sent[0].body.to[0],buyer+'@example.test');assert(!JSON.stringify(sent).includes('An unread update'));checks+=3;
  await r.mail.maintainAliens(locals(null));assert.equal(sent.length,1);checks++;
+ const oneClick=new URL(sent[0].body.headers['List-Unsubscribe'].slice(1,-1));assert(oneClick.pathname.endsWith('/api/aliens-list/email'));assert.equal(sent[0].body.reply_to,'hello@superii.site');checks+=2;
+ const callbackRequest=extra=>new Request(oneClick,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded',...extra},body:'List-Unsubscribe=One-Click'});
+ const verify=(token,path)=>path==='/api/aliens-list/email'?r.mail.verifyAlienEmailToken(env.SIGMA_TOKEN_SECRET,token):Promise.resolve(false);
+ assert.equal(await r.formOrigin.formOriginDenied(callbackRequest({}),verify),false);assert.equal(await r.formOrigin.formOriginDenied(callbackRequest({origin:'https://evil.example'}),verify),true);checks+=2;
+ assert.equal((await r.unsubscribe.POST({locals:locals(null),url:oneClick,request:callbackRequest({})})).status,204);checks++;
+ assert.equal((await owner(`select email_enabled from app.alien_preferences where profile_id=${quote(actors[buyer].profileId)}`))[0].email_enabled,false);checks++;
+ await ok(await post(buyer,{action:'email',enabled:true}));
  const token=await r.mail.alienEmailToken(env.SIGMA_TOKEN_SECRET,actors[buyer].profileId,randomUUID());assert(await r.mail.verifyAlienEmailToken(env.SIGMA_TOKEN_SECRET,token));assert.equal(await r.mail.verifyAlienEmailToken(env.SIGMA_TOKEN_SECRET,token.slice(0,-1)+'z'),null);checks+=2;
  const beforePreference=await owner(`select token,digest_after from app.alien_preferences where profile_id=${quote(actors[buyer].profileId)}`);
  await ok(await post(buyer,{action:'email',enabled:false}));

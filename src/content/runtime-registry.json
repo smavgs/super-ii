@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-11-30",
+  "publishedAt": "2026-12-06",
   "reviewCadenceDays": 90,
   "allowedTemplateTokens": [
     "model_dir",
@@ -240,9 +240,9 @@
       "status": "registry-supported",
       "summary": "Install a reviewed standalone image checkpoint into a dedicated local ComfyUI workspace.",
       "documentation": "https://docs.comfy.org/basic-concepts/models",
-      "verifiedAt": "2026-09-06",
-      "expiresAt": "2026-12-05",
-      "verification": "Official ComfyUI model-directory guidance and Comfy CLI 1.5.3 install, model download, filename, workspace, and launch contracts reviewed; the safe help probes ran in an isolated environment without installing ComfyUI or a model.",
+      "verifiedAt": "2026-12-06",
+      "expiresAt": "2027-03-06",
+      "verification": "Official ComfyUI model-directory guidance and pinned Comfy CLI 1.5.3 install, model download, filename, workspace, and launch contracts rechecked on 2026-12-06; all four safe help probes passed in an isolated Python environment without installing ComfyUI or a model. See qa/COMFY-REGISTRY-2026-12-06.md. Runtime status remains registry-supported.",
       "platforms": ["macos-arm64", "macos-x64", "linux-arm64", "linux-x64", "windows-x64"],
       "formats": ["safetensors"],
       "accelerators": ["cpu", "metal", "cuda", "rocm"],

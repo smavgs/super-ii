@@ -5,12 +5,8 @@ import { readBoundedJsonObject } from "@/lib/bounded-json";
 import { consumeRateLimit, consumeIdentityRateLimit } from "@/lib/rate-limit";
 import { sigmaSubscribeSchema } from "@/lib/sigma-input";
 import { sigmaJson } from "@/lib/sigma-http";
-import {
-  sigmaConfirmation,
-  sigmaMailConfig,
-  sigmaToken,
-  sendSigmaMail,
-} from "@/lib/sigma-email";
+import {sigmaMailConfig} from "@/lib/sigma-email";
+import {deliverCommunicationMail} from '@/lib/communications';
 export const POST: APIRoute = async ({ locals, request }) => {
   if (!sameOrigin(request)) return sigmaJson({ error: "origin" }, 403);
   const sql = sqlClient(locals);
@@ -50,20 +46,14 @@ export const POST: APIRoute = async ({ locals, request }) => {
     const subscription = rows[0].subscription as {
       id: string;
       nonce: string;
+      job: string;
     } | null;
     if (subscription) {
-      const token = await sigmaToken(
-        config.secret,
-        "confirm",
-        subscription.id,
-        subscription.nonce,
-      );
-      const href = `${config.origin}/sigma/confirm?token=${token}&language=${locale}`;
-      await sendSigmaMail(config, {
-        ...sigmaConfirmation(locale, href),
-        to: email,
-        key: `sigma-confirm/${subscription.id}/${subscription.nonce}`,
-      });
+      // The transaction already queued delivery. Provider failure must not turn
+      // a saved request into an apparent failure or lose its retry.
+      const delivery=deliverCommunicationMail(locals,subscription.job,1).catch(()=>console.warn('sigma_confirmation_deferred'));
+      const context=(locals as App.Locals & {cfContext?:{waitUntil(promise:Promise<unknown>):void}}).cfContext;
+      if(context)context.waitUntil(delivery);else await delivery;
     }
     return sigmaJson({ ok: true });
   } catch {
