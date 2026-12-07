@@ -17,7 +17,12 @@ The existing Models, Datasets and Apps pages now share one database search, sort
 - `npm run db:test`: complete PostgreSQL 17 suite passed, including the new signed-role discovery flow.
 - Discovery fixture: 105 public reviewed models, three active external models, a private model, hidden-owner/removed listings, and dataset/app entries. Checks cover all pages without overlaps, counts, sorting, metadata filters, keyword matching, unknown requirements and access exclusion.
 - `npm run build`: full validation and production build passed; built security checks and secret scan passed. This Intel host's Node 24.14.1 required its existing experimental Wasm exception-reference flag for the upstream runtime compilation check; no dependency or runtime asset was changed.
-- Browser and release verification: pending completion below.
+- Browser preview: Chrome desktop and 390 × 844 CSS-pixel phone viewport; public catalogue totals were 268 models, 101 datasets and 100 apps. No horizontal overflow in the tested model and dataset views.
+- Verified multiword search, GGUF filtering, global size ordering, page 1 → 2 without duplicate cards, retained filter URLs, and the results anchor. An 8 GiB memory filter excluded unknown estimates unless explicitly included.
+- Hugging Face dataset and app cards opened their internal Super ii detail pages. The dataset download-command button copied its exact pinned revision; the Russian success message was verified. New filter controls and source guidance rendered in English, Russian and Simplified Chinese. This was a responsive browser check, not a physical iPhone test.
+- Fixed an existing streaming-localization bug found in this review: code elements with `data-no-translate` matched two exclusion handlers but only one end-tag callback survived. One combined selector now restores translation after the snippet. A real workerd regression check covers Russian/Chinese text, overlapping/nested exclusions, void elements and unchanged code/script payloads.
+- Ollama listings containing only supporting files no longer advertise those bytes as the model size or satisfy a small-model size filter. The signed-role fixture covers both supporting-only and complete model entries.
+- Production release and live checks follow after the final CI gates.
 
 ## Existing release prerequisite refreshed
 
