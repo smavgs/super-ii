@@ -27,3 +27,5 @@ The existing Models, Datasets and Apps pages now share one database search, sort
 ## Existing release prerequisite refreshed
 
 The ComfyUI documentation review had expired on December 5. Rechecked the [official model-directory guide](https://docs.comfy.org/basic-concepts/models) and pinned Comfy CLI v1.5.3 [command definitions](https://github.com/Comfy-Org/comfy-cli/blob/v1.5.3/comfy_cli/cmdline.py) and [model download implementation](https://github.com/Comfy-Org/comfy-cli/blob/v1.5.3/comfy_cli/command/models/models.py). The latest main branch independently refreshed this same review; its record is retained unchanged. No model execution or runtime upgrade is claimed.
+
+The final RustSec gate reported newly published [RUSTSEC-2026-0649](https://github.com/RustSec/advisory-db/blob/main/crates/serde_json/RUSTSEC-2026-0649.md) and [RUSTSEC-2026-0650](https://github.com/RustSec/advisory-db/blob/main/crates/serde_json/RUSTSEC-2026-0650.md) in the existing `serde_json` 1.0.154 dependency. The exact pin and Cargo lock now use the advised patched version 1.0.157; no other Cargo dependency changed. Rust build, tests, lint and the security gate must pass before release.
