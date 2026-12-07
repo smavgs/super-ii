@@ -74,6 +74,8 @@
 .explore-skin .catalog-filter-grid legend { font-weight: 700; margin-bottom: .65rem; }
 .explore-skin .catalog-field { display: grid; gap: .3rem; margin-bottom: .65rem; font-size: .85rem; }
 .explore-skin .catalog-field :is(input, select) { width: 100%; padding: .45rem .6rem; border: 1px solid var(--ws-border); }
+.explore-skin .catalog-unknown { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; font-size: .85rem; }
+.explore-skin .catalog-unknown input { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
 .explore-skin .catalog-filter-note { font-size: .85rem; color: var(--muted); }
 .explore-skin .catalog-filter-actions { margin-top: .5rem; }
 .explore-skin .catalog-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -88,6 +90,7 @@
 .explore-skin .catalog-card__technical summary { min-height: 2.75rem; padding-block: .5rem; cursor: pointer; color: var(--muted); font-size: .85rem; }
 .explore-skin .origin-badge { border-radius: 3px; background: var(--ws-cyan); color: #071a2f; border: 1px solid #527d80; }
 .explore-skin .origin-badge--external { background: var(--ws-violet); border-color: #7b629d; }
+.explore-skin .catalog-main { scroll-margin-top: 6rem; }
 .explore-skin .catalog-count { margin: 0 0 .85rem; color: var(--muted); font-size: .85rem; }
 .explore-skin .highlights-strip { margin-block: 0 1.25rem; padding: .8rem 1rem; border: 1px solid var(--ws-border); border-radius: 4px; background: var(--ws-soft); }
 .explore-skin .highlights-strip__heading { gap: 1rem; margin-bottom: .6rem; }

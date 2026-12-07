@@ -1,4 +1,6 @@
 const messages: Record<string,[string,string]> = {
+  'Download command copied.':['Команда скачивания скопирована.','下载命令已复制。'],
+  'Select and copy the command above.':['Выделите и скопируйте команду выше.','请选择并复制上方命令。'],
   'Loading source files…':['Загрузка исходных файлов…','正在加载源文件…'],
   'Download':['Скачать','下载'],
   'Folder':['Папка','文件夹'],

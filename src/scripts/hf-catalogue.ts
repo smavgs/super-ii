@@ -2,6 +2,16 @@ import { hfText as t } from '@/lib/hf-localization';
 
 const root = document.querySelector<HTMLElement>('[data-hf-page]');
 if (root) {
+  const copy = root.querySelector<HTMLButtonElement>('[data-hf-copy]');
+  copy?.addEventListener('click', async () => {
+    const message = root.querySelector<HTMLElement>('[data-hf-copy-status]');
+    try {
+      await navigator.clipboard.writeText(copy.dataset.hfCopy ?? '');
+      if (message) message.textContent = t('Download command copied.');
+    } catch {
+      if (message) message.textContent = t('Select and copy the command above.');
+    }
+  });
   const api = `/api/huggingface/${root.dataset.id}`;
   const filesPanel = root.querySelector<HTMLElement>('#files');
   const table = root.querySelector<HTMLElement>('[data-hf-files]');

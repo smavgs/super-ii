@@ -19,7 +19,7 @@ const paths = [
   'src/pages/api/showcase/media/[mediaId].ts',
   'src/pages/showcase-images/[mediaId].jpg.ts',
   'src/pages/api/robot/robots/[robotId]/showcase.ts',
-  'src/lib/linked-work.ts',
+  'src/lib/catalog-discovery.ts',
   'src/lib/i18n.ts',
   'src/pages/bring-my-work.astro',
   'src/components/Catalog.astro',
@@ -72,7 +72,7 @@ requireText('src/pages/showcase-images/[mediaId].jpg.ts', 'resolve_public_showca
 requireText('src/pages/showcase-images/[mediaId].jpg.ts', 'cache.put(cacheKey');
 requireText('src/pages/showcase-images/[mediaId].jpg.ts', '/__superii-showcase-cache/');
 requireText('src/pages/api/showcase/media/[mediaId].ts', 'showcase_media_delete_target');
-requireText('src/lib/linked-work.ts', 'item.owner_profile_id is not null and profile.id is not null');
+requireText('src/lib/catalog-discovery.ts', 'item.owner_profile_id is not null and profile.id is not null');
 requireText('database/migrations/0032_linked_work_showcase_robot_discovery.sql', "p_object_key not like expected_key_prefix || '%'");
 requireText('database/migrations/0032_linked_work_showcase_robot_discovery.sql', 'showcase_media_ratio_check');
 requireText('wrangler.jsonc', 'SHOWCASE_MEDIA');

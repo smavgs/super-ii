@@ -1,3 +1,4 @@
+import { sourceDate } from './catalog-presentation';
 import type { NeonQueryFunction } from '@neondatabase/serverless';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { runtimeValue } from './db';
@@ -601,6 +602,11 @@ export async function inspectHuggingFaceRepository(
     largest_file_bytes: largestFile,
     blocked_reason: blockedReason,
     source_metadata: {
+      source_created_at: sourceDate(payload.createdAt) ? String(payload.createdAt) : null,
+      source_updated_at: sourceDate(payload.lastModified) ? String(payload.lastModified) : null,
+      tags: Array.isArray(payload.tags) ? payload.tags.filter((tag): tag is string => typeof tag === 'string').slice(0,100).map(tag => tag.slice(0,120)) : [],
+      format: [...new Set(manifest.map(file => stringValue(file.path, 1024).split('.').at(-1)?.toLowerCase()).filter(format =>
+        ['gguf','safetensors','onnx','parquet','csv','jsonl','arrow','hdf5'].includes(format ?? '')))].join(', ') || null,
       task: stringValue(payload.pipeline_tag, 120) || null,
       library: stringValue(payload.library_name, 120) || null,
       sdk: sdk || null,

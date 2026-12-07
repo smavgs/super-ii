@@ -1,0 +1,27 @@
+---
+import type { LinkedWorkItem } from '@/lib/linked-work';
+import { linkedFacts, sourceDate } from '@/lib/catalog-presentation';
+interface Props { item: LinkedWorkItem }
+const {item} = Astro.props;
+const facts = linkedFacts(item);
+---
+<details class="catalog-card__technical">
+  <summary>Source &amp; technical details</summary>
+  <dl class="catalog-facts">
+    <div><dt>File format</dt><dd data-no-translate={Boolean(facts.format)}>{facts.format || 'Not provided'}</dd></div>
+    <div><dt>Source size</dt><dd data-no-translate={Boolean(facts.size)}>{facts.size || 'Not provided'}</dd></div>
+    <div><dt>Created at source</dt><dd data-no-translate={Boolean(facts.created)}>{facts.created || 'Not provided'}</dd></div>
+    <div><dt>Updated at source</dt><dd data-no-translate={Boolean(facts.updated)}>{facts.updated || 'Not provided'}</dd></div>
+    {facts.checked && <div><dt>Source checked</dt><dd data-no-translate>{facts.checked}</dd></div>}
+    {sourceDate(item.created_at) && <div><dt>Listed on Super ii</dt><dd data-no-translate>{sourceDate(item.created_at)}</dd></div>}
+    {item.kind === 'model' && <div><dt>Memory requirements</dt><dd>Not verified</dd></div>}
+  </dl>
+  {item.kind === 'model' && <p class="catalog-filter-note">{facts.candidate ? 'Runtime suggested by format or library. Execution and memory use have not been tested by Super ii.' : 'Compatibility is unknown. Missing information does not mean incompatible.'}</p>}
+</details>
+
+<style>
+  .catalog-facts { display: grid; gap: .45rem; font-size: .8rem; margin-block: .5rem; }
+  .catalog-facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .8rem; }
+  .catalog-facts dt { color: var(--muted); }
+  .catalog-facts dd { margin: 0; overflow-wrap: anywhere; }
+</style>
