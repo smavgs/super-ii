@@ -18,3 +18,7 @@ No customer messages, historical contact retries, public campaign, subscriber ac
 Apply additive migrations 0054–0057 before the Worker; retain existing credentials, configure the signed Resend webhook and verify both cron schedules. Record an owner-controlled delivery and its provider event independently. Shared sending limits are application safeguards, not a universal inbox-delivery or hosting-cost guarantee. Real payment purchases/refunds, customer conversations, physical mobile devices and WeChat were not exercised.
 
 The build's expired ComfyUI registry review was refreshed using the pinned CLI's help contracts only; see `COMFY-REGISTRY-2026-12-06.md`. No model or ComfyUI installation/execution was certified by that refresh.
+
+## Release dependency correction — December 7
+
+GitHub's existing OSV gate reported newly published filelock advisories before running the main verification job. All five affected locks and their manifests now require filelock 4.3.3; the notebook image does not include that package. All six lock consistency checks pass. OSV reports zero uncompensated advisories across 238 package/version pairs; the existing documented Accelerate exception remains unchanged. No audit rule was weakened. Runtime, SDK and recipe compatibility are checked by the fresh CI run before merge.
