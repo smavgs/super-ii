@@ -4,7 +4,7 @@ const formTypes = ['application/x-www-form-urlencoded', 'multipart/form-data', '
 /** Preserve Astro's form-origin boundary, with one token-authorized server callback. */
 export async function formOriginDenied(
   request: Request,
-  validateUnsubscribeToken: (token: string) => Promise<boolean>,
+  validateUnsubscribeToken: (token: string, path?: string) => Promise<boolean>,
 ): Promise<boolean> {
   if (safeMethods.has(request.method)) return false;
   const url = new URL(request.url);
@@ -15,7 +15,7 @@ export async function formOriginDenied(
   // RFC 8058 clients have no browser Origin. This exception cannot dispatch an
   // Astro action, accept a browser cross-site form, or authorize through cookies.
   if (
-    request.method !== 'POST' || url.pathname !== '/api/sigma/subscription' ||
+    request.method !== 'POST' || !['/api/sigma/subscription','/api/aliens-list/email'].includes(url.pathname) ||
     request.headers.has('origin') || request.headers.has('sec-fetch-site') ||
     contentType?.split(';')[0] !== 'application/x-www-form-urlencoded' ||
     [...url.searchParams.keys()].length !== 1 || !url.searchParams.has('token')
@@ -23,7 +23,7 @@ export async function formOriginDenied(
   const token = url.searchParams.get('token')!;
   if (!/^[a-f0-9-]{36}\.[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(token)) return true;
   try {
-    return !(await validateUnsubscribeToken(token));
+    return !(await validateUnsubscribeToken(token,url.pathname));
   } catch {
     return true;
   }

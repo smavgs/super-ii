@@ -40,6 +40,8 @@ try {
  await owner(`update app.workrooms set status='archived',version=version+1 where id='${room}' returning id`);
  assert.equal((await (await get(alice,'?filter=action')).json()).needs_action,0);
  await assert.rejects(()=>db(`select app.enqueue_member_notification('${a}','forged','fake','Forged','Fake','/account')`,{actorKind:'clerk',clerkUserId:bob,profileId:b}));
+ const existingUnread=await (await get(bob,'?filter=unread')).json();
+ if(existingUnread.items.length)await post(bob,existingUnread.items.map(n=>n.id));
  for(let i=0;i<37;i++)await owner(`select app.enqueue_member_notification('${b}','pagination-${i}','test.history','Update ${i}','Test body','/account')`);
  await owner(`select app.enqueue_member_notification('${b}','pagination-0','test.history','Duplicate','Test body','/account')`);
  feed=await (await get(bob,'?filter=unread')).json();assert.equal(feed.unread,37);assert.equal(feed.items.length,30);assert(feed.next);

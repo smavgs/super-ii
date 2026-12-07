@@ -377,27 +377,12 @@ document
     busy = true;
     status.textContent = c.sending;
     try {
-      for (let batch = 0; batch < 300; batch++) {
-        const result = await api("editions", {
-          action: "send",
-          id,
-          confirmation: id,
-        });
-        const edition = result.edition;
-        ["sent", "remaining", "failed"].forEach((key) => {
-          section.querySelector(`[data-delivery-${key}]`)!.textContent = String(
-            edition[key] ?? 0,
-          );
-        });
-        if (!edition.remaining) {
-          status.textContent = c.deliveryDone;
-          break;
-        }
-        if (!result.processed || batch === 299) {
-          status.textContent = c.retryLater;
-          break;
-        }
-      }
+      const result = await api("editions", { action: "send", id, confirmation: id });
+      const edition=result.edition;
+      ["sent", "remaining", "failed"].forEach(key=>{
+        section.querySelector(`[data-delivery-${key}]`)!.textContent=String(edition[key]??0);
+      });
+      status.textContent=edition.remaining?c.retryLater:c.deliveryDone;
     } catch (error) {
       status.textContent =
         error instanceof Error ? error.message : c.unavailable;
@@ -406,3 +391,22 @@ document
       button.disabled = false;
     }
   });
+
+for (const control of document.querySelectorAll<HTMLButtonElement>('[data-schedule-edition],[data-cancel-edition]')) {
+ control.addEventListener('click',async()=>{
+  if(!window.confirm(control.hasAttribute('data-cancel-edition')?c.cancelConfirm:c.scheduleConfirm))return;
+  const section=control.closest<HTMLElement>('[data-current-edition]')!;
+  const id=section.dataset.currentEdition!,status=section.querySelector('[data-delivery-status]')!;
+  control.disabled=true;
+  try{
+   if(control.hasAttribute('data-cancel-edition')){
+    await api('editions',{action:'cancel',id,confirmation:id});status.textContent=c.cancelled;
+   }else{
+    const date=new Date();date.setUTCHours(9,0,0,0);if(date.getTime()<=Date.now())date.setUTCDate(date.getUTCDate()+1);
+    const result=await api('editions',{action:'schedule',id,confirmation:id,at:date.toISOString()});
+    status.textContent=c.scheduled+' '+new Date(result.edition.scheduled_for).toLocaleString();
+   }
+  }catch(error){status.textContent=error instanceof Error?error.message:c.unavailable;}
+  finally{control.disabled=false;}
+ });
+}

@@ -8,6 +8,7 @@ import CommerceWorkspace from './CommerceWorkspace.astro';
 import MemberProfileWorkspace from './MemberProfileWorkspace.astro';
 import CardWorkspace from './CardWorkspace.astro';
 import type { EditableMemberProfile } from '@/lib/member-profile';
+import CommunicationPreferences from '@/components/CommunicationPreferences.astro';
 import { dateLocale as dateLocaleFor } from '@/lib/i18n';
 import '@/styles/workspace.css';
 import '@/styles/workspace-theme.css';
@@ -157,6 +158,7 @@ const kindLabel = (kind: string) => ({ model: 'Model', dataset: 'Dataset', space
           <summary><i class="ph ph-user" aria-hidden="true"></i>Profile<small>Your introduction, interests and public links.</small></summary>
           {memberProfile ? <MemberProfileWorkspace profile={memberProfile} showcase={showcaseMedia} uploadsRemaining={showcaseUploadsRemaining} /> : <p class="workspace-disclosure__body">Your public profile could not be loaded. Please refresh to try again.</p>}
         </details>
+        <CommunicationPreferences />
         <details class="workspace-disclosure" id="identity" name="workspace-account">
           <summary><i class="ph ph-shield-check" aria-hidden="true"></i>Identity and security<small>Login, name and photo.</small></summary>
           <div class="account-card"><slot name="identity" /></div>

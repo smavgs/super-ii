@@ -242,7 +242,7 @@
       "documentation": "https://docs.comfy.org/basic-concepts/models",
       "verifiedAt": "2026-12-06",
       "expiresAt": "2027-03-06",
-      "verification": "Official ComfyUI model-directory guidance and pinned Comfy CLI v1.5.3 source contracts rechecked for workspace, install, CPU, skip-manager, download filename and relative path, and launch argument forwarding. Documentation review only; no model installation or execution claimed.",
+      "verification": "Official ComfyUI model-directory guidance and pinned Comfy CLI 1.5.3 install, model download, filename, workspace, and launch contracts rechecked on 2026-12-06; all four safe help probes passed in an isolated Python environment without installing ComfyUI or a model. See qa/COMFY-REGISTRY-2026-12-06.md. Runtime status remains registry-supported.",
       "platforms": ["macos-arm64", "macos-x64", "linux-arm64", "linux-x64", "windows-x64"],
       "formats": ["safetensors"],
       "accelerators": ["cpu", "metal", "cuda", "rocm"],

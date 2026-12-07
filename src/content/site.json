@@ -77,6 +77,7 @@
     "/workspace/products",
     "/workspace/products/new",
     "/workspace/products/inquiries",
+    "/workspace/communications",
     "/workspace/workrooms/new",
     "/api/products",
     "/schemas/product/v1.json",

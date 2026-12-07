@@ -24,7 +24,7 @@ export function workspaceDestination(hash: string, welcome: string | null = null
   if (['agent-starter', 'ai-worker', 'connect-super-ii', 'connect-super-ii-worker'].includes(target)) {
     return { section: 'setup', target };
   }
-  if (['profile', 'identity', 'billing'].includes(target)) return { section: 'account', target };
+  if (['profile', 'identity', 'billing', 'communications'].includes(target)) return { section: 'account', target };
   if (target.startsWith('/')) return { section: 'account', target: 'identity' };
   if (['repositories', 'activity', 'imports'].includes(target)) return { section: 'work', target };
   return { section: workspaceSections.includes(target as WorkspaceSection) ? target as WorkspaceSection : 'work' };

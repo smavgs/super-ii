@@ -1,0 +1,36 @@
+---
+import {ensureAuthenticatedProfile} from '@/lib/auth';
+import {sqlClient} from '@/lib/db';
+import {isPlatformAdmin} from '@/lib/creator';
+const language=Astro.locals.locale??'en';
+const labels={
+ en:{title:'Notifications and email',intro:'Choose how Super ii keeps you informed.',work:'Email me about important work, inquiries, access and payments',social:'Email me grouped likes, follows and reactions',bell:'Show likes, follows and reactions in my bell',language:'Email language',save:'Save preferences',saved:'Preferences saved.',error:'Preferences could not be saved. Try again.',verified:'Emails use your verified account address. Newsletter subscriptions are managed separately.',desk:'Team communications desk'},
+ ru:{title:'Уведомления и почта',intro:'Выберите, как Super ii сообщает вам об обновлениях.',work:'Письма о важной работе, запросах, доступе и платежах',social:'Сводки отметок, подписок и реакций по почте',bell:'Показывать отметки, подписки и реакции в уведомлениях',language:'Язык писем',save:'Сохранить настройки',saved:'Настройки сохранены.',error:'Не удалось сохранить настройки. Попробуйте ещё раз.',verified:'Используется подтверждённый адрес аккаунта. Подписка на новости настраивается отдельно.',desk:'Коммуникации команды'},
+ 'zh-CN':{title:'通知与邮件',intro:'选择 Super ii 向您发送更新的方式。',work:'接收重要工作、咨询、权限和付款邮件',social:'接收点赞、关注和回应汇总邮件',bell:'在通知铃中显示点赞、关注和回应',language:'邮件语言',save:'保存设置',saved:'设置已保存。',error:'无法保存设置，请重试。',verified:'邮件将发送到您已验证的账户邮箱。新闻订阅单独管理。',desk:'团队通信工作台'},
+};
+const c=labels[language];
+let preferences={work_email:true,social_email:false,social_bell:true,locale:language as string};let ready=false,admin=false;
+try{const sql=sqlClient(Astro.locals);if(sql){const profile=await ensureAuthenticatedProfile(Astro.locals,sql);if(profile){const rows=await sql`select app.communication_preferences_get() as preferences`;preferences=rows[0].preferences;ready=true;admin=isPlatformAdmin(Astro.locals,profile.clerkUserId);}}}catch{}
+---
+<details class="workspace-disclosure" id="communications" name="workspace-account">
+ <summary><i class="ph ph-bell" aria-hidden="true"></i>{c.title}<small>{c.intro}</small></summary>
+ <div class="workspace-disclosure__body">
+ {ready?<form data-communication-preferences data-saved={c.saved} data-error={c.error}>
+  <p>{c.verified}</p>
+  <label><input type="checkbox" name="work_email" checked={preferences.work_email}/><span>{c.work}</span></label>
+  <label><input type="checkbox" name="social_email" checked={preferences.social_email}/><span>{c.social}</span></label>
+  <label><input type="checkbox" name="social_bell" checked={preferences.social_bell}/><span>{c.bell}</span></label>
+  <label>{c.language}<select name="locale"><option value="en" selected={preferences.locale==='en'}>English</option><option value="ru" selected={preferences.locale==='ru'}>Русский</option><option value="zh-CN" selected={preferences.locale==='zh-CN'}>简体中文</option></select></label>
+  <button type="submit" class="button button--dark">{c.save}</button><p role="status" data-status></p>
+ </form>:<p>{c.error}</p>}
+ {admin&&<p><a href="/workspace/communications">{c.desk} ↗</a></p>}
+ </div>
+</details>
+<style>[data-communication-preferences]{display:grid;gap:1rem}[data-communication-preferences] label{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}[data-communication-preferences] label:has(input){display:grid;grid-template-columns:1.1rem minmax(0,1fr);align-items:start}[data-communication-preferences] input{width:1.1rem;height:1.1rem;margin:.2rem 0 0}[data-communication-preferences] button{justify-self:start}</style>
+<script>
+document.querySelectorAll<HTMLFormElement>('[data-communication-preferences]').forEach(form=>form.addEventListener('submit',async event=>{
+ event.preventDefault();const button=form.querySelector<HTMLButtonElement>('button[type=submit]')!,status=form.querySelector<HTMLElement>('[data-status]')!;button.disabled=true;
+ try{const body={work_email:form.querySelector<HTMLInputElement>('[name=work_email]')!.checked,social_email:form.querySelector<HTMLInputElement>('[name=social_email]')!.checked,social_bell:form.querySelector<HTMLInputElement>('[name=social_bell]')!.checked,locale:String(new FormData(form).get('locale'))};const response=await fetch('/api/communications/preferences',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!response.ok)throw new Error();status.textContent=form.dataset.saved!;window.dispatchEvent(new Event('superii:notifications-changed'));}
+ catch{status.textContent=form.dataset.error!;}finally{button.disabled=false;}
+}));
+</script>

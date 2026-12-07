@@ -127,8 +127,8 @@ export async function sendSigmaMail(
   if (!result.id) throw new SigmaMailError(false);
   return result.id;
 }
-function frame(body: string, footer: string) {
-  return brandedEmail('Sigma News', body, footer);
+function frame(body: string, footer: string, locale: SigmaLocale) {
+  return brandedEmail('Sigma News', body, footer, locale);
 }
 export function sigmaConfirmation(locale: SigmaLocale, href: string) {
   const c = sigmaCopy(locale);
@@ -137,6 +137,7 @@ export function sigmaConfirmation(locale: SigmaLocale, href: string) {
     html: frame(
       `<h1 style="font-size:22px">${esc(c.confirmTitle)}</h1><p>${esc(c.confirmBody)}</p><p><a href="${esc(href)}">${esc(c.confirm)}</a></p>`,
       esc(c.emailIgnore),
+      locale,
     ),
     text: `${c.confirmTitle}\n\n${c.confirmBody}\n\n${href}\n\n${c.emailIgnore}`,
   };
@@ -167,6 +168,7 @@ export function sigmaDigest(
     html: frame(
       `<p>${esc(c.emailIntro)}</p>${entries.map(({ text, fallback, href }) => `<h2 style="font-size:20px"><a href="${esc(href)}">${esc(text.title)}</a></h2><p>${esc(text.summary)}</p>${fallback ? `<small>${esc(c.original)}</small>` : ""}`).join("")}`,
       `<a href="${esc(manage)}">${esc(c.preferences)} · ${esc(c.unsubscribe)}</a>`,
+      locale,
     ),
     text: `${subject}\n${c.emailIntro}\n\n${entries.map(({ text, fallback, href }) => `${text.title}\n${text.summary}\n${fallback ? c.original + "\n" : ""}${href}`).join("\n\n")}\n\n${c.preferences}: ${manage}`,
   };

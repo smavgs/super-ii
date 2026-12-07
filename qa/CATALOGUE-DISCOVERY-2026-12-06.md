@@ -13,7 +13,7 @@ The existing Models, Datasets and Apps pages now share one database search, sort
 ## Validation
 
 - `npm run check`: 0 errors, 0 warnings (existing informational hints remain).
-- `npm run db:check`: all 53 migrations validated; no migration added.
+- `npm run db:check`: no catalogue migration added. The latest communications migrations are included from main.
 - `npm run db:test`: complete PostgreSQL 17 suite passed, including the new signed-role discovery flow.
 - Discovery fixture: 105 public reviewed models, three active external models, a private model, hidden-owner/removed listings, and dataset/app entries. Checks cover all pages without overlaps, counts, sorting, metadata filters, keyword matching, unknown requirements and access exclusion.
 - `npm run build`: full validation and production build passed; built security checks and secret scan passed. This Intel host's Node 24.14.1 required its existing experimental Wasm exception-reference flag for the upstream runtime compilation check; no dependency or runtime asset was changed.
@@ -21,4 +21,4 @@ The existing Models, Datasets and Apps pages now share one database search, sort
 
 ## Existing release prerequisite refreshed
 
-The ComfyUI documentation review had expired on December 5. Rechecked the [official model-directory guide](https://docs.comfy.org/basic-concepts/models) and pinned Comfy CLI v1.5.3 [command definitions](https://github.com/Comfy-Org/comfy-cli/blob/v1.5.3/comfy_cli/cmdline.py) and [model download implementation](https://github.com/Comfy-Org/comfy-cli/blob/v1.5.3/comfy_cli/command/models/models.py). Only its documentation review dates/text and the registry publication date were updated. No model execution or runtime upgrade is claimed.
+The ComfyUI documentation review had expired on December 5. Rechecked the [official model-directory guide](https://docs.comfy.org/basic-concepts/models) and pinned Comfy CLI v1.5.3 [command definitions](https://github.com/Comfy-Org/comfy-cli/blob/v1.5.3/comfy_cli/cmdline.py) and [model download implementation](https://github.com/Comfy-Org/comfy-cli/blob/v1.5.3/comfy_cli/command/models/models.py). The latest main branch independently refreshed this same review; its record is retained unchanged. No model execution or runtime upgrade is claimed.

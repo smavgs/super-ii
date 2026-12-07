@@ -1,13 +1,17 @@
-<div class="notification-hub" data-notifications data-machine-exclude>
-  <button class="icon-button notification-bell" type="button" data-notification-toggle aria-label="Notifications" aria-expanded="false" aria-controls="notification-panel">
+---
+import {notificationCopy} from '@/lib/notification-copy';
+const c=notificationCopy(Astro.locals.locale);
+---
+<div class="notification-hub" data-notifications data-notification-locale={Astro.locals.locale??'en'} data-machine-exclude>
+  <button class="icon-button notification-bell" type="button" data-notification-toggle aria-label={c.title} aria-expanded="false" aria-controls="notification-panel">
     <i class="ph ph-bell" aria-hidden="true"></i><span class="notification-count" data-notification-count hidden></span>
   </button>
-  <section class="notification-panel" id="notification-panel" data-notification-panel aria-label="Notifications" hidden>
-    <header><div><p>👾 YOUR WORK</p><h2>Notifications</h2></div><button type="button" class="icon-button" data-notification-close aria-label="Close notifications">×</button></header>
-    <div class="notification-filters" role="group" aria-label="Filter notifications"><button type="button" data-notification-filter="unread" aria-pressed="true">Unread</button><button type="button" data-notification-filter="action" aria-pressed="false">Needs you</button><button type="button" data-notification-filter="all" aria-pressed="false">All</button></div>
-    <p class="notification-status" data-notification-status role="status">Loading your updates…</p>
+  <section class="notification-panel" id="notification-panel" data-notification-panel aria-label={c.title} hidden>
+    <header><div><p>{c.work}</p><h2>{c.title}</h2></div><button type="button" class="icon-button" data-notification-close aria-label={c.close}>×</button></header>
+    <div class="notification-filters" role="group" aria-label={c.filters}><button type="button" data-notification-filter="unread" aria-pressed="true">{c.unread}</button><button type="button" data-notification-filter="action" aria-pressed="false">{c.action}</button><button type="button" data-notification-filter="all" aria-pressed="false">{c.all}</button></div>
+    <p class="notification-status" data-notification-status role="status">{c.loading}</p>
     <ol class="notification-list" data-notification-list></ol>
-    <footer><button type="button" class="text-button" data-notification-more hidden>Load earlier</button><button type="button" class="text-button" data-notification-refresh>Refresh</button><a href="/account#activity">Workspace activity ↗</a></footer>
+    <footer><button type="button" class="text-button" data-notification-more hidden>{c.more}</button><button type="button" class="text-button" data-notification-refresh>{c.refresh}</button><a href="/account#activity">{c.activity}</a></footer>
   </section>
   <span class="sr-only" role="status" data-notification-announcement></span>
 </div>
