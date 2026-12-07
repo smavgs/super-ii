@@ -100,6 +100,14 @@ try {
   assert.equal((await search({sort:'created'})).items[0].item.provider_repo_id,'discovery/tiny');
   const api = await searchCatalog({__testActor:{actorKind:'public'}},'model',{sort:'size-asc'},10,100);
   assert.equal(api.state,'ok'); assert.equal(api.items.length,5); assert(api.items.every(item=>item.creator_handle==='catalog-discovery-test'));
+  apply(`insert into app.external_catalog_items(owner_profile_id,kind,provider,provider_repo_id,provider_namespace,provider_slug,source_url,title,file_count,total_size_bytes,source_metadata)
+    select id,'model','ollama','library/discovery-'||name,'library','discovery-'||name,'https://ollama.com/library/discovery-'||name,'Discovery Ollama '||name,1,bytes,
+      jsonb_build_object('manifest',jsonb_build_object('layers',jsonb_build_array(jsonb_build_object('mediaType','application/vnd.ollama.image.'||layer))))
+    from app.profiles cross join (values('license',16,'license'),('weights',4096,'model')) v(name,bytes,layer) where clerk_user_id='catalog-discovery-test';`);
+  const ollamaSmall = await search({query:'Discovery Ollama',sort:'size-asc'});
+  assert.equal(ollamaSmall.total,2);
+  assert.equal(ollamaSmall.items[0].item.provider_slug,'discovery-weights','License-only listings sort as unknown, not tiny model downloads');
+  assert.equal((await search({query:'Discovery Ollama',maxSizeBytes:1024})).total,0,'Missing model size cannot satisfy the download size filter');
   console.log('OK: discovery under signed public RLS; 108 mixed listings, complete pagination, literal/multiword search, format evidence, unknown memory, source dates and stable global ordering.');
 } finally {
   await owner("delete from app.repositories where owner_handle='catalog-discovery-test' returning id");

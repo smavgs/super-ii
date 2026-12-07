@@ -23,6 +23,12 @@ export function linkedFacts(item: Pick<LinkedWorkItem, 'kind' | 'source_metadata
       .filter(value => tags.includes(value) || tags.includes(`format:${value}`)).join(', ') || null;
   const library = typeof metadata.library === 'string' ? metadata.library.toLowerCase() : '';
   const mlx = ['mlx','mlx-lm','mlx-vlm'].includes(library);
+  const manifest = metadata.manifest as { layers?: { mediaType?: string }[] } | undefined;
+  // The Ollama download list can contain only license/template files. Those
+  // bytes are not a model size; require a supported full weight layer.
+  const hasModelSize = item.provider === 'huggingface' || item.provider === 'ollama'
+    && Array.isArray(manifest?.layers)
+    && manifest.layers.some(layer => layer?.mediaType === 'application/vnd.ollama.image.model');
   const guidance = item.kind === 'model' ? mlx
     ? 'Use an MLX runtime on Apple silicon. Keep the weights, configuration and tokenizer together; check the model architecture and memory requirements.'
     : format?.split(/,\s*/).includes('gguf')
@@ -35,7 +41,7 @@ export function linkedFacts(item: Pick<LinkedWorkItem, 'kind' | 'source_metadata
       : 'Follow the publisher’s runtime and dependency instructions. Downloading source files does not install or launch the app.';
   return {
     format,
-    size: ['huggingface','ollama'].includes(item.provider) && item.file_count > 0 ? catalogBytes(item.total_size_bytes) : '',
+    size: hasModelSize && item.file_count > 0 ? catalogBytes(item.total_size_bytes) : '',
     created: sourceDate(metadata.source_created_at),
     updated: sourceDate(metadata.source_updated_at),
     checked: sourceDate(metadata.checked_at),

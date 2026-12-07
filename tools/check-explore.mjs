@@ -10,6 +10,9 @@ assert.equal(linkedFacts(external).size,'','Unknown source size is not a zero-by
 assert.equal(linkedFacts({...external,source_metadata:{format:'gguf, safetensors'}}).candidate,true);
 assert.equal(linkedFacts({...external,kind:'dataset',source_metadata:{tags:['format:parquet']}}).format,'parquet');
 assert.equal(linkedFacts({...external,source_metadata:{tags:'gguf'}}).format,null,'Malformed tags do not become evidence');
+const ollamaFiles = {...external,provider:'ollama',file_count:1,total_size_bytes:'1024'};
+assert.equal(linkedFacts({...ollamaFiles,source_metadata:{manifest:{layers:[{mediaType:'application/vnd.ollama.image.license'}]}}}).size,'','License-only files are not a model download size');
+assert.equal(linkedFacts({...ollamaFiles,source_metadata:{manifest:{layers:[{mediaType:'application/vnd.ollama.image.model'}]}}}).size,'1.0 KiB');
 assert.equal(sourceDate('2026-02-30'),null);
 assert.equal(sourceDate('bad-date'),null);
 assert.equal(sourceDate('2026-12-06T10:30:00Z'),'2026-12-06');

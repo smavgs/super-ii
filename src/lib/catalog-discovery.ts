@@ -118,7 +118,9 @@ with native as (
         from jsonb_array_elements_text(case when jsonb_typeof(source_metadata->'tags')='array' then source_metadata->'tags' else '[]'::jsonb end) tag
         where lower(replace(tag,'format:','')) in ('gguf','safetensors','onnx','parquet','csv','jsonl','arrow','hdf5'))),
     concat_ws(' ',source_metadata->'tags',source_metadata->'capabilities',source_metadata->>'quantization'),
-    case when provider in ('huggingface','ollama') and file_count>0 then total_size_bytes::bigint end,
+    case when file_count>0 and (provider='huggingface' or (provider='ollama'
+      and source_metadata->'manifest'->'layers' @> '[{"mediaType":"application/vnd.ollama.image.model"}]'::jsonb))
+      then total_size_bytes::bigint end,
     case when source_metadata->>'source_created_at' ~ '^\d{4}-\d{2}-\d{2}T' then left(source_metadata->>'source_created_at',10) end,
     case when source_metadata->>'source_updated_at' ~ '^\d{4}-\d{2}-\d{2}T' then left(source_metadata->>'source_updated_at',10) end,
     provider_downloads::bigint,provider_likes::bigint,null::bigint,
