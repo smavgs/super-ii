@@ -6,7 +6,7 @@ Scope: website integration and isolated tests. No production migration, artifact
 
 | Check | Evidence |
 | --- | --- |
-| Astro typecheck | 700 files; zero errors and warnings; 19 existing hints |
+| Astro typecheck | 701 files; zero errors and warnings; 19 existing hints after the December 12 dependency follow-up |
 | Full build | Validation, Astro server/client build, built-security checks and release-file scan passed |
 | Migration validation | 58 migrations; 154 tables and one view; additive migration is exercised twice in PostgreSQL tests |
 | PostgreSQL integration | Full PostgreSQL 17 suite passed on December 11, including migration reruns, restricted-role Motor flows and existing product suites |
@@ -15,6 +15,12 @@ Scope: website integration and isolated tests. No production migration, artifact
 | Public repository boundary | Changed files are text; no local user paths, private signing keys, private tunnel URLs or real credential patterns found |
 
 The database checks exercise real restricted PostgreSQL roles and signed request contexts. Their storage and converter responses are explicit isolated fixtures, not release archives or production conversions. They cover authentication, public/private plan gates, paid Team seats, concurrent reservations, idempotency, upstream failure, certified-source reuse, exact-source derived versions, HEAD/Range, wrong object metadata, HMAC authentication, completion ownership, withdrawn revisions and replayed events. Public downloads must also reject private or unpublished repositories and revisions, including requests from their signed-in owners. Public and Work MCP handlers are included.
+
+## Dependency follow-up — December 12
+
+The initial GitHub run stopped at existing dependency gates: Serde 1.0.229 was yanked, and the existing SVG dependency chain included the affected CSS parser. The lockfiles now use Serde/serde_core/serde_derive 1.0.230 and css-what 8.1.0. No framework downgrade or audit suppression is used. See the [CSS parser security release](https://github.com/fb55/css-what/releases/tag/v8.1.0).
+
+`npm audit --omit=dev` reports zero vulnerabilities. The full website build and typecheck pass after the update. The added SVG regression checks exercise actual selector-to-style application, escaped names, rejection of rule delimiters and deeply nested parsing/serialization. Rust's locked tests pass all 21 cases with the updated Serde release, and Clippy passes with warnings denied. GitHub checks remain separate from these local results.
 
 ## Browser checks
 
