@@ -5,7 +5,7 @@ import { mergeSkillsCatalog, parsePublicSkillsCatalog, USE_CASE_SKILL_COUNT } fr
 
 const catalog = mergeSkillsCatalog({ version: 1, skills: [] });
 assert.equal(USE_CASE_SKILL_COUNT, 1642);
-assert.equal(catalog.skills.length, 1763);
+assert.equal(catalog.skills.length, 1764);
 assert.ok(parsePublicSkillsCatalog(catalog));
 assert.equal(new Set(launchTargets.map(t => t.id)).size, launchTargets.length);
 assert.equal(new Set(launchTargets.map(t => t.openUrl)).size, launchTargets.length);

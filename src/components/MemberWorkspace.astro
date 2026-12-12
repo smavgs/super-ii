@@ -1,4 +1,5 @@
 ---
+import SiiMotor from './SiiMotor.astro';
 import WorkroomHub from './WorkroomHub.astro';
 import QuickUpload from './QuickUpload.astro';
 import AgentStarter from './AgentStarter.astro';
@@ -63,7 +64,7 @@ const kindLabel = (kind: string) => ({ model: 'Model', dataset: 'Dataset', space
       <section data-workspace-panel="work" id="work" aria-labelledby="work-title">
         <div class="workspace-panel-heading" id="repositories">
           <div><h2 class="workspace-panel-title" id="work-title" tabindex="-1">Your work</h2><p>Resume a workroom, open a repository or start something new.</p></div>
-          <div class="button-row"><QuickUpload profileKey={memberProfile?.id} /><a class="button button--secondary button--small" href="/new"><i class="ph ph-plus" aria-hidden="true"></i>Create &amp; upload</a><a class="button button--secondary button--small workspace-connect" href="/bring-my-work"><i class="ph ph-plugs-connected" aria-hidden="true"></i>Bring my work</a></div>
+          <div class="button-row"><QuickUpload profileKey={memberProfile?.id} /><a class="button button--secondary button--small" href="/new"><i class="ph ph-plus" aria-hidden="true"></i>Create &amp; upload</a><a class="button button--secondary button--small workspace-connect" href="/bring-my-work"><i class="ph ph-plugs-connected" aria-hidden="true"></i>Bring my work</a><button class="button button--yellow button--small" type="button" data-motor-open="convert" aria-haspopup="dialog" aria-controls="sii-motor" data-no-translate>Sii Motor ⚙️</button></div>
         </div>
         <WorkroomHub />
         <h3 class="workspace-section-title"><i class="ph ph-stack" aria-hidden="true"></i>Your repositories</h3>
@@ -179,3 +180,5 @@ const kindLabel = (kind: string) => ({ model: 'Model', dataset: 'Dataset', space
 <script>
   import '../scripts/workspace';
 </script>
+
+<SiiMotor />

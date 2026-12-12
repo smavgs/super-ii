@@ -1785,6 +1785,23 @@
       "tags": [
         "flutter"
       ]
+    },
+    {
+      "slug": "set-up-sii-motor-local-ai",
+      "name": "Set up Sii Motor ⚙️ for Local AI",
+      "category": "Vibe Coding",
+      "integrations": [],
+      "prompt": "Set up Sii Motor ⚙️ for claude-code on this computer using the public Super ii release.\n\nRead https://superii.site/motor/manifest.json and https://superii.site/motor/install.sh first.\n\nConfirm this is a compatible Apple Silicon Mac. Keep inference on 127.0.0.1. Do not send local files or prompts to Super ii.\n\nRun the preview first:\n\ncurl -fsSL https://superii.site/motor/install.sh | sh -s -- --model superii-lfm3-1.7b --harness claude-code --dry-run\n\nReview the selected release, package, prerequisites and exact configuration changes with the user before installing.\n\nRequire both SHA-256 and Ed25519 verification against the installer’s pinned public key. Stop on missing artifacts, signature failures or unsupported platforms.\n\nBack up existing configuration. Preserve existing providers and credentials. Do not disable macOS security controls.\n\nAfter approval, run:\n\ncurl -fsSL https://superii.site/motor/install.sh | sh -s -- --model superii-lfm3-1.7b --harness claude-code\n\nFollow the reported connection method; manual configuration is not automatic installation. Verify /health and the selected model locally, then test one short response through the selected tool.",
+      "tags": [
+        "Local AI",
+        "Official"
+      ],
+      "bestWith": [
+        "Claude Code",
+        "Cline",
+        "Osaurus App"
+      ],
+      "summary": "Preview and verify a local Sii Motor setup on an Apple Silicon Mac."
     }
   ]
 }

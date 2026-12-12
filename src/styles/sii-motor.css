@@ -1,0 +1,34 @@
+/* Match the current Skills windows, without changing surrounding page styles. */
+:root .motor-window.skill-window,:root .motor-launcher.skill-launcher{border:1px solid var(--ws-strong,#20344b);border-radius:4px;background:var(--ws-panel,var(--surface,#fff));color:var(--ink);box-shadow:5px 5px 0 var(--ws-shadow,#20344b33),0 20px 60px #071a2f40;width:min(44rem,calc(100vw - 1.5rem));height:min(44rem,calc(100dvh - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:0;overflow:hidden}
+:root .motor-launcher.skill-launcher{inset:0;margin:auto;width:min(27rem,calc(100vw - 1.5rem));height:fit-content;max-height:calc(100dvh - 1.5rem);transform:none}
+.motor-window::backdrop,.motor-launcher::backdrop{background:#071a2f70!important;backdrop-filter:blur(2px)}
+.motor-window .motor-frame{grid-template-rows:auto minmax(0,1fr) auto}
+.motor-window [hidden],.motor-launcher [hidden]{display:none!important}
+:root :is(.motor-window,.motor-launcher) :is(.skill-window__header,.skill-launcher__header){background:var(--ws-soft,#f1f3f7);border-color:var(--ws-border,#c3cbd8);padding:.85rem}
+:root :is(.motor-window,.motor-launcher) :is(h2,h3,p,summary){color:var(--ink)}
+:root .motor-window .skill-window__header h2{white-space:normal;line-height:1.2;font-size:1.2rem}
+:root :is(.motor-window,.motor-launcher) :is(.skill-window__mark,.skill-window__header button,.skill-launcher__header button){border:1px solid var(--ws-border,#c3cbd8);border-radius:3px;background:var(--ws-violet,#ceb9ff);color:#071a2f}
+.motor-body{padding:1rem;overflow:auto;overscroll-behavior:contain;min-height:0;display:flex;flex-direction:column;gap:.8rem}
+.motor-body h3{margin:.3rem 0;font-size:1rem}.motor-body p{margin:.45rem 0}.motor-body a{color:var(--ws-violet-ink,#5b30a0)}
+.motor-body label{display:grid;gap:.3rem;font-size:.82rem;font-weight:600;min-width:0}
+.motor-body :is(select,input:not([type=checkbox]),textarea){width:100%;max-width:100%;min-height:2.6rem;border:1px solid var(--ws-border,#c3cbd8);border-radius:3px;background:var(--ws-panel,#fff);color:var(--ink);padding:.45rem;font:inherit}
+.motor-hub{display:flex;gap:.65rem;align-items:end}.motor-hub label{flex:1}.motor-hub button{max-width:45%;white-space:normal}
+.motor-hardware{display:inline-flex;padding:.35rem .5rem;border:1px solid var(--ws-border,#c3cbd8);border-radius:3px;background:var(--yellow);color:#071a2f!important;font-size:.8rem}
+:root :is(.motor-window,.motor-launcher) .motor-note{font-size:.78rem;line-height:1.45;color:var(--muted)}
+.motor-harnesses{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.motor-harnesses button,.motor-launch-targets button{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;flex:1;padding:.5rem .6rem;border:1px solid var(--ws-border,#c3cbd8);border-radius:3px;background:var(--ws-panel,#fff);color:var(--ink);font:600 .8rem var(--font-body,inherit);cursor:pointer}
+.motor-harnesses button[aria-pressed=true]{background:var(--yellow);border-color:#20344b;color:#071a2f;box-shadow:2px 2px 0 #20344b}
+.motor-harnesses img{object-fit:contain;flex-shrink:0}.motor-more{font-size:.8rem}.motor-more summary,.motor-body details>summary{cursor:pointer;padding:.5rem 0}.motor-more .motor-harnesses button{flex:1 1 30%}
+.motor-tabs{display:flex;gap:.2rem;margin:.65rem 0;border-bottom:1px solid var(--ws-border,#c3cbd8)}
+.motor-tabs button{flex:1;padding:.6rem .35rem;min-height:2.75rem;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--ink);cursor:pointer;font:600 .8rem var(--font-body,inherit)}
+.motor-tabs button[aria-selected=true]{border-bottom-color:var(--ws-violet-ink,#5b30a0);background:var(--ws-soft,#f1f3f7)}
+.motor-body .motor-check{display:flex;align-items:center;gap:.4rem;min-height:2.2rem}.motor-check input{accent-color:#5b30a0}
+.motor-preview{max-height:15rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:.7rem;border:1px solid var(--ws-border,#c3cbd8);background:var(--ws-soft,#f1f3f7);border-radius:3px;font: .76rem/1.55 var(--font-mono);color:var(--ink);margin:.4rem 0}
+.motor-downloads{display:flex;flex-wrap:wrap;gap:.65rem;font-size:.77rem;align-items:center}.motor-downloads span{color:var(--muted)}
+:root .motor-actions{background:var(--ws-panel,#fff);border-color:var(--ws-border,#c3cbd8);padding:.65rem .85rem}.motor-actions>div{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}.motor-actions>p{font-size:.78rem;min-height:1em}
+:root .motor-actions button{min-height:2.75rem;border:1px solid #20344b;border-radius:3px;cursor:pointer;color:#071a2f;box-shadow:2px 2px 0 #071a2f}
+:root .motor-actions .skill-window__copy{background:var(--ws-cyan,#9ee9ed)}:root .motor-actions .skill-window__share{background:var(--ws-violet,#ceb9ff)}:root .motor-actions .skill-window__play{background:#15803d;color:white}.motor-actions button:disabled{opacity:.45;cursor:default}
+.motor-launch-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.motor-launcher textarea{height:10rem;font:.78rem/1.5 var(--font-mono);resize:vertical}
+.motor-window form{display:grid;gap:.65rem;margin:.9rem 0}.motor-window meter{width:100%;height:1rem;accent-color:#15803d}.motor-job-heading{display:flex;align-items:center;justify-content:space-between;margin-top:1rem}.motor-jobs{list-style:none;padding:0;margin:0;font-size:.8rem}.motor-jobs li{padding:.5rem 0;border-bottom:1px solid var(--ws-border,#c3cbd8);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+.motor-bar{display:grid;grid-template-columns:8.5rem 1fr 3.5rem;align-items:center;gap:.5rem;font-size:.8rem;margin:.7rem 0}.motor-bar meter{height:1.1rem}.motor-pill{display:inline-flex;align-items:center;gap:.35rem;border:1px solid #20344b;border-radius:3px;background:var(--yellow);color:#071a2f;font:600 .72rem var(--font-mono);padding:.25rem .45rem;text-decoration:none}
+:is(.motor-window,.motor-launcher) :focus-visible{outline:3px solid var(--ws-violet-ink,#5b30a0);outline-offset:3px}
+@media(max-width:480px){.motor-body{padding:.75rem}.motor-hub{flex-wrap:wrap}.motor-hub label{flex-basis:100%}.motor-hub button{max-width:100%}.motor-harnesses{gap:.3rem}.motor-harnesses button{padding:.4rem;font-size:.73rem}.motor-harnesses img{width:16px;height:16px}.motor-tabs button{font-size:.75rem}.motor-window .skill-window__header{gap:.55rem}.motor-bar{grid-template-columns:7rem 1fr 3rem}}

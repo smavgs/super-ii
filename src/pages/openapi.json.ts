@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { motorApiPaths } from '@/lib/sii-motor-openapi';
 import { productApiPaths } from '@/lib/product-openapi';
 import { cardApiPaths, cardOpenApiSchemas } from '@/lib/card-openapi';
 import { recipeApiPaths } from '@/lib/recipe-openapi';
@@ -20,6 +21,7 @@ const openapi = {
   servers: [{ url: 'https://superii.site' }],
   tags: [
     { name: 'Discovery' },
+    { name: 'Sii Motor' },
     { name: 'Python SDK' },
     { name: 'Build & Ship' },
     { name: 'Billing' },
@@ -40,6 +42,7 @@ const openapi = {
     { name: 'Products' },
   ],
   paths: {
+    ...motorApiPaths,
     ...connectionApiPaths,
     ...recipeApiPaths,
     ...robotApiPaths,

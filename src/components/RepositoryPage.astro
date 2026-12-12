@@ -1,4 +1,8 @@
 ---
+import SiiMotor from '@/components/SiiMotor.astro';
+import { motorCopy } from '@/lib/sii-motor-copy';
+import { sqlClient } from '@/lib/db';
+import { ensureAuthenticatedProfile } from '@/lib/auth';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CreatorLink from '@/components/CreatorLink.astro';
 import RepositoryAnalysis from '@/components/RepositoryAnalysis.astro';
@@ -26,6 +30,18 @@ const { kind, owner, slug } = Astro.props;
 const dateLocale = dateLocaleFor(Astro.locals.locale ?? 'en');
 const result = await getPublicRepository(Astro.locals, kind, owner, slug);
 const repository = result.repository;
+const motorTarget=repository?.siiMotor??repository?.siiMotorDerived?.[0];
+const motorText=motorCopy(Astro.locals.locale??'en');
+let canConvert=false;
+if(kind==='model' && repository && !motorTarget) {
+  try {
+    const sql=sqlClient(Astro.locals);
+    if(sql && await ensureAuthenticatedProfile(Astro.locals,sql)) {
+      const rows=await sql`select app.can_access_repository(${repository.id}::uuid,true) as allowed`;
+      canConvert=rows[0]?.allowed===true;
+    }
+  }catch{/* Unavailable ownership checks must hide conversion controls. */}
+}
 if (!repository) Astro.response.status = result.state === 'error' ? 503 : 404;
 
 function relatedPath(relationship: RepositoryBundle['relationships'][number]): string {
@@ -123,6 +139,7 @@ const highlightedBy = /^[0-9a-f-]{36}$/i.test(Astro.url.searchParams.get('highli
           {!detailSkin && <><span>revision {repository.revision_sequence}</span><span>{repository.likes_count} likes</span><span>{repository.watchers_count} watching</span><span>{repository.downloads_count} downloads</span>{repository.commit_sha && <span title={repository.commit_sha}>commit {repository.commit_sha.slice(0, 10)}</span>}</>}
         </div>
         <div class="repository-actions" data-repository-actions data-repository-id={repository.id}>
+          {motorTarget && <button class="button button--yellow button--small" type="button" data-motor-open="hub" data-motor-model={motorTarget.modelId} aria-haspopup="dialog" aria-controls="sii-motor" data-no-translate>{motorText.run}</button>}
           {detailSkin && repository.commit_sha && repository.files.length > 0 && <a class="button quick-gold" href={`/api/repositories/${repository.id}/download?revision=${repository.commit_sha}`} download title={shareText('Complete package', Astro.locals.locale ?? 'en')}><span aria-hidden="true">↓</span><span>{shareText('Download', Astro.locals.locale ?? 'en')}</span><small data-no-translate>· {fileSize(String(repository.files.reduce((total,file)=>total+Number(file.size_bytes),0)))}</small><span class="quick-spark" aria-hidden="true">✦</span></a>}
           {kind === 'model' && (
             <>
@@ -130,6 +147,7 @@ const highlightedBy = /^[0-9a-f-]{36}$/i.test(Astro.url.searchParams.get('highli
                 <i class="ph ph-play-circle" aria-hidden="true"></i><span>Use Model</span>
               </button>
               <button class="button button--secondary button--small" type="button" data-build-ship-open aria-expanded="false" aria-controls="build-ship">Build &amp; Ship</button>
+              {canConvert && <button class="button button--secondary button--small" type="button" data-motor-open="convert" data-motor-source={`${repository.owner_handle}/${repository.slug}`} aria-haspopup="dialog" aria-controls="sii-motor" data-no-translate>{motorText.convert}</button>}
               <a class="button button--secondary button--small" href="#model-tools">Try model</a>
             </>
           )}
@@ -185,7 +203,7 @@ const highlightedBy = /^[0-9a-f-]{36}$/i.test(Astro.url.searchParams.get('highli
         </nav>)}
       </header>
 
-      {kind === 'model' && <UseModel repository={repository} origin={Astro.url.origin} />}
+      {kind === 'model' && <><UseModel repository={repository} origin={Astro.url.origin} /><SiiMotor /></>}
       {(kind === 'model' || kind === 'dataset') && <BuildShip source={repository} />}
 
       {detailSkin ? <DetailNavigation items={[

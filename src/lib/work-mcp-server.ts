@@ -1,3 +1,4 @@
+import { registerMotorWorkTools } from './sii-motor-mcp';
 import { registerWorkroomTools } from './workroom-mcp';
 import type { NeonQueryFunction } from '@neondatabase/serverless';
 import { McpServer } from '@modelcontextprotocol/server';
@@ -105,6 +106,7 @@ export function createSuperiiWorkMcpServer(
     },
   );
 
+  registerMotorWorkTools(server, locals, request);
   registerWorkroomTools(server, locals, request);
   server.registerTool('get_connection_status', {
     title: 'Check this agent connection', description: 'Read granted scopes, repository binding, expiry and remaining actions without spending an action. A connection is not proof that a task is complete.',

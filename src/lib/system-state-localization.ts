@@ -24,6 +24,11 @@ const statusChinese: Record<CapabilityStatus, string> = {
 };
 
 const capabilitiesRussian: Record<string, RussianCapability> = {
+  'Sii Motor website integration': {
+    capability: 'Интеграция Sii Motor с сайтом',
+    availability: 'только интеграция с сайтом; архивы релиза, проверка пакета модели, подключение конвертера и установка на реальном Mac ещё ожидаются',
+    evidence: '[Проверка сайта](qa/SII-MOTOR-WEBSITE-2026-12-11.md) и [границы публикации](docs/architecture/sii-motor.md)',
+  },
   'Request and transfer resource protection': {
     capability: 'Защита ресурсов при запросах и передаче файлов',
     availability: 'основные домены и локальная среда работают',

@@ -1,0 +1,559 @@
+{
+  "schema": "https://superii.site/schemas/verified-benchmark-feed-v1.json",
+  "schemaVersion": 2,
+  "measuredAt": "2026-12-07",
+  "evidenceType": "measured_hardware_benchmark",
+  "engineName": "Sii Motor",
+  "hardware": {
+    "id": "apple-m1-pro-32gb",
+    "machine": "MacBookPro18,1",
+    "chip": "Apple M1 Pro",
+    "cpu": "10-core (8 Performance + 2 Efficiency)",
+    "gpu": "16-core Apple Silicon GPU",
+    "unifiedMemoryGb": 32,
+    "memoryBandwidthGbS": 200,
+    "os": "macOS 27.2.1"
+  },
+  "model": {
+    "publicId": "superii-lfm3-1.7b",
+    "sourceModel": "LiquidAI/LFM3-1.7B",
+    "parameterCount": "1.7B",
+    "contextLengthVerified": 65536
+  },
+  "verificationGates": {
+    "exactParityVsReference": {
+      "passed": true,
+      "firstTokenMatch": "20/20 (100.0%)",
+      "fullSequenceIdenticalPrompts": "18/20",
+      "maxPromptTokensVerified": 3871,
+      "rewindParity": "144/144 (100.0%)"
+    },
+    "qualityPreservation": {
+      "passed": true,
+      "wikitext2ExactPpl": 18.3849,
+      "wikitext2FastModePpl": 18.8319,
+      "wikitext2RelativeDeltaPct": 2.43,
+      "fiftyPromptSuiteExactPct": 70.0,
+      "fiftyPromptSuiteFastModePct": 72.0,
+      "fiftyPromptSuiteDeltaPct": 2.0
+    },
+    "multiTurnPrefixCaching": {
+      "passed": true,
+      "standardAgentCachedTokens": "655/674",
+      "standardColdPrefillMs": 1288.58,
+      "standardWarmPrefillMs": 51.28,
+      "standardTtftSpeedupX": 25.13,
+      "kilo33kCachedTokens": "33467/33550",
+      "kilo33kColdPrefillMs": 93793.2,
+      "kilo33kWarmPrefillMs": 693.0,
+      "kilo33kPrefillSpeedupX": 135.34
+    }
+  },
+  "competitorBaselines": [
+    {
+      "runtime": "llama.cpp (CPU completion)",
+      "accelerator": "cpu",
+      "decodeTokSMean": 25.98,
+      "rssMb": 1200.0
+    },
+    {
+      "runtime": "llama.cpp (CPU llama-bench tg128)",
+      "accelerator": "cpu",
+      "decodeTokSMean": 46.32,
+      "rssMb": 1200.0
+    },
+    {
+      "runtime": "llama.cpp (GPU completion)",
+      "accelerator": "gpu",
+      "decodeTokSMean": 102.35,
+      "rssMb": 1300.0
+    },
+    {
+      "runtime": "MLX (mlx-vlm 0.8.3, 4-bit)",
+      "accelerator": "gpu",
+      "decodeTokSMean": 105.35,
+      "decodeTokSPeak": 106.64,
+      "rssMb": 1397.9
+    },
+    {
+      "runtime": "llama.cpp (GPU llama-bench tg128)",
+      "accelerator": "gpu",
+      "decodeTokSMean": 109.35,
+      "rssMb": 1300.0
+    },
+    {
+      "runtime": "Ollama 0.40.16",
+      "accelerator": "gpu",
+      "decodeTokSMean": 120.3,
+      "decodeTokSPeak": 122.36,
+      "rssMb": 1300.0
+    },
+    {
+      "runtime": "llama-server (GPU + Speculative)",
+      "accelerator": "gpu",
+      "workloads": {
+        "chat_math": 158.77,
+        "chat_json": 132.12,
+        "chat_code": 118.18
+      },
+      "decodeTokSMean": 136.36,
+      "decodeTokSPeak": 160.01,
+      "rssMb": 1623.3
+    }
+  ],
+  "siiMotorResults": [
+    {
+      "mode": "cpu-exact",
+      "accelerator": "cpu",
+      "workloads": {
+        "chat_math": {
+          "meanTokS": 97.83,
+          "peakTokS": 103.61,
+          "rssMb": 1413.8
+        },
+        "code_refactor": {
+          "meanTokS": 97.38,
+          "peakTokS": 101.26,
+          "rssMb": 1426.7
+        },
+        "structured_config": {
+          "meanTokS": 117.85,
+          "peakTokS": 118.08,
+          "rssMb": 1421.2
+        }
+      },
+      "speedupVsCpuBenchX": "2.11x - 2.55x",
+      "speedupVsCpuCompletionX": "3.77x - 4.54x"
+    },
+    {
+      "mode": "cpu-fast",
+      "accelerator": "cpu",
+      "workloads": {
+        "chat_math": {
+          "meanTokS": 110.81,
+          "peakTokS": 114.47,
+          "rssMb": 1350.3
+        },
+        "chat_json": {
+          "meanTokS": 96.23,
+          "peakTokS": 96.46,
+          "rssMb": 1349.5
+        },
+        "code_refactor": {
+          "meanTokS": 100.76,
+          "peakTokS": 102.59,
+          "rssMb": 1360.4
+        },
+        "structured_config": {
+          "meanTokS": 127.3,
+          "peakTokS": 129.89,
+          "rssMb": 1356.9
+        }
+      },
+      "speedupVsCpuBenchX": "2.08x - 2.80x",
+      "speedupVsCpuCompletionX": "3.70x - 5.00x"
+    },
+    {
+      "mode": "gpu-exact",
+      "accelerator": "gpu",
+      "workloads": {
+        "chat_math": {
+          "meanTokS": 189.95,
+          "peakTokS": 190.14,
+          "rssMb": 1420.1
+        },
+        "chat_json": {
+          "meanTokS": 164.62,
+          "peakTokS": 164.82,
+          "rssMb": 1422.2
+        },
+        "chat_code": {
+          "meanTokS": 143.32,
+          "peakTokS": 143.69,
+          "rssMb": 1422.0
+        },
+        "code_refactor": {
+          "meanTokS": 209.21,
+          "peakTokS": 209.39,
+          "rssMb": 1420.1
+        },
+        "structured_config": {
+          "meanTokS": 285.49,
+          "peakTokS": 286.53,
+          "rssMb": 1422.1
+        }
+      }
+    },
+    {
+      "mode": "gpu-fast",
+      "accelerator": "gpu",
+      "workloads": {
+        "chat_math": {
+          "meanTokS": 204.79,
+          "peakTokS": 223.23,
+          "rssMb": 1355.7
+        },
+        "chat_code": {
+          "meanTokS": 179.97,
+          "peakTokS": 180.14,
+          "rssMb": 1355.6
+        },
+        "code_refactor": {
+          "meanTokS": 184.04,
+          "peakTokS": 184.26,
+          "rssMb": 1355.8
+        },
+        "structured_config": {
+          "meanTokS": 301.28,
+          "peakTokS": 301.69,
+          "rssMb": 1357.8
+        }
+      },
+      "speedupVsMlxX": "1.71x - 2.86x",
+      "speedupVsOllamaX": "1.50x - 2.50x",
+      "memorySavedVsLlamaSpecMb": 265.5
+    }
+  ],
+  "realHarnessBenchmarks": {
+    "measuredAt": "2026-12-07",
+    "contextConfigured": 65536,
+    "passRates": {
+      "stockOllama": "10/14 (failed Goose T1/T2, timed out OpenCode T1, failed OpenCode T2)",
+      "stockLlamaServer": "13/14 (timed out OpenCode T1)",
+      "stockLlamaServerSpeculative": "14/14",
+      "siiMotor": "14/14 (100% across all 7 real agent CLIs)"
+    },
+    "directMultiProtocolApi": {
+      "openaiChatCode256TokS": {
+        "stockLlamaServer": 98.07,
+        "stockLlamaServerSpeculative": 125.82,
+        "siiMotor": 159.43
+      },
+      "agentMultiTurnWarmWallS": {
+        "stockOllama": 1.369,
+        "stockLlamaServer": 0.999,
+        "stockLlamaServerSpeculative": 0.766,
+        "siiMotor": 0.63
+      },
+      "anthropicMessagesCode256WallS": {
+        "stockOllama": 2.3,
+        "stockLlamaServer": 2.628,
+        "stockLlamaServerSpeculative": 2.173,
+        "siiMotor": 1.94
+      },
+      "activeServerRssMb65kCtx": {
+        "stockLlamaServer": 1988.3,
+        "stockLlamaServerSpeculative": 2558.7,
+        "siiMotor": 1657.9
+      }
+    },
+    "cliEndToEndWallSeconds": [
+      {
+        "harness": "Claude Code (2.1.335)",
+        "protocol": "anthropic-messages",
+        "turn1ColdS": {
+          "ollama": 4.33,
+          "llamaServer": 5.12,
+          "llamaSpec": 3.24,
+          "siiMotor": 2.92
+        },
+        "turn2WarmS": {
+          "ollama": 5.93,
+          "llamaServer": 5.6,
+          "llamaSpec": 4.82,
+          "siiMotor": 3.97
+        },
+        "siiMotorDecodeTokS": 182.5
+      },
+      {
+        "harness": "Cline CLI (3.0.70, real tool execution)",
+        "protocol": "openai-chat",
+        "turn1ColdS": {
+          "ollama": 8.58,
+          "llamaServer": 7.99,
+          "llamaSpec": 7.57,
+          "siiMotor": 7.65
+        },
+        "turn2WarmS": {
+          "ollama": 8.18,
+          "llamaServer": 5.27,
+          "llamaSpec": 7.13,
+          "siiMotor": 5.71
+        },
+        "siiMotorDecodeTokS": 140.4
+      },
+      {
+        "harness": "Codex CLI (0.172.0, 9 tools, 7.2K ctx)",
+        "protocol": "openai-responses",
+        "turn1ColdS": {
+          "ollama": 12.08,
+          "llamaServer": 9.63,
+          "llamaSpec": 8.97,
+          "siiMotor": 14.86
+        },
+        "turn2WarmS": {
+          "ollama": 5.35,
+          "llamaServer": 3.44,
+          "llamaSpec": 2.76,
+          "siiMotor": 5.39
+        },
+        "siiMotorDecodeTokS": 118.0
+      },
+      {
+        "harness": "Goose CLI (1.45.0, 18 tools, 5.7K ctx)",
+        "protocol": "openai-chat",
+        "turn1ColdS": {
+          "ollama": null,
+          "llamaServer": 10.54,
+          "llamaSpec": 11.1,
+          "siiMotor": 21.56
+        },
+        "turn2WarmS": {
+          "ollama": null,
+          "llamaServer": 11.84,
+          "llamaSpec": 14.75,
+          "siiMotor": 13.44
+        },
+        "siiMotorDecodeTokS": 158.0
+      },
+      {
+        "harness": "Mistral Vibe (3.2.1, 10 tools, 10K ctx)",
+        "protocol": "openai-chat",
+        "turn1ColdS": {
+          "ollama": 15.97,
+          "llamaServer": 15.11,
+          "llamaSpec": 20.05,
+          "siiMotor": 24.51
+        },
+        "turn2WarmS": {
+          "ollama": 9.72,
+          "llamaServer": 6.85,
+          "llamaSpec": 7.16,
+          "siiMotor": 7.21
+        },
+        "siiMotorDecodeTokS": 104.6
+      },
+      {
+        "harness": "OpenCode (1.18.35, 10 tools, 21.8K ctx)",
+        "protocol": "openai-chat",
+        "turn1ColdS": {
+          "ollama": null,
+          "llamaServer": null,
+          "llamaSpec": 85.26,
+          "siiMotor": 89.8
+        },
+        "turn2WarmS": {
+          "ollama": null,
+          "llamaServer": 23.77,
+          "llamaSpec": 29.8,
+          "siiMotor": 56.05
+        },
+        "siiMotorDecodeTokS": 69.1
+      },
+      {
+        "harness": "Kilo Code (7.4.20, 13 tools, 33.5K ctx)",
+        "protocol": "openai-chat",
+        "turn1ColdS": {
+          "ollama": 39.34,
+          "llamaServer": 41.05,
+          "llamaSpec": 57.45,
+          "siiMotor": 104.87
+        },
+        "turn2WarmS": {
+          "ollama": 10.02,
+          "llamaServer": 8.03,
+          "llamaSpec": 8.17,
+          "siiMotor": 7.76
+        },
+        "siiMotorDecodeTokS": 47.7
+      }
+    ],
+    "mlxServerHeadToHead": {
+      "baseline": "Stock MLX (mlx_vlm.server 0.8.3, LFM3-1.7B-MLX-4bit)",
+      "directSseDecodeTokS": {
+        "chatMath": {
+          "mlx": 112.14,
+          "siiMotor": 172.83,
+          "speedupX": 1.54
+        },
+        "chatCode": {
+          "mlx": 111.29,
+          "siiMotor": 152.35,
+          "speedupX": 1.37
+        },
+        "chatJson": {
+          "mlx": 110.67,
+          "siiMotor": 140.44,
+          "speedupX": 1.27
+        },
+        "structuredConfig": {
+          "mlx": 110.3,
+          "siiMotor": 175.97,
+          "speedupX": 1.6
+        }
+      },
+      "multiTurnWarmPrefix": {
+        "mlxTtftMs": 782.4,
+        "siiMotorTtftMs": 84.5,
+        "ttftSpeedupX": 9.26,
+        "mlxWallS": 1.643,
+        "siiMotorWallS": 0.629,
+        "wallSpeedupX": 2.61
+      },
+      "cliEndToEndWallSeconds": [
+        {
+          "harness": "Claude Code (2.1.335)",
+          "turn1ColdS": {
+            "mlx": 5.08,
+            "siiMotor": 2.91
+          },
+          "turn2WarmS": {
+            "mlx": 6.44,
+            "siiMotor": 3.56
+          },
+          "warmSpeedupX": 1.81
+        },
+        {
+          "harness": "Cline CLI (3.0.70)",
+          "turn1ColdS": {
+            "mlx": 20.68,
+            "siiMotor": 7.9
+          },
+          "turn2WarmS": {
+            "mlx": 17.39,
+            "siiMotor": 5.52
+          },
+          "warmSpeedupX": 3.15
+        },
+        {
+          "harness": "Codex CLI (0.172.0)",
+          "turn1ColdS": {
+            "mlx": 19.5,
+            "siiMotor": 15.44
+          },
+          "turn2WarmS": {
+            "mlx": 11.8,
+            "siiMotor": 4.15
+          },
+          "warmSpeedupX": 2.84
+        },
+        {
+          "harness": "Goose CLI (1.45.0)",
+          "turn1ColdS": {
+            "mlx": 30.76,
+            "siiMotor": 15.43
+          },
+          "turn2WarmS": {
+            "mlx": null,
+            "siiMotor": 17.74
+          },
+          "note": "MLX timed out >90s on T2"
+        },
+        {
+          "harness": "Mistral Vibe (3.2.1)",
+          "turn1ColdS": {
+            "mlx": 16.35,
+            "siiMotor": 25.97
+          },
+          "turn2WarmS": {
+            "mlx": 14.93,
+            "siiMotor": 7.27
+          },
+          "warmSpeedupX": 2.05
+        }
+      ]
+    },
+    "osaurusAppNativeMlxHeadToHead": {
+      "baseline": "Osaurus App 0.25.33 Native Swift/MLX (lfm3-1.7b-mlx-4bit)",
+      "officialOsaurusBench3Runs": {
+        "prompt512": {
+          "llamaServerQ4DecodeTokS": 98.63,
+          "llamaServerSpecDecodeTokS": 101.9,
+          "osaurusNativeMlxDecodeTokS": 114.79,
+          "siiMotorDecodeTokS": 162.78,
+          "siiMotorDecodePeakTokS": 178.51,
+          "osaurusNativeMlxCachedTtftMs": 137.8,
+          "siiMotorCachedTtftMs": 52.6
+        },
+        "prompt2048": {
+          "llamaServerQ4DecodeTokS": 95.61,
+          "llamaServerSpecDecodeTokS": 112.07,
+          "osaurusNativeMlxDecodeTokS": 113.44,
+          "siiMotorDecodeTokS": 143.19,
+          "osaurusNativeMlxCachedTtftMs": 153.9,
+          "siiMotorCachedTtftMs": 56.0
+        }
+      },
+      "directSseDecodeTokS": {
+        "chatMath": {
+          "osaurusNativeMlx": 116.42,
+          "siiMotor": 171.65,
+          "speedupX": 1.47
+        },
+        "chatCode": {
+          "osaurusNativeMlx": 113.58,
+          "siiMotor": 149.44,
+          "speedupX": 1.32
+        },
+        "chatJson": {
+          "osaurusNativeMlx": 113.61,
+          "siiMotor": 143.05,
+          "speedupX": 1.26
+        },
+        "structuredConfig": {
+          "osaurusNativeMlx": 113.43,
+          "siiMotor": 169.12,
+          "speedupX": 1.49
+        }
+      },
+      "multiTurnWarmPrefix": {
+        "osaurusNativeMlxTtftMs": 245.2,
+        "siiMotorTtftMs": 94.3,
+        "ttftSpeedupX": 2.6,
+        "osaurusNativeMlxWallS": 1.024,
+        "siiMotorWallS": 0.603,
+        "wallSpeedupX": 1.7
+      },
+      "cliEndToEndWallSeconds": [
+        {
+          "harness": "Claude Code (2.1.335)",
+          "turn1ColdS": {
+            "osaurusNativeMlx": 6.9,
+            "siiMotor": 2.9
+          },
+          "turn2WarmS": {
+            "osaurusNativeMlx": 6.2,
+            "siiMotor": 3.6
+          },
+          "speedupT1X": 2.38,
+          "speedupT2X": 1.72
+        },
+        {
+          "harness": "Cline CLI (3.0.70)",
+          "turn1ColdS": {
+            "osaurusNativeMlx": 28.48,
+            "siiMotor": 8.9
+          },
+          "turn2WarmS": {
+            "osaurusNativeMlx": 13.87,
+            "siiMotor": 4.91
+          },
+          "speedupT1X": 3.2,
+          "speedupT2X": 2.82
+        },
+        {
+          "harness": "Codex CLI (0.172.0)",
+          "turn1ColdS": {
+            "osaurusNativeMlx": null,
+            "siiMotor": 15.56
+          },
+          "turn2WarmS": {
+            "osaurusNativeMlx": null,
+            "siiMotor": 3.8
+          },
+          "note": "Osaurus Native MLX failed both Codex /v1/responses turns"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+---
+import { motorCopy } from '@/lib/sii-motor-copy';
+import { motorConnectors } from '@/lib/sii-motor-contract';
+import '@/styles/sii-motor.css';
+const t=motorCopy(Astro.locals.locale??'en');
+const logos:Record<string,string>={'claude-code':'claude-code.svg',cline:'cline.svg',codex:'codex.svg',kilo:'kilo.svg',vibe:'mistral.svg',opencode:'opencode.svg',openclaw:'openclaw.svg',hermes:'hermes.png',agy:'agy.png'};
+---
+<dialog class="skill-window motor-window" id="sii-motor" aria-labelledby="motor-title" data-motor-window data-no-translate>
+  <div class="skill-window__frame motor-frame">
+    <header class="skill-window__header">
+      <span class="skill-window__mark" aria-hidden="true">⚙️</span>
+      <div><p>{t.local}</p><h2 id="motor-title">Sii Motor ⚙️</h2></div>
+      <button type="button" aria-label={t.close} data-motor-close>×</button>
+    </header>
+    <div class="motor-body">
+      <div class="motor-hub"><label>{t.models}<select data-motor-model><option value="">{t.loading}</option></select></label><button type="button" class="button button--secondary button--small" data-motor-convert>{t.convert}</button></div>
+      <section data-motor-setup>
+        <p class="motor-hardware">👾 {t.computer}</p>
+        <p class="motor-note">{t.platform}</p>
+        <div class="motor-harnesses" aria-label={t.launcher}>
+          {motorConnectors.filter(h=>h.tier==='hero').map(h=><button type="button" data-motor-harness={h.id} aria-pressed={h.id==='claude-code'?'true':'false'}>{logos[h.id]?<img src={`/brand/agents/${logos[h.id]}`} width="20" height="20" alt=""/>:<span aria-hidden="true">⚙</span>}{h.name}</button>)}
+        </div>
+        <details class="motor-more"><summary>{t.more}</summary><div class="motor-harnesses">
+          {motorConnectors.filter(h=>h.tier!=='hero').map(h=><button type="button" data-motor-harness={h.id} aria-pressed="false">{logos[h.id]&&<img src={`/brand/agents/${logos[h.id]}`} width="18" height="18" alt=""/>}{h.name}</button>)}
+        </div></details>
+        <div class="motor-tabs" role="tablist" aria-label="Sii Motor">
+          {(['install','benchmarks','manual'] as const).map((tab,i)=><button type="button" id={`motor-tab-${tab}`} role="tab" aria-selected={i===0?'true':'false'} aria-controls={`motor-panel-${tab}`} tabindex={i===0?0:-1} data-motor-tab={tab}>{t[tab]}</button>)}
+        </div>
+        <section id="motor-panel-install" role="tabpanel" aria-labelledby="motor-tab-install" data-motor-panel="install">
+          <label class="motor-check"><input type="checkbox" data-motor-dry checked/>{t.preview}</label>
+          <pre class="motor-preview" tabindex="0"><code data-motor-command>{t.loading}</code></pre>
+          <p class="motor-note" data-motor-mode></p>
+          <div class="motor-downloads" data-motor-downloads hidden><a data-motor-engine download>{t.downloadEngine} ↓</a><a data-motor-package download>{t.downloadModel} ↓</a><span title="SHA-256 + Ed25519">✓ SHA-256 + Ed25519</span></div>
+          <details><summary>{t.complete}</summary><pre class="motor-preview" tabindex="0"><code data-motor-prompt></code></pre></details>
+        </section>
+        <section id="motor-panel-benchmarks" role="tabpanel" aria-labelledby="motor-tab-benchmarks" data-motor-panel="benchmarks" hidden>
+          <label>{t.hardware}<select aria-label={t.hardware}><option>Apple M1 Pro · 32 GB</option></select></label>
+          <p class="motor-note">{t.workload}</p><div data-motor-benchmarks></div>
+          <p class="motor-note">{t.evidence}</p><a href="/api/benchmarks/sii-motor" target="_blank" rel="noopener">{t.fullEvidence} ↗</a>
+        </section>
+        <section id="motor-panel-manual" role="tabpanel" aria-labelledby="motor-tab-manual" data-motor-panel="manual" hidden>
+          <p class="motor-note">{t.manualHint}</p><pre class="motor-preview" tabindex="0"><code data-motor-config></code></pre>
+          <button class="button button--secondary button--small" type="button" data-motor-copy-config>{t.copy}</button>
+        </section>
+        <p class="motor-note">{t.privacy}</p>
+      </section>
+      <section data-motor-conversion hidden>
+        <h3>{t.convert}</h3><p data-motor-account-status role="status"></p>
+        <a class="button button--yellow button--small" href="/sign-in?redirect_url=%2Faccount%23sii-motor" data-motor-signin hidden>{t.signInButton}</a>
+        <div data-motor-account hidden>
+          <p data-motor-storage></p><meter min="0" max="1" value="0" data-motor-meter aria-label={t.storage}></meter>
+          <a href="/pricing">{t.pricing} ↗</a>
+          <form data-motor-form>
+            <label>{t.source}<select name="sourceType"><option value="huggingface">{t.hf}</option><option value="superii_repo">{t.own}</option></select></label>
+            <label data-motor-hf>{t.sourceRef}<input name="sourceRef" placeholder="LiquidAI/LFM3-1.7B" autocomplete="off" spellcheck="false" maxlength="193" required pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,95}/[A-Za-z0-9][A-Za-z0-9_.\-]{0,95}"/></label>
+            <label data-motor-owned hidden>{t.choose}<select name="ownedRef" disabled></select></label>
+            <label>{t.visibility}<select name="visibility"><option value="public">{t.public}</option><option value="private">{t.private}</option></select></label>
+            <button class="button button--yellow button--small" type="submit">{t.submit}</button>
+          </form>
+          <p data-motor-submit-status role="status"></p><a data-motor-ready hidden>{t.open} ↗</a>
+          <div class="motor-job-heading"><h3>{t.jobs}</h3><button class="button button--secondary button--small" type="button" data-motor-refresh>{t.refresh}</button></div><ul class="motor-jobs" data-motor-jobs></ul>
+        </div>
+      </section>
+    </div>
+    <footer class="skill-window__actions motor-actions"><p data-motor-status role="status" aria-live="polite"></p><div>
+      <button class="skill-window__copy" type="button" data-motor-copy disabled>{t.copy}</button><button class="skill-window__share" type="button" data-motor-share>{t.share}</button><button class="skill-window__play" type="button" data-motor-play disabled>▶ {t.play}</button>
+    </div></footer>
+  </div>
+</dialog>
+<dialog class="skill-launcher motor-launcher" aria-labelledby="motor-launch-title" data-motor-launcher data-no-translate>
+  <div class="skill-launcher__frame"><header class="skill-launcher__header"><div><p>▶ {t.play}</p><h2 id="motor-launch-title">{t.launcher}</h2></div><button type="button" data-motor-launch-close aria-label={t.close}>×</button></header>
+    <div class="motor-body"><div class="motor-tabs" role="tablist" aria-label={t.launcher}><button type="button" role="tab" data-motor-launch-tab="code" aria-selected="true">{t.code}</button><button type="button" role="tab" data-motor-launch-tab="chat" aria-selected="false" tabindex="-1">{t.chat}</button></div>
+    <div class="motor-launch-targets" data-motor-launch-targets></div><p class="motor-note">{t.handoff}</p><p data-motor-launch-status role="status"></p><details><summary>{t.complete}</summary><textarea readonly data-motor-launch-prompt aria-label={t.complete}></textarea></details></div>
+  </div>
+</dialog>
+<script>import '@/scripts/sii-motor';</script>

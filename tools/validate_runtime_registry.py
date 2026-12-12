@@ -17,6 +17,7 @@ REGISTRY_SCHEMA = ROOT / "public" / "schemas" / "runtime-registry-v1.json"
 USE_SCHEMA = ROOT / "public" / "schemas" / "use-manifest-v1.json"
 
 EXPECTED_INTEGRATIONS = {
+    "sii-motor",
     "llama-cpp",
     "ollama",
     "mlx-lm",
@@ -37,6 +38,7 @@ EXPECTED_NOTEBOOKS = {"jupyter", "colab", "kaggle"}
 VERIFIED_INTEGRATIONS = {"transformers-js", "superii-runtime"}
 VERIFIED_AGENTS = {"codex"}
 INTEGRATION_DOCUMENTATION_HOSTS = {
+    "sii-motor": "superii.site",
     "llama-cpp": "github.com",
     "ollama": "docs.ollama.com",
     "mlx-lm": "github.com",
@@ -60,7 +62,7 @@ AGENT_DOCUMENTATION_HOSTS = {
 }
 CATEGORIES = {"library", "local-runtime", "browser", "desktop-app", "api-server", "hosted"}
 STATUSES = {"verified", "registry-supported", "community", "failing", "unsupported"}
-FORMATS = {"gguf", "safetensors", "pytorch", "onnx", "mlx", "diffusers", "dduf"}
+FORMATS = {"sii-package", "gguf", "safetensors", "pytorch", "onnx", "mlx", "diffusers", "dduf"}
 SAFE_EXECUTABLE = re.compile(r"^[A-Za-z0-9._-]+$")
 TOKEN = re.compile(r"\{\{([a-z_]+)\}\}")
 FORBIDDEN_SHELL = ("curl |", "curl|", "wget |", "wget|", "&&", "||", ";", "`", "$(")

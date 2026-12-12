@@ -39,6 +39,10 @@ const registeredContexts = new Map<string, ContextState>();
 let contextualFetchInstalled = false;
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+export function runtimeBinding<T>(_locals: App.Locals, key: string): T | undefined {
+  return (env as unknown as Record<string, T | undefined>)[key];
+}
+
 export function runtimeValue(_locals: App.Locals, key: string): string | undefined {
   const value = (env as Record<string, string | undefined>)[key];
   if (value) return value;
