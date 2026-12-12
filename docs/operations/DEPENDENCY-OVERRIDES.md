@@ -19,3 +19,29 @@ mutation. They run with website validation; npm audit remains unchanged.
 
 Replace this temporary pin with a tested official release when the upstream fix
 is published, retaining the extraction regression check.
+
+## Temporary Python JSON replacement — December 12, 2026
+
+The runtime Spaces extra, Gradio container and generated Gradio/LangChain projects
+pin `meteorjson[orjson]==3.13.0`. Gradio and LangSmith still import `orjson`;
+the maintained fork's compatibility extra redirects those imports. Each affected
+root manifest excludes upstream `orjson` from uv resolution, so it is absent from
+the frozen environment rather than only hidden by an import hook. The editable
+SDK recipe CI environment explicitly uninstalls it after dependency resolution.
+
+There is no patched upstream release for the reported parsing and serialization
+issues; downgrading or adding an audit exception would not resolve them. See the
+[security disclosure and migration guidance](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/)
+and the [compatibility extra](https://github.com/trailofbits/meteorjson#migrating-from-orjson).
+
+`tools/check_json_dependency.py` runs in fresh Gradio and recipe interpreters. It
+checks that the original distribution is absent and that dependency imports use
+the replacement, preserves distinct JSON keys across requests, exercises NumPy
+serialization, and serves a real Gradio configuration through its ASGI app.
+Recipe CI also exercises LangChain with tracing disabled. All six Python locks
+continue through the normal OSV audit without new exemptions.
+
+This is a temporary migration: the fork's stated maintenance window ends
+**May 31, 2027**. Before then, move to tested downstream releases that no longer
+need upstream `orjson`, or a supported replacement, and remove the compatibility
+extra and exclusion together. Keep the regression checks for the final serializer.

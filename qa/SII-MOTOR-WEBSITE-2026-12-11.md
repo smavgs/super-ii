@@ -22,6 +22,10 @@ The initial GitHub run stopped at existing dependency gates: Serde 1.0.229 was y
 
 `npm audit --omit=dev` reports zero vulnerabilities. The full website build and typecheck pass after the update. The added SVG regression checks exercise actual selector-to-style application, escaped names, rejection of rule delimiters and deeply nested parsing/serialization. Rust's locked tests pass all 21 cases with the updated Serde release, and Clippy passes with warnings denied. GitHub checks remain separate from these local results.
 
+The next CI audit exposed the unpatched upstream `orjson` dependency in Gradio and LangSmith. The three affected locks now use `meteorjson[orjson]==3.13.0` with upstream `orjson` excluded, following the [maintainer's migration guidance](https://github.com/trailofbits/meteorjson#migrating-from-orjson). No unrelated package versions changed. All six lock consistency checks pass; OSV scanned 239 package/version pairs with zero uncompensated advisories and no new exceptions. The existing documented Accelerate exception remains unchanged.
+
+Fresh frozen Gradio and generated-project environments pass `tools/check_json_dependency.py`: original distribution absent, dependency imports bound to the replacement, distinct-key regression, NumPy and multilingual serialization, real ASGI configuration response and LangChain invocation. The local generated-project smoke environment excludes Torch and FAISS installation; the GitHub CPU recipe job exercises the full model fixtures separately. The full website validation and build pass again after the lock changes. This compatibility fork is temporary; its stated support window ends May 31, 2027, as recorded in `docs/operations/DEPENDENCY-OVERRIDES.md`.
+
 ## Browser checks
 
 The actual website components were inspected at 320px and 390px mobile widths and a 1280px desktop width in English, Russian and Simplified Chinese. The bounded dialogs, tabs, benchmark bars, anonymous conversion state and close/focus behavior fit without horizontal page overflow. This is browser viewport testing, not a physical iPhone test.
