@@ -187,7 +187,12 @@
     "/aliens-list/guide",
     "/aliens-list/email",
     "/api/aliens-list/listings",
-    "/api/aliens-list/member"
+    "/api/aliens-list/member",
+    "/motor/manifest.json",
+    "/motor/install.sh",
+    "/api/motor/setup",
+    "/api/motor/conversions",
+    "/api/benchmarks/sii-motor"
   ],
   "englishOnlyRoutes": [
     "/agents/connect.md",
@@ -214,6 +219,8 @@
     "/mcp/social",
     "/mcp/commerce",
     "/mcp/robot",
-    "/mcp/transparent"
+    "/mcp/transparent",
+    "/motor/manifest.json",
+    "/motor/install.sh"
   ]
 }

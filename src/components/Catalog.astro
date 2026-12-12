@@ -1,4 +1,5 @@
 ---
+import { publicMotorRows, motorReleaseSupports } from '@/lib/sii-motor';
 import InfoTip from '@/components/InfoTip.astro';
 import NativeWorkCard from '@/components/NativeWorkCard.astro';
 import LinkedWorkCard from '@/components/LinkedWorkCard.astro';
@@ -45,6 +46,8 @@ const page = Math.max(1,Math.min(417,Math.trunc(Number(query.get('page')))||1));
 const offset = (page-1)*24;
 const pageHref = (number: number) => { const params=new URLSearchParams(query); params.set('page',String(number)); return `/${kind}?${params}#catalog-results`; };
 const result = await searchDiscovery(Astro.locals, repositoryKind, filters, origin, 24, offset);
+let motorIds=new Map<string,string>();
+if(kind==='models') {try {const releases=await publicMotorRows(Astro.locals);motorIds=new Map(releases.filter(row=>row.kind==='model'&&row.repository_id&&row.model_id&&releases.some(engine=>motorReleaseSupports(engine,row))).map(row=>[row.repository_id!,row.model_id!]));}catch{/* An unavailable release feed must not affect discovery. */}}
 const totalPages = Math.max(1, Math.min(417, Math.ceil(result.total / 24)));
 const hasNextPage = page < totalPages;
 const totalCount = result.items.length;
@@ -174,7 +177,7 @@ const createAction = memberAction(Astro.locals, Astro.locals.locale ?? 'en', {
     {totalCount ? (
       <div class="catalog-results" aria-live="polite">
         {result.items.map(entry => entry.origin === 'superii'
-          ? <NativeWorkCard item={entry.item} /> : <LinkedWorkCard item={entry.item} />)}
+          ? <NativeWorkCard item={entry.item} motorModelId={motorIds.get(entry.item.repository_id)} /> : <LinkedWorkCard item={entry.item} />)}
       </div>
     ) : (
       <div class="empty-state" aria-live="polite">

@@ -83,3 +83,9 @@ Build & Ship: https://superii.site/build — immutable engineering recipes, RAG,
 - Run schema: https://superii.site/schemas/superii-run-v1.json
 - Dataset SDK schema: https://superii.site/schemas/sdk-manifest-v2.json
 - SDK 0.2: superii recipe request.json new-project; use frozen installation with the included uv.lock. NVIDIA execution remains unverified.
+
+## Sii Motor
+
+- [Signed local releases](https://superii.site/motor/manifest.json): available engines and certified models; unavailable releases return 503.
+- [Benchmark evidence](https://superii.site/api/benchmarks/sii-motor): publisher measurements scoped to model, hardware and workload.
+- Public MCP tools: list_sii_motor_models, get_verified_benchmarks, get_sii_motor_setup. Work MCP request_sii_model_conversion requires repository:create and existing storage quotas.

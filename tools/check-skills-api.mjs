@@ -21,7 +21,7 @@ try {
   let response = await GET();
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('x-superii-skills-cache'), 'packaged');
-  assert.equal((await response.json()).skills.length, 1763);
+  assert.equal((await response.json()).skills.length, 1764);
 
   const prompt = 'Full upstream prompt, including trailing spaces.  ';
   globalThis.fetch = async () => Response.json({ version: 1, agents: [
@@ -30,7 +30,7 @@ try {
   response = await GET();
   assert.equal(response.headers.get('x-superii-skills-cache'), 'fresh');
   const catalog = await response.json();
-  assert.equal(catalog.skills.length, 1764);
+  assert.equal(catalog.skills.length, 1765);
   assert.equal(catalog.skills[0].prompt, prompt);
   assert.equal(catalog.skills.filter(s => s.source).length, 1642);
 
@@ -42,11 +42,11 @@ try {
   cached = new Response(JSON.stringify(catalog), { headers: { 'x-superii-skills-fetched-at': String(Date.now() - 360_000) } });
   response = await GET();
   assert.equal(response.headers.get('x-superii-skills-cache'), 'stale');
-  assert.equal((await response.json()).skills.length, 1764);
+  assert.equal((await response.json()).skills.length, 1765);
   cached = new Response(JSON.stringify(catalog), { headers: { 'x-superii-skills-fetched-at': String(Date.now() - 90_000_000) } });
   response = await GET();
   assert.equal(response.headers.get('x-superii-skills-cache'), 'packaged');
-  assert.equal((await response.json()).skills.length, 1763);
+  assert.equal((await response.json()).skills.length, 1764);
   console.log('OK: Skills API fresh, hit, stale and packaged fallback states preserve the complete expanded catalog without production data.');
 } finally {
   globalThis.fetch = originalFetch;

@@ -1,0 +1,199 @@
+{
+  "description": "Local Sii Motor connection profiles. Benchmark coverage and setup methods are reported separately.",
+  "engineId": "sii-motor",
+  "engineName": "Sii Motor",
+  "displayName": "Sii Motor ⚙️",
+  "localBaseUrl": "http://127.0.0.1:8088",
+  "defaultModel": "superii-lfm3-1.7b",
+  "installerUrl": "https://superii.site/motor/install.sh",
+  "manifestUrl": "https://superii.site/motor/manifest.json",
+  "featuredHeroIds": [
+    "claude-code",
+    "cline",
+    "osaurus"
+  ],
+  "harnesses": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "tier": "hero",
+      "heroRank": 1,
+      "category": "cli",
+      "protocol": "anthropic-messages",
+      "endpoint": "http://127.0.0.1:8088/v1/messages",
+      "envSnippet": "ANTHROPIC_BASE_URL=http://127.0.0.1:8088 \\\nANTHROPIC_API_KEY=\"local-sii-motor\" \\\nANTHROPIC_MODEL=\"superii-lfm3-1.7b\" \\\nANTHROPIC_DEFAULT_SONNET_MODEL=\"superii-lfm3-1.7b\" \\\nANTHROPIC_DEFAULT_HAIKU_MODEL=\"superii-lfm3-1.7b\" \\\nclaude --model superii-lfm3-1.7b",
+      "verification": "publisher-tested",
+      "setupMode": "wrapper"
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "tier": "hero",
+      "heroRank": 2,
+      "category": "cli",
+      "protocol": "openai-compatible",
+      "endpoint": "http://127.0.0.1:8088/v1",
+      "setupCommand": "cline auth -p openai -k \"local-sii-motor\" -m superii-lfm3-1.7b -b http://127.0.0.1:8088/v1",
+      "verification": "publisher-tested",
+      "setupMode": "manual-config"
+    },
+    {
+      "id": "osaurus",
+      "name": "Osaurus App",
+      "tier": "hero",
+      "heroRank": 3,
+      "category": "gui-app",
+      "protocol": "openai-compatible",
+      "endpoint": "http://127.0.0.1:8088/v1",
+      "guiFields": {
+        "providerName": "Sii Motor",
+        "protocol": "http",
+        "host": "127.0.0.1",
+        "port": 8088,
+        "basePath": "/v1",
+        "modelId": "superii-lfm3-1.7b"
+      },
+      "configYaml": "version: 1\nproviders:\n  - name: Sii Motor\n    provider: openai\n    protocol: http\n    host: 127.0.0.1\n    port: 8088\n    base_path: /v1\n    enabled: true\n    auto_connect: true\n    manual_model_ids:\n      - superii-lfm3-1.7b",
+      "verification": "publisher-tested",
+      "setupMode": "manual-config"
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "tier": "supported",
+      "category": "cli",
+      "protocol": "openai-responses",
+      "endpoint": "http://127.0.0.1:8088/v1/responses",
+      "configSnippet": "model = \"superii-lfm3-1.7b\"\nmodel_provider = \"siimotor\"\n\n[model_providers.siimotor]\nname = \"Sii Motor\"\nbase_url = \"http://127.0.0.1:8088/v1\"\nenv_key = \"SII_MOTOR_LOCAL_KEY\"\nwire_api = \"responses\"",
+      "verification": "publisher-tested",
+      "setupMode": "manual-config"
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo Code",
+      "tier": "supported",
+      "category": "cli",
+      "protocol": "openai-compatible",
+      "endpoint": "http://127.0.0.1:8088/v1/chat/completions",
+      "configJson": {
+        "provider": {
+          "siimotor": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "Sii Motor",
+            "options": {
+              "baseURL": "http://127.0.0.1:8088/v1",
+              "apiKey": "local-sii-motor"
+            },
+            "models": {
+              "superii-lfm3-1.7b": {
+                "name": "Sii Motor LFM3 1.7B",
+                "limit": {
+                  "context": 65536,
+                  "output": 4096
+                }
+              }
+            }
+          }
+        },
+        "model": "siimotor/superii-lfm3-1.7b"
+      },
+      "verification": "publisher-tested",
+      "setupMode": "manual-config"
+    },
+    {
+      "id": "vibe",
+      "name": "Mistral Vibe CLI",
+      "tier": "supported",
+      "category": "cli",
+      "protocol": "openai-compatible",
+      "endpoint": "http://127.0.0.1:8088/v1",
+      "configSnippet": "active_model = \"superii-lfm3-1.7b\"\n\n[[providers]]\nname = \"siimotor\"\napi_base = \"http://127.0.0.1:8088/v1\"\napi_key_env_var = \"SII_MOTOR_LOCAL_KEY\"\napi_style = \"openai\"\nbackend = \"generic\"\n\n[[models]]\nname = \"superii-lfm3-1.7b\"\nprovider = \"siimotor\"\nalias = \"superii-lfm3-1.7b\"\ntemperature = 0.0",
+      "verification": "publisher-tested",
+      "setupMode": "manual-config"
+    },
+    {
+      "id": "goose",
+      "name": "Goose CLI",
+      "tier": "supported",
+      "category": "cli",
+      "protocol": "openai-compatible",
+      "endpoint": "http://127.0.0.1:8088/v1/chat/completions",
+      "envSnippet": "GOOSE_PROVIDER=openai \\\nGOOSE_MODEL=superii-lfm3-1.7b \\\nGOOSE_CONTEXT_LIMIT=65536 \\\nOPENAI_HOST=http://127.0.0.1:8088 \\\nOPENAI_BASE_PATH=v1/chat/completions \\\nOPENAI_API_KEY=\"local-sii-motor\" \\\ngoose run",
+      "verification": "publisher-tested",
+      "setupMode": "manual-config"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "tier": "supported",
+      "category": "cli",
+      "protocol": "openai-compatible",
+      "endpoint": "http://127.0.0.1:8088/v1/chat/completions",
+      "configJson": {
+        "$schema": "https://opencode.ai/config.json",
+        "provider": {
+          "siimotor": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "Sii Motor",
+            "options": {
+              "baseURL": "http://127.0.0.1:8088/v1",
+              "apiKey": "local-sii-motor"
+            },
+            "models": {
+              "superii-lfm3-1.7b": {
+                "name": "Sii Motor LFM3 1.7B",
+                "limit": {
+                  "context": 65536,
+                  "output": 4096
+                }
+              }
+            }
+          }
+        },
+        "model": "siimotor/superii-lfm3-1.7b"
+      },
+      "verification": "publisher-tested",
+      "setupMode": "manual-config"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "tier": "supported",
+      "category": "agent",
+      "protocol": "openai-compatible",
+      "endpoint": "http://127.0.0.1:8088/v1",
+      "fields": {
+        "baseUrl": "http://127.0.0.1:8088/v1",
+        "model": "superii-lfm3-1.7b"
+      },
+      "verification": "configuration-only",
+      "setupMode": "manual-config"
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "tier": "supported",
+      "category": "agent",
+      "protocol": "openai-compatible",
+      "endpoint": "http://127.0.0.1:8088/v1",
+      "fields": {
+        "baseUrl": "http://127.0.0.1:8088/v1",
+        "model": "superii-lfm3-1.7b"
+      },
+      "verification": "configuration-only",
+      "setupMode": "manual-config"
+    },
+    {
+      "id": "agy",
+      "name": "Antigravity (AGY)",
+      "tier": "supported",
+      "category": "agent",
+      "protocol": "mcp-streamable-http",
+      "publicMcpUrl": "https://superii.site/mcp",
+      "localOpenAiBaseUrl": "http://127.0.0.1:8088/v1",
+      "model": "superii-lfm3-1.7b",
+      "verification": "configuration-only",
+      "setupMode": "manual-config"
+    }
+  ]
+}

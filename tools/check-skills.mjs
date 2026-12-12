@@ -122,10 +122,10 @@ for (const text of [
 ]) requireText('catalog', text);
 
 for (const text of ['createHash', 'slugify', '40_000', 'writeFile(outputPath']) requireText('importer', text);
-if (additionsJson.version !== 1 || !Array.isArray(additionsJson.skills) || additionsJson.skills.length !== 121) {
-  errors.push('packaged Skills additions must contain exactly 121 validated entries');
+if (additionsJson.version !== 1 || !Array.isArray(additionsJson.skills) || additionsJson.skills.length !== 122) {
+  errors.push('packaged Skills additions must contain exactly 122 validated entries');
 }
-if (new Set(additionsJson.skills?.map((skill) => skill.slug)).size !== 121) errors.push('packaged Skills additions must have unique slugs');
+if (new Set(additionsJson.skills?.map((skill) => skill.slug)).size !== 122) errors.push('packaged Skills additions must have unique slugs');
 if (additionsJson.skills?.some((skill) => 'source' in skill || 'collection' in skill)) errors.push('packaged Skills must not expose a separate source or collection label');
 
 requireText('header', "{ href: '/skills', label: 'Skills',");
@@ -217,7 +217,7 @@ if (parseSkillsCatalog({ version: 1, agents: [{
 if (parseSkillsCatalog({ version: 1, agents: [{
   slug: 'too-long', name: 'Too long', category: 'Ops', integrations: [], prompt: 'x'.repeat(MAX_SKILL_PROMPT_LENGTH + 1),
 }] })) errors.push('catalog parser must reject prompts above the documented limit');
-if (PACKAGED_SKILL_COUNT !== 121 || !parsePublicSkillsCatalog(additionsJson)) errors.push('packaged Skills additions must parse through the public schema');
+if (PACKAGED_SKILL_COUNT !== 122 || !parsePublicSkillsCatalog(additionsJson)) errors.push('packaged Skills additions must parse through the public schema');
 if (!valid || mergeSkillsCatalog(valid).skills.length !== PACKAGED_SKILL_COUNT + USE_CASE_SKILL_COUNT + 1) errors.push('unified catalog must include upstream and both packaged collections');
 if (SKILLS_SOURCE_URL !== 'https://smavgs.github.io/make-great-agents/api/agents.json') errors.push('refreshed open-source catalog URL drifted');
 

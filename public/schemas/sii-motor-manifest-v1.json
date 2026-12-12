@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superii.site/schemas/sii-motor-manifest-v1.json",
+  "title": "Sii Motor public release catalog",
+  "description": "HTTPS catalog of available artifacts. Ed25519 signatures cover each artifact's lowercase SHA-256 text, not this catalog.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "displayName", "latestVersion", "signingAlgorithm", "signatureScope", "publicKeyBase64", "publicKeyPem", "publishedAt", "releaseNotes", "artifacts", "modelAutoSelect", "catalog", "updates"],
+  "properties": {
+    "schema": {"const": "https://superii.site/schemas/sii-motor-manifest-v1.json"},
+    "displayName": {"const": "Sii Motor ⚙️"},
+    "latestVersion": {"$ref": "#/$defs/version"},
+    "signingAlgorithm": {"const": "ed25519"},
+    "signatureScope": {"type": "string", "minLength": 1},
+    "publicKeyBase64": {"type": "string", "minLength": 1},
+    "publicKeyPem": {"type": "string", "minLength": 1},
+    "publishedAt": {"type": "string", "format": "date-time"},
+    "releaseNotes": {"type": "string"},
+    "artifacts": {
+      "type": "array", "minItems": 1, "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["version", "platform", "accelerators", "minOs", "downloadUrl", "sha256", "signatureBase64", "sizeBytes", "supportedModelFamilies"],
+        "properties": {
+          "version": {"$ref": "#/$defs/version"}, "platform": {"$ref": "#/$defs/id"},
+          "accelerators": {"$ref": "#/$defs/ids"}, "minOs": {"type": "string"},
+          "downloadUrl": {"$ref": "#/$defs/download"}, "sha256": {"$ref": "#/$defs/sha256"},
+          "signatureBase64": {"$ref": "#/$defs/signature"}, "sizeBytes": {"$ref": "#/$defs/bytes"},
+          "supportedModelFamilies": {"$ref": "#/$defs/ids"}
+        }
+      }
+    },
+    "modelAutoSelect": {
+      "type": "object", "maxProperties": 100, "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["sourceModel", "sourceRevision", "family", "recommendedPlatforms", "minMotorVersion", "contextLength", "packageUrl", "packageSha256", "packageSignatureBase64", "packageSizeBytes"],
+        "properties": {
+          "sourceModel": {"type": "string", "minLength": 1}, "sourceRevision": {"type": "string", "minLength": 1},
+          "family": {"$ref": "#/$defs/id"}, "recommendedPlatforms": {"$ref": "#/$defs/ids"},
+          "minMotorVersion": {"$ref": "#/$defs/version"}, "contextLength": {"type": ["integer", "null"], "minimum": 1},
+          "packageUrl": {"$ref": "#/$defs/download"}, "packageSha256": {"$ref": "#/$defs/sha256"},
+          "packageSignatureBase64": {"$ref": "#/$defs/signature"}, "packageSizeBytes": {"$ref": "#/$defs/bytes"}
+        }
+      }
+    },
+    "catalog": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "title", "summary", "url", "packageSizeBytes", "publishedAt", "platforms", "sourceModel"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"}, "title": {"type": "string"}, "summary": {"type": "string"},
+          "url": {"type": "string", "pattern": "^/models/[^/?#]+/[^/?#]+$"},
+          "packageSizeBytes": {"$ref": "#/$defs/bytes"}, "publishedAt": {"type": "string", "format": "date-time"},
+          "platforms": {"$ref": "#/$defs/ids"}, "sourceModel": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "updates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["checkIntervalSeconds", "automaticInstall", "installCommand", "offlineSafe"],
+      "properties": {
+        "checkIntervalSeconds": {"type": "integer", "minimum": 60}, "automaticInstall": {"const": false},
+        "installCommand": {"type": "string"}, "offlineSafe": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "version": {"type": "string", "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,95}$"},
+    "ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "signature": {"type": "string", "pattern": "^[A-Za-z0-9+/]{86}==$"},
+    "bytes": {"type": "integer", "minimum": 1, "maximum": 4398046511104},
+    "download": {"type": "string", "pattern": "^/motor/download/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}/[a-z0-9][a-z0-9._-]{0,150}\\.tar\\.gz$"}
+  }
+}

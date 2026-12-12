@@ -24,6 +24,7 @@
         "secrets_in_commands": { "const": false }
       }
     },
+    "local_runtimes": {"type":"object","additionalProperties":false,"properties":{"sii-motor":{"type":"object","required":["engineId","harnesses"],"properties":{"engineId":{"const":"sii-motor"},"harnesses":{"type":"array","minItems":11,"items":{"type":"object","required":["id","name","tier","setupMode","verification"],"properties":{"tier":{"enum":["hero","supported"]},"setupMode":{"enum":["wrapper","manual-config"]},"verification":{"enum":["publisher-tested","configuration-only"]}}}}}}}},
     "connectors": {
       "type": "array",
       "minItems": 1,

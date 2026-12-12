@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-06",
+  "publishedAt": "2026-12-07",
   "reviewCadenceDays": 90,
   "allowedTemplateTokens": [
     "model_dir",
@@ -11,6 +11,73 @@
     "docker_model"
   ],
   "integrations": [
+    {
+      "id": "sii-motor",
+      "name": "Sii Motor ⚙️",
+      "category": "local-runtime",
+      "status": "registry-supported",
+      "summary": "Signed local runtime for certified Sii Motor model packages on Apple Silicon.",
+      "documentation": "https://superii.site/motor/manifest.json",
+      "verifiedAt": "2026-12-07",
+      "expiresAt": "2027-03-07",
+      "verification": "Signed package contract and publisher measurements supplied; availability is verified per published model revision.",
+      "platforms": [
+        "macos-arm64"
+      ],
+      "formats": [
+        "sii-package"
+      ],
+      "accelerators": [
+        "metal",
+        "cpu"
+      ],
+      "capabilities": [
+        "quick-start",
+        "local-runtime",
+        "api",
+        "agent-endpoint"
+      ],
+      "priority": 5,
+      "commands": [
+        {
+          "id": "run",
+          "kind": "run",
+          "label": "Run locally",
+          "executable": "sii-motor",
+          "args": [
+            "run",
+            "--package",
+            "{{model_dir}}",
+            "--prompt",
+            "Hello"
+          ]
+        },
+        {
+          "id": "serve",
+          "kind": "serve",
+          "label": "Serve on loopback",
+          "executable": "sii-motor",
+          "args": [
+            "serve",
+            "--package",
+            "{{model_dir}}",
+            "--bind",
+            "127.0.0.1:8088",
+            "--model-id",
+            "{{model_id}}"
+          ]
+        }
+      ],
+      "api": {
+        "protocol": "openai-compatible",
+        "baseUrl": "http://127.0.0.1:8088/v1",
+        "chatPath": "/chat/completions"
+      },
+      "warnings": [
+        "Install the signed runtime from the Sii Motor dialog first. Only the exact certified package is supported.",
+        "Benchmarks apply to the published model, hardware and workload; they are not speed guarantees."
+      ]
+    },
     {
       "id": "llama-cpp",
       "name": "llama.cpp",

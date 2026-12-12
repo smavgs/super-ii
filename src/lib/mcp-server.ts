@@ -1,3 +1,4 @@
+import { registerMotorPublicTools } from './sii-motor-mcp';
 import { publicProduct, searchProducts } from './product-store';
 import { productRepresentation, answerProductQuestion } from './products';
 import { productLookupInput, productSearchInput, productQuestionInput } from './product-protocol';
@@ -116,6 +117,7 @@ export function createSuperiiMcpServer(locals: App.Locals, origin: string): McpS
     async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: systemStateMarkdown }] }),
   );
 
+  registerMotorPublicTools(server, locals);
   registerSearchTool(server, locals, 'search_models', 'model');
   registerSearchTool(server, locals, 'search_datasets', 'dataset');
   registerSearchTool(server, locals, 'search_apps', 'space');

@@ -1,3 +1,4 @@
+import type { MotorCertification, MotorDerivedVersion } from './sii-motor';
 import { sqlClient } from './db';
 import type { RepositoryKind } from './catalog';
 
@@ -38,6 +39,8 @@ export type RepositoryCompatibilityView = {
 };
 
 export type RepositoryBundle = {
+  siiMotor?: MotorCertification | null;
+  siiMotorDerived?: MotorDerivedVersion[];
   id: string;
   kind: RepositoryKind;
   owner_handle: string;
@@ -477,7 +480,12 @@ export async function getPublicRepository(
       limit 1
     `;
     if (!rows.length) return { state: 'not_found', repository: null };
-    return { state: 'ok', repository: rows[0] as RepositoryBundle };
+    const repository = rows[0] as RepositoryBundle;
+    if (kind === 'model') {
+      try { const { repositoryMotorDetails } = await import('./sii-motor'); const motor = await repositoryMotorDetails(sql, repository.id, repository.revision_id, `${repository.owner_handle}/${repository.slug}`, locals); repository.siiMotor = motor.certification; repository.siiMotorDerived = motor.derived; }
+      catch { repository.siiMotor = null; repository.siiMotorDerived = []; } // Missing releases must not break the model card.
+    }
+    return { state: 'ok', repository };
   } catch {
     return { state: 'error', repository: null };
   }

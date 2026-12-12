@@ -53,7 +53,7 @@
       "enum": ["verified", "registry-supported", "community", "failing", "unsupported"]
     },
     "format": {
-      "enum": ["gguf", "safetensors", "pytorch", "onnx", "mlx", "diffusers", "dduf"]
+      "enum": ["gguf", "safetensors", "pytorch", "onnx", "mlx", "diffusers", "dduf", "sii-package"]
     },
     "api": {
       "type": "object",
