@@ -76,7 +76,7 @@ const activeGroup = Math.max(0, groups.findIndex((group) => group.items.some((it
               <span class="header-sign-in"><SignInButton asChild mode="modal">
                 <button class="button button--ghost button--small" type="button">Log in</button>
               </SignInButton></span>
-              <a class="button button--dark button--small" href="/sign-up?redirect_url=%2Faccount">Join free</a>
+              <a class="button button--dark button--small" href="/sign-up?redirect_url=%2Faccount">{Astro.locals.locale==='ru'?<><span class="header-join-long">Join free</span><span class="header-join-short" data-no-translate>Регистрация</span></>:'Join free'}</a>
             </Show>
             <Show when="signed-in">
               <a class="button button--dark button--small header-workspace" href="/account" data-no-translate><span>{workspaceLabel}</span><span aria-hidden="true">👾</span></a>
@@ -90,7 +90,7 @@ const activeGroup = Math.max(0, groups.findIndex((group) => group.items.some((it
         ) : (
           <>
             <a class="button button--ghost button--small header-sign-in" href="/sign-in">Log in</a>
-            <a class="button button--dark button--small" href="/sign-up?redirect_url=%2Faccount">Join free</a>
+            <a class="button button--dark button--small" href="/sign-up?redirect_url=%2Faccount">{Astro.locals.locale==='ru'?<><span class="header-join-long">Join free</span><span class="header-join-short" data-no-translate>Регистрация</span></>:'Join free'}</a>
           </>
         )}
       </div>
