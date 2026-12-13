@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superii.site/schemas/verified-benchmark-feed-v1.json",
+  "title": "Publisher benchmark evidence feed",
+  "description": "Measurements belong to their stated hardware, model and workload. Accepting this schema does not independently reproduce or certify performance.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema", "schemaVersion", "measuredAt", "evidenceType", "engineName", "hardware", "model", "verificationGates", "competitorBaselines", "siiMotorResults", "realHarnessBenchmarks"],
+  "properties": {
+    "schema": {"const": "https://superii.site/schemas/verified-benchmark-feed-v1.json"},
+    "schemaVersion": {"const": 2}, "measuredAt": {"type": "string", "format": "date"},
+    "evidenceType": {"const": "measured_hardware_benchmark"}, "engineName": {"type": "string"},
+    "hardware": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "machine", "chip", "cpu", "gpu", "unifiedMemoryGb", "memoryBandwidthGbS", "os"],
+      "properties": {
+        "id": {"type": "string"}, "machine": {"type": "string"}, "chip": {"type": "string"},
+        "cpu": {"type": "string"}, "gpu": {"type": "string"}, "os": {"type": "string"},
+        "unifiedMemoryGb": {"type": "number", "exclusiveMinimum": 0},
+        "memoryBandwidthGbS": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["publicId", "sourceModel", "parameterCount", "contextLengthVerified"],
+      "properties": {
+        "publicId": {"type": "string"}, "sourceModel": {"type": "string"}, "parameterCount": {"type": "string"},
+        "contextLengthVerified": {"type": "integer", "minimum": 1}
+      }
+    },
+    "verificationGates": {"type": "object"},
+    "competitorBaselines": {"type": "array", "items": {"type": "object"}},
+    "siiMotorResults": {"type": "array", "items": {"type": "object"}},
+    "realHarnessBenchmarks": {"type": "object", "required": ["measuredAt", "contextConfigured", "cliEndToEndWallSeconds"]},
+    "verification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "independentlyReproducedByWebsite", "scope", "universalSpeedupClaim"],
+      "properties": {
+        "source": {"const": "publisher-supplied measurements"}, "independentlyReproducedByWebsite": {"const": false},
+        "scope": {"type": "string", "minLength": 1}, "universalSpeedupClaim": {"const": false}
+      }
+    }
+  }
+}

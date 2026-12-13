@@ -122,7 +122,16 @@
           "title": { "type": "string", "minLength": 1 },
           "url": { "type": "string", "format": "uri" },
           "compatibility": { "type": ["object", "null"] },
-          "evidenceUrl": { "type": ["string", "null"], "format": "uri" }
+          "evidenceUrl": { "type": ["string", "null"], "format": "uri" },
+          "motor": {
+            "type": "object", "additionalProperties": false,
+            "required": ["runtime", "modelId", "revisionId", "packageUrl", "sha256", "sizeBytes"],
+            "properties": {
+              "runtime": { "const": "sii-motor" }, "modelId": { "type": "string", "minLength": 1 },
+              "revisionId": { "type": "string", "format": "uuid" }, "packageUrl": { "type": "string", "format": "uri" },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }, "sizeBytes": { "type": "integer", "minimum": 1 }
+            }
+          }
         }
       }
     },
@@ -176,7 +185,7 @@
     "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "status": { "enum": ["verified", "registry-supported", "community", "failing", "unsupported"] },
     "category": { "enum": ["library", "local-runtime", "browser", "desktop-app", "api-server", "hosted"] },
-    "modelFormat": { "enum": ["gguf", "safetensors", "pytorch", "onnx", "mlx", "diffusers", "dduf"] },
+    "modelFormat": { "enum": ["gguf", "safetensors", "pytorch", "onnx", "mlx", "diffusers", "dduf", "sii-package"] },
     "asset": {
       "type": "object",
       "additionalProperties": false,

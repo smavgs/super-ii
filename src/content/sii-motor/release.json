@@ -1,0 +1,41 @@
+{
+  "schema": "https://superii.site/schemas/sii-motor-manifest-v1.json",
+  "displayName": "Sii Motor ⚙️",
+  "latestVersion": "0.1.0",
+  "signingAlgorithm": "ed25519",
+  "publicKeyBase64": "MCowBQYDK2VwAyEAE7DCZv82lYES93PHG3scjYJEMOcfbrUlO21FduPflkQ=",
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAE7DCZv82lYES93PHG3scjYJEMOcfbrUlO21FduPflkQ=\n-----END PUBLIC KEY-----",
+  "artifacts": [
+    {
+      "version": "0.1.0",
+      "platform": "macos-arm64",
+      "accelerators": [
+        "metal",
+        "cpu"
+      ],
+      "minOs": "macOS 14.0",
+      "downloadUrl": "/motor/download/0.1.0/sii-motor-0.1.0-macos-arm64.tar.gz",
+      "sha256": "69d6bcd3d36582647bd4b19ac14f90f0949268c348295b018cc0a7d73b825cf0",
+      "signatureBase64": "lu/nrzWbvgdzxLJ9xrzOSkgUzWHtX5kKSHPXvGYpLDVbFYEJasmNp5mwu58lV69MZqj5fmWOOkbN6yXITE4fBw==",
+      "sizeBytes": 606481,
+      "supportedModelFamilies": [
+        "lfm3"
+      ]
+    }
+  ],
+  "modelAutoSelect": {
+    "superii-lfm3-1.7b": {
+      "sourceModel": "LiquidAI/LFM3-1.7B",
+      "family": "lfm3",
+      "recommendedPlatforms": [
+        "macos-arm64"
+      ],
+      "minMotorVersion": "0.1.0",
+      "contextLength": 65536,
+      "packageUrl": "/motor/download/0.1.0/superii-lfm3-1.7b-0.1.0.tar.gz",
+      "packageSha256": "e8c92bcdbef10dfb1f02e131ab249bde64b1f1b640ca2cd5c7fe4c817ceb6aab",
+      "packageSignatureBase64": "47niya+3vrKmpPbqoUZWIdyrA4khgwAW4/PtBBZgAoMmOTGftSHUaiZheaTzpQEo//IoXX8hMALGW3RKpTRBCg==",
+      "packageSizeBytes": 1070247986
+    }
+  }
+}

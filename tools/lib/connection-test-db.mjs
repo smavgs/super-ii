@@ -17,14 +17,17 @@ export async function queryDatabase(query, actor = null, owner = false) {
   if (!/^superii-postgres-test-[0-9]+$/.test(container ?? ''))
     throw new Error('An ephemeral database test container is required');
   let context = '';
+  const publishing = actor?.actorKind === 'publishing-oidc';
+  const service = publishing ? 'publishing' : 'web';
+  const keyId = publishing ? 'test-pub-v1' : 'test-web-v1';
   if (!owner) {
     const kind = actor?.actorKind ?? (actor?.clerkUserId ? 'clerk' : 'public');
     const expires = Math.floor(Date.now() / 1000) + 30;
     const nonce = randomUUID();
     const pieces = [
       'superii-db-context-v1',
-      'web',
-      'test-web-v1',
+      service,
+      keyId,
       kind,
       actor?.clerkUserId ?? '',
       actor?.clerkOrganizationId ?? '',
@@ -36,12 +39,12 @@ export async function queryDatabase(query, actor = null, owner = false) {
       String(expires),
       nonce,
     ];
-    const signature = createHmac('sha256', 'test-web-context-secret-0123456789abcdef')
+    const signature = createHmac('sha256', publishing ? 'test-publishing-context-secret-0123456789abcdef' : 'test-web-context-secret-0123456789abcdef')
       .update(pieces.join('\n'))
       .digest('hex');
     const args = [
-      'web',
-      'test-web-v1',
+      service,
+      keyId,
       kind,
       actor?.clerkUserId ?? null,
       actor?.clerkOrganizationId ?? null,
@@ -62,7 +65,7 @@ export async function queryDatabase(query, actor = null, owner = false) {
   const command = [
     'exec',
     '-e',
-    'PGPASSWORD=web-test-password',
+    publishing ? 'PGPASSWORD=publishing-test-password' : 'PGPASSWORD=web-test-password',
     container,
     'psql',
     '-X',
@@ -71,7 +74,7 @@ export async function queryDatabase(query, actor = null, owner = false) {
     '-A',
     '-v',
     'ON_ERROR_STOP=1',
-    ...(owner ? ['-U', 'postgres'] : ['-h', '127.0.0.1', '-U', 'superii_web_test']),
+    ...(owner ? ['-U', 'postgres'] : ['-h', '127.0.0.1', '-U', publishing ? 'superii_publishing_test' : 'superii_web_test']),
     '-d',
     'superii_test',
     '-c',
@@ -109,7 +112,11 @@ export function runtimeValue(locals, key) {
   return locals.__testEnv?.[key] ?? (key === 'CONTACT_HASH_SALT' ? 'isolated-connection-test-salt' : undefined);
 }
 export const paymentSqlClient = sqlClient;
-export const publishingServiceSqlClient = sqlClient;
+export function publishingServiceSqlClient(locals) {
+  return sqlClient({...locals,__testActor:{actorKind:'publishing-oidc'}});
+}
 export function contactMailSqlClient(locals) {
   return sqlClient({ ...locals, __testActor: { actorKind: 'contact-mailer' } });
 }
+
+export function runtimeBinding(locals,key) {return locals.__testBindings?.[key];}

@@ -176,7 +176,7 @@ docker exec "$container_name" psql -v ON_ERROR_STOP=1 -U postgres -d superii_tes
 counts=$(docker exec "$container_name" psql -v ON_ERROR_STOP=1 -U postgres -d superii_test -Atc \
   "select count(*) || ':' || (select count(*) from app.repositories) from information_schema.tables where table_schema = 'app'")
 
-if [ "$counts" != "152:0" ]; then
+if [ "$counts" != "155:0" ]; then
   echo "ERROR: unexpected post-test database state: $counts" >&2
   exit 1
 fi
@@ -197,6 +197,7 @@ SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-hf-c
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-catalog-discovery-flows.mjs"
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-product-flows.mjs"
 
+SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-sii-motor-flows.mjs"
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-workroom-flows.mjs"
 SUPERII_TEST_PG_CONTAINER="$container_name" node "$project_root/tools/check-communication-flows.mjs"
 

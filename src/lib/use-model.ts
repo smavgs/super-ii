@@ -5,7 +5,7 @@ import ktransformersWrapper from '@/data/use-model/superii-ktransformers.py?raw'
 import type { RepositoryBundle, RepositoryFileView } from './repository';
 import { kindPath } from './repository-path';
 
-export type ModelFormat = 'gguf' | 'safetensors' | 'pytorch' | 'onnx' | 'mlx' | 'diffusers' | 'dduf';
+export type ModelFormat = 'sii-package' | 'gguf' | 'safetensors' | 'pytorch' | 'onnx' | 'mlx' | 'diffusers' | 'dduf';
 export type IntegrationCategory = 'library' | 'local-runtime' | 'browser' | 'desktop-app' | 'api-server' | 'hosted';
 export type IntegrationStatus = 'verified' | 'registry-supported' | 'community' | 'failing' | 'unsupported';
 export type HardwareOS = 'macos' | 'linux' | 'windows' | 'unknown';
@@ -211,6 +211,9 @@ function formatFiles(repository: RepositoryBundle, format: ModelFormat): Reposit
 
 export function detectModelFormats(repository: RepositoryBundle): ModelFormat[] {
   if (repository.kind !== 'model') return [];
+  // A filename or creator declaration cannot certify an opaque runtime package.
+  if (repository.siiMotor?.revisionId === repository.revision_id) return ['sii-package'];
+  if (repository.compatibility?.evidence?.package_format === 'sii-motor') return [];
   const paths = repository.files.map((file) => file.path.toLowerCase());
   const formats = new Set<ModelFormat>();
   const packageFormat = repository.compatibility?.evidence?.package_format;
@@ -307,7 +310,7 @@ function makeCandidate(
   const localDirectory = modelDirectory(repository);
   const fileLocalPath = primaryFile ? `${localDirectory}/${primaryFile.path}` : localDirectory;
   const fileSuffix = primaryFile ? `-${safeName(primaryFile.path.split('/').at(-1) ?? 'file', 'file')}` : '';
-  const modelId = safeName(`${repository.owner_handle}-${repository.slug}${fileSuffix}`, 'superii-model');
+  const modelId = integration.id === 'sii-motor' && repository.siiMotor ? repository.siiMotor.modelId : safeName(`${repository.owner_handle}-${repository.slug}${fileSuffix}`, 'superii-model');
   const dockerModel = `local/superii-${safeName(repository.owner_handle, 'owner')}-${safeName(repository.slug, 'model')}:${repository.revision_sequence}`;
   const primaryUrl = primaryFile ? fileDownloadUrl(repository, primaryFile, origin) : '';
   const tokens = {
@@ -335,7 +338,7 @@ function makeCandidate(
       ? `${integration.name} · ${primaryFile.path.split('/').at(-1)}`
       : integration.name,
     category: integration.category,
-    status: integration.status,
+    status: integration.id === 'sii-motor' && repository.siiMotor ? 'verified' : integration.status,
     summary: integration.summary,
     documentation: integration.documentation,
     verifiedAt: integration.verifiedAt,
@@ -361,7 +364,7 @@ function makeCandidate(
     snippets: pythonSnippets(integration.id, localDirectory, matchedFormats, primaryFile),
     api: integration.api ?? null,
     endpointModelId: integration.api
-      ? integration.id === 'docker-model-runner'
+      ? integration.id === 'sii-motor' ? modelId : integration.id === 'docker-model-runner'
         ? dockerModel
         : integration.id === 'lm-studio' || integration.id === 'jan'
           ? null
@@ -387,6 +390,7 @@ function integrationMatchesRepository(
     .filter((value): value is string => typeof value === 'string')
     .join(' ')
     .toLowerCase();
+  if (integration.id === 'sii-motor') return repository.siiMotor?.revisionId === repository.revision_id;
   if (integration.id === 'comfyui') {
     return matchedFormats.includes('safetensors')
       && /(^|[^a-z])(comfy|diffusion|stable diffusion|text-to-image|image-to-image|image generation|image-generation|sdxl|flux|image)([^a-z]|$)/.test(context);
@@ -665,6 +669,9 @@ export function buildUseManifest(repository: RepositoryBundle, origin: string) {
   const derivations = repository.relationships.filter((relationship) => (
     relationship.related_kind === 'model' && DERIVATION_TYPES.has(relationship.relationship_type.toLowerCase())
   ));
+  const motorDerivations=(repository.siiMotorDerived??[]).filter(item=>item.sourceRevision===repository.revision_id);
+  const motorMetadata=(item:(typeof motorDerivations)[number])=>({runtime:'sii-motor',modelId:item.modelId,revisionId:item.revisionId,
+    packageUrl:item.packageUrl,sha256:item.packageSha256,sizeBytes:item.packageSizeBytes});
   return {
     schema: 'https://superii.site/schemas/use-manifest-v1.json',
     schemaVersion: 1,
@@ -738,7 +745,10 @@ export function buildUseManifest(repository: RepositoryBundle, origin: string) {
       ).toString(),
       compatibility: relationship.related_compatibility ?? null,
       evidenceUrl: relationship.evidence_url,
-    })),
+    })).concat(motorDerivations.filter(item=>!derivations.some(related=>related.direction==='incoming'&&related.related_owner===item.owner&&related.related_slug===item.slug))
+      .map(item=>({relationship:'converted-from',direction:'incoming' as const,owner:item.owner,slug:item.slug,title:item.title,
+        url:new URL(item.url,origin).href,compatibility:null,evidenceUrl:new URL(item.url,origin).href})))
+      .map(derived=>{const motor=motorDerivations.find(item=>derived.direction==='incoming'&&item.owner===derived.owner&&item.slug===derived.slug);return {...derived,...(motor?{motor:motorMetadata(motor)}:{})};}),
     provenance: {
       declared: repository.provenance,
       lineage: repository.relationships,

@@ -1,4 +1,5 @@
 ---
+import SiiMotor from '@/components/SiiMotor.astro';
 import Catalog from '@/components/Catalog.astro';
 import HighlightsStrip from '@/components/HighlightsStrip.astro';
 import ExploreLayout from '@/layouts/ExploreLayout.astro';
@@ -7,7 +8,9 @@ import ExploreLayout from '@/layouts/ExploreLayout.astro';
   <Fragment slot="actions">
     <a class="button button--dark" href="/new"><i class="ph ph-plus" aria-hidden="true"></i>Create &amp; upload</a>
     <a class="button explore-cyan" href="/bring-my-work"><i class="ph ph-handshake" aria-hidden="true"></i>Bring my work</a>
+    <button class="button button--yellow" type="button" data-motor-open="hub" aria-haspopup="dialog" aria-controls="sii-motor" data-no-translate>Sii Motor ⚙️</button>
   </Fragment>
   <HighlightsStrip kind="model" />
   <Catalog kind="models" />
+  <SiiMotor />
 </ExploreLayout>

@@ -5714,6 +5714,9 @@
     "Safetensors stores weights; it does not identify a compatible runtime. Follow the publisher’s library and keep configuration and tokenizer files with the weights.": "Safetensors 用于存储权重，无法据此确定兼容的运行环境。请遵循发布者的库说明，并将配置和分词器与权重文件放在一起。",
     "Check the publisher’s runtime, supported architecture and required files. A file format alone does not confirm that this model will run on your computer.": "请查阅发布者提供的运行环境、支持的架构和所需文件。仅凭文件格式无法确认模型能否在您的电脑上运行。",
     "Choose the files or splits you need. Keep the dataset schema and license; check whether images, audio or video are stored in separate files.": "选择所需的文件或数据分割。请保留数据集结构说明和许可证，并检查图像、音频或视频是否存储在单独的文件中。",
-    "Follow the publisher’s runtime and dependency instructions. Downloading source files does not install or launch the app.": "请遵循发布者关于运行环境和依赖项的说明。下载源文件不会安装或启动应用。"
+    "Follow the publisher’s runtime and dependency instructions. Downloading source files does not install or launch the app.": "请遵循发布者关于运行环境和依赖项的说明。下载源文件不会安装或启动应用。",
+    "Sii Motor website integration": "Sii Motor 网站集成",
+    "Website integration only; release archives, native package review, converter connection and real Mac installation remain pending.": "仅网站集成；发布压缩包、原生模型包审核、转换服务连接及真实 Mac 安装仍待完成。",
+    "[Website verification](qa/SII-MOTOR-WEBSITE-2026-12-11.md) and [release boundary](docs/architecture/sii-motor.md)": "[网站验证](qa/SII-MOTOR-WEBSITE-2026-12-11.md)及[发布边界](docs/architecture/sii-motor.md)"
   }
 }

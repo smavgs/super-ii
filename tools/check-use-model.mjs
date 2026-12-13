@@ -122,6 +122,22 @@ try {
   const openClawConfig = manifest.agents.configurations.find((config) => config.id === 'openclaw');
   assert.match(openClawConfig.content, /"allowPrivateNetwork": true/);
 
+  const motorRepository = {...repository, files:[{...repository.files[0],path:'weights.bin'}],
+    compatibility:{...repository.compatibility,evidence:{package_format:'sii-motor'}},
+    siiMotor:{modelId:'superii-lfm3-1.7b',revisionId:repository.revision_id}};
+  const motorManifest=useModel.buildUseManifest(motorRepository,origin);
+  assert.equal(validateManifest(motorManifest),true,ajv.errorsText(validateManifest.errors));
+  assert.deepEqual(motorManifest.integrations.map(item=>item.integrationId),['sii-motor']);
+  assert.equal(motorManifest.integrations[0].priority,5);
+  assert.equal(motorManifest.integrations[0].endpointModelId,'superii-lfm3-1.7b');
+  assert.deepEqual(useModel.modelUseCandidates({...motorRepository,siiMotor:null},origin),[],'Creator-declared binary package is not certified');
+  assert.deepEqual(useModel.modelUseCandidates({...motorRepository,siiMotor:{...motorRepository.siiMotor,revisionId:'stale'}},origin),[],'Certificate cannot apply to another revision');
+  const derivedMotor={modelId:'fixture-motor',version:'0.1.0',revisionId:'44444444-4444-4444-8444-444444444444',sourceRevision:repository.revision_id,
+    packageUrl:origin+'/motor/download/0.1.0/fixture.tar.gz',packageSha256:'a'.repeat(64),packageSizeBytes:4096,owner:'fixture',slug:'converted-model',title:'Derived model',url:'/models/fixture/converted-model'};
+  const derivedManifest=useModel.buildUseManifest({...repository,siiMotorDerived:[derivedMotor]},origin);
+  assert.equal(derivedManifest.derivedVersions.find(item=>item.slug==='converted-model').motor.modelId,'fixture-motor');
+  assert.equal(useModel.buildUseManifest({...repository,siiMotorDerived:[{...derivedMotor,sourceRevision:'old'}]},origin).derivedVersions.some(item=>item.motor),false,'A converted package must match the source revision');
+
   const ddufRepository = {
     ...repository,
     slug: 'dduf-model',

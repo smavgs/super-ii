@@ -2,8 +2,8 @@
 import CreatorLink from '@/components/CreatorLink.astro';
 import { repositoryPath, type PublicRepository } from '@/lib/catalog';
 import { catalogBytes } from '@/lib/catalog-presentation';
-interface Props { item: PublicRepository }
-const {item} = Astro.props;
+interface Props { item: PublicRepository; motorModelId?: string }
+const {item,motorModelId} = Astro.props;
 const repositoryKind = item.kind;
 ---
           <article class="catalog-card">
@@ -19,6 +19,7 @@ const repositoryKind = item.kind;
             <p class="catalog-card__identifier" data-no-translate>{item.owner_handle}/{item.slug}</p>
             <p data-no-translate>{item.summary}</p>
             <div class="catalog-card__metadata">
+              {motorModelId && <a class="motor-pill" href={`${repositoryPath(item)}#sii-motor`} data-no-translate>Sii Motor ⚙️</a>}
               {item.license ? <span data-no-translate>{item.license}</span> : <span>License pending</span>}
               {item.task && <span data-no-translate>{item.task}</span>}
               {item.library && <span data-no-translate>{item.library}</span>}
