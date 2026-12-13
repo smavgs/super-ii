@@ -65,6 +65,15 @@ namespace = {}
 exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom, ast.FunctionDef))], type_ignores=[]), 'installer-functions', 'exec'), namespace)
 with tempfile.TemporaryDirectory() as temp:
     base = Path(temp)
+    for algorithms, code, expected in [
+        ('  { 1.3.101.112, ED25519 } @ default', 0, True),
+        ('Ed25519', 0, True), ('Ed25519ph\nEd25519ctx', 0, False),
+        ('ED25519', 1, False), ('RSA\nECDSA', 0, False),
+    ]:
+        with patch('subprocess.run',return_value=SimpleNamespace(returncode=code,stdout=algorithms)):
+            assert namespace['supports_ed25519'](str(installer)) is expected
+    with patch('subprocess.run',side_effect=OSError()):
+        assert not namespace['supports_ed25519'](str(installer))
     for index, (name, kind, allowed) in enumerate([
         ('package.json', tarfile.REGTYPE, True), ('../escape', tarfile.REGTYPE, False),
         ('/absolute', tarfile.REGTYPE, False), ('link', tarfile.SYMTYPE, False),

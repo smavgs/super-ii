@@ -10,6 +10,7 @@ The production deployment of `19223e8` from PR #206 followed successful main che
 - The served shell installer matched the reviewed file and passed shell syntax validation. Models, Skills, the Skills catalog, runtime and connector registries, discovery text, benchmark feed and the homepage responded successfully. A browser search for Sii Motor opened its official skill. The Models dialog fit a 390-pixel viewport.
 - Public MCP listed the three read tools and excluded the conversion tool. Model discovery returned an empty list. Setup correctly declined the unpublished model. The unavailable model URL returned 404. Unauthenticated conversion and history requests returned 401.
 - In an isolated M1 Pro run with the supplied package, loopback health, authorization, model discovery, synchronous and streaming chat, Responses and Messages passed. This run used a 4,096-token context. It does not independently reproduce the publisher's benchmarks or establish harness compatibility.
+- A separate offline installation test used real signed archive bytes and the supplied manifest in a temporary home with `--no-service`. The first run exposed a case-sensitive OpenSSL provider check. After accepting the exact Ed25519 algorithm name regardless of case, both signatures, local code signing, all four installed model digests and Claude wrapper syntax passed. The test removed the temporary installation without starting a service or launching a harness. Live dry runs for Claude Code, Cline and Osaurus correctly stopped at the unpublished model check.
 
 ## Automated checks
 
