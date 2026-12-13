@@ -1,0 +1,21 @@
+---
+const art=[
+'          ######   ',
+'        ##wwwwww## ',
+'      ##wwhhhhhhww#',
+'     #wwhhhhhhhlww#',
+'    #wwhhhhhhhllww#',
+'   #yy#whhhhhlllww#',
+'  #yyff#whhhlllww# ',
+' #yyffff#whlllww#  ',
+'#yyffffrr#wllww#   ',
+'#yffffrrrs#www#    ',
+'#ffffrrrsss###     ',
+'#ffrrrrsss#        ',
+' #rrrssss#         ',
+'  #######          '];
+const colors: Record<string,string>={'#':'#0b0b12',w:'#fffdf2',h:'#fff8d8',l:'#b5afd7',y:'#ffc5b3',f:'#ff5748',r:'#ea224c',s:'#b01140'};
+---
+<svg aria-hidden="true" viewBox="0 0 19 14" fill="none" shape-rendering="crispEdges">
+ {Object.entries(colors).map(([key,fill])=><path fill={fill} d={art.map((line,y)=>Array.from(line).map((c,x)=>c===key?'M'+x+' '+y+'h1v1h-1z':'').join('')).join('')} />)}
+</svg>

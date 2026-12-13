@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,readdir,lstat} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {build} from 'esbuild';
+import {inspectCapsuleFile} from '../public/capsules/LFM3-1.7B/inspect_capsule_browser.mjs';
+
+const output=await build({
+ stdin:{contents:"export * from './src/lib/sii-torrent';export * from './src/lib/sii-swarm';export * from './src/lib/check-torrent-file';export * from './src/pages/api/torrent/shelf';",resolveDir:process.cwd()},
+ bundle:true,write:false,platform:'node',format:'esm',plugins:[{name:'fixture',setup(b){
+  b.onResolve({filter:/^@\/lib\/(db|auth)$/},args=>({path:args.path,namespace:'fixture'}));
+  b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
+ }}]
+});
+const {rows,files,client,baseOf,firstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const read=p=>readFile(p,'utf8');
+const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
+const catalog=JSON.parse(await read('public/capsules/LFM3-1.7B/catalog.json'));
+const proofs=JSON.parse(await read('src/data/sii-torrent/verification.json'));
+const permitted=new Set(['keys/superii_ed25519.pk','clients/sii-unfold-NOTICE.txt','capsules/LFM3-1.7B/catalog.json','capsules/LFM3-1.7B/LICENSE.txt','capsules/LFM3-1.7B/inspect_capsule_browser.mjs','torrents/benchmark.json','install-unfold.sh']);
+assert.equal(catalog.signer_pubkey_ed25519,(await read('public/keys/superii_ed25519.pk')).trim());
+assert.equal(catalog.signer_pubkey_ed25519,'95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55');
+assert.equal(client.sha256,'4d9ece0453cbf321ff52dad0c0121ae43b4c89b059d991d9c67073d322cd1232');
+assert.ok((await read('public/install-unfold.sh')).includes('expected='+client.sha256));
+assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c');
+for(const ref of [catalog.client_installer,catalog.browser_inspector]){
+ const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
+}
+assert.equal(new Set(rows.map(r=>r.infohash)).size,7);
+assert.equal(files.size,15);
+for(const r of rows){
+ assert.match(r.file,/^LFM3-1\.7B-[\w-]+\.sii[cs]$/);
+ assert.ok(r.key.endsWith('/'+r.file));
+ const item=[...catalog.capsules,...catalog.sponges].find(entry=>entry.id===r.id);
+ assert.ok(item.ed25519_signed&&item.bit_exact_verified);
+ assert.equal(item[r.kind+'_sha256'],r.sha);assert.equal(item.target_sha256,r.target);
+ assert.ok(proofs.some(p=>p.id===r.id&&p.matches&&p.target_sha256===r.target));
+ assert.equal(r.kind==='siic',Boolean(baseOf(r)));
+ assert.equal(previewRelease(r.size,r.prefixSha).id,r.id);
+ const magnet=new URL(r.magnet);
+ assert.equal(magnet.protocol,'magnet:');
+ assert.equal(magnet.searchParams.get('xt'),'urn:btih:'+r.infohash);
+ assert.equal(magnet.searchParams.get('tr'),'https://superii.site/api/torrent/announce');
+ assert.equal(magnet.searchParams.get('ws'),'https://superii.site/'+r.key);
+ assert.equal(magnet.searchParams.get('xs'),'https://superii.site'+r.torrent);
+ const torrent=await readFile('public'+r.torrent);permitted.add(r.torrent.slice(1));
+ const begin=torrent.indexOf('4:infod')+6;
+ const end=torrent.lastIndexOf('7:license');
+ assert.ok(begin>6&&end>begin);
+ assert.equal(digest(torrent.subarray(begin,end),'sha1'),r.infohash);
+ assert.equal(rawHash('?info_hash='+r.infohash.replace(/../g,s=>'%'+s)+'&port=6881'),r.infohash);
+}
+assert.equal(firstBytes(rows[0]),1052414547);
+assert.equal(rawHash('?info_hash=a&info_hash=b'),'');
+assert.equal(compactAddress('127.0.0.1',8080),'');
+assert.equal(compactAddress('192.0.2.55',6881),'c00002371ae1');
+assert.equal(compactAddress('2001:db8::1',6881).length,36);
+assert.equal(await announceResponse({seeds:0,peers:0},[]).text(),'d8:completei0e10:incompletei0e8:intervali600e5:peers0:6:peers6:0:e');
+assert.equal((await inspectCapsuleFile(new Blob(['fake']))).verified,false);
+assert.equal(await verifyLocalFile(new Blob(['bad']),()=>assert.fail(),()=>true),null);
+assert.deepEqual(byteRange('bytes=-3',100),{offset:97,length:3});
+assert.deepEqual(byteRange('bytes=2-10000',100),{offset:2,length:98});
+for(const bad of ['bytes=100-','bytes=-0','bytes=2-1','bytes=0-3,5-9','bytes=-'])assert.equal(byteRange(bad,100),false);
+const origin='https://superii.site';
+const key='/'+rows[0].key;
+const head={size:rows[0].size,customMetadata:{sha256:rows[0].sha}};
+const store={head:async()=>head,get:async(_,o)=>{assert.deepEqual(o.range,{offset:2,length:3});return {...head,body:new Uint8Array(3)}}};
+assert.equal(await torrentDownload(new Request(origin),store,'/private/sii-shelf/v1/foo'),null);
+assert.equal((await torrentDownload(new Request(origin+key,{method:'HEAD'}),store,key)).headers.get('content-length'),String(head.size));
+const range=await torrentDownload(new Request(origin+key,{headers:{range:'bytes=2-4'}}),store,key);
+assert.equal(range.status,206);assert.equal(range.headers.get('content-range'),'bytes 2-4/'+head.size);
+assert.equal((await torrentDownload(new Request(origin+key,{method:'HEAD'}),{head:async()=>({...head,customMetadata:{}})},key)).status,503);
+const data=new Map();
+const bucket={get:async k=>data.has(k)?{etag:'test',json:async()=>JSON.parse(data.get(k))}:null,
+ put:async(k,v,o)=>{assert.ok(k.startsWith('private/sii-shelf/v1/'));assert.ok(o.onlyIf);data.set(k,v);return {}}};
+const session=(user,id,site=origin)=>({locals:{auth:()=>({userId:user}),bucket},request:new Request(origin+'/api/torrent/shelf',{method:id?'POST':'GET',headers:{origin:site,'content-type':'application/json'},body:id?JSON.stringify({id,saved:true}):undefined})});
+assert.equal((await GET(session(null))).status,401);
+assert.equal((await POST(session('a',rows[0].id,'https://example.org'))).status,403);
+assert.equal((await POST(session('a','unlisted'))).status,400);
+assert.equal((await POST(session('a',rows[0].id))).status,200);
+assert.deepEqual((await (await GET(session('a'))).json()).ids,[rows[0].id]);
+assert.deepEqual((await (await GET(session('b'))).json()).ids,[]);
+
+// This check runs before the site build, and again on the public output.
+const forbidden=/(?:^|\/)(?:private_keys|si press|sii-press|sii-motor-engine|sii-unfold-macos-[^/]+|sii-press-server[^/]*)(?:\/|$)|\.(?:sk|siic|siis|siit|siid|siip|safetensors|gguf|dSYM)$/i;
+if(process.argv.includes('--index')){
+ const paths=execFileSync('git',['ls-files','-z'],{maxBuffer:16*1024*1024}).toString().split('\0');
+ for(const path of paths)assert.ok(!forbidden.test(path),'private file in index');
+}
+const base=process.argv.includes('--built')?'dist/client/':'public/';
+for(const path of await readdir(base,{recursive:true})){
+ assert.ok(!forbidden.test(path),'unexpected private file in web content');
+ if(!/^(?:keys|clients|torrents|capsules|sponges)\/|^install-unfold\.sh$/.test(path))continue;
+ const stat=await lstat(base+path);
+ if(stat.isDirectory())continue;
+ assert.ok(!stat.isSymbolicLink()&&stat.isFile()&&permitted.has(path),'unexpected release file');
+ const bytes=await readFile(base+path);
+ assert.ok(bytes.length<100000);
+ assert.doesNotMatch(bytes.toString('latin1'),/-----BEGIN [A-Z ]*PRIVATE KEY-----|\/Users\/|private_keys\/|sii-press-server/);
+}
+console.log('Sii Torrent release boundary, signed catalog pins, magnets, peer encoding, ranges and shelf isolation passed.');

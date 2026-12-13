@@ -14,7 +14,7 @@ markdown.renderer.rules.image = (tokens, index) => {
     return `<a href="${escape(target.href)}" rel="noreferrer">${escape(label)} (image)</a>`;
   } catch { return escape(label); }
 };
-const publicRoots = new Set(['', 'models', 'datasets', 'spaces', 'agents', 'skills', 'robots', 'robot', 'products', 'organizations', 'builders', 'collections', 'use', 'build', 'tokenizer', 'notebooks', 'papers', 'posts', 'social', 'feed', 'proposals', 'fame', 'highlights', 'enterprise', 'pricing', 'docs', 'about', 'security', 'legal/privacy', 'legal/terms', 'contact', 'join-team', 'transparent', 'status', 'system-state', 'frontier-ai']);
+const publicRoots = new Set(['', 'models', 'datasets', 'spaces', 'agents', 'skills', 'robots', 'robot', 'products', 'organizations', 'builders', 'collections', 'use', 'build', 'tokenizer', 'notebooks', 'papers', 'posts', 'social', 'feed', 'proposals', 'fame', 'highlights', 'enterprise', 'pricing', 'docs', 'about', 'security', 'legal/privacy', 'legal/terms', 'contact', 'join-team', 'transparent', 'status', 'system-state', 'frontier-ai', 'torrent', 'unfold']);
 export function publicMachinePath(pathname: string): boolean {
   const path = stripLocalePrefix(pathname).replace(/^\/+|\/+$/g, '');
   if (publicRoots.has(path)) return true;
@@ -35,6 +35,7 @@ const protocolLinks = [
 export function machineResources(url: URL): string {
   const path = stripLocalePrefix(url.pathname);
   const links: Array<readonly [string, string]> = [...protocolLinks];
+  if (path==='/torrent'||path==='/unfold')links.unshift(['Sii Torrent catalog (JSON)', '/capsules/LFM3-1.7B/catalog.json'],['Transfer benchmark (JSON)', '/torrents/benchmark.json']);
   if (path.startsWith('/robots')) {
     const query = new URLSearchParams(url.search); query.delete('view');
     const selected = query.get('product') || query.get('company');

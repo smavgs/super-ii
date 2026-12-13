@@ -30,6 +30,7 @@ node tools/copy-browser-ai-assets.mjs
 npm run validate
 npx astro build
 node tools/check-built-security.mjs
+node tools/check-sii-torrent.mjs --built
 
 # Astro copies public/ verbatim. Finder can recreate this harmless local file
 # at any time, so remove it only from the generated release tree before the

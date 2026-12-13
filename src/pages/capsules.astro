@@ -1,0 +1,4 @@
+---
+import {localizedPath} from '@/lib/i18n';
+return Astro.redirect(localizedPath('/torrent',Astro.locals.locale??'en')+'#capsules',302);
+---

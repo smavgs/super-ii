@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TorrentRow from '@/components/TorrentRow.astro';
+import TorrentSetup from '@/components/TorrentSetup.astro';
+import TorrentGlyph from '@/components/TorrentGlyph.astro';
+import {rows,mb,firstBytes} from '@/lib/sii-torrent';
+import {torrentCopy} from '@/lib/torrent-copy';
+import '@/styles/torrent.css';
+
+export const prerender=false;
+const t=torrentCopy(Astro.locals.locale);
+const f=rows[0];
+const title='Sii Torrent';
+const filters=[['all',t('All','Все','全部')],['capsules','💊 '+t('Capsules','Капсулы','胶囊')],['sponges','🍰 '+t('Sponges','Базы','底模')],['shelf','☆ Sii Shelf']];
+const description=t('Download, verify and share AI models. Reuse a Sii Sponge for smaller transfers.','Скачивайте, проверяйте и передавайте модели ИИ с общей базой Sii Sponge.','下载、校验和分享 AI 模型。复用 Sii Sponge，减少传输量。');
+---
+<BaseLayout title={title} className="explore-skin torrent-skin" description={description} titleNoTranslate descriptionNoTranslate>
+ <div class="tx shell" data-torrent data-no-translate>
+  <header class="tx-hero">
+   <div>
+    <div class="tx-kicker">{t('Powered by Sii Press','На базе Sii Press','由 Sii Press 驱动')} <span>/</span> LFM3-1.7B</div>
+    <h1>Sii Torrent <span>⚡</span></h1>
+    <p>{t('Get the base once. Send the changes. Restore the exact model.','Получите базу один раз. Отправляйте изменения. Восстанавливайте модель байт в байт.','一次下载底模，随后只需传输差异，即可精确还原模型。')}</p>
+    <div class="tx-actions">
+     <a class="tx-btn tx-primary" href="/unfold">{t('Open a Capsule','Открыть капсулу','打开胶囊')} ↗</a>
+     <a class="tx-btn" href="#setup">{t('Install sii-unfold','Установить sii-unfold','安装 sii-unfold')}</a>
+    </div>
+   </div>
+   <a class="tx-spot" href={'#'+f.id}>
+    <div><TorrentGlyph /></div>
+    <span><small>PEYMANDC · Q4_K_M</small><b>1.10 GB → 27.32 MB</b><small>{t('40.24× with base · View file','40,24× с базой · К файлу','有底模时 40.24 倍 · 查看文件')} ↘</small></span>
+   </a>
+  </header>
+
+  <div class="tx-filter">
+   <nav aria-label={t('Types','Типы','类型')}>{filters.map(([k,v])=><a href={'#'+k} data-filter={k} aria-current={k==='all'?'true':undefined}>{v}</a>)}</nav>
+   <div class="tx-inputs">
+    <label><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input type="search" id="tx-search" aria-label={t('Search releases','Найти релиз','搜索版本')} placeholder={t('Model or creator','Модель или автор','模型或作者')} /></label>
+    <select id="tx-format" aria-label={t('Format','Формат','格式')}><option value="">{t('All formats','Все форматы','全部格式')}</option><option value="gguf">GGUF</option><option value="mlx">MLX</option></select>
+   </div>
+  </div>
+  <div class="tx-legend">
+   <span><b id="tx-total">{rows.length}</b> {t('files','файлов','个文件')} · {t('Select a name for options','Выберите имя для подробностей','选择名称查看选项')}</span>
+   <button id="tx-refresh" type="button"><i class="ph ph-arrows-clockwise"></i> <span>{t('Refresh peers','Обновить пиры','刷新节点')}</span></button>
+  </div>
+  <div id="tx-shelf" class="tx-message" hidden><span></span><p>{t('Your shelf saves links. Keep the actual files in Downloads or your desktop client.','На полке хранятся ссылки. Файлы остаются в папке загрузок или в вашем клиенте.','收藏夹只保存链接，文件保留在下载目录或桌面客户端中。')}</p></div>
+  <div class="tx-table">
+   <div class="tx-head tx-grid" aria-hidden="true"><span>{t('Release','Релиз','版本')}</span><span>{t('Format','Формат','格式')}</span><span>{t('Transfer','Размер','传输量')}</span><span>{t('Ratio','Сжатие','压缩比')}</span><span>↑ {t('Seeds','Сиды','种子')} / ↓ {t('Peers','Пиры','下载者')}</span></div>
+   {rows.map(item=><TorrentRow item={item}/>)}
+   <div class="tx-empty" hidden><p></p><a class="tx-btn" href="#all">{t('Browse all files','Все файлы','浏览全部文件')}</a></div>
+  </div>
+  <div class="tx-foot"><span>✓ {t('Signed packages','Подписанные пакеты','已签名文件')} · Ed25519</span><span>{t('Peer counts come from our tracker only. A dash means unavailable.','Пиры учтены только нашим трекером. Прочерк означает нет данных.','仅统计本站跟踪器。横线表示数据不可用。')}</span></div>
+  <aside class="tx-tip"><b>💡 {t('First download?','Впервые здесь?','首次下载？')}</b> {t('A Capsule needs its exact base. sii-unfold for Apple Silicon gets it automatically. Choose a file above to see the total before you download.','Для капсулы нужна точная база. На Apple Silicon утилита загрузит её автоматически. Выберите файл и проверьте общий размер.','胶囊需要完全匹配的底模。Apple 芯片 Mac 的 sii-unfold 会自动下载底模。选择文件可查看总传输量。')}</aside>
+
+  <TorrentSetup />
+  <details class="tx-panel" id="compare">
+   <summary><i class="ph ph-timer"></i>{t('Compare download times','Сравнить время загрузки','对比下载时间')}<small>1.10 GB → 27.32 MB</small></summary>
+   <div>
+    <p>Peymandc · LFM3-1.7B Heretic Q4_K_M</p>
+    <label class="tx-speed">{t('Connection speed','Скорость','连接速度')} <input id="tx-speed" type="range" min="5" step="5" max="1000" value="75" /> <output for="tx-speed">75 Mbps</output></label>
+    {[[t('Full model','Вся модель','完整模型'),f.original],[t('Capsule + Sponge','Капсула + база','胶囊 + 底模'),firstBytes(f)],[t('With matching base','С готовой базой','已有匹配底模'),f.size]].map(([label,amount])=><div class="tx-bar" data-bytes={amount}><span>{label} · {mb(Number(amount))}</span><div><i style={'width:'+Number(amount)*100/f.original+'%'}></i></div><strong /></div>)}
+    <p>{t('Transfer estimates exclude network overhead, setup and unfolding. Actual speeds vary.','Оценки без накладных расходов сети, настройки и распаковки. Скорость зависит от соединения.','仅估算传输时间，不含网络开销、安装与还原。实际速度因网络而异。')}</p>
+   </div>
+  </details>
+  <details class="tx-panel" id="seeding">
+   <summary><i class="ph ph-magnet"></i>{t('Share and seed','Делиться и раздавать','分享与做种')}<small>BitTorrent · HTTPS</small></summary>
+   <div>
+    <p>{t('Send the link by email or chat, or send a single .siic file by AirDrop. Attachment limits vary. Recipients need the same base.','Делитесь ссылкой в письме или чате либо передайте один файл .siic через AirDrop. Лимиты вложений различаются. Получателю нужна та же база.','用邮件或聊天分享链接，或用隔空投送发送单个 .siic 文件。附件大小限制因应用而异。接收者需要相同的底模。')}</p>
+    <p>{t('To seed, open the .torrent file in your desktop client and select the same download folder. Let it verify the file and set your upload limit. Pause or remove the torrent there to stop sharing. The web seed can serve pieces even with zero peers. If a magnet stalls, use .torrent or Download.','Откройте .torrent в настольном клиенте и укажите папку с файлом. Дождитесь проверки и задайте лимит отдачи. Остановите или удалите раздачу в клиенте, чтобы прекратить обмен. Веб-сид работает даже без пиров. Если магнет завис, используйте .torrent или прямую загрузку.','在桌面客户端打开 .torrent，选择相同的下载目录。等待文件校验并设置上传限制。暂停或移除任务即可停止分享。没有其他节点时也可通过网络种子下载。如果磁力链接无法开始，请使用 .torrent 或直接下载。')}</p>
+    <p>{t('Other peers may see your IP. Our tracker keeps the announced address and port active for up to 15 minutes after the last update.','Пиры могут видеть ваш IP. Трекер считает адрес и порт активными до 15 минут с последнего обновления.','其他节点可能看到你的 IP。本站跟踪器在上次通报后的 15 分钟内将 IP 和端口视为活跃。')}</p>
+   </div>
+  </details>
+  <details class="tx-panel" id="benchmark">
+   <summary><i class="ph ph-chart-bar"></i>{t('How we measured 291.85×','Как мы получили 291,85×','291.85 倍是如何测得的')}<small>{t('Benchmark','Тест','基准测试')} · Q4_0</small></summary>
+   <div>
+    <p>{t('We converted two published Turkish models to GGUF with matching settings. We used the SFT file as the shared base and measured the additional bytes needed to restore the DPO file.','Обе опубликованные турецкие модели преобразованы в GGUF с одинаковыми параметрами. Мы измерили объём данных для восстановления DPO при наличии точной базы SFT.','将两个已发布的土耳其语模型以相同参数转换为 GGUF。以 SFT 文件为底模，测量还原 DPO 文件需要的额外数据量。')}</p>
+    <div class="tx-actions"><a href="https://huggingface.co/cbarkinozer/LFM3-1.7B-Turkish-SFT/tree/97ca99c8215320058bd46d02e0d62f21fd54988f">cbarkinozer / Turkish SFT ↗</a><a href="https://huggingface.co/cbarkinozer/LFM3-1.7B-Turkish-DPO-Constraint-Following/tree/73015587c7cfcd575cf637bf494dbb42ee436bef">Turkish DPO ↗</a></div>
+    <p class="tx-digest"><code>Q4_0 · 1,049,614,880 B → 3,596,447 B · 291.85×</code><br/><code>Q4_K_M · 1,099,627,040 B → 12,985,748 B · 84.68×</code></p>
+    <p>{t('Both outputs matched the quantized originals byte for byte. These local, unsigned benchmarks exclude the base transfer. Downloadable releases have their own ratios above.','Оба результата побайтно совпали с квантованными оригиналами. Локальный тест без подписи и передачи базы. Коэффициенты доступных файлов указаны выше.','两个还原文件均与量化后的原始文件逐字节相同。本地测试未签名且不含底模传输。可下载版本的压缩比见上表。')}</p>
+    <a href="/torrents/benchmark.json">{t('Method, file sizes and hashes','Метод, размеры и хеши','方法、文件大小和哈希值')} ↗</a>
+   </div>
+  </details>
+  <footer class="tx-foot"><span>LiquidAI LFM3-1.7B · {t('Repackaged by Super ii','Перепаковано Super ii','由 Super ii 重新打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">{t('License and conditions','Лицензия и условия','许可与条款')}</a></span><a href="/capsules/LFM3-1.7B/catalog.json">{t('Machine-readable catalog','Каталог для программ','机器可读目录')} ↗</a></footer>
+  <div class="tx-toast" role="status" hidden></div>
+ </div>
+</BaseLayout>
+<script>
+ import '@/lib/torrent-ui';
+</script>

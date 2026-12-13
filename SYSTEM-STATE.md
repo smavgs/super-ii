@@ -8,6 +8,7 @@ Canonical product and operations truth for the Super ii control plane and self-h
 - Canonical origin: https://superii.site
 - Policy: a capability never advances because code exists alone; each status requires evidence from its own layer.
 - Communications reliability update (2026-12-06): implemented release candidate, covering durable confirmation/work email, notification producers, private review visibility, shared sending limits, signed provider feedback and server dispatch of explicitly approved Sigma editions. See [recipient map and release requirements](docs/architecture/communications-reliability.md). This entry does not establish production deployment or delivery.
+- Sii Torrent (2026-12-13) release candidate. Five signed LFM3-1.7B Capsules and two Sponges passed local restoration against pinned publisher hashes on Apple Silicon. Local BitTorrent transfer and a separate, unsigned Turkish SFT to DPO benchmark are distinct evidence. Check the live catalog, range responses, tracker and client before declaring deployment. Shelf entries are references. Browser verification checks file contents locally and never seeds. Desktop BitTorrent participation is optional.
 - Catalog rule: reviewed repositories use the normal publication path. Curated external listings are separately identified and never presented as community-authored or Super ii-tested model files. The Ollama catalogue contains 266 source listings curated by @smavgs; hosting and original authorship remain distinct.
 
 ## Status ladder

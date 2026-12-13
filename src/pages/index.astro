@@ -3,6 +3,7 @@ import AliensHome from '@/components/AliensHome.astro';
 import HandleInvitation from '@/components/HandleInvitation.astro';
 import HeroPixels from '@/components/HeroPixels.astro';
 import InfoTip from '@/components/InfoTip.astro';
+import TorrentStrip from '@/components/TorrentStrip.astro';
 import AgentBash from '@/components/AgentBash.astro';
 import LogoMark from '@/components/LogoMark.astro';
 import SuperAssistant from '@/components/SuperAssistant.astro';
@@ -162,6 +163,7 @@ if (heroAction.signedIn) Astro.response.headers.set('Cache-Control', 'private, n
     </div>
   </section>
 
+  <TorrentStrip />
   <AgentBash />
 
   <section class="agent-starter-hook" id="agent-starter">

@@ -1,0 +1,22 @@
+---
+import {client} from '@/lib/sii-torrent';
+import {torrentCopy} from '@/lib/torrent-copy';
+const t=torrentCopy(Astro.locals.locale);
+const install='curl -fsSL https://superii.site/install-unfold.sh | sh';
+---
+<details class="tx-panel" id="setup">
+ <summary><i class="ph ph-terminal-window" aria-hidden="true"></i>{t('Install sii-unfold','Установить sii-unfold','安装 sii-unfold')} <small>macOS · Apple Silicon</small></summary>
+ <div>
+  <p>{t('Open Terminal on an Apple Silicon Mac. Review the installer, then run it once. It checks the download against the SHA-256 below. The binary is ad hoc signed and has no Apple notarization.','Откройте Терминал на Mac с Apple Silicon. Проверьте установщик и запустите его один раз. Он сверит SHA-256. Подпись ad hoc, без нотариального заверения Apple.','打开 Apple 芯片 Mac 上的终端，查看并运行一次安装脚本。它会核对下方 SHA-256。程序为临时签名，未经 Apple 公证。')}</p>
+  <div class="tx-command"><code>{install}</code><button class="tx-btn" data-copy={install}>{t('Copy','Копировать','复制')}</button></div>
+  <div class="tx-actions">
+   <a href="/install-unfold.sh">{t('Review installer','Текст установки','查看脚本')}</a>
+   <a href={'/'+client.r2_key} download={client.filename}>{client.filename} · v{client.version}</a>
+   <a href="/keys/superii_ed25519.pk">Ed25519</a>
+   <a href="/clients/sii-unfold-NOTICE.txt">{t('Proprietary client notice','Об условиях использования','专有软件声明')}</a>
+  </div>
+  <p>{t('Run the command in your chosen row. The first Capsule fetches its base automatically if needed. The default cache keeps it ready. Add --compact-cache to keep a smaller Sponge on disk.','Выполните команду из выбранной строки. Утилита найдёт или загрузит базу автоматически. Для хранения базы в сжатом виде добавьте --compact-cache.','运行所选行中的命令。工具会按需下载并缓存底模。添加 --compact-cache 可压缩存储底模。')}</p>
+  <p class="tx-digest">SHA-256 · <code>{client.sha256}</code></p>
+  <p class="tx-digest">Ed25519 · <code>95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55</code></p>
+ </div>
+</details>

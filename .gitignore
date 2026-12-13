@@ -44,3 +44,21 @@ output/playwright/
 
 # jetbrains setting folder
 .idea/
+
+# Site repository accepts public release metadata only. Keep private tools,
+# credentials, decoder binaries and weights in separate protected storage.
+private_keys/
+si press/
+sii-press/
+sii-press-server*
+sii-motor-engine/
+sii-unfold-macos-*
+*.sk
+*.siis
+*.siic
+*.siit
+*.siid
+*.siip
+*.safetensors
+*.gguf
+*.dSYM/

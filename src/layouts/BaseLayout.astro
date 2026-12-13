@@ -145,11 +145,12 @@ const imageHeightContent = String(imageHeight);
   <body class={className}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <Header />
+    {className.includes('torrent-skin') && <PageViewSwitch />}
     <main id="main-content">
       <slot />
     </main>
     <Footer />
-    <PageViewSwitch />
+    {!className.includes('torrent-skin') && <PageViewSwitch />}
     <PrivacyChoices />
     <script is:inline src="/scripts/site.js" defer></script>
     {locale === 'ru' && <script is:inline src="/scripts/localize-ru.js?v=20261013-1&aliens=20261110" defer></script>}

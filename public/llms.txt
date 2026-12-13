@@ -42,6 +42,7 @@ Every reviewed repository exposes README.md, agents.md, manifest.json, api, and 
 ## Explore
 
 - [Home](https://superii.site/): Product overview and launch principles
+- [Sii Torrent catalog](https://superii.site/capsules/LFM3-1.7B/catalog.json) — signed model packages, matching bases, sizes, SHA-256, public downloads and torrent metadata. Ask before downloading or seeding.
 - [Use Super ii](https://superii.site/use): Choose a reviewed local-runtime, Python, or public-link workflow
 - [Models](https://superii.site/models): Public model catalog and local browser inference tools
 - [Datasets](https://superii.site/datasets): Public dataset catalog

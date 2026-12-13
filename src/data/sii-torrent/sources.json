@@ -1,0 +1,37 @@
+{
+  "LFM3-1.7B-Q4_K_M": {
+    "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+    "file": "LFM3-1.7B-Q4_K_M.gguf",
+    "target": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4"
+  },
+  "LFM3-1.7B-QAD-Q4_0": {
+    "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+    "file": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "target": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452"
+  },
+  "LFM3-1.7B-Peymandc-Heretic-Q4_K_M": {
+    "revision": "492a6ce317cdc225aef9613fa248028238e31286",
+    "file": "LFM3-1.7B Heretic.Q4_K_M.gguf",
+    "target": "0c788e4d62f0b5d8ee630176de7f61085c3d800f4bea0f090c601aa7a3922653"
+  },
+  "LFM3-1.7B-Vortecks-Abliterated-Q4_K_M": {
+    "revision": "d41a069845366e4770c12c104c1dff19ce7fe853",
+    "file": "LFM3-1.7B-Heretic-Abliterated-Q4_K_M.gguf",
+    "target": "b145feb7fcc28fd0b4d0c2ef10a0f9ba4cbde17920ef2eb717afc8e8c6209e25"
+  },
+  "LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M": {
+    "revision": "3ad712542eb9de349dbd28f2739b69c925cdec7d",
+    "file": "LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf",
+    "target": "b22df65673b54ed326f18f74826d76f3b65dadc237ffd6306cd52be04544827d"
+  },
+  "LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M": {
+    "revision": "d41a069845366e4770c12c104c1dff19ce7fe853",
+    "file": "LFM3-1.7B-Heretic-Abliterated-Q4_0.gguf",
+    "target": "1f5a6e514e51b6b9c980d1272224356264316c3f58f30893a81d03fc2a6e46c7"
+  },
+  "LFM3-1.7B-MLX-4bit-from-QAD-Q4_0": {
+    "revision": "91f34088d6946482cbcae11b85d4657093618c34",
+    "file": "model.safetensors",
+    "target": "1be5bf672013cd91aa62148f77c5eea8d2784a95845d5fe826e08c7b84823815"
+  }
+}
