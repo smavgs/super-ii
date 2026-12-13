@@ -21,6 +21,18 @@ export function motorVersionScore(value: string) {
   return motorVersionPattern.test(value) ? value.split('.').reduce((score, part) => score * 10000 + Number(part), 0) : -1;
 }
 
+/** A standalone download never grants a model a compatible setup. */
+export function standaloneMotorEngine<T extends {
+  version: string; platform: string; downloadUrl: string; sha256: string; signatureBase64: string;
+}>(artifacts: T[], platform = 'macos-arm64'): T | undefined {
+  return artifacts.filter(engine => {
+    if (engine.platform !== platform || !motorVersionPattern.test(engine.version)
+      || !motorShaPattern.test(engine.sha256) || !/^[A-Za-z0-9+/]{86}==$/.test(engine.signatureBase64)) return false;
+    const prefix = `/motor/download/${engine.version}/`;
+    return engine.downloadUrl.startsWith(prefix) && motorArtifactPattern.test(engine.downloadUrl.slice(prefix.length));
+  }).sort((a, b) => motorVersionScore(b.version) - motorVersionScore(a.version))[0];
+}
+
 export function selectMotorEngine<T extends { version: string; platform: string; supportedModelFamilies: string[] }>(
   engines: T[], model: { minMotorVersion: string; family: string; recommendedPlatforms: string[] }, platform = 'macos-arm64',
 ): T | undefined {

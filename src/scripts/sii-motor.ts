@@ -1,5 +1,5 @@
 import { motorCopy } from '../lib/sii-motor-copy';
-import { motorConnectors, motorInstallCommand, motorSetupPrompt, motorBenchmarkFeed, motorModelId, selectMotorEngine } from '../lib/sii-motor-contract';
+import { motorConnectors, motorInstallCommand, motorSetupPrompt, motorBenchmarkFeed, motorModelId, selectMotorEngine, standaloneMotorEngine } from '../lib/sii-motor-contract';
 import { launchTargets, dispatchSkillLaunch } from '../lib/skill-launch';
 
 const motorWindow=document.querySelector<HTMLDialogElement>('[data-motor-window]');
@@ -13,7 +13,7 @@ function initializeMotor(dialog:HTMLDialogElement,launcher:HTMLDialogElement) {
   let harness='claude-code', selected='', converting=false, returnFocus:HTMLElement|null=null;
   type Model={id:string;title:string;url:string;packageSizeBytes:number};
   type Package={packageUrl:string;packageSha256:string;packageSignatureBase64:string;minMotorVersion:string;family:string;recommendedPlatforms:string[]};
-  type Artifact={version:string;platform:string;supportedModelFamilies:string[];downloadUrl:string;sha256:string};
+  type Artifact={version:string;platform:string;supportedModelFamilies:string[];downloadUrl:string;sha256:string;signatureBase64:string};
   type Manifest={catalog:Model[];modelAutoSelect:Record<string,Package>;artifacts:Artifact[]};
   let manifest:Manifest|null=null;
   const status=(message:string)=>{q('[data-motor-status]').textContent=message;};
@@ -28,30 +28,44 @@ function initializeMotor(dialog:HTMLDialogElement,launcher:HTMLDialogElement) {
   function mode(convert:boolean) {
     converting=convert;q('[data-motor-setup]').hidden=convert;q('[data-motor-conversion]').hidden=!convert;
     q('[data-motor-convert]').textContent=convert?t.hub:t.convert;
-    q<HTMLButtonElement>('[data-motor-copy]').disabled=convert||!selected;
-    q<HTMLButtonElement>('[data-motor-play]').disabled=convert||!selected;
+    renderSetup();
     if(convert)void account();
   }
   function renderSetup() {
     const profile=motorConnectors.find(item=>item.id===harness)!;
-    const model=manifest?.modelAutoSelect[selected], engine=manifest&&model?selectMotorEngine(manifest.artifacts,model):undefined;
-    const available=Boolean(model&&engine&&safePath(model.packageUrl,'/motor/download/')&&safePath(engine.downloadUrl,'/motor/download/'));
+    const model=manifest?.modelAutoSelect[selected];
+    const engine=manifest&&model?selectMotorEngine(manifest.artifacts,model):undefined;
+    const download=manifest ? standaloneMotorEngine(engine?[engine]:manifest.artifacts) : undefined;
+    const available=Boolean(model&&engine&&download===engine&&safePath(model.packageUrl,'/motor/download/'));
     q<HTMLButtonElement>('[data-motor-copy]').disabled=converting||!available;
     q<HTMLButtonElement>('[data-motor-play]').disabled=converting||!available;
-    q('[data-motor-command]').textContent=available?currentCommand():t.unavailable;
+    const message=download?t.engineOnly:t.unavailable;
+    q('[data-motor-command]').textContent=available?currentCommand():message;
+    q('[data-motor-preview-option]').hidden=!available;
+    q('[data-motor-prompt-details]').hidden=!available;
+    q('[data-motor-mode]').hidden=!available;
+    q('[data-motor-manual-hint]').textContent=available?t.manualHint:message;
+    q('[data-motor-copy-config]').hidden=!available;
     q('[data-motor-prompt]').textContent=available?currentPrompt():'';
     q('[data-motor-mode]').textContent=(profile.setupMode==='wrapper'?t.wrapper:t.manualHint)+(profile.verification==='configuration-only'?` ${t.configOnly}`:'');
     const config='configSnippet' in profile?profile.configSnippet:'envSnippet' in profile?profile.envSnippet:'setupCommand' in profile?profile.setupCommand:'configYaml' in profile?profile.configYaml:'configJson' in profile?JSON.stringify(profile.configJson,null,2):JSON.stringify({baseUrl:'http://127.0.0.1:8088/v1',model:selected||motorModelId},null,2);
-    q('[data-motor-config]').textContent=(config??'').replaceAll(motorModelId,selected||motorModelId);
-    q('[data-motor-downloads]').hidden=!available;
-    if(available&&model&&engine){q<HTMLAnchorElement>('[data-motor-engine]').href=engine.downloadUrl;q<HTMLAnchorElement>('[data-motor-engine]').title=`SHA-256 ${engine.sha256}`;q<HTMLAnchorElement>('[data-motor-package]').href=model.packageUrl;q<HTMLAnchorElement>('[data-motor-package]').title=`SHA-256 ${model.packageSha256}`;}
+    q('[data-motor-config]').textContent=available?(config??'').replaceAll(motorModelId,selected):'';
+    q('[data-motor-config]').closest('pre')!.hidden=!available;
+    q('[data-motor-downloads]').hidden=!download;
+    const engineLink=q<HTMLAnchorElement>('[data-motor-engine]'), packageLink=q<HTMLAnchorElement>('[data-motor-package]');
+    for(const link of [engineLink,packageLink]){link.removeAttribute('href');link.removeAttribute('title');}
+    packageLink.hidden=!available;
+    if(download){engineLink.href=download.downloadUrl;engineLink.title=`SHA-256 ${download.sha256}`;}
+    if(available&&model){packageLink.href=model.packageUrl;packageLink.title=`SHA-256 ${model.packageSha256}`;}
     dialog.querySelectorAll('[data-motor-harness]').forEach(button=>button.setAttribute('aria-pressed',String((button as HTMLElement).dataset.motorHarness===harness)));
   }
   let loading:Promise<void>|null=null;
   async function releases(preferred?:string) {
     if(loading){await loading;if(preferred&&manifest?.modelAutoSelect[preferred]){selected=preferred;modelPicker.value=selected;renderSetup();}return;}
     loading=(async()=>{
-      status(t.loading);
+      manifest=null;selected='';renderSetup();status(t.loading);
+      modelPicker.disabled=true;modelPicker.replaceChildren(new Option(t.loading,''));
+      q('[data-motor-command]').textContent=t.loading;
       try {
         const response=await fetch('/motor/manifest.json',{headers:{accept:'application/json'}});
         if(!response.ok)throw new Error('unavailable');
@@ -59,7 +73,9 @@ function initializeMotor(dialog:HTMLDialogElement,launcher:HTMLDialogElement) {
         if(!Array.isArray(data.catalog)||!data.modelAutoSelect||!Array.isArray(data.artifacts))throw new Error('invalid');
         manifest=data;modelPicker.replaceChildren();
         for(const model of data.catalog)if(/^[a-z0-9][a-z0-9.-]{0,95}$/.test(model.id)&&data.modelAutoSelect[model.id])modelPicker.add(new Option(`${model.title} · ${(model.packageSizeBytes/1024**3).toFixed(2)} GiB`,model.id));
-        selected=preferred&&data.modelAutoSelect[preferred]?preferred:modelPicker.options[0]?.value??'';modelPicker.value=selected;
+        if(!modelPicker.options.length)modelPicker.add(new Option(t.noModels,''));
+        modelPicker.disabled=!modelPicker.options[0]?.value;
+        selected=preferred&&Array.from(modelPicker.options).some(option=>option.value===preferred)?preferred:modelPicker.options[0]?.value??'';modelPicker.value=selected;
         status(selected?'':t.noModels);
       }catch{manifest=null;selected='';modelPicker.replaceChildren(new Option(t.noModels,''));status(t.unavailable);}
       renderSetup();
@@ -78,8 +94,8 @@ function initializeMotor(dialog:HTMLDialogElement,launcher:HTMLDialogElement) {
   dialog.addEventListener('close',()=>returnFocus?.focus());
   q('[data-motor-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
-  q('[data-motor-convert]').addEventListener('click',()=>{mode(!converting);renderSetup();});
-  modelPicker.addEventListener('change',()=>{selected=modelPicker.value;mode(false);renderSetup();});
+  q('[data-motor-convert]').addEventListener('click',()=>mode(!converting));
+  modelPicker.addEventListener('change',()=>{selected=modelPicker.value;mode(false);});
   dialog.querySelectorAll<HTMLElement>('[data-motor-harness]').forEach(button=>button.addEventListener('click',()=>{harness=button.dataset.motorHarness!;renderSetup();}));
   q('[data-motor-dry]').addEventListener('change',renderSetup);
   dialog.querySelectorAll<HTMLElement>('[data-motor-tab]').forEach(button=>button.addEventListener('click',()=>tab(button.dataset.motorTab!)));
