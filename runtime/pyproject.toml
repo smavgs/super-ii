@@ -36,7 +36,7 @@ dependencies = [
 [project.optional-dependencies]
 diffusion = [
   "diffusers==0.43.0",
-  "torch==2.14.1",
+  "torch==2.15.0",
 ]
 spaces = [
   "gradio==6.32.0",
