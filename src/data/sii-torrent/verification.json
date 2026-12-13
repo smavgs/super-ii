@@ -1,0 +1,82 @@
+[
+  {
+    "id": "LFM3-1.7B-Q4_K_M",
+    "source": "LFM3-1.7B-Q4_K_M.siis",
+    "target_sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
+    "seconds": [
+      6.106
+    ],
+    "median_seconds": 6.106,
+    "matches": true
+  },
+  {
+    "id": "LFM3-1.7B-QAD-Q4_0",
+    "source": "LFM3-1.7B-QAD-Q4_0.siis",
+    "target_sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+    "seconds": [
+      3.992
+    ],
+    "median_seconds": 3.992,
+    "matches": true
+  },
+  {
+    "id": "LFM3-1.7B-Peymandc-Heretic-Q4_K_M",
+    "source": "LFM3-1.7B-Peymandc-Heretic-Q4_K_M.siic",
+    "target_sha256": "0c788e4d62f0b5d8ee630176de7f61085c3d800f4bea0f090c601aa7a3922653",
+    "seconds": [
+      2.761,
+      2.495,
+      2.478
+    ],
+    "median_seconds": 2.495,
+    "matches": true
+  },
+  {
+    "id": "LFM3-1.7B-Vortecks-Abliterated-Q4_K_M",
+    "source": "LFM3-1.7B-Vortecks-Abliterated-Q4_K_M.siic",
+    "target_sha256": "b145feb7fcc28fd0b4d0c2ef10a0f9ba4cbde17920ef2eb717afc8e8c6209e25",
+    "seconds": [
+      2.687,
+      2.78,
+      2.73
+    ],
+    "median_seconds": 2.73,
+    "matches": true
+  },
+  {
+    "id": "LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M",
+    "source": "LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M.siic",
+    "target_sha256": "b22df65673b54ed326f18f74826d76f3b65dadc237ffd6306cd52be04544827d",
+    "seconds": [
+      4.351,
+      3.993,
+      3.974
+    ],
+    "median_seconds": 3.993,
+    "matches": true
+  },
+  {
+    "id": "LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M",
+    "source": "LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M.siic",
+    "target_sha256": "1f5a6e514e51b6b9c980d1272224356264316c3f58f30893a81d03fc2a6e46c7",
+    "seconds": [
+      3.692,
+      3.609,
+      3.603
+    ],
+    "median_seconds": 3.609,
+    "matches": true
+  },
+  {
+    "id": "LFM3-1.7B-MLX-4bit-from-QAD-Q4_0",
+    "source": "LFM3-1.7B-MLX-4bit-from-QAD-Q4_0.siic",
+    "target_sha256": "1be5bf672013cd91aa62148f77c5eea8d2784a95845d5fe826e08c7b84823815",
+    "seconds": [
+      4.053,
+      4.288,
+      4.061
+    ],
+    "median_seconds": 4.061,
+    "matches": true
+  }
+]

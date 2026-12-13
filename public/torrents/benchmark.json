@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-13",
+  "method": "Paired local benchmark. Converted the published BF16 inputs separately to GGUF BF16 under the same model name, then quantized with matching settings. The ratio compares target GGUF bytes to the full unsigned delta including its header. It assumes the matching SFT base is available. For both targets, byte comparison and SHA-256 matched after restoration. No model quality or network timing claims. The packer is private and these unsigned benchmark files are not distributed.",
+  "device": "Apple M1 Pro",
+  "upstream": {
+    "SFT": {
+      "url": "https://huggingface.co/cbarkinozer/LFM3-1.7B-Turkish-SFT/tree/97ca99c8215320058bd46d02e0d62f21fd54988f",
+      "weights_sha256": "d095aee80c525970415650fbbd76b83029e9a2ab342273a97d6f313c015bdacc"
+    },
+    "DPO": {
+      "url": "https://huggingface.co/cbarkinozer/LFM3-1.7B-Turkish-DPO-Constraint-Following/tree/73015587c7cfcd575cf637bf494dbb42ee436bef",
+      "weights_sha256": "a1cd483974896687d52350792c016bd62b016bcb38c68ea7c7242f91360f66dd"
+    }
+  },
+  "conversion": {
+    "llama_cpp_converter_commit": "d6affb538d63b02a8d7166b8a0ff3a1add18d522",
+    "settings": "--outtype bf16 --model-name LFM3-1.7B",
+    "compatibility": "On conversion copies only, use PreTrainedTokenizerFast for TokenizersBackend and omit empty extra_special_tokens.",
+    "quantizer": "llama-quantize (Homebrew llama.cpp 1.1.1), 6 threads"
+  },
+  "measurements": [
+    {
+      "quantization": "Q4_0",
+      "base_bytes": 1049614880,
+      "base_sha256": "2516a3607e03714cb8fb0a5b8a655641ba539e0fd16fbbf1695412fc6fa0484e",
+      "target_bytes": 1049614880,
+      "target_sha256": "2b744de7d2c164cb5b53b2bae1868721422d942cfd66f1382055dbeee0ce64ce",
+      "restored_sha256": "2b744de7d2c164cb5b53b2bae1868721422d942cfd66f1382055dbeee0ce64ce",
+      "unsigned_package_bytes": 3596447,
+      "unsigned_package_sha256": "a846554e0d07021dc46c7954b18cec0efd380f713634c49c14efb8b55f6d7ad7",
+      "ratio": 291.85
+    },
+    {
+      "quantization": "Q4_K_M",
+      "base_bytes": 1099627040,
+      "base_sha256": "99815ce203a7d82cb7728f56e6ed083565d8293aa6266858c37bc21420b0a4d8",
+      "target_bytes": 1099627040,
+      "target_sha256": "957bb96ed71eb5fc7efdfe78e7f7fc793b5d1aae4304dcf3763c3a6edbbd4e73",
+      "restored_sha256": "957bb96ed71eb5fc7efdfe78e7f7fc793b5d1aae4304dcf3763c3a6edbbd4e73",
+      "unsigned_package_bytes": 12985748,
+      "unsigned_package_sha256": "570ffd117241fd0d94ca797296330f899e4e7a3081d68d398f214c6016c725d9",
+      "ratio": 84.68
+    }
+  ]
+}

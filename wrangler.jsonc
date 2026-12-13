@@ -21,6 +21,8 @@
     "directory": "./dist",
     "html_handling": "drop-trailing-slash"
   },
+  "durable_objects": { "bindings": [{ "name": "SII_SWARM", "class_name": "SiiSwarm" }] },
+  "migrations": [{ "tag": "sii-swarm-v1", "new_sqlite_classes": ["SiiSwarm"] }],
   "r2_buckets": [
     {
       "binding": "SHOWCASE_MEDIA",

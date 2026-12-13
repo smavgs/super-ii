@@ -58,6 +58,7 @@ const activeGroup = Math.max(0, groups.findIndex((group) => group.items.some((it
     </a>
 
     <div class="header-actions">
+      <a class="torrent-key" href="/torrent" aria-label="Sii Torrent" aria-current={path==='/torrent'?'page':undefined} data-no-translate><span aria-hidden="true">⚡</span><b>Torrent</b></a>
       {authConfigured && <Show when="signed-in"><NotificationBell /></Show>}
       <button
         class="icon-button theme-toggle"

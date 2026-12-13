@@ -1,0 +1,109 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TorrentSetup from '@/components/TorrentSetup.astro';
+import TorrentGlyph from '@/components/TorrentGlyph.astro';
+import {torrentCopy} from '@/lib/torrent-copy';
+import {rows,mb,baseOf,variant} from '@/lib/sii-torrent';
+import {unfoldCommand} from '@/lib/torrent-commands';
+import '@/styles/torrent.css';
+export const prerender=false;
+const t=torrentCopy(Astro.locals.locale);
+const title=t('Open a Capsule','Открыть капсулу','打开胶囊');
+---
+<BaseLayout title={title} className="explore-skin" titleNoTranslate>
+ <div class="tx tx-check shell" data-no-translate>
+  <a class="tx-back" href="/torrent">← Sii Torrent</a>
+  <h1>{title}</h1>
+  <p>{t('Check a file against the signed Super ii catalog. Your file stays on this device. To restore weights, use sii-unfold on an Apple Silicon Mac.','Сверьте файл с подписанным каталогом Super ii. Файл останется на устройстве. Для распаковки используйте sii-unfold на Mac с Apple Silicon.','与 Super ii 的签名目录核对文件。文件仅保留在本机。请在 Apple 芯片 Mac 上使用 sii-unfold 还原权重。')}</p>
+  <label class="tx-drop">
+   <span><TorrentGlyph /></span>
+   <strong>{t('Drop a file here or choose one','Перетащите или выберите файл','拖放或选择文件')}</strong>
+   <small>.siic · .siis · .gguf · .safetensors</small>
+   <input type="file" accept=".siic,.siis,.gguf,.safetensors" aria-label={t('Choose a file','Выберите файл','选择文件')} />
+  </label>
+  <progress max="100" value="0" hidden></progress>
+  <p id="tx-result" role="status" aria-live="polite"></p>
+  <button class="tx-btn" id="tx-reset" hidden>{t('Clear check','Сбросить','清除结果')}</button>
+  {rows.map(r=><article class="tx-match" data-id={r.id} hidden>
+    <h2>{r.title}</h2>
+    <p>{mb(r.size)} → {mb(r.original)} · {(r.original/r.size).toFixed(2)}×</p>
+    <p class="tx-digest">{t('Output','Результат','输出')} · <code>{r.output}</code></p>
+    <p class="tx-digest">SHA-256 · <code>{r.target}</code></p>
+    <div class="tx-after" hidden>
+     <div class="tx-actions">
+      <a href={'/torrent#'+r.id}>{t('View release','Открыть релиз','查看版本')} ↗</a>
+      <a href={'https://huggingface.co/'+r.repo+'/tree/'+r.revision}>{r.repo} ↗</a>
+      {baseOf(r)&&<a href={'/torrent#'+baseOf(r)!.id}>🍰 {variant(baseOf(r)!)} Sponge · {mb(baseOf(r)!.size)}</a>}
+     </div>
+     <div class="tx-packed">
+      <p>{t('With the original filename in Downloads, run this in Terminal after installation. A missing base downloads automatically.','Поместите файл в папку загрузок под исходным именем. После установки запустите команду в Терминале. Утилита сама скачает недостающую базу.','将文件以原文件名放入下载目录。安装后在终端运行此命令。缺少底模时将自动下载。')}</p>
+      <div class="tx-command"><code>{unfoldCommand(r)}</code><button class="tx-btn" data-copy={unfoldCommand(r)}>{t('Copy','Копировать','复制')}</button></div>
+     </div>
+    </div>
+  </article>)}
+  <TorrentSetup />
+  <div class="tx-toast" role="status" hidden></div>
+ </div>
+</BaseLayout>
+<script>
+ import '@/lib/torrent-ui';
+ import type {Package} from '@/lib/sii-torrent';
+ import {torrentCopy} from '@/lib/torrent-copy';
+ import {possibleReleases,previewRelease,verifyLocalFile} from '@/lib/check-torrent-file';
+ const t=torrentCopy(document.documentElement.lang);
+ const drop=document.querySelector<HTMLLabelElement>('.tx-drop')!;
+ const chooser=drop.querySelector('input')!;
+ const result=document.querySelector<HTMLElement>('#tx-result')!;
+ const progress=document.querySelector<HTMLProgressElement>('.tx-check progress')!;
+ const reset=document.querySelector<HTMLButtonElement>('#tx-reset')!;
+ let run=0;
+ function clear(){
+  run++;chooser.value='';result.textContent='';progress.value=0;progress.hidden=true;reset.hidden=true;
+  for(const card of document.querySelectorAll<HTMLElement>('.tx-match,.tx-after'))card.hidden=true;
+  try{sessionStorage.removeItem('sii-matched-base')}catch{}
+ }
+ function reveal(row:Package,verified=false,packed=false){
+  const card=document.querySelector<HTMLElement>('[data-id="'+row.id+'"].tx-match')!;
+  card.hidden=false;card.querySelector<HTMLElement>('.tx-after')!.hidden=!verified;
+  card.querySelector<HTMLElement>('.tx-packed')!.hidden=!packed;
+ }
+ async function inspect(file?:File){
+  clear();if(!file)return;
+  const active=run;
+  reset.hidden=false;
+  try{
+   const candidates=possibleReleases(file.size);
+   if(!candidates.length)throw Error();
+   if(candidates.some(r=>r.size===file.size)){
+    const modulePath='/capsules/LFM3-1.7B/inspect_capsule_browser.mjs';
+    const {inspectCapsuleFile}=await import(/* @vite-ignore */ modulePath);
+    const preview=await inspectCapsuleFile(file);
+    if(active!==run)return;
+    const row=previewRelease(preview.size,preview.prefixSha256);
+    if(!row)throw Error();
+    reveal(row);
+   }
+   if(active!==run)return;
+   result.textContent=t('Checking every byte locally…','Локальная проверка каждого байта…','正在本地逐字节校验…');
+   progress.hidden=false;
+   const match=await verifyLocalFile(file,value=>{progress.value=value},()=>active===run);
+   if(active!==run)return;
+   if(!match)throw Error();
+   const {row:matched,packed}=match;
+   reveal(matched,true,packed);
+   result.textContent=packed?t('✓ Full SHA-256 matches the signed package.','✓ SHA-256 совпадает с подписанным пакетом.','✓ 完整 SHA-256 与签名包匹配。'):t('✓ SHA-256 matches the original weights.','✓ SHA-256 совпадает с исходными весами.','✓ SHA-256 与原始权重匹配。');
+   if(matched.kind==='siis'){
+    try{sessionStorage.setItem('sii-matched-base',matched.target)}catch{}
+   }
+  }catch{
+   if(active!==run)return;
+   clear();reset.hidden=false;
+   result.textContent=t('No exact match. Check the file and choose a complete release from the directory.','Точного совпадения нет. Проверьте файл или загрузите релиз из каталога.','未完全匹配。请检查文件，或从目录下载完整版本。');
+  }
+ }
+ chooser.addEventListener('change',()=>void inspect(chooser.files?.[0]));
+ drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+ drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+ drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');void inspect(e.dataTransfer?.files[0])});
+ reset.addEventListener('click',()=>{clear();chooser.focus()});
+</script>

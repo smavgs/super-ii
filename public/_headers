@@ -23,3 +23,15 @@
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
   Access-Control-Allow-Origin: *
+
+/install-unfold.sh
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/torrents/LFM3-1.7B/*
+  Content-Type: application/x-bittorrent
+  Cache-Control: public, max-age=3600
+
+/capsules/LFM3-1.7B/inspect_capsule_browser.mjs
+  Content-Type: text/javascript; charset=utf-8
+  Cache-Control: no-cache

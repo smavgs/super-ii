@@ -57,3 +57,13 @@ body .super-assistant .super-assistant__launcher { min-height: 3rem; border: 1px
 ::view-transition-old(superii-assistant-launcher),
 ::view-transition-new(superii-assistant-launcher) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+
+.site-header .torrent-key {display:inline-flex;align-items:center;justify-content:center;gap:.32rem;min-height:2.64rem;padding:.4rem .84rem;background:#08090b;color:#fff;border:1px solid #050506;border-radius:3px;box-shadow:2px 2px #ffda16;font:600 .92rem/1 var(--font-mono);text-decoration:none;white-space:nowrap}
+.site-header .torrent-key span {font-size:1.06rem;color:#ffdc15}
+.site-header .torrent-key:hover {background:#ffde16;color:#08090b;box-shadow:2px 2px #090909}
+.site-header .torrent-key:hover span {filter:brightness(0)}
+@media(max-width:720px){.site-header .torrent-key{padding-inline:.52rem;gap:.18rem;font-size:.82rem}}
+@media(max-width:540px){.site-header .brand-lockup > span:last-child {display:none}}
+@media(max-width:390px){.site-header:has(.header-workspace) .torrent-key b{display:none}.site-header:has(.header-workspace) .torrent-key{width:2.5rem;flex-shrink:0}}
+@media(max-width:340px){.site-header .header-workspace>span:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.site-header .header-actions{gap:.22rem}}
+@media(max-width:350px){.site-header .torrent-key b{display:none}.site-header .torrent-key{width:2.45rem;flex-shrink:0}}

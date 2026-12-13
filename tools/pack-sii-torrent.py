@@ -1,0 +1,91 @@
+"""Create public metadata from reviewed signed packages. Never copies model files or keys."""
+from pathlib import Path
+import hashlib
+import json
+import re
+import sys
+from urllib.parse import urlencode
+
+root = Path(__file__).resolve().parents[1]
+src = Path(sys.argv[1])
+source_pins = json.loads((root/'src/data/sii-torrent/sources.json').read_text())
+catalog = json.loads((src/'catalog.json').read_text())
+origin = 'https://superii.site'
+announce = origin+'/api/torrent/announce'
+license_file = root/'public/capsules/LFM3-1.7B/LICENSE.txt'
+license_text = license_file.read_bytes()
+assert hashlib.sha256(license_text).hexdigest() == '4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c'
+assert (root/'public/keys/superii_ed25519.pk').read_text().strip() == catalog['signer_pubkey_ed25519']
+
+
+def encode(item):
+    if isinstance(item, dict):
+        return b'd'+b''.join(encode(k)+encode(item[k]) for k in sorted(item))+b'e'
+    if isinstance(item, int):
+        return b'i'+str(item).encode()+b'e'
+    if isinstance(item, str):
+        item = item.encode()
+    return str(len(item)).encode()+b':'+item
+
+
+def digest(file):
+    with file.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+
+rows = []
+for c in catalog['capsules'] + catalog['sponges']:
+    kind = 'siic' if 'siic_file' in c else 'siis'
+    file = c[kind+'_file']
+    assert re.fullmatch(r'LFM3-1\.7B-[A-Za-z0-9_-]+\.sii[cs]',file)
+    p = src/file
+    pin = source_pins[c['id']]
+    assert pin['target'] == c['target_sha256']
+    size = p.stat().st_size
+    assert size == c[kind+'_size_bytes'] and digest(p) == c[kind+'_sha256']
+    proof = src/c['siit_file']
+    assert proof.parent == src and digest(proof) == c['siit_sha256']
+    assert c['public_url'] == origin+'/'+c['r2_'+kind+'_key']
+    assert p.name == c['r2_'+kind+'_key'].split('/')[-1]
+    assert re.fullmatch('[a-f0-9]{40}',pin['revision'])
+    pieces = []
+    with p.open('rb') as f:
+        prefix = f.read(4096)
+        f.seek(0)
+        while block := f.read(1024*1024):
+            pieces.append(hashlib.sha1(block).digest())  # BitTorrent v1 interoperability only
+    assert c['ed25519_signed'] and c['bit_exact_verified']
+    info = {'name':file,'length':size,'piece length':1048576,'pieces':b''.join(pieces)}
+    infohash = hashlib.sha1(encode(info)).hexdigest()
+    comment = 'Super ii repackaged the original weights losslessly. Source '+c['upstream_repo']+'@'+pin['revision']+'. LFM Open License v1.0. Package SHA-256 '+c[kind+'_sha256']
+    torrent = encode({'info':info,'announce':announce,'url-list':c['public_url'],'comment':comment,'license':license_text})
+    torrent_path = 'torrents/LFM3-1.7B/'+file+'.torrent'
+    (root/'public'/torrent_path).write_bytes(torrent)
+    magnet='magnet:?xt=urn:btih:'+infohash+'&'+urlencode({'dn':file,'tr':announce,'xs':origin+'/'+torrent_path,'ws':c['public_url']})
+    rows.append(dict(id=c['id'],file=file,kind=kind,repo=c['upstream_repo'],revision=pin['revision'],title=c['title'],
+        output=c['target_filename'],original=c['original_size_bytes'],size=size,sha=c[kind+'_sha256'],target=c['target_sha256'],
+        base=c.get('required_sponge_sha256',''),key=c['r2_'+kind+'_key'],proofKey=c['r2_siit_key'],proofSha=c['siit_sha256'],
+        proofSize=proof.stat().st_size,prefixSha=hashlib.sha256(prefix).hexdigest(),
+        torrent='/'+torrent_path,infohash=infohash,magnet=magnet,seconds=c['unfold_seconds_m1_pro']))
+    for k in list(c):
+        if 'halo' in k or k in ('share_ready','upstream_downloads','zstd19_size_bytes'):
+            del c[k]
+    c.update(source_revision=pin['revision'],source_file=pin['file'],magnet=magnet,torrent_url=origin+'/'+torrent_path,
+             prefix_sha256=rows[-1]['prefixSha'])
+assert len(rows)==len(source_pins)==7 and len(set(r['infohash'] for r in rows))==7
+for k in ('browser_inspector','client_installer'):
+    meta = catalog[k]
+    local = root/'public'/meta['r2_key']
+    meta.update(size_bytes=local.stat().st_size,sha256=digest(local))
+catalog['license']=origin+'/capsules/LFM3-1.7B/LICENSE.txt'
+catalog['brand'].pop('peer_toggle_term',None)
+catalog['brand']['compression_engine']='Sii Press'
+catalog['client_notice']=origin+'/clients/sii-unfold-NOTICE.txt'
+catalog['packaging']='Super ii repackaged the original weights using Sii Press. The restored file matches the publisher SHA-256.'
+for c in catalog['capsules']+catalog['sponges']:
+    c.pop('header_bytes',None)
+    c['sponge_sources']=[v for v in c.get('sponge_sources',[]) if v['format'] in ('siis','raw') and v['url'].startswith('https://')]
+client = catalog['client_binaries'][0]
+assert digest(src/client['filename']) == client['sha256']
+(root/'src/data/sii-torrent/release.json').write_text(json.dumps(dict(rows=rows,client=client),indent=2)+'\n')
+(root/'public/capsules/LFM3-1.7B/catalog.json').write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')
