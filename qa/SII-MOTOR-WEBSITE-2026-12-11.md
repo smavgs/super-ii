@@ -1,6 +1,16 @@
 # Sii Motor website integration verification
 
-Scope: website integration and isolated tests. No production migration, artifact upload, converter activation, native model publication or engine installation has been performed.
+The original December 11–12 checks used isolated tests. The December 13 section records the separate public release.
+
+## Public release check on December 13
+
+The production deployment of `19223e8` from PR #206 followed successful main checks and migration 0058. Row security is enabled on all three new tables. Profile and repository counts were unchanged across the migration.
+
+- Both supplied archives passed full SHA-256 and pinned Ed25519 verification. The signed engine passed a complete private storage readback. A separate public download from the [release manifest](https://superii.site/motor/manifest.json) matched all 606,481 bytes by digest and passed Ed25519 verification. HEAD returned the expected metadata. Valid and out-of-bounds ranges returned 206 and 416 respectively.
+- The served shell installer matched the reviewed file and passed shell syntax validation. Models, Skills, the Skills catalog, runtime and connector registries, discovery text, benchmark feed and the homepage responded successfully. A browser search for Sii Motor opened its official skill. The Models dialog fit a 390-pixel viewport.
+- Public MCP listed the three read tools and excluded the conversion tool. Model discovery returned an empty list. Setup correctly declined the unpublished model. The unavailable model URL returned 404. Unauthenticated conversion and history requests returned 401.
+- In an isolated M1 Pro run with the supplied package, loopback health, authorization, model discovery, synchronous and streaming chat, Responses and Messages passed. This run used a 4,096-token context. It does not independently reproduce the publisher's benchmarks or establish harness compatibility.
+- A separate offline installation test used real signed archive bytes and the supplied manifest in a temporary home with `--no-service`. The first run exposed a case-sensitive OpenSSL provider check. After accepting the exact Ed25519 algorithm name regardless of case, both signatures, local code signing, all four installed model digests and Claude wrapper syntax passed. The test removed the temporary installation without starting a service or launching a harness. Live dry runs for Claude Code, Cline and Osaurus correctly stopped at the unpublished model check.
 
 ## Automated checks
 
@@ -34,11 +44,11 @@ A separate localhost-only metadata fixture exercised enabled controls without pu
 
 ## Release boundaries still open
 
-- Receive the explicitly permitted signed engine/model archives and verify every byte, both signatures and R2 readback before activating rows. Verification of the supplied hash/signature pairs alone does not verify the archive bytes.
+- Require full storage readback and independent native publication review before activating any model.
 - Resolve the native `.bin` publication gate with a narrowly scoped verified package inspector and approved provenance, license, notice and tokenizer evidence. Ordinary `.bin` model uploads remain rejected.
 - Configure and test the external converter against the documented submission and authenticated callback contract. No service URL or secret is committed.
-- Verify installation and real inference/harness behavior on Apple Silicon. Claude uses an isolated wrapper; the other supplied profiles currently require explicit configuration.
+- Verify public installation and actual harness behavior on Apple Silicon. Claude uses an isolated wrapper. The other supplied profiles currently require explicit configuration.
 - Add authenticated acquisition for private packages before claiming private local installation. The current installer consumes the public catalog.
 - Background update notifications and automatic installation inside the opaque engine are outside the website implementation. The catalog exposes metadata for a compatible client to consume.
 
-See [the release and conversion contract](../docs/architecture/sii-motor.md). The website feature must not be labeled production or GA from these tests alone.
+See [the release and conversion contract](../docs/architecture/sii-motor.md). Public engine distribution alone does not establish general availability of model setup or conversion.

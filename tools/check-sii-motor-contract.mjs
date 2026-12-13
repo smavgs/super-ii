@@ -36,6 +36,14 @@ try {
   const validateBenchmarks=await check('verified-benchmark-feed-v1.json',m.publicMotorBenchmarks());
   assert.equal(validateBenchmarks({...m.publicMotorBenchmarks(),verification:{...m.publicMotorBenchmarks().verification,independentlyReproducedByWebsite:true}}),false);
   const model=manifest.modelAutoSelect[m.motorModelId],engine=manifest.artifacts[0];
+  const standalone=m.motorManifestFromRows(rows.filter(r=>r.kind==='engine'));
+  assert(validateManifest(standalone),JSON.stringify(validateManifest.errors));
+  assert.deepEqual(standalone.catalog,[]);
+  assert.deepEqual(standalone.modelAutoSelect,{});
+  assert.equal(m.standaloneMotorEngine(standalone.artifacts)?.downloadUrl,engine.downloadUrl);
+  for(const change of [{version:'invalid'},{signatureBase64:''},{sha256:''},{platform:'other'},
+    {downloadUrl:'https://example.org/engine.tar.gz'},{downloadUrl:'/motor/download/0.1.0/../engine.tar.gz'}])
+    assert.equal(m.standaloneMotorEngine([{...engine,...change}]),undefined);
   assert.equal(m.selectMotorEngine([{...engine,version:'0.0.9'},engine,{...engine,version:'0.2.0'}],model).version,'0.2.0');
   assert.equal(m.selectMotorEngine([{...engine,version:'0.0.9'}],model),undefined);
   assert.equal(m.selectMotorEngine([{...engine,supportedModelFamilies:['unrelated']}],model),undefined);

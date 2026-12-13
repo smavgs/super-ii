@@ -88,6 +88,17 @@ def validate_artifact(item, model=False):
 def run(command, **kwargs):
     return subprocess.run(command,check=True,**kwargs)
 
+def supports_ed25519(executable):
+    if not executable or not Path(executable).is_file():
+        return False
+    try:
+        probe = subprocess.run([executable,'list','-signature-algorithms'],
+                               capture_output=True,text=True,timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    # Provider listings may use ED25519. Ed25519ph and Ed25519ctx are distinct.
+    return probe.returncode == 0 and re.search(r'\bEd25519\b',probe.stdout,re.IGNORECASE) is not None
+
 def backup(path):
     if path.exists() or path.is_symlink():
         target = path.with_name(path.name+'.backup-'+str(time.time_ns()))
@@ -189,9 +200,8 @@ try:
             print('Preview complete. No installation, service or configuration was changed.')
             sys.exit(0)
         openssl_candidates = [os.environ.get('SII_MOTOR_OPENSSL'),'/opt/homebrew/opt/openssl@3/bin/openssl',shutil.which('openssl')]
-        openssl = next((p for p in openssl_candidates if p and Path(p).is_file() and
-                        'Ed25519' in subprocess.run([p,'list','-signature-algorithms'],capture_output=True,text=True).stdout),None)
-        if not openssl: fail('Install OpenSSL 3 with Ed25519 support, then run this installer again. Signature verification is mandatory.')
+        openssl = next((p for p in openssl_candidates if supports_ed25519(p)),None)
+        if not openssl: fail('Install OpenSSL with Ed25519 support, then run this installer again. Signature verification is mandatory.')
         if not shutil.which('codesign'): fail('macOS codesign is required.')
         label='site.superii.sii-motor'
         agent_file=Path.home()/'Library/LaunchAgents'/f'{label}.plist'
