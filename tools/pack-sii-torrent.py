@@ -1,5 +1,6 @@
 """Create public metadata from reviewed signed packages. Never copies model files or keys."""
 from pathlib import Path
+import base64
 import hashlib
 import json
 import re
@@ -34,6 +35,7 @@ def digest(file):
 
 
 rows = []
+metadata = {}
 for c in catalog['capsules'] + catalog['sponges']:
     kind = 'siic' if 'siic_file' in c else 'siis'
     file = c[kind+'_file']
@@ -58,9 +60,11 @@ for c in catalog['capsules'] + catalog['sponges']:
     info = {'name':file,'length':size,'piece length':1048576,'pieces':b''.join(pieces)}
     infohash = hashlib.sha1(encode(info)).hexdigest()
     comment = 'Super ii repackaged the original weights losslessly. Source '+c['upstream_repo']+'@'+pin['revision']+'. LFM Open License v1.0. Package SHA-256 '+c[kind+'_sha256']
+    if pin.get('converted'):
+        comment = 'Super ii converted this BF16 model to GGUF Q4_0 before packaging. See https://superii.site/torrents/benchmark.json. ' + comment
     torrent = encode({'info':info,'announce':announce,'url-list':c['public_url'],'comment':comment,'license':license_text})
     torrent_path = 'torrents/LFM3-1.7B/'+file+'.torrent'
-    (root/'public'/torrent_path).write_bytes(torrent)
+    metadata[file] = base64.b64encode(torrent).decode('ascii')
     magnet='magnet:?xt=urn:btih:'+infohash+'&'+urlencode({'dn':file,'tr':announce,'xs':origin+'/'+torrent_path,'ws':c['public_url']})
     rows.append(dict(id=c['id'],file=file,kind=kind,repo=c['upstream_repo'],revision=pin['revision'],title=c['title'],
         output=c['target_filename'],original=c['original_size_bytes'],size=size,sha=c[kind+'_sha256'],target=c['target_sha256'],
@@ -70,9 +74,12 @@ for c in catalog['capsules'] + catalog['sponges']:
     for k in list(c):
         if 'halo' in k or k in ('share_ready','upstream_downloads','zstd19_size_bytes'):
             del c[k]
-    c.update(source_revision=pin['revision'],source_file=pin['file'],magnet=magnet,torrent_url=origin+'/'+torrent_path,
+    c.update(source_revision=pin['revision'],source_file=pin['file'],download_page=origin+'/torrent#'+c['id'],torrent_url=origin+'/'+torrent_path,
              prefix_sha256=rows[-1]['prefixSha'])
-assert len(rows)==len(source_pins)==7 and len(set(r['infohash'] for r in rows))==7
+assert len(rows)==len(source_pins) and len(set(r['infohash'] for r in rows))==len(rows)
+(root/'src/data/sii-torrent/metainfo.json').write_text(json.dumps(metadata,indent=2)+'\n')
+catalog['generated_at']='2026-12-14'
+catalog['access']='Free membership for hosted downloads. Open a release page to get current web seeds.'
 for k in ('browser_inspector','client_installer'):
     meta = catalog[k]
     local = root/'public'/meta['r2_key']
@@ -81,10 +88,16 @@ catalog['license']=origin+'/capsules/LFM3-1.7B/LICENSE.txt'
 catalog['brand'].pop('peer_toggle_term',None)
 catalog['brand']['compression_engine']='Sii Press'
 catalog['client_notice']=origin+'/clients/sii-unfold-NOTICE.txt'
-catalog['packaging']='Super ii repackaged the original weights using Sii Press. The restored file matches the publisher SHA-256.'
+catalog['packaging']='Sii Press preserves the exact packaged file. Turkish SFT and DPO were converted from BF16 to GGUF Q4_0 by Super ii. See /torrents/benchmark.json.'
 for c in catalog['capsules']+catalog['sponges']:
     c.pop('header_bytes',None)
     c['sponge_sources']=[v for v in c.get('sponge_sources',[]) if v['format'] in ('siis','raw') and v['url'].startswith('https://')]
+    c['model_page']=origin+'/models/releases/sii/'+c['id']
+    c['unfold_command']='sii-open "'+c['public_url'].rsplit('/',1)[-1]+'"'
+    for mirror in c['sponge_sources']:
+        if mirror.get('provider')=='huggingface':
+            base_pin=next(pin for pin in source_pins.values() if pin['target']==c['required_sponge_sha256'])
+            mirror['url']=mirror['url'].replace('/resolve/main/','/resolve/'+base_pin['revision']+'/')
 client = catalog['client_binaries'][0]
 assert digest(src/client['filename']) == client['sha256']
 (root/'src/data/sii-torrent/release.json').write_text(json.dumps(dict(rows=rows,client=client),indent=2)+'\n')

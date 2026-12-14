@@ -4,7 +4,6 @@ import {prepareEarlyRequest, type EarlyGuardEnv} from './lib/early-request-guard
 import {pruneExperience} from './lib/experience-maintenance';
 import {deliverContactMail} from './lib/contact-email';
 import {maintainCommunications} from './lib/communications';
-import {torrentDownload} from './lib/sii-torrent';
 import {swarmRoute} from './lib/sii-swarm';
 export {SiiSwarm} from './lib/sii-swarm';
 export default {
@@ -12,8 +11,7 @@ export default {
   const prepared = await prepareEarlyRequest(request, env);
   if (prepared instanceof Response) return prepared;
   const path=new URL(prepared.url).pathname;
-  const download=await torrentDownload(prepared,env.SHOWCASE_MEDIA,path);
-  if(download)return download;
+  // Hosted files pass through the same Clerk middleware as the rest of the site.
   if(path==='/api/torrent/announce'||path==='/api/torrent/status'){
    const swarm=await swarmRoute(prepared,env.SII_SWARM,ctx);
    if(swarm)return swarm;

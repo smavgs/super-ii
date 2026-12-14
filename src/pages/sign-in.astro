@@ -2,6 +2,8 @@
 import { SignIn } from '@clerk/astro/components';
 import AuthStory from '@/components/AuthStory.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { transferIntent, welcome } from '@/lib/transfer-intent';
+import { torrentCopy } from '@/lib/torrent-copy';
 import { safeAuthRedirect } from '@/lib/auth-redirects';
 import { localizedHref, localizedPath } from '@/lib/i18n';
 import { isSignedInUser } from '@/lib/member-actions';
@@ -17,17 +19,26 @@ const plainSignUpUrl = plainPostSignInRedirect === '/account'
   : `/sign-up?redirect_url=${encodeURIComponent(plainPostSignInRedirect)}`;
 const signUpUrl = localizedHref(plainSignUpUrl, locale);
 
+const transfer=transferIntent(plainPostSignInRedirect);
+const t=torrentCopy(locale);
 Astro.response.headers.set('Cache-Control', 'private, no-store');
 if (isSignedInUser(Astro.locals)) return Astro.redirect(postSignInRedirect, 302);
 ---
 
 <BaseLayout title="Log in" description="Log in to Super ii with email, Google, or GitHub." noindex className="auth-body">
-  <div class="auth-page">
+  <div class:list={['auth-page', {'auth-transfer': transfer !== null}]}>
     <AuthStory mode="sign-in" />
     <section class="auth-panel">
       <div class="auth-panel__inner">
+        {transfer ? <div class="transfer-greeting" data-no-translate>
+          <h2>{welcome(transfer,locale)}</h2>
+          <p>{t('Log in to continue with your selection.','Войдите, чтобы продолжить.','登录后继续。')}</p>
+          <p><b>{transfer.name}</b></p>
+          <small>{t('Free forever · No card required','Бесплатно навсегда · Без карты','永久免费 · 无需银行卡')}</small>
+        </div> : <>
         <h2>Log in to Super ii</h2>
         <p>Use the fastest secure option for you.</p>
+        </>}
         {authConfigured ? (
           <SignIn
             routing="path"

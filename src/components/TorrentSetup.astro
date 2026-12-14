@@ -1,4 +1,5 @@
 ---
+import {receive} from '@/lib/transfer-intent';
 import {client} from '@/lib/sii-torrent';
 import {torrentCopy} from '@/lib/torrent-copy';
 const t=torrentCopy(Astro.locals.locale);
@@ -11,11 +12,11 @@ const install='curl -fsSL https://superii.site/install-unfold.sh | sh';
   <div class="tx-command"><code>{install}</code><button class="tx-btn" data-copy={install}>{t('Copy','Копировать','复制')}</button></div>
   <div class="tx-actions">
    <a href="/install-unfold.sh">{t('Review installer','Текст установки','查看脚本')}</a>
-   <a href={'/'+client.r2_key} download={client.filename}>{client.filename} · v{client.version}</a>
+   <a href={receive("unfold")}>{client.filename} · v{client.version}</a>
    <a href="/keys/superii_ed25519.pk">Ed25519</a>
    <a href="/clients/sii-unfold-NOTICE.txt">{t('Proprietary client notice','Об условиях использования','专有软件声明')}</a>
   </div>
-  <p>{t('Run the command in your chosen row. The first Capsule fetches its base automatically if needed. The default cache keeps it ready. Add --compact-cache to keep a smaller Sponge on disk.','Выполните команду из выбранной строки. Утилита найдёт или загрузит базу автоматически. Для хранения базы в сжатом виде добавьте --compact-cache.','运行所选行中的命令。工具会按需下载并缓存底模。添加 --compact-cache 可压缩存储底模。')}</p>
+  <p>{t('Approve the matching code in your browser. Run this installer again if you already have sii-unfold and need the new sii-open command. It looks for a local match first. For supported originals it can use Hugging Face directly, or you can approve a Sponge download.','Подтвердите код в браузере. Если у вас уже есть sii-unfold, повторите установку для добавления sii-open. Сначала проверяются локальные файлы. Поддерживаются точные оригиналы с Hugging Face и загрузка Sponge с подтверждением.','请在浏览器确认相同的验证码。若已安装 sii-unfold，请重新运行安装程序以添加 sii-open。工具会先查找本地文件。支持从 Hugging Face 直接获取匹配的原始文件，或经你批准下载 Sponge。')}</p>
   <p class="tx-digest">SHA-256 · <code>{client.sha256}</code></p>
   <p class="tx-digest">Ed25519 · <code>95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55</code></p>
  </div>

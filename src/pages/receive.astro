@@ -1,0 +1,127 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {localizedHref} from '@/lib/i18n';
+import {transferIntent,welcome,receive} from '@/lib/transfer-intent';
+import {torrentCopy} from '@/lib/torrent-copy';
+import {isSignedInUser} from '@/lib/member-actions';
+import {rows,baseOf,mb,firstBytes} from '@/lib/sii-torrent';
+import '@/styles/torrent.css';
+export const prerender=false;
+const path='/receive'+Astro.url.search;
+const action=transferIntent(path);
+const locale=Astro.locals.locale??'en';
+const t=torrentCopy(locale);
+Astro.response.headers.set('Cache-Control','private, no-store');
+if(!action)return Astro.redirect(localizedHref('/torrent',locale),302);
+if(!isSignedInUser(Astro.locals))return new Response(null,{status:302,headers:{location:localizedHref('/sign-up?redirect_url='+encodeURIComponent(path),locale),'cache-control':'private, no-store'}});
+const {name,url,kind,mode,id}=action;
+const device=mode==='device',share=mode==='share',save=mode==='save',magnet=mode==='magnet'||mode==='copy';
+const row=rows.find(r=>r.id===id);
+const base=row?baseOf(row):undefined;
+const title=welcome(action,locale);
+const back=kind==='motor'?'/models#sii-motor':kind==='unfold'?'/unfold':row?'/torrent#'+row.id:'/torrent';
+---
+<BaseLayout title={title} noindex className="explore-skin torrent-skin">
+ <section class="tx shell transfer" data-no-translate data-mode={mode} data-id={id} data-url={url} data-name={name} data-sha={row?.sha} data-size={row?.size}>
+  <a href={back}>← {kind==='motor'?'Sii Motor':'Sii Torrent'}</a>
+  <div class="tx-kicker">Super ii / {device?'Device':kind==='motor'?'Sii Motor':'Sii Torrent'}</div>
+  <h1>{title}</h1>
+  {device ? <>
+    <p>{t('Only approve if you started this installer and the code matches your terminal.','Подтвердите, только если вы сами запустили установщик и код совпадает.','仅在您启动了安装程序且终端代码一致时批准。')}</p>
+    <p class="tx-command"><strong>{name}</strong> <code>{id}</code></p>
+    <p>{t('Download access for two hours. No account changes or payment access.','Доступ к загрузке на два часа. Без изменений аккаунта и платежей.','两小时下载权限。无账户修改或付款权限。')}</p>
+  </> : <>
+   <div class="tx-command"><code>{name}{mode==='torrent'?'.torrent':''}</code>{row&&<b>{mb(row.size)}</b>}</div>
+   {base&&row&&<p>{t('First use with','При первом запуске с','首次使用时包含')} <a href={'/torrent#'+base.id}>{base.title}</a> · {mb(firstBytes(row))}</p>}
+   {share&&<p>{t('Share the file using your device. If the app cannot attach it, save it first or send the link.','Отправьте файл с устройства. Если приложение его не принимает, сохраните файл или отправьте ссылку.','通过设备分享文件。若应用不接受该附件，请先保存或发送链接。')}</p>}
+   {kind==='torrent'&&<p>{t('The web seed works for four hours. This private download uses your allowance. Share the public page instead. Other peers can see your IP.','Веб-сид доступен четыре часа. Личная загрузка учитывается в вашем лимите. Делитесь страницей. Пирам виден ваш IP.','网络种源有效期为四小时，下载计入您的配额。请分享公开页面。其他节点可看到您的 IP。')}</p>}
+   {row&&<small>{t('Model license','Лицензия модели','模型许可')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">LFM Open License v1.0</a></small>}
+  </>}
+  <div class="tx-actions">
+   {device||save||magnet||share?<button type="button" class="tx-btn tx-primary" id="continue">{device?t('Approve installer','Подтвердить установку','批准安装程序'):save?t('Save to Shelf','На полку','保存到收藏'):share?t('Prepare file','Подготовить файл','准备文件'):mode==='copy'?t('Copy magnet','Копировать магнет','复制磁力链接'):t('Open Magnet','Открыть магнет','打开磁力链接')}</button>:
+   <a class="tx-btn tx-primary" href={url} download id="download">{t('Download','Скачать','下载')}</a>}
+   {row&&(share||magnet)&&<a class="tx-btn" href={'/'+row.key} download>{t('Direct download','Скачать напрямую','直接下载')}</a>}
+   {magnet&&<a class="tx-btn" href={receive(id,'torrent')}>↓ .torrent</a>}
+   {row&&<a class="tx-btn" href={back}>{t('View release','К выпуску','查看发布')}</a>}
+   {row&&!save&&<a href="/unfold">{t('Check a file','Проверить файл','校验文件')}</a>}
+  </div>
+  {!save&&<small class="tx-note">{t('Free downloads · 8 GiB per account each day · Up to 6 simultaneous transfers · Resets at 00:00 UTC.','Бесплатно · 8 ГиБ в день на аккаунт · До 6 загрузок одновременно · Сброс в 00:00 UTC.','免费下载 · 每个账号每天 8 GiB · 最多同时 6 项 · 每日 UTC 00:00 重置。')}</small>}
+  <p id="feedback" role="status"></p>
+  {row&&!save&&<p class="tx-note">{t('On an Apple Silicon Mac,','На Mac с Apple Silicon','在 Apple 芯片 Mac 上，')} <a href="/torrent#setup">{t('install Sii Unfold','установите Sii Unfold','安装 Sii Unfold')}</a> · <a href={back}>{t('Show the command','Показать команду','查看命令')}</a></p>}
+ </section>
+</BaseLayout>
+<style>
+ .transfer{max-width:48rem;padding-block:clamp(2rem,6vw,6rem);overflow-wrap:anywhere}
+ .transfer .tx-kicker{margin-top:2rem}.transfer h1{font-size:clamp(2rem,4.5vw,3.4rem)}
+ .transfer .tx-command{margin-block:1.4rem;flex-wrap:wrap}.transfer .tx-command code{min-width:12ch}
+ .transfer .tx-actions{margin:1.4rem 0 .8rem}.transfer #feedback{font-weight:700}
+</style>
+<script>
+ import {torrentCopy} from '@/lib/torrent-copy';
+ const t=torrentCopy(document.documentElement.lang);
+ const wrap=document.querySelector<HTMLElement>('.transfer')!;
+ const {mode,id,url,name,sha,size}=wrap.dataset;
+ const feedback=document.querySelector<HTMLElement>('#feedback')!;
+ const button=document.querySelector<HTMLButtonElement>('#continue');
+ const download=document.querySelector<HTMLAnchorElement>('#download');
+ let picked=false;
+ try{
+  const [path,at]=JSON.parse(sessionStorage.getItem('sii-continue')??'[]');
+  picked=path==='/receive'+location.search&&Date.now()-at<1800000;
+  sessionStorage.removeItem('sii-continue');
+ }catch{}
+ let file:File|undefined,uri='';
+ const again=t('Try again or use the download link.','Повторите попытку или скачайте напрямую.','请重试或使用下载链接。');
+ async function act(){
+  if(!button||!id||!name||button.disabled)return;
+  button.disabled=true;
+  try{
+   if(mode==='device'||mode==='save'){
+    const device=mode==='device';
+    const r=await fetch(device?'/api/torrent/device':'/api/torrent/shelf',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(device?{action:'approve',code:id}:{id,saved:true})});
+    if(!r.ok)throw Error();
+    button.hidden=true;
+    feedback.textContent=device?t('Approved. Return to your terminal.','Подтверждено. Вернитесь в терминал.','已批准，请返回终端。'):t('Saved to Sii Shelf.','Сохранено на полке.','已保存至 Sii Shelf。');
+    return;
+   }
+   if(mode==='share'){
+    if(file){await navigator.share({files:[file]});return}
+    if(!navigator.canShare?.({files:[new File(['x'],name,{type:'application/octet-stream'})]})){
+     feedback.textContent=t('Save the file with Direct download, then share it from Files or Finder.','Скачайте файл напрямую и отправьте его из приложения «Файлы» или Finder.','请直接下载，然后从文件应用或 Finder 分享。');
+     button.hidden=true;return;
+    }
+    feedback.textContent=t('Preparing and checking your file…','Проверяем файл…','正在准备并校验文件…');
+    const r=await fetch(url!,{cache:'no-store',redirect:'error'});
+    if(!r.ok||r.headers.get('content-length')!==size||Number(size)>220000000)throw Error();
+    const data=await r.arrayBuffer();
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
+    if(hash!==sha)throw Error();
+    const ready=new File([data],name,{type:'application/octet-stream'});
+    if(!navigator.canShare({files:[ready]}))throw Error();
+    file=ready;button.textContent=t('Share file','Отправить файл','分享文件');
+    feedback.textContent='✓ SHA-256';return;
+   }
+   if(!uri){
+    const r=await fetch(url+'?magnet=1',{method:'POST',headers:{'content-type':'application/json'},body:'{}',cache:'no-store',redirect:'error'});
+    if(!r.ok)throw Error();
+    const v=await r.json() as {magnet:string};
+    if(!v.magnet.startsWith('magnet:?xt=urn:btih:'))throw Error();
+    uri=v.magnet;
+   }
+   if(mode==='copy'){
+    try{await navigator.clipboard.writeText(uri);feedback.textContent=t('Magnet copied.','Скопировано.','磁力链接已复制。')}
+    catch{window.prompt(t('Copy this magnet','Скопируйте магнет','复制磁力链接'),uri)}
+   }else{
+    feedback.textContent=t('If your torrent app does not open, use .torrent or Direct download.','Если клиент не открылся, выберите .torrent или прямую загрузку.','若种子应用未打开，请使用 .torrent 或直接下载。');
+    location.assign(uri);
+   }
+  }catch(e){
+   if((e as Error).name!=='AbortError')feedback.textContent=mode==='device'?t('Approval expired or unavailable. Restart the installer.','Запустите установщик заново.','批准失败或已过期，请重新启动安装程序。'):again;
+  }finally{button.disabled=false}
+ }
+ button?.addEventListener('click',()=>void act());
+ if(picked){
+  if(download){download.click();feedback.textContent=t('Download requested. If it did not start, choose Download.','Если загрузка не началась, нажмите «Скачать».','已请求下载。若未开始，请点击下载。')}
+  else if(mode!=='device')void act();
+ }
+</script>

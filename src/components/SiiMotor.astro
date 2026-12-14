@@ -30,7 +30,7 @@ const logos:Record<string,string>={'claude-code':'claude-code.svg',cline:'cline.
           <label class="motor-check" data-motor-preview-option hidden><input type="checkbox" data-motor-dry checked/>{t.preview}</label>
           <pre class="motor-preview" tabindex="0"><code data-motor-command>{t.loading}</code></pre>
           <p class="motor-note" data-motor-mode></p>
-          <div class="motor-downloads" data-motor-downloads hidden><a data-motor-engine download>{t.downloadEngine} ↓</a><a data-motor-package download>{t.downloadModel} ↓</a><a data-motor-terms href="/motor/lfm3-1.7b-terms.txt" target="_blank" rel="license noopener" hidden>{t.terms}</a><span title="SHA-256 + Ed25519">✓ SHA-256 + Ed25519</span></div>
+          <div class="motor-downloads" data-motor-downloads hidden><a data-motor-engine>{t.downloadEngine} ↓</a><a data-motor-package>{t.downloadModel} ↓</a><a data-motor-terms href="/motor/lfm3-1.7b-terms.txt" target="_blank" rel="license noopener" hidden>{t.terms}</a><span title="SHA-256 + Ed25519">✓ SHA-256 + Ed25519</span></div>
           <details data-motor-prompt-details hidden><summary>{t.complete}</summary><pre class="motor-preview" tabindex="0"><code data-motor-prompt></code></pre></details>
         </section>
         <section id="motor-panel-benchmarks" role="tabpanel" aria-labelledby="motor-tab-benchmarks" data-motor-panel="benchmarks" hidden>

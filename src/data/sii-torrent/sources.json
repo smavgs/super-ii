@@ -33,5 +33,17 @@
     "revision": "91f34088d6946482cbcae11b85d4657093618c34",
     "file": "model.safetensors",
     "target": "1be5bf672013cd91aa62148f77c5eea8d2784a95845d5fe826e08c7b84823815"
+  },
+  "LFM3-1.7B-Turkish-SFT-Q4_0": {
+    "revision": "97ca99c8215320058bd46d02e0d62f21fd54988f",
+    "file": "model.safetensors",
+    "target": "2516a3607e03714cb8fb0a5b8a655641ba539e0fd16fbbf1695412fc6fa0484e",
+    "converted": true
+  },
+  "LFM3-1.7B-Turkish-DPO-Q4_0": {
+    "revision": "73015587c7cfcd575cf637bf494dbb42ee436bef",
+    "file": "model.safetensors",
+    "target": "2b744de7d2c164cb5b53b2bae1868721422d942cfd66f1382055dbeee0ce64ce",
+    "converted": true
   }
 }

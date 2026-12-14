@@ -20,9 +20,10 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
    <div>
     <div class="tx-kicker">{t('Powered by Sii Press','На базе Sii Press','由 Sii Press 驱动')} <span>/</span> LFM3-1.7B</div>
     <h1>Sii Torrent <span>⚡</span></h1>
-    <p>{t('Get the base once. Send the changes. Restore the exact model.','Получите базу один раз. Отправляйте изменения. Восстанавливайте модель байт в байт.','一次下载底模，随后只需传输差异，即可精确还原模型。')}</p>
+    <p><strong>{t('Download small. Unfold big. Share anywhere.','Скачивайте меньше. Получайте больше. Делитесь везде.','小巧下载，完整还原，随心分享。')}</strong></p>
     <div class="tx-actions">
-     <a class="tx-btn tx-primary" href="/unfold">{t('Open a Capsule','Открыть капсулу','打开胶囊')} ↗</a>
+     <a class="tx-btn tx-primary" href="#capsules">{t('Get a Capsule','Скачать капсулу','获取胶囊')}</a>
+     <a class="tx-btn" href="/unfold">{t('Open a Capsule','Открыть капсулу','打开胶囊')} ↗</a>
      <a class="tx-btn" href="#setup">{t('Install sii-unfold','Установить sii-unfold','安装 sii-unfold')}</a>
     </div>
    </div>
@@ -45,12 +46,12 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
   </div>
   <div id="tx-shelf" class="tx-message" hidden><span></span><p>{t('Your shelf saves links. Keep the actual files in Downloads or your desktop client.','На полке хранятся ссылки. Файлы остаются в папке загрузок или в вашем клиенте.','收藏夹只保存链接，文件保留在下载目录或桌面客户端中。')}</p></div>
   <div class="tx-table">
-   <div class="tx-head tx-grid" aria-hidden="true"><span>{t('Release','Релиз','版本')}</span><span>{t('Format','Формат','格式')}</span><span>{t('Transfer','Размер','传输量')}</span><span>{t('Ratio','Сжатие','压缩比')}</span><span>↑ {t('Seeds','Сиды','种子')} / ↓ {t('Peers','Пиры','下载者')}</span></div>
+   <div class="tx-head tx-grid" aria-hidden="true"><span>{t('Release','Релиз','版本')}</span><span>{t('Format','Формат','格式')}</span><span>{t('Transfer','Размер','传输量')}</span><span>{t('Ratio','Сжатие','压缩比')}</span><span>{t('Availability','Доступность','可用性')}</span></div>
    {rows.map(item=><TorrentRow item={item}/>)}
    <div class="tx-empty" hidden><p></p><a class="tx-btn" href="#all">{t('Browse all files','Все файлы','浏览全部文件')}</a></div>
   </div>
-  <div class="tx-foot"><span>✓ {t('Signed packages','Подписанные пакеты','已签名文件')} · Ed25519</span><span>{t('Peer counts come from our tracker only. A dash means unavailable.','Пиры учтены только нашим трекером. Прочерк означает нет данных.','仅统计本站跟踪器。横线表示数据不可用。')}</span></div>
-  <aside class="tx-tip"><b>💡 {t('First download?','Впервые здесь?','首次下载？')}</b> {t('A Capsule needs its exact base. sii-unfold for Apple Silicon gets it automatically. Choose a file above to see the total before you download.','Для капсулы нужна точная база. На Apple Silicon утилита загрузит её автоматически. Выберите файл и проверьте общий размер.','胶囊需要完全匹配的底模。Apple 芯片 Mac 的 sii-unfold 会自动下载底模。选择文件可查看总传输量。')}</aside>
+  <div class="tx-foot"><span>✓ {t('Signed packages','Подписанные пакеты','已签名文件')} · Ed25519</span><span>{t('Hosted sources online · Expand for peers','Источники в сети · Пиры в подробностях','在线托管源 · 展开查看节点')}</span></div>
+  <aside class="tx-tip"><b>💡 {t('First download?','Впервые здесь?','首次下载？')}</b> {t('Open a release to see the total size. Sii Unfold checks for matching files on your Mac first.','Откройте выпуск, чтобы увидеть полный размер. Sii Unfold сначала проверит файлы на вашем Mac.','展开条目查看总大小。Sii Unfold 会先在 Mac 上查找匹配文件。')}</aside>
 
   <TorrentSetup />
   <details class="tx-panel" id="compare">
@@ -65,6 +66,7 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
   <details class="tx-panel" id="seeding">
    <summary><i class="ph ph-magnet"></i>{t('Share and seed','Делиться и раздавать','分享与做种')}<small>BitTorrent · HTTPS</small></summary>
    <div>
+    <p>{t('Browse and share links freely. Sign in for hosted downloads and Sii Shelf. Your private magnet and .torrent include a four-hour web seed link. Get a fresh one here to resume later.','Для загрузок и Sii Shelf войдите в аккаунт. Ваша личная ссылка на веб-сид действует четыре часа. Получите новую здесь для продолжения.','可自由浏览和分享页面链接。请登录以下载或使用 Sii Shelf。磁力链接和种子文件含四小时有效的私人网络种源链接。可在此重新获取后续传。')}</p>
     <p>{t('Send the link by email or chat, or send a single .siic file by AirDrop. Attachment limits vary. Recipients need the same base.','Делитесь ссылкой в письме или чате либо передайте один файл .siic через AirDrop. Лимиты вложений различаются. Получателю нужна та же база.','用邮件或聊天分享链接，或用隔空投送发送单个 .siic 文件。附件大小限制因应用而异。接收者需要相同的底模。')}</p>
     <p>{t('To seed, open the .torrent file in your desktop client and select the same download folder. Let it verify the file and set your upload limit. Pause or remove the torrent there to stop sharing. The web seed can serve pieces even with zero peers. If a magnet stalls, use .torrent or Download.','Откройте .torrent в настольном клиенте и укажите папку с файлом. Дождитесь проверки и задайте лимит отдачи. Остановите или удалите раздачу в клиенте, чтобы прекратить обмен. Веб-сид работает даже без пиров. Если магнет завис, используйте .torrent или прямую загрузку.','在桌面客户端打开 .torrent，选择相同的下载目录。等待文件校验并设置上传限制。暂停或移除任务即可停止分享。没有其他节点时也可通过网络种子下载。如果磁力链接无法开始，请使用 .torrent 或直接下载。')}</p>
     <p>{t('Other peers may see your IP. Our tracker keeps the announced address and port active for up to 15 minutes after the last update.','Пиры могут видеть ваш IP. Трекер считает адрес и порт активными до 15 минут с последнего обновления.','其他节点可能看到你的 IP。本站跟踪器在上次通报后的 15 分钟内将 IP 和端口视为活跃。')}</p>
@@ -76,7 +78,8 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
     <p>{t('We converted two published Turkish models to GGUF with matching settings. We used the SFT file as the shared base and measured the additional bytes needed to restore the DPO file.','Обе опубликованные турецкие модели преобразованы в GGUF с одинаковыми параметрами. Мы измерили объём данных для восстановления DPO при наличии точной базы SFT.','将两个已发布的土耳其语模型以相同参数转换为 GGUF。以 SFT 文件为底模，测量还原 DPO 文件需要的额外数据量。')}</p>
     <div class="tx-actions"><a href="https://huggingface.co/cbarkinozer/LFM3-1.7B-Turkish-SFT/tree/97ca99c8215320058bd46d02e0d62f21fd54988f">cbarkinozer / Turkish SFT ↗</a><a href="https://huggingface.co/cbarkinozer/LFM3-1.7B-Turkish-DPO-Constraint-Following/tree/73015587c7cfcd575cf637bf494dbb42ee436bef">Turkish DPO ↗</a></div>
     <p class="tx-digest"><code>Q4_0 · 1,049,614,880 B → 3,596,447 B · 291.85×</code><br/><code>Q4_K_M · 1,099,627,040 B → 12,985,748 B · 84.68×</code></p>
-    <p>{t('Both outputs matched the quantized originals byte for byte. These local, unsigned benchmarks exclude the base transfer. Downloadable releases have their own ratios above.','Оба результата побайтно совпали с квантованными оригиналами. Локальный тест без подписи и передачи базы. Коэффициенты доступных файлов указаны выше.','两个还原文件均与量化后的原始文件逐字节相同。本地测试未签名且不含底模传输。可下载版本的压缩比见上表。')}</p>
+    <p>{t('The signed Q4_0 release is 3,596,655 bytes (291.83×). The original benchmark used an unsigned package. Both exclude the shared base.','Подписанный файл Q4_0 занимает 3 596 655 байт (291,83×). В тесте файл был без подписи. Оба результата исключают базу.','已签名的 Q4_0 文件为 3,596,655 字节（291.83×）。原始测试使用未签名文件。两者均不含共享底模。')}</p>
+    <div class="tx-actions"><a class="tx-btn tx-primary" href="#LFM3-1.7B-Turkish-DPO-Q4_0">💊 Turkish DPO · 3.60 MB</a><a href="#LFM3-1.7B-Turkish-SFT-Q4_0">🍰 Turkish SFT · 930.48 MB</a></div>
     <a href="/torrents/benchmark.json">{t('Method, file sizes and hashes','Метод, размеры и хеши','方法、文件大小和哈希值')} ↗</a>
    </div>
   </details>

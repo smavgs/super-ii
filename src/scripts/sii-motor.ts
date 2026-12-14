@@ -56,8 +56,8 @@ function initializeMotor(dialog:HTMLDialogElement,launcher:HTMLDialogElement) {
     for(const link of [engineLink,packageLink]){link.removeAttribute('href');link.removeAttribute('title');}
     packageLink.hidden=!available;
     q('[data-motor-terms]').hidden=!available||model?.licenseUrl!=='/motor/lfm3-1.7b-terms.txt';
-    if(download){engineLink.href=download.downloadUrl;engineLink.title=`SHA-256 ${download.sha256}`;}
-    if(available&&model){packageLink.href=model.packageUrl;packageLink.title=`SHA-256 ${model.packageSha256}`;}
+    if(download){engineLink.href='/receive?item='+download.downloadUrl.slice('/motor/download/'.length);engineLink.title=`SHA-256 ${download.sha256}`;}
+    if(available&&model){packageLink.href='/receive?item='+model.packageUrl.slice('/motor/download/'.length);packageLink.title=`SHA-256 ${model.packageSha256}`;}
     dialog.querySelectorAll('[data-motor-harness]').forEach(button=>button.setAttribute('aria-pressed',String((button as HTMLElement).dataset.motorHarness===harness)));
   }
   let loading:Promise<void>|null=null;

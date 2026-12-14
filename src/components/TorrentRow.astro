@@ -1,38 +1,44 @@
 ---
 import {baseOf,firstBytes,mb,variant,type Package} from '@/lib/sii-torrent';
+import {receive} from '@/lib/transfer-intent';
 import {unfoldCommand} from '@/lib/torrent-commands';
 import {torrentCopy} from '@/lib/torrent-copy';
 import verified from '@/data/sii-torrent/verification.json';
 import upstream from '@/data/sii-torrent/sources.json';
 
-interface Props{item:Package}
-const {item:r}=Astro.props;
+interface Props{item:Package;standalone?:boolean}
+const {item:r,standalone=false}=Astro.props;
 const t=torrentCopy(Astro.locals.locale);
 const base=baseOf(r);
 const source='https://huggingface.co/'+r.repo+'/tree/'+r.revision;
 const original='https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+encodeURIComponent(upstream[r.id as keyof typeof upstream].file);
-const link='https://superii.site/torrent#'+r.id;
+const converted=r.id.startsWith('LFM3-1.7B-Turkish-');
+const model='/models/releases/sii/'+r.id;
+const link='https://superii.site'+(standalone?model:'/torrent#'+r.id);
+const directory=standalone?'/torrent':'';
 const command=unfoldCommand(r);
 const isMLX=r.output.endsWith('safetensors');
 const ratio=(r.original/r.size).toFixed(2);
 const timing=verified.find(a=>a.id===r.id)!;
-const short=r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B ','').replace('Sponge','').trim();
+const short=r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B','').replace(/\s+/g,' ').replace('Sponge','').trim();
 const copy=t('Copy','Копировать','复制');
 ---
 <article class="tx-row" id={r.id} data-kind={r.kind} data-base={r.base} data-search={[r.title,r.file,r.repo,variant(r),isMLX?'apple silicon mlx':'gguf',base?'Sii Capsule':'Sii Sponge'].join(' ').toLowerCase()} data-hash={r.infohash} data-size={r.size}>
- <details name="tx-package">
+ <details name="tx-package" open={standalone}>
   <summary class="tx-grid">
    <span class="tx-name"><span class="tx-kind" aria-hidden="true">{base?'💊':'🍰'}</span><span><b>{short}</b><small>LFM3-1.7B · {base?'Capsule':'Sponge'} <span class="tx-ready" hidden>✓ {t('Base found','База найдена','底模已匹配')}</span></small></span></span>
    <span class="tx-format">{variant(r)}</span>
    <span class="tx-size">{mb(r.size)}</span>
    <span class="tx-ratio">{ratio}×</span>
-   <span class="tx-counts"><span aria-label={t('Seeds','Сиды','做种')}>↑ <span data-seeds>–</span></span><span aria-label={t('Peers','Пиры','下载者')}>↓ <span data-peers>–</span></span></span>
+   <span class="tx-counts"><span data-hosted data-live="unknown" title={t('Super ii hosted source','Источник Super ii','Super ii 托管源')}>–/1</span></span>
    <i class="ph ph-caret-down" aria-hidden="true"></i>
   </summary>
   <div class="tx-detail">
    <div class="tx-actions">
-    <button class="tx-btn tx-save" data-save={r.id} aria-pressed="false" disabled>☆ {t('Save to Sii Shelf','На Sii Shelf','收藏至 Sii Shelf')}</button>
-    <button class="tx-btn" data-share={link}><i class="ph ph-share-network" aria-hidden="true"></i>{t('Share','Поделиться','分享')}</button>
+    {standalone?<a class="tx-btn" href={receive(r.id,'save')}>☆ {t('Save to Sii Shelf','На Sii Shelf','收藏至 Sii Shelf')}</a>:<button class="tx-btn tx-save" data-save={r.id} aria-pressed="false" disabled>☆ {t('Save to Sii Shelf','На Sii Shelf','收藏至 Sii Shelf')}</button>}
+    {!standalone&&<a href={model}>{t('View in Models','В раздел моделей','查看模型')} ↗</a>}
+    <button class="tx-btn" data-share={link}><i class="ph ph-share-network" aria-hidden="true"></i>{t('Share link','Поделиться ссылкой','分享链接')}</button>
+    {base&&<a class="tx-btn" href={receive(r.id,'share')}>{t('Share file','Отправить файл','分享文件')}</a>}
     <button class="tx-btn" data-copy={link}><i class="ph ph-link" aria-hidden="true"></i>{t('Copy link','Ссылка','复制链接')}</button>
     <button class="tx-btn" data-qr={link} aria-expanded="false">{t('QR code','QR-код','二维码')}</button>
     <a href={'https://wa.me/?text='+encodeURIComponent(link)} target="_blank" rel="noreferrer">WhatsApp</a>
@@ -44,8 +50,9 @@ const copy=t('Copy','Копировать','复制');
     <div>
      <h3>{t('Before you download','Перед загрузкой','下载前')}</h3>
      <p><strong>{mb(r.size)}</strong> · {((1-r.size/r.original)*100).toFixed(2)}% {t('less than','меньше исходных','节省，原始大小')} {mb(r.original)}.</p>
-     {base?<p>{t('Requires','Требуется','需要')} <a href={'#'+base.id}>🍰 {variant(base)} Sponge</a> ({mb(base.size)}). {t('First download with base','С базой впервые','首次含底模下载')} <strong>{mb(firstBytes(r))}</strong>. {t('sii-unfold finds it or fetches it for you.','sii-unfold найдёт или скачает базу.','sii-unfold 会自动查找或下载底模。')}</p>:
-      <p>{t('A standalone base. Reuse it with matching Capsules.','Самостоятельная база для совместимых капсул.','可独立使用的底模，适用于匹配的胶囊。')}</p>}
+     {base?<p>{t('First use','Первый запуск','首次使用')} <strong>{mb(firstBytes(r))}</strong> · <a href={directory+'#'+base.id}>🍰 {variant(base)}</a> ({mb(base.size)}). {t('Skip that download if you have a matching file.','Подходящий файл можно использовать повторно.','已有匹配文件，无需重复下载。')}</p>:
+      <p>{t('Keep once for matching Capsules.','Сохраните для совместимых капсул.','保留此文件，供匹配的胶囊使用。')}</p>}
+     {converted&&<p>{t('Super ii converted the original BF16 weights to GGUF Q4_0.','Super ii преобразовал исходные веса BF16 в GGUF Q4_0.','Super ii 已将原始 BF16 权重转换为 GGUF Q4_0。')} <a href={directory+'#benchmark'}>{t('Results','Результаты','结果')}</a></p>}
      {isMLX&&<p>{t('Weights only. Get the tokenizer and config from the source and use the filename model.safetensors.','Только веса. Возьмите токенизатор и конфигурацию из источника и назовите файл model.safetensors.','仅含权重。从来源获取分词器和配置，将权重命名为 model.safetensors。')}</p>}
      <p class="tx-digest">{t('Output','Результат','输出')} · <code>{r.output}</code></p>
     </div>
@@ -58,15 +65,16 @@ const copy=t('Copy','Копировать','复制');
    </div>
    <div class="tx-p2p">
     <b>BitTorrent</b>
-    <a class="tx-btn" href={r.magnet}>🧲 {t('Magnet','Магнет','磁力链接')}</a>
-    <button class="tx-btn" data-copy={r.magnet}>{t('Copy magnet','Копировать магнет','复制磁力链接')}</button>
-    <a class="tx-btn" href={r.torrent} download>↓ .torrent</a>
-    <a href="#seeding">{t('How to seed','Как раздавать','如何做种')}</a>
+    <a class="tx-btn" href={receive(r.id,'magnet')}>🧲 {t('Magnet','Магнет','磁力链接')}</a>
+    <a class="tx-btn" href={receive(r.id,'copy')}>{t('Copy magnet','Копировать магнет','复制磁力链接')}</a>
+    <a class="tx-btn" href={receive(r.id,'torrent')}>↓ .torrent</a>
+    <a href={directory+'#seeding'}>{t('How to seed','Как раздавать','如何做种')}</a>
    </div>
+   <p class="tx-counts tx-sources"><span data-source-label>Super ii · –</span><span>↑ {t('Seeds','Сиды','做种')} <b data-seeds>–</b></span><span>↓ {t('Peers','Пиры','下载者')} <b data-peers>–</b></span></p>
    <p class="tx-note">{t('Using BitTorrent shares your IP with other peers and may use upload bandwidth. Direct downloads never seed.','В BitTorrent пиры видят ваш IP, возможна отдача трафика. Прямая загрузка не включает раздачу.','使用 BitTorrent 会向其他节点公开 IP，可能占用上传带宽。直接下载不会做种。')}</p>
    <details class="tx-proof">
     <summary>✓ {t('Checksums and source','Хеши и источник','校验值与来源')} · SHA-256 / Ed25519</summary>
-    <p><a href={source} target="_blank" rel="noreferrer">{r.repo} ↗</a> · <a href={original} rel="noreferrer">{t('Original file','Исходный файл','原始文件')} ({mb(r.original)})</a></p>
+    <p><a href={source} target="_blank" rel="noreferrer">{r.repo} ↗</a> · <a href={original} rel="noreferrer">{t('Original file','Исходный файл','原始文件')} {!converted&&'('+mb(r.original)+')'}</a></p>
     <p class="tx-digest"><strong>.{r.kind}</strong> <code>{r.sha}</code> <button class="tx-btn" data-copy={r.sha}>{copy}</button></p>
     <p class="tx-digest"><strong>{t('Output','Результат','输出')}</strong> <code>{r.target}</code> <button class="tx-btn" data-copy={r.target}>{copy}</button></p>
     <p class="tx-digest">BitTorrent v1 · <code>{r.infohash}</code></p>
@@ -74,5 +82,5 @@ const copy=t('Copy','Копировать','复制');
    </details>
   </div>
  </details>
- <a class="tx-btn tx-get" href={'/'+r.key} download={r.file} aria-label={t('Download','Скачать','下载')+' '+r.file}><i class="ph ph-download-simple" aria-hidden="true"></i><span>{t('Download','Скачать','下载')}</span></a>
+ <a class="tx-btn tx-get" href={receive(r.id)} aria-label={t('Download','Скачать','下载')+' '+r.file}><i class="ph ph-download-simple" aria-hidden="true"></i><span>{t('Download','Скачать','下载')}</span></a>
 </article>

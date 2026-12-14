@@ -1,0 +1,47 @@
+---
+import {mb,variant,baseOf,firstBytes,type Package} from '@/lib/sii-torrent';
+import {receive} from '@/lib/transfer-intent';
+import {torrentCopy} from '@/lib/torrent-copy';
+interface Props { items:Package[]; edition:string; featured:boolean }
+const {items,edition,featured}=Astro.props;
+const t=torrentCopy(Astro.locals.locale);
+const href=(mode:string)=>{
+ const q=new URLSearchParams(Astro.url.search);
+ q.delete('page');q.delete('edition');
+ if(mode)q.set('edition',mode);
+ return '/models'+(q.size?'?'+q:'')+'#catalog-results';
+};
+const links=[['',t('All models','Все модели','所有模型')],['capsules','💊 Sii Capsule'],['sponges','🍰 Sii Sponge']];
+const shown=featured&&items.length>2?[items[0],items.find(r=>r.id.includes('Turkish-DPO'))??items[1]]:items;
+---
+<section class="tx-editions" data-no-translate>
+ <nav class="button-row" aria-label={t('Model editions','Версии моделей','模型版本')}>
+  {links.map(([k,label])=><a class:list={['button',edition===k?'button--yellow':'button--secondary']} href={href(k)} aria-current={edition===k?'page':undefined}>{label}</a>)}
+  <a href="/torrent">⚡ Sii Torrent ↗</a>
+ </nav>
+ {shown.length>0&&<>
+  <p class="catalog-count">{featured?t('Featured Capsules','Популярные капсулы','精选胶囊'):t('Matching releases','Найдено выпусков','匹配版本')+' · '+items.length} <span> · {t('Signed by Super ii · Unfold on Apple Silicon','Подпись Super ii · Распаковка на Apple Silicon','Super ii 签名 · 在 Apple 芯片上还原')}</span></p>
+  <div class="catalog-results">
+   {shown.map(r=>{
+    const base=baseOf(r);
+    return <article class="catalog-card">
+     <div class="catalog-card__topline"><span>{r.repo.split('/')[0]}</span><span class="origin-badge">{base?'💊 Sii Capsule':'🍰 Sii Sponge'}</span></div>
+     <h2><a class="catalog-card__title-link" href={'/models/releases/sii/'+r.id}>{r.title}</a></h2>
+     <div class="catalog-card__metadata">
+      <span>{variant(r)}</span><span>{r.output.endsWith('.gguf')?'GGUF':'MLX'}</span>
+      <span>{mb(r.original)} → {mb(r.size)}</span>
+      {base&&<span>{t('First use','Первый запуск','首次使用')} · {mb(firstBytes(r))}</span>}
+     </div>
+     <div class="button-row"><a class="button button--yellow" href={receive(r.id)}>{t('Download','Скачать','下载')} · {mb(r.size)}</a><a href={'/models/releases/sii/'+r.id}>{t('View release','К выпуску','查看发布')} ↗</a></div>
+    </article>;
+   })}
+  </div>
+ </>}
+ {edition&&!shown.length&&<p>{t('No releases match these filters.','Нет совпадений.','没有符合条件的版本。')} <a href={'/models?edition='+edition+'#catalog-results'}>{t('Reset filters','Сбросить фильтры','重置筛选条件')}</a></p>}
+</section>
+<style>
+ .tx-editions{margin-bottom:1.3rem}.tx-editions nav{margin-block:.4rem 1.2rem}.tx-editions nav>a:last-child{margin-inline-start:auto}
+ .tx-editions .catalog-card>.button-row{margin-top:auto}.tx-editions .catalog-card>.button-row a{font-size:.95rem}
+ .tx-editions .catalog-card__topline,.tx-editions h2{overflow-wrap:anywhere}
+ @media(max-width:620px){.tx-editions nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tx-editions nav a{font-size:.92rem;padding-inline:.18rem;justify-self:stretch;text-align:center}.tx-editions nav>a:last-child{margin:0}}
+</style>

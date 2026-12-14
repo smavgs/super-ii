@@ -45,13 +45,40 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         fail('Release redirects are not accepted.')
 
+# The one-time code is displayed to the user. The device secret stays in memory.
+device_secret = None
+def approve_downloads():
+    url = ORIGIN+'/api/torrent/device'
+    def send(action, token=None):
+        headers={'Content-Type':'application/json'}
+        if token: headers['X-Sii-Device']=token
+        req=Request(url, data=json.dumps({'action':action,'scope':'motor'}).encode(), headers=headers)
+        with build_opener(NoRedirect).open(req,timeout=20) as response:
+            return json.loads(response.read(4096))
+    ticket=send('start')
+    code, token=ticket.get('code',''),ticket.get('secret','')
+    if not re.fullmatch(r'M-[0-9A-F]{10}',code) or not re.fullmatch(r'[a-f0-9]{64}',token):
+        fail('Invalid device request.')
+    link=ORIGIN+'/receive?item='+code+'&mode=device'
+    print('Approve Sii Motor on Super ii. Match this code in your browser:',code,flush=True)
+    print(link,flush=True)
+    if Path('/usr/bin/open').exists():
+        subprocess.run(['/usr/bin/open',link],check=False,timeout=15)
+    for _ in range(117):
+        time.sleep(5)
+        if send('poll',token).get('approved') is True: return token
+    fail('Approval expired. Restart the installer.')
+
 # Reject redirects before contacting another origin.
 def download(url, path, limit, expected_size=None):
     url = urljoin(ORIGIN, url)
     parsed = urlparse(url)
     if parsed.scheme != 'https' or parsed.netloc != 'superii.site' or parsed.username or parsed.fragment:
         fail('Untrusted release URL.')
-    with build_opener(NoRedirect).open(Request(url,headers={'User-Agent':'Sii-Motor-Installer/1','Accept':'application/octet-stream'}), timeout=60) as resp:
+    headers={'User-Agent':'Sii-Motor-Installer/1','Accept':'application/octet-stream'}
+    if device_secret and parsed.path.startswith('/motor/download/'):
+        headers['X-Sii-Device']=device_secret
+    with build_opener(NoRedirect).open(Request(url,headers=headers), timeout=60) as resp:
         if resp.geturl() != url:
             fail('Release redirects are not accepted.')
         length = resp.headers.get('Content-Length')
@@ -211,6 +238,7 @@ try:
             check_existing_service(home,agent_file,label,lsof)
         key_file=tmp/'public.pem'
         key_file.write_text('-----BEGIN PUBLIC KEY-----\n'+PUBLIC_KEY+'\n-----END PUBLIC KEY-----\n')
+        device_secret = approve_downloads()
         def verify(meta,label):
             sha,sig,size,url=meta
             archive=tmp/(label+'.tar.gz')
