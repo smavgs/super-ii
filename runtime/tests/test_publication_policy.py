@@ -271,3 +271,133 @@ def test_model_rejects_tokenizer_analysis_that_is_passed_but_not_verified(mutati
 
     assert decision["outcome"] == "blocked"
     assert "verified_tokenizer_required" in {reason["code"] for reason in decision["reasons"]}
+
+
+def motor_candidate():
+    from superii_runtime import motor_package as motor
+
+    data = candidate()
+    data.update(
+        kind="model",
+        license="lfm1.0",
+        files=[],
+        provenance={
+            "rights_declaration": {
+                "basis": "licensed-redistribution",
+                "confirmed": True,
+                "source_url": motor.SOURCE_URL,
+            },
+            "archive_sha256": motor.ARCHIVE_SHA256,
+            "source_weights_sha256": motor.SOURCE_WEIGHTS,
+        },
+    )
+    for path in sorted(motor.DOCUMENTS | set(motor.MEMBERS)):
+        add_file(data, path, b"doc")
+        file = data["files"][-1]
+        if path in motor.MEMBERS:
+            file["size_bytes"], file["sha256"] = motor.MEMBERS[path]
+            for scan in file["inspections"]:
+                if scan["inspector"] == "format_policy":
+                    scan["tool_version"] = motor.FORMAT_VERSION
+        elif path == "LICENSE":
+            file["sha256"] = motor.LICENSE_SHA256
+    data["analyses"][0].update(
+        analysis_type="model", tool_versions={"sii_motor": motor.FORMAT_VERSION}
+    )
+    data["analyses"].append(
+        {
+            "analysis_type": "tokenizer",
+            "status": "passed",
+            "completed_at": "2026-12-13",
+            "tool_versions": {"superii_tokenizer_pack": "superii-tokenizer-pack-v1"},
+            "result": {
+                "applicable": True,
+                "verified": True,
+                "manifest": {
+                    "version": "superii-tokenizer-pack-v1",
+                    "source_revision_id": str(data["revision_id"]),
+                    "pack_sha256": "b" * 64,
+                    "engine": "huggingface-tokenizers",
+                    "integrity": "sha256-content-addressed",
+                    "verification": dict.fromkeys(
+                        ["encode", "decode", "unicode", "special_tokens"], "passed"
+                    ),
+                },
+            },
+        }
+    )
+    remanifest(data)
+    return data
+
+
+def remanifest(data):
+    files = sorted(data["files"], key=lambda item: item["path"])
+    data["manifest_sha256"] = hashlib.sha256(
+        "".join(f"{f['path']}\0{f['sha256']}\0{f['size_bytes']}\n" for f in files).encode()
+    ).hexdigest()
+    data["file_count"] = len(files)
+    data["total_size_bytes"] = sum(f["size_bytes"] for f in files)
+
+
+def test_exact_signed_release_accepts_all_evidence():
+    assert evaluate(motor_candidate())["outcome"] == "passed"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "no-clamav",
+        "no-gitleaks",
+        "missing",
+        "extra",
+        "extra-code",
+        "extra-bin",
+        "changed",
+        "size",
+        "format",
+        "analysis",
+        "license",
+        "unverified",
+        "no-rights",
+        "source",
+        "no-tokenizer",
+        "wrong-revision",
+    ],
+)
+def test_signed_motor_never_overrides_other_gates(change):
+    data = motor_candidate()
+    file = next(f for f in data["files"] if f["path"] == "weights.bin")
+    if change == "missing":
+        data["files"] = [f for f in data["files"] if f["path"] != "NOTICE"]
+    if change.startswith("extra"):
+        add_file(
+            data,
+            {"extra": "readme2", "extra-code": "x.py", "extra-bin": "other.bin"}[change],
+            b"bad",
+        )
+    if change == "changed":
+        file["sha256"] = "0" * 64
+    if change == "size":
+        file["size_bytes"] += 1
+    if change == "format":
+        next(s for s in file["inspections"] if s["inspector"] == "format_policy")[
+            "tool_version"
+        ] = "1"
+    if change == "analysis":
+        data["analyses"][0]["tool_versions"] = {"sii_motor": "1"}
+    if change in {"no-clamav", "no-gitleaks"}:
+        next(s for s in file["inspections"] if s["inspector"] == change[3:])["status"] = "error"
+    if change == "license":
+        next(f for f in data["files"] if f["path"] == "LICENSE")["sha256"] = "e" * 64
+    if change == "no-rights":
+        data["provenance"]["rights_declaration"]["confirmed"] = False
+    if change == "source":
+        data["provenance"]["source_weights_sha256"] = "0" * 64
+    if change == "unverified":
+        data["provenance"]["archive_sha256"] = "0" * 64
+    if change == "no-tokenizer":
+        data["analyses"][1]["result"] = {"verified": True, "applicable": False}
+    if change == "wrong-revision":
+        data["revision_id"] = uuid4()
+    remanifest(data)
+    assert evaluate(data)["outcome"] == "blocked"

@@ -9,8 +9,12 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-VERSION = "superii-auto-publish-v2"
-POLICY_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+from . import motor_package as motor
+
+VERSION = "superii-auto-publish-v3"
+POLICY_SHA256 = hashlib.sha256(
+    Path(__file__).read_bytes() + b"\0" + Path(motor.__file__).read_bytes()
+).hexdigest()
 RECOGNIZED_LICENSES = frozenset(
     {
         "mit",
@@ -168,6 +172,52 @@ def _license_evidence(
     }
 
 
+def _verified_motor_release(candidate: dict[str, Any]) -> bool:
+    """An offline signature check and a complete, revision-bound receipt are mandatory."""
+    files = candidate["files"]
+    by_path = {f["path"]: f for f in files}
+    if len(by_path) != len(files) or set(by_path) != set(motor.MEMBERS) | motor.DOCUMENTS:
+        return False
+    provenance = candidate.get("provenance") or {}
+    declaration = provenance.get("rights_declaration") or {}
+    if (
+        candidate.get("license") != "lfm1.0"
+        or by_path["LICENSE"]["sha256"] != motor.LICENSE_SHA256
+        or declaration.get("basis") != "licensed-redistribution"
+        or declaration.get("confirmed") is not True
+        or declaration.get("source_url") != motor.SOURCE_URL
+        or provenance.get("source_weights_sha256") != motor.SOURCE_WEIGHTS
+        or provenance.get("archive_sha256") != motor.ARCHIVE_SHA256
+    ):
+        return False
+    for name, identity in motor.MEMBERS.items():
+        file = by_path[name]
+        if (file["size_bytes"], file["sha256"]) != identity:
+            return False
+        scans = [s for s in file.get("inspections", []) if s["inspector"] == "format_policy"]
+        if len(scans) != 1 or scans[0].get("tool_version") != motor.FORMAT_VERSION:
+            return False
+    analyses = candidate.get("analyses") or []
+    if not any(
+        a["analysis_type"] == "model"
+        and a["status"] == "passed"
+        and a.get("completed_at")
+        and (a.get("tool_versions") or {}).get("sii_motor") == motor.FORMAT_VERSION
+        for a in analyses
+    ):
+        return False
+    if not any(
+        _valid_tokenizer_analysis(a, candidate["revision_id"]) and a["result"]["applicable"] is True
+        for a in analyses
+    ):
+        return False
+    try:
+        motor.verify_signature()
+    except ValueError:
+        return False
+    return True
+
+
 def evaluate(candidate: dict[str, Any]) -> dict[str, Any]:
     reasons: list[dict[str, str]] = []
 
@@ -248,9 +298,10 @@ def evaluate(candidate: dict[str, Any]) -> dict[str, Any]:
         source = urlsplit(str(declaration.get("source_url", "")))
         if source.scheme != "https" or not source.hostname or source.username or source.password:
             block("provenance_source_required", "Redistributed work needs its HTTPS source URL.")
-    if candidate["kind"] == "model" and any(
+    unsafe_model = candidate["kind"] == "model" and any(
         f["path"].lower().endswith((".py", ".pkl", ".pickle", ".pt", ".pth", ".bin")) for f in files
-    ):
+    )
+    if unsafe_model and not _verified_motor_release(candidate):
         block(
             "executable_model_format",
             "Publish standard safetensors/GGUF weights without custom "

@@ -2,6 +2,7 @@
 """Exercise the real installer with metadata-only fixtures; never install a runtime."""
 import ast
 import contextlib
+import hashlib
 import io
 import json
 import plistlib
@@ -19,6 +20,14 @@ subprocess.run(['sh', '-n', str(installer)], check=True)
 source = installer.read_text().split("<<'PY'\n", 1)[1].rsplit('\nPY', 1)[0]
 compile(source, 'public-installer', 'exec')
 release = json.loads((root / 'src/content/sii-motor/release.json').read_text())
+
+terms = (root / 'public/motor/lfm3-1.7b-terms.txt').read_bytes()
+terms_hash = hashlib.sha256(terms).hexdigest()
+assert terms_hash in source and terms_hash in (root / 'src/lib/sii-motor.ts').read_text()
+assert release['modelAutoSelect']['superii-lfm3-1.7b']['packageSha256'] in source
+assert terms.count(b'\n\nLFM Open License v1.0\n') == 1
+assert all(word in terms for word in (b'LiquidAI/LFM3-1.7B', b'weights.bin', b'aux.bin'))
+assert "stage/'model/LICENSE'" in source and "stage/'model/NOTICE'" in source
 
 class Metadata(io.BytesIO):
     def __init__(self, data, url):

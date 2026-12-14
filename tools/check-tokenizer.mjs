@@ -41,7 +41,7 @@ const requireText = (path, values) => {
 };
 
 requireText('runtime/src/superii_runtime/publication_policy.py', [
-  'superii-auto-publish-v2',
+  'superii-auto-publish-v3',
   'verified_tokenizer_required',
 ]);
 requireText('runtime/src/superii_runtime/tokenizer_packs.py', [

@@ -31,7 +31,7 @@ const capabilitiesRussian: Record<string, RussianCapability> = {
   },
   'Sii Motor model setup and conversion': {
     capability: 'Настройка и конвертация моделей Sii Motor',
-    availability: 'Предоставленный пакет запущен на Mac с Apple Silicon. Публикация модели, установка с сайта, проверка подключений и запуск внешнего сервиса конвертации ещё предстоят.',
+    availability: 'Подписанный пакет LFM3 опубликован. Предварительная проверка установщика прошла для Claude Code, Cline и Osaurus. Конвертация новых моделей пока недоступна.',
     evidence: '[Условия публикации](docs/architecture/sii-motor.md)',
   },
   'Request and transfer resource protection': {

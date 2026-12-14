@@ -5719,7 +5719,7 @@
     "Public manifest, engine download and resume, benchmark feed, Skills entry and public MCP discovery verified on December 13.": "12 月 13 日已验证公开发布清单、引擎下载和断点续传、基准测试数据、技能入口及公共 MCP 工具发现功能。",
     "[Release verification](qa/SII-MOTOR-WEBSITE-2026-12-11.md#public-release-check-on-december-13)": "[发布验证](qa/SII-MOTOR-WEBSITE-2026-12-11.md#public-release-check-on-december-13)",
     "Sii Motor model setup and conversion": "Sii Motor 模型配置与转换",
-    "The supplied package ran locally on Apple Silicon. Native model publication, public installation, harness checks and the external conversion service remain pending.": "提供的模型包已在搭载 Apple 芯片的 Mac 上本地运行。站内模型发布、从网站安装、客户端连接验证和外部转换服务接入仍待完成。",
+    "The signed LFM3 package is published. Installer previews passed for Claude Code, Cline and Osaurus. New conversions are unavailable.": "已发布签名的 LFM3 模型包。Claude Code、Cline 和 Osaurus 的安装预览均已通过验证。暂不支持转换新模型。",
     "[Release boundary](docs/architecture/sii-motor.md)": "[发布条件](docs/architecture/sii-motor.md)"
   }
 }

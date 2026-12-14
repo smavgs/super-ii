@@ -39,6 +39,7 @@
           "sourceModel": {"type": "string", "minLength": 1}, "sourceRevision": {"type": "string", "minLength": 1},
           "family": {"$ref": "#/$defs/id"}, "recommendedPlatforms": {"$ref": "#/$defs/ids"},
           "minMotorVersion": {"$ref": "#/$defs/version"}, "contextLength": {"type": ["integer", "null"], "minimum": 1},
+          "licenseUrl": {"const": "/motor/lfm3-1.7b-terms.txt"}, "licenseSha256": {"$ref": "#/$defs/sha256"},
           "packageUrl": {"$ref": "#/$defs/download"}, "packageSha256": {"$ref": "#/$defs/sha256"},
           "packageSignatureBase64": {"$ref": "#/$defs/signature"}, "packageSizeBytes": {"$ref": "#/$defs/bytes"}
         }

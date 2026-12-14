@@ -228,6 +228,15 @@ try:
             stage=Path(staging)
             safe_unpack(engine_archive,stage/'engine',64*1024*1024)
             safe_unpack(model_archive,stage/'model',max(model_meta[2]*4,1024**3))
+            if model_meta[0]=='e8c92bcdbef10dfb1f02e131ab249bde64b1f1b640ca2cd5c7fe4c817ceb6aab':
+                terms=tmp/'lfm3-terms.txt'
+                if download('/motor/lfm3-1.7b-terms.txt',terms,32768)!='2cdd1ab09b13349daa47b267319bf684c169c46a4e6cf54661f07be10062d245':
+                    fail('LFM3 license or change notice failed verification.')
+                notice,marker,license_text=terms.read_text(encoding='utf-8').partition('\n\nLFM Open License v1.0\n')
+                if not marker or not notice or not license_text:
+                    fail('Incomplete LFM3 license or change notice.')
+                (stage/'model/NOTICE').write_text(notice+'\n',encoding='utf-8')
+                (stage/'model/LICENSE').write_text('LFM Open License v1.0\n'+license_text,encoding='utf-8')
             binary=stage/'engine/sii-motor'
             if not binary.is_file(): fail('The archive has no Sii Motor executable.')
             if not all((stage/'model'/name).is_file() for name in ('package.json','weights.bin','aux.bin','tokenizer.json')):
