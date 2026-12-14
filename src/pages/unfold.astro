@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
 import TorrentGlyph from '@/components/TorrentGlyph.astro';
-import {torrentCopy} from '@/lib/torrent-copy';
+import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
 import {rows,mb,baseOf,variant} from '@/lib/sii-torrent';
 import {unfoldCommand} from '@/lib/torrent-commands';
 import '@/styles/torrent.css';
@@ -12,7 +12,7 @@ const title=t('Open a Capsule','Открыть капсулу','打开胶囊');
 ---
 <BaseLayout title={title} className="explore-skin torrent-skin" titleNoTranslate>
  <div class="tx tx-check shell" data-no-translate>
-  <a class="tx-back" href="/torrent">← Sii Torrent</a>
+  <a class="tx-back" href="/torrent">← {torrentLabel}</a>
   <h1>{title}</h1>
   <p>{t('Check a file against the signed Super ii catalog. Your file stays on this device. To restore weights, use sii-unfold on an Apple Silicon Mac.','Сверьте файл с подписанным каталогом Super ii. Файл останется на устройстве. Для распаковки используйте sii-unfold на Mac с Apple Silicon.','与 Super ii 的签名目录核对文件。文件仅保留在本机。请在 Apple 芯片 Mac 上使用 sii-unfold 还原权重。')}</p>
   <label class="tx-drop">

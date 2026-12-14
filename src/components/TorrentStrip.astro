@@ -1,12 +1,12 @@
 ---
 import TorrentGlyph from './TorrentGlyph.astro';
-import {torrentCopy} from '@/lib/torrent-copy';
+import {torrentCopy,torrentFlag,torrentLabel} from '@/lib/torrent-copy';
 const t=torrentCopy(Astro.locals.locale);
 ---
 <section class="transfer-strip" aria-labelledby="transfer-title" data-no-translate>
  <div class="shell transfer-grid">
   <div class="transfer-copy">
-   <div class="transfer-brand">🏴‍☠️ Sii Torrent <span>/</span> WORLDS FIRST</div>
+   <div class="transfer-brand">{torrentLabel} <span>/</span> WORLDS FIRST</div>
    <h2 id="transfer-title">{t('AI models small enough to send.','Модели ИИ, которые легко отправить.','小到轻松分享的 AI 模型。')} <em>1.10 GB → 27.32 MB</em></h2>
    <p>
     {t('Send AI models through WhatsApp, AirDrop or email.','Отправляйте модели ИИ через WhatsApp, AirDrop или по почте.','通过 WhatsApp、隔空投送或电子邮件发送 AI 模型。')}{' '}
@@ -14,7 +14,7 @@ const t=torrentCopy(Astro.locals.locale);
    </p>
    <div class="transfer-links">
     <a href="/torrent#LFM3-1.7B-Peymandc-Heretic-Q4_K_M">{t('Get your first Capsule','Получить капсулу','获取首个胶囊')} <span aria-hidden="true">→</span></a>
-    <a href="/torrent">{t('Explore Torrent','Все торренты','浏览 Torrent')}</a>
+    <a href="/torrent"><span aria-hidden="true">{torrentFlag}</span>{t('Explore Torrent','Все торренты','浏览 Torrent')}</a>
    </div>
    <div class="transfer-tools"><a href="/unfold">💊 Sii Capsule</a><a href="/torrent#sponges">🍰 Sii Sponge</a><a href="/models#sii-motor">⚙️ Sii Motor</a></div>
   </div>
@@ -68,5 +68,6 @@ const t=torrentCopy(Astro.locals.locale);
 @keyframes float-pill{to{transform:translate(3px,-7px)}}
 @keyframes meter-fill{0%{transform:scaleX(.025);opacity:1}90%,96%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 @media(max-width:800px){.transfer-grid{grid-template-columns:1fr;gap:1.6rem}.transfer-copy p{max-width:none}.transfer-links a{padding-inline:.65rem}.transfer-meter{margin:1rem 0}}
+@media(max-width:425px){.transfer-links{gap:.58rem}.transfer-links a{padding-inline:.37rem;gap:.35rem}}
 @media(max-width:390px){.transfer-links a{flex:1 0 auto}.transfer-display{padding:.8rem}.transfer-meter span{font-size:.7rem}}
 </style>

@@ -6,6 +6,7 @@ import {
 } from '@clerk/astro/components';
 import { authIsConfigured } from '@/lib/site';
 import { stripLocalePrefix } from '@/lib/i18n';
+import { torrentFlag } from '@/lib/torrent-copy';
 import LogoMark from './LogoMark.astro';
 import NotificationBell from './NotificationBell.astro';
 
@@ -58,7 +59,7 @@ const activeGroup = Math.max(0, groups.findIndex((group) => group.items.some((it
     </a>
 
     <div class="header-actions">
-      <a class="torrent-key" href="/torrent" aria-label="Sii Torrent" aria-current={path==='/torrent'?'page':undefined} data-no-translate><span aria-hidden="true">⚡</span><b>Torrent</b></a>
+      <a class="torrent-key" href="/torrent" aria-label="Sii Torrent" aria-current={path==='/torrent'?'page':undefined} data-no-translate><span aria-hidden="true">{torrentFlag}</span><b>Torrent</b></a>
       {authConfigured && <Show when="signed-in"><NotificationBell /></Show>}
       <button
         class="icon-button theme-toggle"

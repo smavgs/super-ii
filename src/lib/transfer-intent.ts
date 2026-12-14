@@ -1,5 +1,5 @@
 import {client,rows} from './sii-torrent';
-import {torrentCopy} from './torrent-copy';
+import {torrentCopy,torrentFlag} from './torrent-copy';
 export type Kind='model'|'sponge'|'motor'|'unfold'|'torrent'|'device';
 export type Intent={kind:Kind;name:string;url:string;mode:string;id:string};
 export const receive=(id:string,mode='file')=>'/receive?item='+id+(mode==='file'?'':'&mode='+mode);
@@ -26,7 +26,7 @@ export function welcome(intent:Intent,locale?:string){
   case 'motor':return t('⚙️ Your Sii Motor is ready.','⚙️ Sii Motor готов.','⚙️ Sii Motor 已就绪。');
   case 'unfold':return t('💊 Sii Unfold is ready.','💊 Sii Unfold готов.','💊 Sii Unfold 已就绪。');
   case 'sponge':return t('🍰 Your Sii Sponge is ready.','🍰 Sii Sponge готов.','🍰 Sii Sponge 已就绪。');
-  case 'torrent':return t('⚡ Your download is ready.','⚡ Файл готов к загрузке.','⚡ 下载已就绪。');
+  case 'torrent':return torrentFlag+' '+t('Your download is ready.','Файл готов к загрузке.','下载已就绪。');
   case 'device':return t('👾 Connect this device','👾 Подключить устройство','👾 连接此设备');
   default:return t('👾 Your AI model is ready.','👾 Ваша модель ИИ готова.','👾 你的 AI 模型已就绪。');
  }
