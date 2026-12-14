@@ -4,6 +4,11 @@ export const {rows,client}=release;
 export type Package=typeof rows[number];
 export const baseOf=(item: Package)=>rows.find(r=>r.kind==='siis' && r.target===item.base);
 export const firstBytes=(item: Package)=>item.size+(baseOf(item)?.size??0);
+// Only the two LiquidAI originals have pinned GGUF mirrors. The Turkish source is BF16.
+export const originalFirstBytes=(item:Package)=>{
+ const base=baseOf(item);
+ return base?.repo==='LiquidAI/LFM3-1.7B-GGUF'?item.size+base.original:undefined;
+};
 export const mb=(bytes:number)=>bytes>=1e9?(bytes/1e9).toFixed(2)+' GB':(bytes/1e6).toFixed(2)+' MB';
 export const variant=(r:Package)=>r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
   r.output.endsWith('.safetensors')?'MLX 4-bit':r.title.split('(').pop()!.replace(')','');

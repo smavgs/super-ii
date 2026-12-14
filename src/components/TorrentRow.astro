@@ -1,5 +1,5 @@
 ---
-import {baseOf,firstBytes,mb,variant,type Package} from '@/lib/sii-torrent';
+import {baseOf,firstBytes,originalFirstBytes,mb,variant,type Package} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
 import {unfoldCommand} from '@/lib/torrent-commands';
 import {torrentCopy} from '@/lib/torrent-copy';
@@ -10,6 +10,7 @@ interface Props{item:Package;standalone?:boolean}
 const {item:r,standalone=false}=Astro.props;
 const t=torrentCopy(Astro.locals.locale);
 const base=baseOf(r);
+const withOriginal=originalFirstBytes(r);
 const source='https://huggingface.co/'+r.repo+'/tree/'+r.revision;
 const original='https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+encodeURIComponent(upstream[r.id as keyof typeof upstream].file);
 const converted=r.id.startsWith('LFM3-1.7B-Turkish-');
@@ -50,7 +51,7 @@ const copy=t('Copy','Копировать','复制');
     <div>
      <h3>{t('Before you download','Перед загрузкой','下载前')}</h3>
      <p><strong>{mb(r.size)}</strong> · {((1-r.size/r.original)*100).toFixed(2)}% {t('less than','меньше исходных','节省，原始大小')} {mb(r.original)}.</p>
-     {base?<p>{t('First use','Первый запуск','首次使用')} <strong>{mb(firstBytes(r))}</strong> · <a href={directory+'#'+base.id}>🍰 {variant(base)}</a> ({mb(base.size)}). {t('Skip that download if you have a matching file.','Подходящий файл можно использовать повторно.','已有匹配文件，无需重复下载。')}</p>:
+     {base?<p>{t('First use','Первый запуск','首次使用')} · <strong>{mb(firstBytes(r))}</strong> {t('with','с','含')} <a href={directory+'#'+base.id}>🍰 {variant(base)}</a> ({mb(base.size)}){withOriginal&&<> · <strong>{mb(withOriginal)}</strong> {t('via Hugging Face','через Hugging Face','通过 Hugging Face')}</>}. {t('Skip the base download if you have a matching file.','Подходящий файл можно использовать повторно.','已有匹配文件，无需重复下载。')}</p>:
       <p>{t('Keep once for matching Capsules.','Сохраните для совместимых капсул.','保留此文件，供匹配的胶囊使用。')}</p>}
      {converted&&<p>{t('Super ii converted the original BF16 weights to GGUF Q4_0.','Super ii преобразовал исходные веса BF16 в GGUF Q4_0.','Super ii 已将原始 BF16 权重转换为 GGUF Q4_0。')} <a href={directory+'#benchmark'}>{t('Results','Результаты','结果')}</a></p>}
      {isMLX&&<p>{t('Weights only. Get the tokenizer and config from the source and use the filename model.safetensors.','Только веса. Возьмите токенизатор и конфигурацию из источника и назовите файл model.safetensors.','仅含权重。从来源获取分词器和配置，将权重命名为 model.safetensors。')}</p>}
