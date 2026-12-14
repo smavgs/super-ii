@@ -98,7 +98,9 @@
       "download_page": "https://superii.site/torrent#LFM3-1.7B-Q4_K_M",
       "torrent_url": "https://superii.site/torrents/LFM3-1.7B/LFM3-1.7B-Q4_K_M.siis.torrent",
       "prefix_sha256": "954175860c4c290e874387fafc8fef1238c21bb939600142de7813c31dac1b10",
-      "sponge_sources": []
+      "sponge_sources": [],
+      "model_page": "https://superii.site/models/releases/sii/LFM3-1.7B-Q4_K_M",
+      "unfold_command": "sii-open \"LFM3-1.7B-Q4_K_M.siis\""
     },
     {
       "id": "LFM3-1.7B-QAD-Q4_0",
@@ -159,7 +161,9 @@
       "download_page": "https://superii.site/torrent#LFM3-1.7B-QAD-Q4_0",
       "torrent_url": "https://superii.site/torrents/LFM3-1.7B/LFM3-1.7B-QAD-Q4_0.siis.torrent",
       "prefix_sha256": "b36ba0c9ce8a14a363e764b1e919f210c2e1c6fea44459addf307393028f2ed7",
-      "sponge_sources": []
+      "sponge_sources": [],
+      "model_page": "https://superii.site/models/releases/sii/LFM3-1.7B-QAD-Q4_0",
+      "unfold_command": "sii-open \"LFM3-1.7B-QAD-Q4_0.siis\""
     },
     {
       "id": "LFM3-1.7B-Turkish-SFT-Q4_0",
@@ -182,7 +186,7 @@
       "r2_siis_key": "sponges/LFM3-1.7B/LFM3-1.7B-Turkish-SFT-Q4_0.siis",
       "r2_siit_key": "torrents/LFM3-1.7B/LFM3-1.7B-Turkish-SFT-Q4_0.siis.siit",
       "public_url": "https://superii.site/sponges/LFM3-1.7B/LFM3-1.7B-Turkish-SFT-Q4_0.siis",
-      "unfold_command": "sii-unfold LFM3-1.7B-Turkish-SFT-Q4_0.siis",
+      "unfold_command": "sii-open \"LFM3-1.7B-Turkish-SFT-Q4_0.siis\"",
       "ed25519_signed": true,
       "bit_exact_verified": true,
       "unfold_seconds_m1_pro": 5.223,
@@ -200,7 +204,8 @@
       "source_file": "model.safetensors",
       "download_page": "https://superii.site/torrent#LFM3-1.7B-Turkish-SFT-Q4_0",
       "torrent_url": "https://superii.site/torrents/LFM3-1.7B/LFM3-1.7B-Turkish-SFT-Q4_0.siis.torrent",
-      "prefix_sha256": "0161ca9ca440c031cf664debeb1e9a6f01f8eb9b79894d28e31e69654b79f588"
+      "prefix_sha256": "0161ca9ca440c031cf664debeb1e9a6f01f8eb9b79894d28e31e69654b79f588",
+      "model_page": "https://superii.site/models/releases/sii/LFM3-1.7B-Turkish-SFT-Q4_0"
     }
   ],
   "capsules": [
@@ -230,7 +235,7 @@
           "provider": "huggingface",
           "format": "raw",
           "label": "LiquidAI/LFM3-1.7B-GGUF",
-          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf"
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q4_K_M.gguf"
         }
       ],
       "original_size_bytes": 1099627296,
@@ -248,14 +253,15 @@
       "r2_siic_key": "capsules/LFM3-1.7B/LFM3-1.7B-Peymandc-Heretic-Q4_K_M.siic",
       "r2_siit_key": "torrents/LFM3-1.7B/LFM3-1.7B-Peymandc-Heretic-Q4_K_M.siit",
       "public_url": "https://superii.site/capsules/LFM3-1.7B/LFM3-1.7B-Peymandc-Heretic-Q4_K_M.siic",
-      "unfold_command": "sii-unfold \"LFM3-1.7B-Peymandc-Heretic-Q4_K_M.siic\"",
+      "unfold_command": "sii-open \"LFM3-1.7B-Peymandc-Heretic-Q4_K_M.siic\"",
       "ed25519_signed": true,
       "bit_exact_verified": true,
       "source_revision": "492a6ce317cdc225aef9613fa248028238e31286",
       "source_file": "LFM3-1.7B Heretic.Q4_K_M.gguf",
       "download_page": "https://superii.site/torrent#LFM3-1.7B-Peymandc-Heretic-Q4_K_M",
       "torrent_url": "https://superii.site/torrents/LFM3-1.7B/LFM3-1.7B-Peymandc-Heretic-Q4_K_M.siic.torrent",
-      "prefix_sha256": "c5aa4cccab17e1791c6b850c579366426b8d988ee4c0f74bb692a8b6c15134d9"
+      "prefix_sha256": "c5aa4cccab17e1791c6b850c579366426b8d988ee4c0f74bb692a8b6c15134d9",
+      "model_page": "https://superii.site/models/releases/sii/LFM3-1.7B-Peymandc-Heretic-Q4_K_M"
     },
     {
       "id": "LFM3-1.7B-Vortecks-Abliterated-Q4_K_M",
@@ -283,7 +289,7 @@
           "provider": "huggingface",
           "format": "raw",
           "label": "LiquidAI/LFM3-1.7B-GGUF",
-          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf"
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q4_K_M.gguf"
         }
       ],
       "original_size_bytes": 1099627040,
@@ -301,14 +307,15 @@
       "r2_siic_key": "capsules/LFM3-1.7B/LFM3-1.7B-Vortecks-Abliterated-Q4_K_M.siic",
       "r2_siit_key": "torrents/LFM3-1.7B/LFM3-1.7B-Vortecks-Abliterated-Q4_K_M.siit",
       "public_url": "https://superii.site/capsules/LFM3-1.7B/LFM3-1.7B-Vortecks-Abliterated-Q4_K_M.siic",
-      "unfold_command": "sii-unfold \"LFM3-1.7B-Vortecks-Abliterated-Q4_K_M.siic\"",
+      "unfold_command": "sii-open \"LFM3-1.7B-Vortecks-Abliterated-Q4_K_M.siic\"",
       "ed25519_signed": true,
       "bit_exact_verified": true,
       "source_revision": "d41a069845366e4770c12c104c1dff19ce7fe853",
       "source_file": "LFM3-1.7B-Heretic-Abliterated-Q4_K_M.gguf",
       "download_page": "https://superii.site/torrent#LFM3-1.7B-Vortecks-Abliterated-Q4_K_M",
       "torrent_url": "https://superii.site/torrents/LFM3-1.7B/LFM3-1.7B-Vortecks-Abliterated-Q4_K_M.siic.torrent",
-      "prefix_sha256": "ba617cb79577ed0635f7f8fdb1e46c611606add3a3a11f26971711ea18875fe8"
+      "prefix_sha256": "ba617cb79577ed0635f7f8fdb1e46c611606add3a3a11f26971711ea18875fe8",
+      "model_page": "https://superii.site/models/releases/sii/LFM3-1.7B-Vortecks-Abliterated-Q4_K_M"
     },
     {
       "id": "LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M",
@@ -336,7 +343,7 @@
           "provider": "huggingface",
           "format": "raw",
           "label": "LiquidAI/LFM3-1.7B-GGUF",
-          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf"
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q4_K_M.gguf"
         }
       ],
       "original_size_bytes": 1132208000,
@@ -354,14 +361,15 @@
       "r2_siic_key": "capsules/LFM3-1.7B/LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M.siic",
       "r2_siit_key": "torrents/LFM3-1.7B/LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M.siit",
       "public_url": "https://superii.site/capsules/LFM3-1.7B/LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M.siic",
-      "unfold_command": "sii-unfold \"LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M.siic\"",
+      "unfold_command": "sii-open \"LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M.siic\"",
       "ed25519_signed": true,
       "bit_exact_verified": true,
       "source_revision": "3ad712542eb9de349dbd28f2739b69c925cdec7d",
       "source_file": "LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf",
       "download_page": "https://superii.site/torrent#LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M",
       "torrent_url": "https://superii.site/torrents/LFM3-1.7B/LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M.siic.torrent",
-      "prefix_sha256": "80f0d724db1b092c8a00e58d8c7de70a043c7e549df9fc16e90480721114e00a"
+      "prefix_sha256": "80f0d724db1b092c8a00e58d8c7de70a043c7e549df9fc16e90480721114e00a",
+      "model_page": "https://superii.site/models/releases/sii/LFM3-1.7B-AtomicChat-Uncensored-AD-Q4_K_M"
     },
     {
       "id": "LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M",
@@ -389,7 +397,7 @@
           "provider": "huggingface",
           "format": "raw",
           "label": "LiquidAI/LFM3-1.7B-GGUF",
-          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf"
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q4_K_M.gguf"
         }
       ],
       "original_size_bytes": 1049614880,
@@ -407,14 +415,15 @@
       "r2_siic_key": "capsules/LFM3-1.7B/LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M.siic",
       "r2_siit_key": "torrents/LFM3-1.7B/LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M.siit",
       "public_url": "https://superii.site/capsules/LFM3-1.7B/LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M.siic",
-      "unfold_command": "sii-unfold \"LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M.siic\"",
+      "unfold_command": "sii-open \"LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M.siic\"",
       "ed25519_signed": true,
       "bit_exact_verified": true,
       "source_revision": "d41a069845366e4770c12c104c1dff19ce7fe853",
       "source_file": "LFM3-1.7B-Heretic-Abliterated-Q4_0.gguf",
       "download_page": "https://superii.site/torrent#LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M",
       "torrent_url": "https://superii.site/torrents/LFM3-1.7B/LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M.siic.torrent",
-      "prefix_sha256": "6fba982c92347cb01a8085430e5c05668428d76fac7ca3b0aef837b659e41945"
+      "prefix_sha256": "6fba982c92347cb01a8085430e5c05668428d76fac7ca3b0aef837b659e41945",
+      "model_page": "https://superii.site/models/releases/sii/LFM3-1.7B-Vortecks-Abliterated-Q4_0-from-Q4_K_M"
     },
     {
       "id": "LFM3-1.7B-MLX-4bit-from-QAD-Q4_0",
@@ -442,7 +451,7 @@
           "provider": "huggingface",
           "format": "raw",
           "label": "LiquidAI/LFM3-1.7B-GGUF",
-          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-QAD-Q4_0.gguf"
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-QAD-Q4_0.gguf"
         }
       ],
       "original_size_bytes": 973083386,
@@ -460,14 +469,15 @@
       "r2_siic_key": "capsules/LFM3-1.7B/LFM3-1.7B-MLX-4bit-from-QAD-Q4_0.siic",
       "r2_siit_key": "torrents/LFM3-1.7B/LFM3-1.7B-MLX-4bit-from-QAD-Q4_0.siit",
       "public_url": "https://superii.site/capsules/LFM3-1.7B/LFM3-1.7B-MLX-4bit-from-QAD-Q4_0.siic",
-      "unfold_command": "sii-unfold \"LFM3-1.7B-MLX-4bit-from-QAD-Q4_0.siic\"",
+      "unfold_command": "sii-open \"LFM3-1.7B-MLX-4bit-from-QAD-Q4_0.siic\"",
       "ed25519_signed": true,
       "bit_exact_verified": true,
       "source_revision": "91f34088d6946482cbcae11b85d4657093618c34",
       "source_file": "model.safetensors",
       "download_page": "https://superii.site/torrent#LFM3-1.7B-MLX-4bit-from-QAD-Q4_0",
       "torrent_url": "https://superii.site/torrents/LFM3-1.7B/LFM3-1.7B-MLX-4bit-from-QAD-Q4_0.siic.torrent",
-      "prefix_sha256": "0bf7243a2478b05f9b150a59b8584c92ea6eed9a1f59039bb3ef3b78a3d51dcd"
+      "prefix_sha256": "0bf7243a2478b05f9b150a59b8584c92ea6eed9a1f59039bb3ef3b78a3d51dcd",
+      "model_page": "https://superii.site/models/releases/sii/LFM3-1.7B-MLX-4bit-from-QAD-Q4_0"
     },
     {
       "id": "LFM3-1.7B-Turkish-DPO-Q4_0",
@@ -490,7 +500,7 @@
       "r2_siic_key": "capsules/LFM3-1.7B/LFM3-1.7B-Turkish-DPO-Q4_0.siic",
       "r2_siit_key": "torrents/LFM3-1.7B/LFM3-1.7B-Turkish-DPO-Q4_0.siic.siit",
       "public_url": "https://superii.site/capsules/LFM3-1.7B/LFM3-1.7B-Turkish-DPO-Q4_0.siic",
-      "unfold_command": "sii-unfold LFM3-1.7B-Turkish-DPO-Q4_0.siic",
+      "unfold_command": "sii-open \"LFM3-1.7B-Turkish-DPO-Q4_0.siic\"",
       "ed25519_signed": true,
       "bit_exact_verified": true,
       "unfold_seconds_m1_pro": 2.365,
@@ -511,7 +521,8 @@
       "source_file": "model.safetensors",
       "download_page": "https://superii.site/torrent#LFM3-1.7B-Turkish-DPO-Q4_0",
       "torrent_url": "https://superii.site/torrents/LFM3-1.7B/LFM3-1.7B-Turkish-DPO-Q4_0.siic.torrent",
-      "prefix_sha256": "7702b3347f843af70111a66a007d57d0563cd4c56e185744966c0591fb1f3f25"
+      "prefix_sha256": "7702b3347f843af70111a66a007d57d0563cd4c56e185744966c0591fb1f3f25",
+      "model_page": "https://superii.site/models/releases/sii/LFM3-1.7B-Turkish-DPO-Q4_0"
     }
   ],
   "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",

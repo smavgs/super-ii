@@ -26,11 +26,11 @@ if (isSignedInUser(Astro.locals)) return Astro.redirect(postSignInRedirect, 302)
 ---
 
 <BaseLayout title="Log in" description="Log in to Super ii with email, Google, or GitHub." noindex className="auth-body">
-  <div class="auth-page">
+  <div class:list={['auth-page', {'auth-transfer': transfer !== null}]}>
     <AuthStory mode="sign-in" />
     <section class="auth-panel">
       <div class="auth-panel__inner">
-        {transfer ? <div data-no-translate>
+        {transfer ? <div class="transfer-greeting" data-no-translate>
           <h2>{welcome(transfer,locale)}</h2>
           <p>{t('Log in to continue with your selection.','Войдите, чтобы продолжить.','登录后继续。')}</p>
           <p><b>{transfer.name}</b></p>

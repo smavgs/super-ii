@@ -5048,6 +5048,21 @@ pre {
   color: var(--muted);
 }
 
+.auth-transfer .auth-panel, .auth-transfer .auth-panel__inner { min-width: 0; }
+.transfer-greeting { overflow-wrap: anywhere; margin-bottom: 1.15rem; }
+.transfer-greeting h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin: 0 0 .5rem; }
+.transfer-greeting p { color: var(--muted); margin: .45rem 0; line-height: 1.4; }
+.transfer-greeting b { font: 600 .88rem/1.35 var(--font-mono); color: var(--ink); }
+@media (max-width: 800px) {
+  .auth-page.auth-transfer { min-height: auto; grid-template-columns: minmax(0, 1fr); }
+  .auth-transfer .auth-story { min-height: 0; padding: .8rem 1rem; }
+  .auth-transfer .auth-story__inner { display: flex; align-items: center; gap: .7rem; }
+  .auth-transfer .auth-story .logo-mark { width: 2.4rem; height: 2.4rem; }
+  .auth-transfer .auth-story h1 { margin: 0; font-size: 1.55rem; }
+  .auth-transfer .auth-story__inner > p, .auth-transfer .auth-points { display: none; }
+  .auth-page.auth-transfer .auth-panel { padding: 1.4rem .85rem 2rem; }
+}
+
 .auth-placeholder {
   padding: 1.25rem;
   border: 1px solid var(--line);

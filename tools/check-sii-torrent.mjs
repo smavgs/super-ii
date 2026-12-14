@@ -38,6 +38,9 @@ for(const r of rows){
  assert.ok(proofs.some(p=>p.id===r.id&&p.matches&&p.target_sha256===r.target));
  assert.equal(r.kind==='siic',Boolean(baseOf(r)));
  assert.equal(previewRelease(r.size,r.prefixSha).id,r.id);
+ assert.equal(item.model_page,'https://superii.site/models/releases/sii/'+r.id);
+ assert.equal(item.unfold_command,'sii-open "'+r.file+'"');
+ for(const mirror of item.sponge_sources)if(mirror.provider==='huggingface')assert.ok(mirror.url.includes('/resolve/'+baseOf(r).revision+'/'));
  const magnet=new URL(r.magnet);
  assert.equal(magnet.protocol,'magnet:');
  assert.equal(magnet.searchParams.get('xt'),'urn:btih:'+r.infohash);

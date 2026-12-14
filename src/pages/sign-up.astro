@@ -30,11 +30,11 @@ if (isSignedInUser(Astro.locals)) return Astro.redirect(postSignUpRedirect, 302)
 ---
 
 <BaseLayout title="Join Super ii" description="Explore, build, publish and collaborate around open intelligence. Sign up with email, Google, or GitHub. No card required." noindex className="auth-body">
-  <div class="auth-page">
+  <div class:list={['auth-page', {'auth-transfer': transfer !== null}]}>
     <AuthStory mode="sign-up" />
     <section class="auth-panel">
       <div class="auth-panel__inner">
-        {transfer ? <div data-no-translate>
+        {transfer ? <div class="transfer-greeting" data-no-translate>
           <h2>{welcome(transfer,locale)}</h2>
           <p>{t('Join Super ii free to download, run and share AI models.','Бесплатно скачивайте, запускайте и делитесь моделями ИИ.','免费加入 Super ii，下载、运行和分享 AI 模型。')}</p>
           <p><b>{transfer.name}</b></p>

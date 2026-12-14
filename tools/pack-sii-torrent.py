@@ -92,6 +92,12 @@ catalog['packaging']='Sii Press preserves the exact packaged file. Turkish SFT a
 for c in catalog['capsules']+catalog['sponges']:
     c.pop('header_bytes',None)
     c['sponge_sources']=[v for v in c.get('sponge_sources',[]) if v['format'] in ('siis','raw') and v['url'].startswith('https://')]
+    c['model_page']=origin+'/models/releases/sii/'+c['id']
+    c['unfold_command']='sii-open "'+c['public_url'].rsplit('/',1)[-1]+'"'
+    for mirror in c['sponge_sources']:
+        if mirror.get('provider')=='huggingface':
+            base_pin=next(pin for pin in source_pins.values() if pin['target']==c['required_sponge_sha256'])
+            mirror['url']=mirror['url'].replace('/resolve/main/','/resolve/'+base_pin['revision']+'/')
 client = catalog['client_binaries'][0]
 assert digest(src/client['filename']) == client['sha256']
 (root/'src/data/sii-torrent/release.json').write_text(json.dumps(dict(rows=rows,client=client),indent=2)+'\n')

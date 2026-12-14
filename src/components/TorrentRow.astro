@@ -20,7 +20,7 @@ const command=unfoldCommand(r);
 const isMLX=r.output.endsWith('safetensors');
 const ratio=(r.original/r.size).toFixed(2);
 const timing=verified.find(a=>a.id===r.id)!;
-const short=r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B ','').replace('Sponge','').trim();
+const short=r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B','').replace(/\s+/g,' ').replace('Sponge','').trim();
 const copy=t('Copy','Копировать','复制');
 ---
 <article class="tx-row" id={r.id} data-kind={r.kind} data-base={r.base} data-search={[r.title,r.file,r.repo,variant(r),isMLX?'apple silicon mlx':'gguf',base?'Sii Capsule':'Sii Sponge'].join(' ').toLowerCase()} data-hash={r.infohash} data-size={r.size}>
