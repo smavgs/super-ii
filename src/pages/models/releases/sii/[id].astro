@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import TorrentRow from '@/components/TorrentRow.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
 import {rows,baseOf,mb} from '@/lib/sii-torrent';
-import {torrentCopy} from '@/lib/torrent-copy';
+import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
 import '@/styles/torrent.css';
 export const prerender=false;
 const t=torrentCopy(Astro.locals.locale);
@@ -19,7 +19,7 @@ const description=item.title+' · '+mb(item.original)+' → '+mb(item.size)+' ·
   <h1>{item.title}</h1>
   <p><a href={'https://huggingface.co/'+item.repo+'/tree/'+item.revision} rel="noreferrer">{item.repo} ↗</a> · {t('Packaged by Super ii','Упаковка Super ii','由 Super ii 打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">LFM Open License v1.0</a></p>
   <div class="tx-legend">
-   <a href={'/torrent#'+item.id}>⚡ Sii Torrent</a>
+   <a href={'/torrent#'+item.id}>{torrentLabel}</a>
    <button id="tx-refresh" type="button"><i class="ph ph-arrows-clockwise"></i> <span>{t('Refresh availability','Обновить статус','刷新状态')}</span></button>
   </div>
   <div class="tx-table"><TorrentRow item={item} standalone /></div>

@@ -59,9 +59,9 @@ body .super-assistant .super-assistant__launcher { min-height: 3rem; border: 1px
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 
 .site-header .torrent-key {display:inline-flex;align-items:center;justify-content:center;gap:.32rem;min-height:2.64rem;padding:.4rem .84rem;background:#08090b;color:#fff;border:1px solid #050506;border-radius:3px;box-shadow:2px 2px #ffda16;font:600 .92rem/1 var(--font-mono);text-decoration:none;white-space:nowrap}
-.site-header .torrent-key span {font-size:1.06rem;color:#ffdc15}
+.site-header .torrent-key span {font:1.06rem/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 0 1px #fff8)}
 .site-header .torrent-key:hover {background:#ffde16;color:#08090b;box-shadow:2px 2px #090909}
-.site-header .torrent-key:hover span {filter:brightness(0)}
+.site-header .torrent-key:hover span {filter:none}
 @media(max-width:720px){.site-header .torrent-key{padding-inline:.52rem;gap:.18rem;font-size:.82rem}}
 @media(max-width:540px){.site-header .brand-lockup > span:last-child {display:none}}
 @media(max-width:425px){

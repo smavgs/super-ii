@@ -1,7 +1,7 @@
 ---
 import {mb,variant,baseOf,firstBytes,type Package} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
-import {torrentCopy} from '@/lib/torrent-copy';
+import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
 interface Props { items:Package[]; edition:string; featured:boolean }
 const {items,edition,featured}=Astro.props;
 const t=torrentCopy(Astro.locals.locale);
@@ -17,7 +17,7 @@ const shown=featured&&items.length>2?[items[0],items.find(r=>r.id.includes('Turk
 <section class="tx-editions" data-no-translate>
  <nav class="button-row" aria-label={t('Model editions','Версии моделей','模型版本')}>
   {links.map(([k,label])=><a class:list={['button',edition===k?'button--yellow':'button--secondary']} href={href(k)} aria-current={edition===k?'page':undefined}>{label}</a>)}
-  <a href="/torrent">⚡ Sii Torrent ↗</a>
+  <a href="/torrent">{torrentLabel} ↗</a>
  </nav>
  {shown.length>0&&<>
   <p class="catalog-count">{featured?t('Featured Capsules','Популярные капсулы','精选胶囊'):t('Matching releases','Найдено выпусков','匹配版本')+' · '+items.length} <span> · {t('Signed by Super ii · Unfold on Apple Silicon','Подпись Super ii · Распаковка на Apple Silicon','Super ii 签名 · 在 Apple 芯片上还原')}</span></p>
