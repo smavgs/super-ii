@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any, BinaryIO
 from uuid import UUID, uuid4
 
+from . import motor_package
 from .database import RepositoryDatabase, RevisionFile
 from .inspectors import inspect_safetensors
 from .inspectors.gguf import inspect_gguf
@@ -14,6 +15,7 @@ from .scanners import (
     scan_clamav,
     scan_gitleaks,
     scan_gitleaks_document,
+    scan_motor_member,
 )
 from .settings import Settings
 from .storage import ObjectStore, StagedObject, StoredObject, normalize_repository_path
@@ -207,6 +209,64 @@ def process_upload(
     store: ObjectStore,
 ) -> dict[str, Any]:
     staged = store.stage(source, repository_path, mime_type)
+    return _ingest_staged(staged, repository_id, revision_id, created_by, settings, database, store)
+
+
+def import_motor_package(
+    *,
+    archive: Path,
+    repository_id: UUID,
+    revision_id: UUID,
+    created_by: str,
+    settings: Settings,
+    database: RepositoryDatabase,
+    store: ObjectStore,
+) -> list[dict[str, Any]]:
+    """Offline operator only. No upload request can select this format."""
+    receipts = []
+    with motor_package.verified_package(archive) as root:
+        existing = {file.path: file for file in database.list_revision_files(revision_id)}
+        for name, identity in motor_package.MEMBERS.items():
+            if name in existing:
+                file = existing[name]
+                if (
+                    file.repository_id != repository_id
+                    or (file.size_bytes, file.sha256) != identity
+                ):
+                    raise ValueError("different content already exists at the release path")
+                continue
+            with (root / name).open("rb") as source:
+                mime = "application/json" if name.endswith(".json") else "application/octet-stream"
+                staged = store.stage(source, name, mime)
+            if (staged.size_bytes, staged.sha256) != identity:
+                store.reject(staged)
+                raise ValueError("Motor member changed during quarantine")
+            receipts.append(
+                _ingest_staged(
+                    staged,
+                    repository_id,
+                    revision_id,
+                    created_by,
+                    settings,
+                    database,
+                    store,
+                    verified_motor=True,
+                )
+            )
+    return receipts
+
+
+def _ingest_staged(
+    staged: StagedObject,
+    repository_id: UUID,
+    revision_id: UUID,
+    created_by: str,
+    settings: Settings,
+    database: RepositoryDatabase,
+    store: ObjectStore,
+    *,
+    verified_motor: bool = False,
+) -> dict[str, Any]:
     try:
         file_id = database.register_staged_file(
             repository_id,
@@ -219,7 +279,11 @@ def process_upload(
         raise
 
     database.set_revision_status(revision_id, "scanning")
-    results = _scan_staged(staged, settings)
+    results = (
+        scan_motor_member(staged.absolute_path, staged.path, settings)
+        if verified_motor
+        else _scan_staged(staged, settings)
+    )
     _record_results(database, file_id, results)
 
     if any(result.status == "failed" for result in results):

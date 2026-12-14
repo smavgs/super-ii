@@ -12,7 +12,7 @@ function initializeMotor(dialog:HTMLDialogElement,launcher:HTMLDialogElement) {
   const modelPicker=q<HTMLSelectElement>('[data-motor-model]');
   let harness='claude-code', selected='', converting=false, returnFocus:HTMLElement|null=null;
   type Model={id:string;title:string;url:string;packageSizeBytes:number};
-  type Package={packageUrl:string;packageSha256:string;packageSignatureBase64:string;minMotorVersion:string;family:string;recommendedPlatforms:string[]};
+  type Package={licenseUrl?:string;packageUrl:string;packageSha256:string;packageSignatureBase64:string;minMotorVersion:string;family:string;recommendedPlatforms:string[]};
   type Artifact={version:string;platform:string;supportedModelFamilies:string[];downloadUrl:string;sha256:string;signatureBase64:string};
   type Manifest={catalog:Model[];modelAutoSelect:Record<string,Package>;artifacts:Artifact[]};
   let manifest:Manifest|null=null;
@@ -55,6 +55,7 @@ function initializeMotor(dialog:HTMLDialogElement,launcher:HTMLDialogElement) {
     const engineLink=q<HTMLAnchorElement>('[data-motor-engine]'), packageLink=q<HTMLAnchorElement>('[data-motor-package]');
     for(const link of [engineLink,packageLink]){link.removeAttribute('href');link.removeAttribute('title');}
     packageLink.hidden=!available;
+    q('[data-motor-terms]').hidden=!available||model?.licenseUrl!=='/motor/lfm3-1.7b-terms.txt';
     if(download){engineLink.href=download.downloadUrl;engineLink.title=`SHA-256 ${download.sha256}`;}
     if(available&&model){packageLink.href=model.packageUrl;packageLink.title=`SHA-256 ${model.packageSha256}`;}
     dialog.querySelectorAll('[data-motor-harness]').forEach(button=>button.setAttribute('aria-pressed',String((button as HTMLElement).dataset.motorHarness===harness)));

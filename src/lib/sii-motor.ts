@@ -67,6 +67,10 @@ export function motorReleaseSupports(engine: MotorReleaseRow, model: MotorReleas
     && motorVersionScore(model.min_motor_version) >= 0 && motorVersionScore(engine.version) >= motorVersionScore(model.min_motor_version)
     && engine.supported_model_families.some(family => model.supported_model_families.includes(family));
 }
+const lfm3Terms='/motor/lfm3-1.7b-terms.txt';
+const hasLfm3Terms=(row:MotorReleaseRow)=>row.kind==='model'
+  && row.sha256===motorRelease.modelAutoSelect['superii-lfm3-1.7b'].packageSha256;
+
 export function motorManifestFromRows(rows: MotorReleaseRow[]) {
   const engines = rows.filter(row=>row.kind==='engine');
   if (!engines.length) throw new MotorError(503,'release_unavailable','No verified Sii Motor release is available yet.');
@@ -82,6 +86,7 @@ export function motorManifestFromRows(rows: MotorReleaseRow[]) {
     artifacts: engines.map(row=>({version:row.version,platform:row.platform,accelerators:row.accelerators,minOs:'macOS 14.0',
       downloadUrl:artifactUrl(row),sha256:row.sha256,signatureBase64:row.signature_base64,sizeBytes:Number(row.size_bytes),supportedModelFamilies:row.supported_model_families})),
     modelAutoSelect: Object.fromEntries(models.map(row=>[row.model_id!,{
+      ...(hasLfm3Terms(row)?{licenseUrl:lfm3Terms,licenseSha256:'2cdd1ab09b13349daa47b267319bf684c169c46a4e6cf54661f07be10062d245'}:{}),
       sourceModel:row.source_ref,sourceRevision:row.source_revision,family:row.supported_model_families[0],recommendedPlatforms:[row.platform],
       minMotorVersion:row.min_motor_version,contextLength:row.context_length,packageUrl:artifactUrl(row),packageSha256:row.sha256,
       packageSignatureBase64:row.signature_base64,packageSizeBytes:Number(row.size_bytes),
@@ -128,6 +133,7 @@ export async function motorDownload(locals: App.Locals, request: Request, versio
   const headers=new Headers({'content-type':'application/gzip','content-disposition':`attachment; filename="${row.artifact}"`,
     'content-length':String(object.size),'cache-control':'public, max-age=60','x-content-type-options':'nosniff','accept-ranges':'bytes',
     'etag':etag,'x-sii-sha256':row.sha256,'x-sii-signature':row.signature_base64});
+  if(hasLfm3Terms(row))headers.set('link','<'+MOTOR_ORIGIN+lfm3Terms+'>; rel="license"');
   if(request.headers.get('if-none-match')===etag) {headers.delete('content-length');return new Response(null,{status:304,headers});}
   const range=parseMotorRange(request.headers.has('if-range') && request.headers.get('if-range')!==etag ? null : request.headers.get('range'),object.size);
   if(range==='invalid') {headers.set('content-range',`bytes */${object.size}`);headers.set('content-length','0');return new Response(null,{status:416,headers});}

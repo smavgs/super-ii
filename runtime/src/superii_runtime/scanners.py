@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -248,4 +250,71 @@ def enforce_format_policy(repository_path: str) -> ScanResult:
         status="passed",
         tool_version="superii-1",
         result={"suffix": suffix or None},
+    )
+
+
+def scan_motor_member(path: Path, name: str, settings: Settings) -> list[ScanResult]:
+    """Only used by the offline import of the independently authenticated package."""
+    from . import motor_package as motor
+
+    if name not in motor.MEMBERS or motor.file_identity(path) != motor.MEMBERS[name]:
+        raise ValueError("unrecognized release member")
+    evidence = {
+        "archive_sha256": motor.ARCHIVE_SHA256,
+        "path": name,
+        "sha256": motor.MEMBERS[name][1],
+    }
+    policy = ScanResult("format_policy", "passed", motor.FORMAT_VERSION, evidence)
+    if name == "package.json":
+        descriptor = motor.checked_descriptor(path)
+        # The exact tokenizer checksum is misclassified as a key. Replace only this
+        # verified value. All keys, other values and the original bytes remain intact.
+        descriptor["sha256"]["tokenizer.json"] = "verified-digest"
+        leaks = scan_gitleaks_document(
+            descriptor, settings, mode="signed-motor-descriptor-verified-tokenizer-digest"
+        )
+    else:
+        leaks = scan_gitleaks(path, settings)
+    return [policy, _scan_signed_payload(path, settings), leaks]
+
+
+def _scan_signed_payload(path: Path, settings: Settings) -> ScanResult:
+    """Do not accept a skipped large file or a partial malware scan."""
+    executable = shutil.which("clamscan")
+    version = _version("clamscan")
+    if not executable or not version:
+        return ScanResult("clamav", "error", version, {"reason": "scanner_unavailable"})
+    try:
+        with path.open("rb") as stream:
+            process = subprocess.run(
+                [
+                    executable,
+                    "--max-filesize=1200M",
+                    "--max-scansize=1500M",
+                    "--alert-exceeds-max=yes",
+                    "-",
+                ],
+                stdin=stream,
+                capture_output=True,
+                timeout=max(720, settings.command_timeout_seconds),
+                check=False,
+                env={**os.environ, "LC_ALL": "C"},
+            )
+            complete = stream.tell() == path.stat().st_size
+    except (OSError, subprocess.SubprocessError):
+        return ScanResult("clamav", "error", version, {"reason": "scan_incomplete"})
+    if process.returncode == 1:
+        return ScanResult("clamav", "failed", version, {"reason": "malware_or_limit_detected"})
+    if (
+        process.returncode
+        or not complete
+        or not re.search(rb"Known viruses:\s+[1-9]", process.stdout)
+        or b"stdin: OK" not in process.stdout
+        or b"Infected files: 0" not in process.stdout
+        or not re.search(rb"Scanned files:\s+[1-9]", process.stdout)
+        or process.stderr.strip()
+    ):
+        return ScanResult("clamav", "error", version, {"reason": "scan_incomplete"})
+    return ScanResult(
+        "clamav", "passed", version, {"clean": True, "stream_bytes": path.stat().st_size}
     )

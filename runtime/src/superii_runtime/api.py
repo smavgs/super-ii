@@ -26,6 +26,7 @@ from fastapi import (
 from fastapi.responses import FileResponse, StreamingResponse
 from starlette.background import BackgroundTask
 
+from . import motor_package
 from .api_models import (
     CreateRevisionRequest,
     CreateTransferRequest,
@@ -625,7 +626,9 @@ def inspect_revision(
                 )
             if payload.kind == "model":
                 result = {"model": None, "gguf": [], "safetensors": []}
-                if (workspace / "config.json").is_file():
+                if any(file.path.lower().endswith(".bin") for file in files):
+                    result["model"] = motor_package.inspect_revision(workspace)
+                elif (workspace / "config.json").is_file():
                     result["model"] = inspect_model(workspace)
                 for gguf_file in sorted(workspace.rglob("*.gguf")):
                     result["gguf"].append(
@@ -768,6 +771,8 @@ def inspect_revision(
         "nbformat": _package_version("nbformat"),
         "superii_compatibility": "2",
     }
+    if payload.kind == "model" and (result.get("model") or {}).get("sii_motor"):
+        versions["sii_motor"] = motor_package.FORMAT_VERSION
     database.save_revision_analysis(
         repository_id,
         revision_id,
