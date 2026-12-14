@@ -30,7 +30,7 @@ const shown=featured&&items.length>2?[items[0],items.find(r=>r.id.includes('Turk
      <div class="catalog-card__metadata">
       <span>{variant(r)}</span><span>{r.output.endsWith('.gguf')?'GGUF':'MLX'}</span>
       <span>{mb(r.original)} → {mb(r.size)}</span>
-      {base&&<span>{t('First use','Первый запуск','首次使用')} · {mb(firstBytes(r))}</span>}
+      {base&&<span>{t('With Sponge','С базой Sponge','含 Sponge')} · {mb(firstBytes(r))}</span>}
      </div>
      <div class="button-row"><a class="button button--yellow" href={receive(r.id)}>{t('Download','Скачать','下载')} · {mb(r.size)}</a><a href={'/models/releases/sii/'+r.id}>{t('View release','К выпуску','查看发布')} ↗</a></div>
     </article>;

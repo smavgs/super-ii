@@ -21,8 +21,8 @@
   },
   "client_installer": {
     "filename": "install-unfold.sh",
-    "size_bytes": 4388,
-    "sha256": "035e09a805e83d9fe4b1d3583e2887f6cb1f68613aaf0a8b8cfbdfc1afa00c04",
+    "size_bytes": 4803,
+    "sha256": "844a1516d9e8480828e675444a14de9d6e89ab2f3705e9a1bee655813655b25c",
     "r2_key": "install-unfold.sh",
     "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
   },

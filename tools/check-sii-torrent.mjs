@@ -12,7 +12,7 @@ const output=await build({
   b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
  }}]
 });
-const {rows,files,client,baseOf,firstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const {rows,files,client,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
 const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
@@ -56,6 +56,9 @@ for(const r of rows){
  assert.equal(rawHash('?info_hash='+r.infohash.replace(/../g,s=>'%'+s)+'&port=6881'),r.infohash);
 }
 assert.equal(firstBytes(rows[0]),1052414547);
+assert.equal(originalFirstBytes(rows[0]),1126952603);
+assert.equal(originalFirstBytes(rows.find(r=>r.id.includes('Turkish-DPO'))),undefined);
+assert.equal(rows.filter(originalFirstBytes).length,5);
 assert.equal(rawHash('?info_hash=a&info_hash=b'),'');
 assert.equal(compactAddress('127.0.0.1',8080),'');
 assert.equal(compactAddress('192.0.2.55',6881),'c00002371ae1');

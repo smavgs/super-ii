@@ -4,7 +4,7 @@ import {localizedHref} from '@/lib/i18n';
 import {transferIntent,welcome,receive} from '@/lib/transfer-intent';
 import {torrentCopy} from '@/lib/torrent-copy';
 import {isSignedInUser} from '@/lib/member-actions';
-import {rows,baseOf,mb,firstBytes} from '@/lib/sii-torrent';
+import {rows,baseOf,mb,firstBytes,originalFirstBytes} from '@/lib/sii-torrent';
 import '@/styles/torrent.css';
 export const prerender=false;
 const path='/receive'+Astro.url.search;
@@ -18,6 +18,7 @@ const {name,url,kind,mode,id}=action;
 const device=mode==='device',share=mode==='share',save=mode==='save',magnet=mode==='magnet'||mode==='copy';
 const row=rows.find(r=>r.id===id);
 const base=row?baseOf(row):undefined;
+const withOriginal=row&&originalFirstBytes(row);
 const title=welcome(action,locale);
 const back=kind==='motor'?'/models#sii-motor':kind==='unfold'?'/unfold':row?'/torrent#'+row.id:'/torrent';
 ---
@@ -32,7 +33,7 @@ const back=kind==='motor'?'/models#sii-motor':kind==='unfold'?'/unfold':row?'/to
     <p>{t('Download access for two hours. No account changes or payment access.','Доступ к загрузке на два часа. Без изменений аккаунта и платежей.','两小时下载权限。无账户修改或付款权限。')}</p>
   </> : <>
    <div class="tx-command"><code>{name}{mode==='torrent'?'.torrent':''}</code>{row&&<b>{mb(row.size)}</b>}</div>
-   {base&&row&&<p>{t('First use with','При первом запуске с','首次使用时包含')} <a href={'/torrent#'+base.id}>{base.title}</a> · {mb(firstBytes(row))}</p>}
+   {base&&row&&<p>{t('First use with','При первом запуске с','首次使用时包含')} <a href={'/torrent#'+base.id}>{base.title}</a> · {mb(firstBytes(row))}{withOriginal&&<> · {mb(withOriginal)} {t('via Hugging Face','через Hugging Face','通过 Hugging Face')}</>}</p>}
    {share&&<p>{t('Share the file using your device. If the app cannot attach it, save it first or send the link.','Отправьте файл с устройства. Если приложение его не принимает, сохраните файл или отправьте ссылку.','通过设备分享文件。若应用不接受该附件，请先保存或发送链接。')}</p>}
    {kind==='torrent'&&<p>{t('The web seed works for four hours. This private download uses your allowance. Share the public page instead. Other peers can see your IP.','Веб-сид доступен четыре часа. Личная загрузка учитывается в вашем лимите. Делитесь страницей. Пирам виден ваш IP.','网络种源有效期为四小时，下载计入您的配额。请分享公开页面。其他节点可看到您的 IP。')}</p>}
    {row&&<small>{t('Model license','Лицензия модели','模型许可')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">LFM Open License v1.0</a></small>}

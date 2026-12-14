@@ -77,13 +77,21 @@ case "$fingerprint" in
   *) exec "$bin" "$input" ;;
 esac
 # The client verifies the signature and searches local caches before considering any source.
-set -- --no-fetch
-if [ "$base" != LFM3-1.7B-Turkish-SFT-Q4_0 ]; then
-  set -- --source-url "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/$base.gguf"
-fi
 status=0
-"$bin" "$input" "$@" || status=$?
-[ "$status" -eq 3 ] || exit "$status"
+if [ "$base" = LFM3-1.7B-Turkish-SFT-Q4_0 ]; then
+  # A missing base is the expected first-use path. Keep all integrity errors visible.
+  echo 'Checking your Capsule and local files…' >&2
+  report=$("$bin" "$input" --no-fetch 2>&1) || status=$?
+  if [ "$status" -ne 3 ]; then
+    printf '%s\n' "$report" >&2
+    exit "$status"
+  fi
+else
+  echo 'Checking your files first. If needed, the original base comes from Hugging Face.' >&2
+  "$bin" "$input" --source-url "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/$base.gguf" || status=$?
+  [ "$status" -eq 3 ] || exit "$status"
+fi
+echo 'Approve the one-time Sponge download to continue.' >&2
 cache="$HOME/.superii/sponges"
 mkdir -p "$cache"
 part=$(mktemp "$cache/.download.XXXXXXXX")
