@@ -67,7 +67,8 @@ const t=torrentCopy(Astro.locals.locale);
 @media(prefers-reduced-motion:no-preference){.transfer-pill{animation:float-pill 3s steps(5) infinite alternate}.transfer-rule::before{animation:meter-fill 3s steps(40) infinite both}}
 @keyframes float-pill{to{transform:translate(3px,-7px)}}
 @keyframes meter-fill{0%{transform:scaleX(.025);opacity:1}90%,96%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-@media(max-width:800px){.transfer-grid{grid-template-columns:1fr;gap:1.6rem}.transfer-copy p{max-width:none}.transfer-links a{padding-inline:.65rem}.transfer-meter{margin:1rem 0}}
+@media(max-width:860px){.transfer-links a{padding-inline:.65rem}}
+@media(max-width:800px){.transfer-grid{grid-template-columns:1fr;gap:1.6rem}.transfer-copy p{max-width:none}.transfer-meter{margin:1rem 0}}
 @media(max-width:425px){.transfer-links{gap:.58rem}.transfer-links a{padding-inline:.37rem;gap:.35rem}}
 @media(max-width:390px){.transfer-links a{flex:1 0 auto}.transfer-display{padding:.8rem}.transfer-meter span{font-size:.7rem}}
 </style>
