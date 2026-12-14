@@ -1,3 +1,4 @@
+import { transferIntent } from './transfer-intent';
 import { connectionReturnPath } from './connection-policy';
 import { stripLocalePrefix } from './i18n';
 
@@ -48,6 +49,7 @@ export function safeAuthRedirect(value: string | null, fallback: string): string
   const normalized = normalizeLocalRedirect(value);
   if (!normalized) return fallback;
   return safeExactRedirects.has(normalized)
+    || transferIntent(normalized) !== null
     || connectionReturnPath(normalized)
     || isSafeReportRedirect(normalized)
     ? normalized

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TorrentRow from '@/components/TorrentRow.astro';
+import TorrentSetup from '@/components/TorrentSetup.astro';
+import {rows,baseOf,mb} from '@/lib/sii-torrent';
+import {torrentCopy} from '@/lib/torrent-copy';
+import '@/styles/torrent.css';
+export const prerender=false;
+const t=torrentCopy(Astro.locals.locale);
+const item=rows.find(r=>r.id===Astro.params.id);
+if(!item)return new Response('Release not found',{status:404});
+const base=baseOf(item);
+const related=base?[base]:rows.filter(r=>r.base===item.target);
+const description=item.title+' · '+mb(item.original)+' → '+mb(item.size)+' · '+(base?'Sii Capsule':'Sii Sponge');
+---
+<BaseLayout title={item.title} className="explore-skin torrent-skin" description={description} titleNoTranslate descriptionNoTranslate>
+ <div class="tx shell" data-no-translate>
+  <nav class="tx-kicker"><a href="/models">{t('Models','Модели','模型')}</a> / <a href={'/models?edition='+(base?'capsules':'sponges')+'#catalog-results'}>{base?'💊 Sii Capsule':'🍰 Sii Sponge'}</a></nav>
+  <h1>{item.title}</h1>
+  <p><a href={'https://huggingface.co/'+item.repo+'/tree/'+item.revision} rel="noreferrer">{item.repo} ↗</a> · {t('Packaged by Super ii','Упаковка Super ii','由 Super ii 打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">LFM Open License v1.0</a></p>
+  <div class="tx-legend">
+   <a href={'/torrent#'+item.id}>⚡ Sii Torrent</a>
+   <button id="tx-refresh" type="button"><i class="ph ph-arrows-clockwise"></i> <span>{t('Refresh availability','Обновить статус','刷新状态')}</span></button>
+  </div>
+  <div class="tx-table"><TorrentRow item={item} standalone /></div>
+  <TorrentSetup />
+  <div class="tx-actions">
+   <strong>{base?t('Matching Sponge','Подходящая база','匹配的底模'):t('Matching Capsules','Совместимые капсулы','匹配的胶囊')}</strong>
+   {related.map(r=><a class="tx-btn" href={'/models/releases/sii/'+r.id}>{r.title} ↗</a>)}
+  </div>
+  <div class="tx-toast" role="status" hidden></div>
+ </div>
+</BaseLayout>
+<style>nav{margin-bottom:1rem}.tx h1{font-size:clamp(1.85rem,4vw,3.35rem);overflow-wrap:anywhere}.tx-actions{margin-top:1.3rem}.tx-actions a{max-width:100%}</style>
+<script>import '@/lib/torrent-ui';</script>

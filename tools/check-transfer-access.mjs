@@ -1,0 +1,129 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {build} from 'esbuild';
+import {readFile} from 'node:fs/promises';
+const require=createRequire(import.meta.url);
+const {Miniflare,convertV4MiniflareOptions}=createRequire(require.resolve('wrangler/package.json'))('miniflare');
+const {rows,client}=JSON.parse(await readFile('src/data/sii-torrent/release.json','utf8'));
+const row=rows[5], origin='https://superii.site';
+// Only this isolated Worker fixture supplies a synthetic Clerk actor and R2 ranges.
+const {outputFiles}=await build({
+ stdin:{resolveDir:process.cwd(),contents:`
+ import {releaseFile} from './src/lib/transfer-route';
+ import {POST} from './src/pages/api/torrent/device';
+ import {GET as motor} from './src/pages/motor/download/[version]/[artifact]';
+ import {rows,files} from './src/lib/sii-torrent';
+ import {ledger,initLedger,HOUR} from './src/lib/transfer-ledger';
+ import {matchedReleases} from './src/lib/transfer-catalog';
+ import {transferIntent,receive} from './src/lib/transfer-intent';
+ export {SiiSwarm} from './src/lib/sii-swarm';
+ export class Trial {
+  constructor(state){this.sql=state.storage.sql; initLedger(this.sql)}
+  async fetch(){
+   const call=(op,at=0)=>ledger(this.sql,op,at).status;
+   const reserve=(id,size=1,owner='trial')=>({action:'reserve',id,owner,size});
+   const runs=Array.from({length:7},(_,i)=>call(reserve('r'+i)));
+   call({action:'done',id:'r2'});
+   runs.push(call(reserve('r7')));
+   runs.push(call(reserve('a',8*1024**3,'limited')),call(reserve('b',1,'limited')));
+   runs.push(call(reserve('c',1,'limited'),24*HOUR));
+   const read={action:'read',scope:'unfold',hash:'sample'};
+   call({...read,action:'start',network:'local',code:'code'});
+   runs.push(call(read),call({action:'allow',owner:'test',code:'code'},600001));
+   const grant={...read,scope:'seed:test',hash:'file'};
+   call({...grant,action:'issue',owner:'test'});
+   runs.push(call(grant),call(grant,4*HOUR));
+   return Response.json(runs);
+  }
+ }
+ export default { async fetch(request,env){
+  const path=new URL(request.url).pathname;
+  const locals={...env,auth:()=>({userId:request.headers.get('x-fixture-user')}),
+   SHOWCASE_MEDIA:{async get(key,{range}){
+    if(!range||range.length>32)throw Error('Use a small range');
+    const file=files.get('/'+key);
+    return {size:file.bytes,customMetadata:{sha256:file.hash},body:new Response(new Uint8Array(range.length)).body};
+   }}};
+  if(path==='/trial')return env.TRIAL.get(env.TRIAL.idFromName('ledger')).fetch(request);
+  if(path==='/filters')return Response.json([
+    matchedReleases({query:'Turkish'},'','all').length,matchedReleases({},'capsules','all').length,
+    matchedReleases({},'sponges','all').length,matchedReleases({format:'MLX'},'','all').length,
+    matchedReleases({},'','external').length,matchedReleases({maxSizeBytes:4000000},'','all').length,
+    !!transferIntent(receive(rows[0].id)),transferIntent(receive(rows[0].id)+'&next=elsewhere'),
+    transferIntent('/receive?item=../bad'),transferIntent(receive('U-1234567890','file'))]);
+  if(path==='/device')return POST({request,locals});
+  if(path==='/motor')return motor({request,locals,params:{version:'0.1.0',artifact:'sii-motor-macos-arm64.tar.gz'}});
+  if(path==='/api/torrent/status')return env.SII_SWARM.get(env.SII_SWARM.idFromName('health')).fetch(request);
+  if(request.headers.has('x-navigation')){
+   request=new Request(request);
+   request.headers.set('sec-fetch-mode','navigate');
+  }
+  return releaseFile({request,locals});
+ }};`},
+ bundle:true,write:false,platform:'browser',format:'esm',external:['cloudflare:workers'],
+ plugins:[{name:'transfer-fixture',setup(b){
+  b.onResolve({filter:/^\.\/db$/},a=>({path:a.path,namespace:'fixture'}));
+  b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:'export const runtimeBinding=(l,k)=>l[k],setSqlActorContext=()=>{},sqlClient=()=>null;'}));
+ }}]
+});
+const runtime=new Miniflare(convertV4MiniflareOptions({
+ modules:true,script:outputFiles[0].text,compatibilityDate:'2026-08-27',compatibilityFlags:['nodejs_compat'],
+ durableObjects:{SII_SWARM:{className:'SiiSwarm',useSQLite:true},TRIAL:{className:'Trial',useSQLite:true}},r2Buckets:['SHOWCASE_MEDIA']
+}));
+const user={'x-fixture-user':'account-a'},range={range:'bytes=13-28'};
+const get=(path,headers={},method='GET')=>runtime.dispatchFetch(origin+path,{headers,method,redirect:'manual'});
+const post=(path,body,headers={})=>runtime.dispatchFetch(origin+path,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json',...headers}});
+try{
+ assert.deepEqual(await (await get('/trial')).json(),[200,200,200,200,200,200,429,200,200,429,200,202,401,200,401]);
+ assert.deepEqual(await (await get('/filters')).json(),[2,6,3,1,0,1,true,null,null,null]);
+ const missing=await (await get('/api/torrent/status')).json();
+ assert.equal(missing.hosted.entries[row.infohash],false);
+ for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/motor']){
+  for(const method of ['GET','HEAD'])assert.equal((await get(path,range,method)).status,401,path);
+ }
+ assert.equal((await get('/'+row.key,{...user,...range,'sec-fetch-site':'cross-site'})).status,401);
+ const nav=await get('/'+row.key,{'x-navigation':'1'});
+ assert.equal(nav.status,302);assert.equal(nav.headers.get('location'),'/receive?item='+row.id);
+ const checkRange=async(path,headers)=>{
+  const response=await get(path,{...headers,...range});
+  assert.equal(response.status,206);
+  assert.match(response.headers.get('cache-control'),/private, no-store/);
+  assert.equal(response.headers.get('content-length'),'16');
+  assert.equal((await response.arrayBuffer()).byteLength,16);
+ };
+ await checkRange('/'+row.proofKey,{});
+ await checkRange('/'+row.key,user);
+ assert.equal((await post(row.torrent+'?magnet=1',{},user)).status,403);
+ const response=await post(row.torrent+'?magnet=1',{},{...user,origin});
+ assert.equal(response.status,200);
+ const magnet=new URL((await response.json()).magnet);
+ assert.equal(magnet.searchParams.get('xt'),'urn:btih:'+row.infohash);
+ const seed=new URL(magnet.searchParams.get('ws')),xs=new URL(magnet.searchParams.get('xs'));
+ assert.equal(seed.origin,origin);assert.equal(seed.pathname,'/'+row.key);
+ assert.equal(xs.pathname,row.torrent);assert.equal(xs.search,seed.search);
+ const metadata=await get(xs.pathname+xs.search);
+ assert.equal(metadata.status,200);
+ const bytes=Buffer.from(await metadata.arrayBuffer());
+ assert.ok(bytes.includes(seed.href));
+ await checkRange(seed.pathname+seed.search,{});
+ assert.equal((await get('/'+rows[1].key+seed.search,range)).status,401);
+ const start={action:'start',scope:'unfold'};
+ assert.equal((await post('/device',start,{origin})).status,403);
+ const pending=await post('/device',start);
+ assert.equal(pending.status,200);
+ const {secret,code}=await pending.json();
+ const approval={action:'approve',code},device={'x-sii-device':secret};
+ const poll=(scope='unfold')=>post('/device',{action:'poll',scope},device);
+ assert.equal((await poll()).status,202);
+ assert.equal((await post('/device',approval,{origin})).status,401);
+ assert.equal((await post('/device',approval,user)).status,403);
+ assert.equal((await post('/device',approval,{origin,...user})).status,200);
+ assert.equal((await post('/device',approval,{origin,...user})).status,401);
+ assert.equal((await poll()).status,200);
+ assert.equal((await poll('motor')).status,401);
+ assert.equal((await get('/'+row.key,{...range,...device})).status,401);
+ assert.equal((await get('/motor',device)).status,401);
+ await checkRange('/'+client.r2_key,device);
+ await checkRange('/'+rows.at(-1).key,device);
+ console.log('Sii transfers passed in workerd: real SQLite limits, expiry, device approval, scoped seeds, authenticated ranges and catalogue filters.');
+}finally{await runtime.dispose()}

@@ -1,5 +1,7 @@
 ---
 import { publicMotorRows, motorReleaseSupports } from '@/lib/sii-motor';
+import TransferCards from '@/components/TransferCards.astro';
+import {matchedReleases} from '@/lib/transfer-catalog';
 import InfoTip from '@/components/InfoTip.astro';
 import NativeWorkCard from '@/components/NativeWorkCard.astro';
 import LinkedWorkCard from '@/components/LinkedWorkCard.astro';
@@ -42,17 +44,19 @@ const filters: CatalogFilters = {
   createdAfter: query.get('created_after') ?? undefined,
   sort: (query.get('sort') ?? undefined) as CatalogFilters['sort'],
 };
-const page = Math.max(1,Math.min(417,Math.trunc(Number(query.get('page')))||1));
+const edition = kind==='models'&&['capsules','sponges'].includes(query.get('edition')??'')?query.get('edition')!:'';
+const page = edition?1:Math.max(1,Math.min(417,Math.trunc(Number(query.get('page')))||1));
 const offset = (page-1)*24;
 const pageHref = (number: number) => { const params=new URLSearchParams(query); params.set('page',String(number)); return `/${kind}?${params}#catalog-results`; };
-const result = await searchDiscovery(Astro.locals, repositoryKind, filters, origin, 24, offset);
+const result = edition ? {items:[],state:"ok",total:0} : await searchDiscovery(Astro.locals, repositoryKind, filters, origin, 24, offset);
 let motorIds=new Map<string,string>();
-if(kind==='models') {try {const releases=await publicMotorRows(Astro.locals);motorIds=new Map(releases.filter(row=>row.kind==='model'&&row.repository_id&&row.model_id&&releases.some(engine=>motorReleaseSupports(engine,row))).map(row=>[row.repository_id!,row.model_id!]));}catch{/* An unavailable release feed must not affect discovery. */}}
+if(kind==='models'&&!edition) {try {const releases=await publicMotorRows(Astro.locals);motorIds=new Map(releases.filter(row=>row.kind==='model'&&row.repository_id&&row.model_id&&releases.some(engine=>motorReleaseSupports(engine,row))).map(row=>[row.repository_id!,row.model_id!]));}catch{/* An unavailable release feed must not affect discovery. */}}
 const totalPages = Math.max(1, Math.min(417, Math.ceil(result.total / 24)));
 const hasNextPage = page < totalPages;
 const totalCount = result.items.length;
 const hasAdvancedFilters = origin !== 'all' || Object.entries(filters).some(([key, value]) => !['query', 'sort'].includes(key) && value !== undefined && value !== '');
 const hasFilters = hasAdvancedFilters || Boolean(filters.query);
+const items=kind==='models'&&page===1?matchedReleases(filters,edition,origin):[];
 const emptyState = {
   models: {
     title: 'No reviewed public models yet.',
@@ -75,6 +79,7 @@ const createAction = memberAction(Astro.locals, Astro.locals.locale ?? 'en', {
 ---
 
 <form class="catalog-shell shell" method="get" action={`/${kind}#catalog-results`} data-catalog data-kind={kind} data-empty-default={emptyState.copy}>
+  {edition&&<input type="hidden" name="edition" value={edition} />}
   <div class="catalog-toolbar">
     <label class="search-control">
       <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
@@ -172,6 +177,8 @@ const createAction = memberAction(Astro.locals, Astro.locals.locale ?? 'en', {
     </div>
   </details>
   <div class="catalog-main" id="catalog-results">
+    {kind==='models'&&page===1&&<TransferCards items={items} edition={edition} featured={!edition&&!hasFilters&&(!filters.sort||filters.sort==='trending')} />}
+    {!edition&&(!items.length||totalCount>0||result.state==='error')&&<>
     <p class="catalog-count">{result.total} <span>results</span> · <span>Source dates and sizes when known. Unknown values sort last.</span></p>
 
     {totalCount ? (
@@ -202,5 +209,6 @@ const createAction = memberAction(Astro.locals, Astro.locals.locale ?? 'en', {
       </div>
     )}
     {(page>1||hasNextPage)&&<nav class="button-row catalog-pagination" aria-label="Catalogue pages">{page>1&&<a class="button button--secondary" href={pageHref(page-1)}>Previous page</a>}<span><span>Page</span> {page} / {totalPages}</span>{hasNextPage&&<a class="button button--secondary" href={pageHref(page+1)}>Next page</a>}</nav>}
+    </>}
   </div>
 </form>

@@ -78,5 +78,27 @@
     ],
     "median_seconds": 4.061,
     "matches": true
+  },
+  {
+    "id": "LFM3-1.7B-Turkish-SFT-Q4_0",
+    "source": "LFM3-1.7B-Turkish-SFT-Q4_0.siis",
+    "target_sha256": "2516a3607e03714cb8fb0a5b8a655641ba539e0fd16fbbf1695412fc6fa0484e",
+    "seconds": [
+      5.223
+    ],
+    "median_seconds": 5.223,
+    "matches": true
+  },
+  {
+    "id": "LFM3-1.7B-Turkish-DPO-Q4_0",
+    "source": "LFM3-1.7B-Turkish-DPO-Q4_0.siic",
+    "target_sha256": "2b744de7d2c164cb5b53b2bae1868721422d942cfd66f1382055dbeee0ce64ce",
+    "seconds": [
+      2.478,
+      2.365,
+      2.326
+    ],
+    "median_seconds": 2.365,
+    "matches": true
   }
 ]

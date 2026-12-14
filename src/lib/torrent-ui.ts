@@ -1,4 +1,5 @@
 import {torrentCopy} from './torrent-copy';
+import {receive} from './transfer-intent';
 import {formattedDuration} from './torrent-commands';
 const t=torrentCopy(document.documentElement.lang);
 const root=document.querySelector<HTMLElement>('.tx')!;
@@ -51,6 +52,44 @@ root.addEventListener('click',e=>{
 });
 revealPanel();
 if(root.hasAttribute('data-torrent'))directory();
+if(root.querySelector('.tx-row'))liveStatus();
+function liveStatus(){
+ const cards=all('.tx-row');
+ const refresh=find<HTMLButtonElement>('#tx-refresh');
+ async function stats(){
+  refresh.disabled=true;
+  let data:Record<string,{seeds:number;peers:number}>={};
+  let hosted:Record<string,boolean|null>={};
+  let asOf='';
+  try{
+   const response=await fetch('/api/torrent/status',{cache:'no-store',signal:AbortSignal.timeout(9000)});
+   if(!response.ok)throw Error();
+   const body=await response.json() as {asOf:number;stats:typeof data;hosted?:{at:number;entries:typeof hosted}};
+   if(body.hosted&&Math.abs(body.asOf-body.hosted.at)<180000)hosted=body.hosted.entries??{};
+   data=body.stats??{};asOf=' · '+new Date(body.asOf).toLocaleTimeString();
+  }catch{asOf=' · '+t('Unavailable','Нет данных','暂无数据')}
+  for(const card of cards){
+   const result=data[card.dataset.hash!];
+   const up=hosted[card.dataset.hash!];
+   const badge=find('[data-hosted]',card);
+   const label=up===true?t('Online','В сети','在线'):up===false?t('Offline','Не в сети','离线'):t('Status unavailable','Нет данных','状态未知');
+   badge.dataset.live=up===true?'online':up===false?'offline':'unknown';
+   badge.textContent=up===true?'1/1':up===false?'0/1':'–/1';
+   badge.title='Super ii · '+label;
+   badge.setAttribute('aria-label',badge.title+' · '+badge.textContent);
+   find('[data-source-label]',card).textContent=badge.title;
+   find('[data-seeds]',card).textContent=String(result?.seeds??'–');
+   find('[data-peers]',card).textContent=String(result?.peers??'–');
+  }
+  find('span',refresh).textContent=t('Refresh availability','Обновить пиры','刷新节点')+asOf;
+  refresh.disabled=false;
+ }
+ refresh.addEventListener('click',stats);
+ let checkedAt=Date.now();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-checkedAt>120000){checkedAt=Date.now();void stats()}});
+ window.setInterval(()=>{if(!document.hidden&&!refresh.disabled){checkedAt=Date.now();void stats()}},120000);
+ void stats();
+}
 function directory(){
  const search=find<HTMLInputElement>('#tx-search'),format=find<HTMLSelectElement>('#tx-format');
  const cards=all('.tx-row'),tabs=all<HTMLAnchorElement>('[data-filter]');
@@ -126,6 +165,12 @@ function directory(){
  for(const b of buttons)b.addEventListener('click',async()=>{
   if(busy)return;
   const id=b.dataset.save!,adding=!saved.has(id);
+  if(scope==='browser'&&adding){
+   const path=receive(id,'save');
+   try{sessionStorage.setItem('sii-continue',JSON.stringify([path,Date.now()]))}catch{}
+   const prefix=location.pathname.replace(/\/torrent\/?$/,'');
+   location.assign(prefix+path);return;
+  }
   busy=true;update();
   try{
    if(scope==='member'){
@@ -141,33 +186,13 @@ function directory(){
   }catch{toast(t('Could not update. Please reload.','Не удалось обновить. Перезагрузите страницу.','更新失败，请刷新页面。'))}
   finally{busy=false;update()}
  });
- const refresh=find<HTMLButtonElement>('#tx-refresh');
- async function stats(){
-  refresh.disabled=true;
-  let data:Record<string,{seeds:number;peers:number}>={};
-  let asOf='';
-  try{
-   const response=await fetch('/api/torrent/status',{cache:'no-store',signal:AbortSignal.timeout(9000)});
-   if(!response.ok)throw Error();
-   const body=await response.json() as {asOf:number;stats:typeof data};
-   data=body.stats??{};asOf=' · '+new Date(body.asOf).toLocaleTimeString();
-  }catch{asOf=' · '+t('Unavailable','Нет данных','暂无数据')}
-  for(const card of cards){
-   const result=data[card.dataset.hash!];
-   find('[data-seeds]',card).textContent=String(result?.seeds??'–');
-   find('[data-peers]',card).textContent=String(result?.peers??'–');
-  }
-  find('span',refresh).textContent=t('Refresh peers','Обновить пиры','刷新节点')+asOf;
-  refresh.disabled=false;
- }
  const speed=find<HTMLInputElement>('#tx-speed');
  function compare(){
   find('output').textContent=speed.value+' Mbps';
   for(const line of all('.tx-bar'))find('strong',line).textContent=formattedDuration(Number(line.dataset.bytes),Number(speed.value));
  }
  speed.addEventListener('input',compare);compare();
- refresh.addEventListener('click',stats);
- displayHash();update();void load();void stats();
+ displayHash();update();void load();
  try{
   const base=sessionStorage.getItem('sii-matched-base');
   if(base)for(const card of cards)if(card.dataset.base===base)find('.tx-ready',card).hidden=false;

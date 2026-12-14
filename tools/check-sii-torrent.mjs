@@ -15,6 +15,7 @@ const output=await build({
 const {rows,files,client,baseOf,firstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
+const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
 const catalog=JSON.parse(await read('public/capsules/LFM3-1.7B/catalog.json'));
 const proofs=JSON.parse(await read('src/data/sii-torrent/verification.json'));
 const permitted=new Set(['keys/superii_ed25519.pk','clients/sii-unfold-NOTICE.txt','capsules/LFM3-1.7B/catalog.json','capsules/LFM3-1.7B/LICENSE.txt','capsules/LFM3-1.7B/inspect_capsule_browser.mjs','torrents/benchmark.json','install-unfold.sh']);
@@ -26,8 +27,8 @@ assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d
 for(const ref of [catalog.client_installer,catalog.browser_inspector]){
  const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
 }
-assert.equal(new Set(rows.map(r=>r.infohash)).size,7);
-assert.equal(files.size,15);
+assert.equal(new Set(rows.map(r=>r.infohash)).size,9);
+assert.equal(files.size,2*rows.length+1);
 for(const r of rows){
  assert.match(r.file,/^LFM3-1\.7B-[\w-]+\.sii[cs]$/);
  assert.ok(r.key.endsWith('/'+r.file));
@@ -43,7 +44,8 @@ for(const r of rows){
  assert.equal(magnet.searchParams.get('tr'),'https://superii.site/api/torrent/announce');
  assert.equal(magnet.searchParams.get('ws'),'https://superii.site/'+r.key);
  assert.equal(magnet.searchParams.get('xs'),'https://superii.site'+r.torrent);
- const torrent=await readFile('public'+r.torrent);permitted.add(r.torrent.slice(1));
+ const torrent=Buffer.from(metainfo[r.file],'base64');
+ assert.ok(torrent.includes(Buffer.from('https://superii.site/'+r.key)));
  const begin=torrent.indexOf('4:infod')+6;
  const end=torrent.lastIndexOf('7:license');
  assert.ok(begin>6&&end>begin);

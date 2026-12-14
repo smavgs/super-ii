@@ -1,3 +1,4 @@
+import {expireLedger,initLedger,ledger,HOUR,type Operation} from './transfer-ledger';
 import {rows,shaHex} from './sii-torrent';
 
 const allowed=new Set(rows.map(row=>row.infohash));
@@ -47,24 +48,49 @@ export function announceResponse(counts:{seeds:number;peers:number},addresses:st
 // One SQLite-backed directory for the signed catalogue, with bounded, expiring membership.
 export class SiiSwarm {
  private sql: SqlStorage;
- constructor(private state:DurableObjectState){
+ private sample?:Promise<{at:number;entries:Record<string,boolean|null>}>;
+ constructor(private state:DurableObjectState,private bindings:{SHOWCASE_MEDIA?:R2Bucket}={}){
+
   this.sql=state.storage.sql;
+  initLedger(this.sql);
   this.sql.exec('CREATE TABLE IF NOT EXISTS active (hash TEXT, addr TEXT, seed INTEGER, until_ms INTEGER, PRIMARY KEY(hash,addr))');
+ }
+ // Probe the actual object, not the presence of its URL. Coalesce concurrent refreshes.
+ private async availability(){
+  if(this.sample && Date.now()-(await this.sample).at<120000)return this.sample;
+  this.sample=(async()=>{
+   const entries:Record<string,boolean|null>={};
+   await Promise.all(rows.map(async row=>{
+    try{
+     const obj=await this.bindings.SHOWCASE_MEDIA?.get(row.key,{range:{offset:0,length:16}});
+     entries[row.infohash]=!obj?false:obj.size===row.size&&obj.customMetadata?.sha256===row.sha&&(await obj.arrayBuffer()).byteLength===16;
+    }catch{entries[row.infohash]=null}
+   }));
+   return {entries,at:Date.now()};
+  })();
+  return this.sample;
  }
  private clean(){this.sql.exec('DELETE FROM active WHERE until_ms<=?',Date.now())}
  async alarm(){
+  const ticket=expireLedger(this.sql,Date.now());
   this.clean();
   const next=this.sql.exec<{expire:number|null}>('SELECT min(until_ms) AS expire FROM active').one().expire;
-  if(next)await this.state.storage.setAlarm(next);
+  if(ticket||next)await this.state.storage.setAlarm(Math.min(next??Infinity,ticket??Infinity,Date.now()+HOUR));
  }
  async fetch(request:Request){
   const url=new URL(request.url);
+  if(url.pathname==='/internal/transfer' && request.method==='POST' && url.hostname==='ledger'){
+   const op=await request.json<Operation>();
+   if(await this.state.storage.getAlarm()===null)await this.state.storage.setAlarm(Date.now()+HOUR);
+   return ledger(this.sql,op);
+  }
   if(url.pathname==='/api/torrent/status'){
    const stats=Object.fromEntries(rows.map(r=>[r.infohash,{seeds:0,peers:0}]));
    for(const row of this.sql.exec<{hash:string;seeds:number;peers:number}>('SELECT hash, sum(seed) AS seeds, count(*)-sum(seed) AS peers FROM active WHERE until_ms>? GROUP BY hash',Date.now())){
     if(allowed.has(row.hash))stats[row.hash]={seeds:row.seeds,peers:row.peers};
    }
-   return Response.json({asOf:Date.now(),stats},{headers:{'cache-control':'public, max-age=30'}});
+   const hosted=await this.availability();
+   return Response.json({asOf:Date.now(),stats,hosted},{headers:{'cache-control':'public, max-age=30'}});
   }
   const p=url.searchParams;
   const hash=rawHash(url.search);

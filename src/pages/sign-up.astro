@@ -2,6 +2,8 @@
 import { SignUp } from '@clerk/astro/components';
 import AuthStory from '@/components/AuthStory.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { transferIntent, welcome } from '@/lib/transfer-intent';
+import { torrentCopy } from '@/lib/torrent-copy';
 import { safeAuthRedirect } from '@/lib/auth-redirects';
 import { localizedHref, localizedPath } from '@/lib/i18n';
 import { isSignedInUser } from '@/lib/member-actions';
@@ -21,6 +23,8 @@ const plainSignInUrl = plainPostSignUpRedirect === agentStarterRedirect
   : `/sign-in?redirect_url=${encodeURIComponent(plainPostSignUpRedirect)}`;
 const signInUrl = localizedHref(plainSignInUrl, locale);
 
+const transfer=transferIntent(plainPostSignUpRedirect);
+const t=torrentCopy(locale);
 Astro.response.headers.set('Cache-Control', 'private, no-store');
 if (isSignedInUser(Astro.locals)) return Astro.redirect(postSignUpRedirect, 302);
 ---
@@ -30,8 +34,15 @@ if (isSignedInUser(Astro.locals)) return Astro.redirect(postSignUpRedirect, 302)
     <AuthStory mode="sign-up" />
     <section class="auth-panel">
       <div class="auth-panel__inner">
+        {transfer ? <div data-no-translate>
+          <h2>{welcome(transfer,locale)}</h2>
+          <p>{t('Join Super ii free to download, run and share AI models.','Бесплатно скачивайте, запускайте и делитесь моделями ИИ.','免费加入 Super ii，下载、运行和分享 AI 模型。')}</p>
+          <p><b>{transfer.name}</b></p>
+          <small>{t('Free forever · No card required','Бесплатно навсегда · Без карты','永久免费 · 无需银行卡')}</small>
+        </div> : <>
         <h2>Create your free account</h2>
         <p>Email · Google · GitHub. Free to join. No card required.</p>
+        </>}
         {handle && <div class="signup-handle" data-no-translate><p>{copy.chosen}: <strong>@{handle}</strong></p><p>{copy.pending}</p></div>}
         {authConfigured ? (
           <SignUp

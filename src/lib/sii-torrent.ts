@@ -5,7 +5,7 @@ export type Package=typeof rows[number];
 export const baseOf=(item: Package)=>rows.find(r=>r.kind==='siis' && r.target===item.base);
 export const firstBytes=(item: Package)=>item.size+(baseOf(item)?.size??0);
 export const mb=(bytes:number)=>bytes>=1e9?(bytes/1e9).toFixed(2)+' GB':(bytes/1e6).toFixed(2)+' MB';
-export const variant=(r:Package)=>r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('.gguf',''):
+export const variant=(r:Package)=>r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
   r.output.endsWith('.safetensors')?'MLX 4-bit':r.title.split('(').pop()!.replace(')','');
 export const shaHex=(bytes:Uint8Array)=>Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
 export const files = new Map<string,{bytes:number;hash:string}>();
@@ -41,11 +41,11 @@ export async function torrentDownload(request:Request,bucket:R2Bucket|undefined,
    const key=path.slice(1);
    const obj=request.method==='HEAD'?await bucket.head(key):await bucket.get(key,range?{range}:{});
    if(!obj||obj.size!==file.bytes||obj.customMetadata?.sha256!==file.hash)return unavailable();
-   const headers=new Headers({'cache-control':'public, max-age=31536000, immutable, no-transform',
+   const headers=new Headers({'cache-control':'private, no-store, no-transform',
     'accept-ranges':'bytes','x-content-type-options':'nosniff','content-type':'application/octet-stream',
     'content-disposition':'attachment; filename="'+key.split('/').pop()+'"',
     'content-length':String(range?.length??file.bytes),'x-checksum-sha256':file.hash,
-    'cross-origin-resource-policy':'cross-origin','access-control-allow-origin':'*',
+    'cross-origin-resource-policy':'same-origin',
     'access-control-expose-headers':'Content-Range, ETag, X-Checksum-SHA256, Content-Length','etag':tag});
    if(path.startsWith('/clients/'))headers.set('link','<https://superii.site/clients/sii-unfold-NOTICE.txt>; rel="license"');
    else headers.set('link','<https://superii.site/capsules/LFM3-1.7B/LICENSE.txt>; rel="license"');

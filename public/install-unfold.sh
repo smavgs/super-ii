@@ -1,30 +1,102 @@
 #!/bin/sh
-# Super ii • sii-unfold for Apple Silicon. Use a private temporary directory.
-# Proprietary client notice https://superii.site/clients/sii-unfold-NOTICE.txt
+# Super ii • sii-unfold and the member download helper for Apple Silicon.
+# https://superii.site/clients/sii-unfold-NOTICE.txt
 set -eu
+umask 077
 if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
-  echo "sii-unfold v0.4.0 requires an Apple Silicon Mac." >&2
+  echo 'Sii Unfold requires an Apple Silicon Mac.' >&2
   exit 1
 fi
 dir=${SUPERII_INSTALL_DIR:-"$HOME/.local/bin"}
-case "$dir" in /*) ;; *) echo "Use an absolute installation directory." >&2; exit 1 ;; esac
-expected=4d9ece0453cbf321ff52dad0c0121ae43b4c89b059d991d9c67073d322cd1232
-umask 077
+case "$dir" in /*) ;; *) echo 'Use an absolute installation directory.' >&2; exit 1 ;; esac
 mkdir -p "$dir"
-if [ -d "$dir/sii-unfold" ] || [ -L "$dir/sii-unfold" ]; then
-  echo 'Refusing a symlink or directory as the install target.' >&2
-  exit 1
-fi
+for file in sii-open sii-unfold; do
+  if [ -d "$dir/$file" ] || [ -L "$dir/$file" ]; then
+    echo 'Refusing a symlink or directory as the install target.' >&2
+    exit 1
+  fi
+done
 tmp=$(mktemp -d "$dir/.unfold.XXXXXXXX")
-trap 'rm -f "$tmp/sii-unfold"; rmdir "$tmp"' EXIT
+trap 'rm -f "$tmp/sii-open" "$tmp/sii-unfold"; rmdir "$tmp"' EXIT
 trap 'exit 1' HUP INT TERM
-curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 'https://superii.site/clients/sii-unfold/v0.4.0/sii-unfold-macos-arm64' -o "$tmp/sii-unfold"
-actual=$(shasum -a 256 "$tmp/sii-unfold")
-if [ "${actual%% *}" != "$expected" ]; then
-  echo "The download failed SHA-256 verification. Your existing installation was kept." >&2
-  exit 2
+cat > "$tmp/sii-open" <<'OPEN'
+#!/bin/sh
+set -eu
+umask 077
+origin=https://superii.site
+bin=$(dirname "$0")/sii-unfold
+expected=4d9ece0453cbf321ff52dad0c0121ae43b4c89b059d991d9c67073d322cd1232
+verify() {
+  sum=$(shasum -a 256 "$1")
+  [ "${sum%% *}" = "$2" ] || { echo 'File verification failed. Nothing was installed.' >&2; exit 2; }
+}
+field() { /usr/bin/plutil -extract "$1" raw -o - -; }
+acquire() {
+  endpoint="$origin/api/torrent/device"
+  reply=$(curl -qfsS --max-time 20 -H 'Content-Type: application/json' -d '{"action":"start","scope":"unfold"}' "$endpoint")
+  code=$(printf '%s' "$reply" | field code)
+  secret=$(printf '%s' "$reply" | field secret)
+  printf '%s\n' "$code" | grep -Eq '^U-[A-F0-9]{10}$' || exit 1
+  case "$secret" in *[!0-9a-f]*) exit 1 ;; esac
+  [ "${#secret}" -eq 64 ] || exit 1
+  page="$origin/receive?item=$code&mode=device"
+  printf 'Approve Sii Unfold on Super ii. Match this code in your browser: %s\n%s\n' "$code" "$page" >&2
+  /usr/bin/open "$page" >/dev/null 2>&1 || true
+  i=0
+  until [ "$i" -ge 117 ]; do
+    sleep 5
+    response=$(printf 'X-Sii-Device: %s\n' "$secret" | curl -qfsS --max-time 20 -H @- -H 'Content-Type: application/json' -d '{"action":"poll","scope":"unfold"}' "$endpoint")
+    if [ "$(printf '%s' "$response" | field approved)" = true ]; then
+      printf 'X-Sii-Device: %s\n' "$secret" | curl -qfS --progress-bar --max-time 7200 --retry 2 --proto '=https' -H @- "$origin/$1" -o "$2"
+      unset secret reply
+      return
+    fi
+    i=$((i+1))
+  done
+  echo 'Device approval expired. Please try again.' >&2
+  exit 3
+}
+if [ "$1" = '--install' ] && [ ! -e "$bin" ]; then
+  acquire clients/sii-unfold/v0.4.0/sii-unfold-macos-arm64 "$bin"
+  verify "$bin" "$expected"
+  exit 0
 fi
+[ "$#" -eq 1 ] && [ -f "$1" ] || { echo 'Usage: sii-open file.siic or file.siis' >&2; exit 1; }
+verify "$bin" "$expected"
+case "$1" in /*) input=$1 ;; *) input=$PWD/$1 ;; esac
+case "$input" in *.siis) exec "$bin" "$input" ;; *.siic) ;; *) exit 1 ;; esac
+info=$("$bin" inspect "$input" --json)
+fingerprint=$(printf '%s' "$info" | field sponge_sha256)
+case "$fingerprint" in
+  3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4)
+    base=LFM3-1.7B-Q4_K_M; digest=69223d4e6e5e004f5e24d35096592a2f6dc7b8e1dc2b25b55cec6aefa1be2c12 ;;
+  43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452)
+    base=LFM3-1.7B-QAD-Q4_0; digest=445084b60226b297022fda059c60e3e067355cdb190b131bb169e9c02f830b47 ;;
+  2516a3607e03714cb8fb0a5b8a655641ba539e0fd16fbbf1695412fc6fa0484e)
+    base=LFM3-1.7B-Turkish-SFT-Q4_0; digest=3078bf048b77bf598e07ac09081f966a204c89363af1c8d3ece6d1d3ac03a14a ;;
+  *) exec "$bin" "$input" ;;
+esac
+# The client verifies the signature and searches local caches before considering any source.
+set -- --no-fetch
+if [ "$base" != LFM3-1.7B-Turkish-SFT-Q4_0 ]; then
+  set -- --source-url "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/$base.gguf"
+fi
+status=0
+"$bin" "$input" "$@" || status=$?
+[ "$status" -eq 3 ] || exit "$status"
+cache="$HOME/.superii/sponges"
+mkdir -p "$cache"
+part=$(mktemp "$cache/.download.XXXXXXXX")
+trap 'rm -f "$part"' EXIT
+acquire "sponges/LFM3-1.7B/$base.siis" "$part"
+verify "$part" "$digest"
+[ ! -d "$cache/$base.siis" ] && [ ! -L "$cache/$base.siis" ] || exit 1
+mv -f "$part" "$cache/$base.siis"
+exec "$bin" "$input" --sponge "$cache/$base.siis" --no-fetch
+OPEN
+chmod 755 "$tmp/sii-open"
+"$tmp/sii-open" --install
 chmod 755 "$tmp/sii-unfold"
 mv -f "$tmp/sii-unfold" "$dir/sii-unfold"
-echo "Verified and installed sii-unfold v0.4.0 at $dir/sii-unfold"
-case ":$PATH:" in *":$dir:"*) ;; *) echo 'Add the install directory to your PATH to run sii-unfold by name.' ;; esac
+mv -f "$tmp/sii-open" "$dir/sii-open"
+echo "Verified and installed sii-unfold v0.4.0 and sii-open at $dir"

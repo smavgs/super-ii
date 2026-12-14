@@ -152,6 +152,14 @@ const imageHeightContent = String(imageHeight);
     <Footer />
     {!className.includes('torrent-skin') && <PageViewSwitch />}
     <PrivacyChoices />
+    <script>
+      // Only continue a member action from a recent, intentional click in this tab.
+      document.addEventListener('click',event=>{
+        const anchor=(event.target as Element)?.closest<HTMLAnchorElement>('a[href*="/receive?item="]');
+        if(!anchor||!event.isTrusted||anchor.origin!==location.origin)return;
+        try{sessionStorage.setItem('sii-continue',JSON.stringify(['/receive'+anchor.search,Date.now()]))}catch{}
+      });
+    </script>
     <script is:inline src="/scripts/site.js" defer></script>
     {locale === 'ru' && <script is:inline src="/scripts/localize-ru.js?v=20261013-1&aliens=20261110" defer></script>}
     {locale === 'zh-CN' && <script is:inline src="/scripts/localize-zh-cn.js?v=20261013-1&aliens=20261110" defer></script>}

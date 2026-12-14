@@ -131,7 +131,7 @@ export async function motorDownload(locals: App.Locals, request: Request, versio
   if(!object) throw new MotorError(503,'artifact_integrity_unavailable','The signed release is not available.');
   const etag=`"sha256-${row.sha256}"`;
   const headers=new Headers({'content-type':'application/gzip','content-disposition':`attachment; filename="${row.artifact}"`,
-    'content-length':String(object.size),'cache-control':'public, max-age=60','x-content-type-options':'nosniff','accept-ranges':'bytes',
+    'content-length':String(object.size),'cache-control':'private, no-store','x-content-type-options':'nosniff','accept-ranges':'bytes',
     'etag':etag,'x-sii-sha256':row.sha256,'x-sii-signature':row.signature_base64});
   if(hasLfm3Terms(row))headers.set('link','<'+MOTOR_ORIGIN+lfm3Terms+'>; rel="license"');
   if(request.headers.get('if-none-match')===etag) {headers.delete('content-length');return new Response(null,{status:304,headers});}

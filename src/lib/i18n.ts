@@ -43,7 +43,7 @@ export function openGraphLocale(locale: SiteLocale): string {
 }
 
 const localizableRoots = new Set([
-  'torrent', 'unfold', 'capsules',
+  'torrent', 'unfold', 'capsules', 'receive',
   '',
   'about',
   'account',
