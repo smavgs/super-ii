@@ -52,3 +52,9 @@ A separate localhost-only metadata fixture exercised enabled controls without pu
 - Background update notifications and automatic installation inside the opaque engine are outside the website implementation. The catalog exposes metadata for a compatible client to consume.
 
 See [the release and conversion contract](../docs/architecture/sii-motor.md). Public engine distribution alone does not establish general availability of model setup or conversion.
+
+## LFM3 publication on December 13
+
+The second rollout supersedes the initial empty model catalog. The production publication service approved ten files under @smavgs and recorded all thirty required file inspections. The final tokenizer pack passed encode, decode, Unicode and special token checks for that revision. The publisher confirmed licensed redistribution and the use of the original Liquid AI weights. The source record identifies the immutable input by SHA-256. The historical build commit was not recorded.
+
+The Apple Silicon installer verified the exact signed release in an isolated installation and delivered the license and change notice. The public release feed listed one certified model. Live installer previews passed for Claude Code, Cline and Osaurus. No external conversion service has been connected.
