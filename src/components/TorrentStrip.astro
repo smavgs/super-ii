@@ -6,9 +6,12 @@ const t=torrentCopy(Astro.locals.locale);
 <section class="transfer-strip" aria-labelledby="transfer-title" data-no-translate>
  <div class="shell transfer-grid">
   <div class="transfer-copy">
-   <div class="transfer-brand">⚡ Sii Torrent <span>/</span> WORLDS FIRST</div>
+   <div class="transfer-brand">🏴‍☠️ Sii Torrent <span>/</span> WORLDS FIRST</div>
    <h2 id="transfer-title">{t('AI models small enough to send.','Модели ИИ, которые легко отправить.','小到轻松分享的 AI 模型。')} <em>1.10 GB → 27.32 MB</em></h2>
-   <p>{t('Share a Capsule via WhatsApp, AirDrop or email. Unfold the exact model on your Apple Silicon Mac.','Отправьте капсулу в WhatsApp, по AirDrop или почте. Восстановите точную модель на Mac с Apple Silicon.','通过 WhatsApp、隔空投送或邮件分享胶囊。在 Apple 芯片 Mac 上完整还原模型。')}</p>
+   <p>
+    {t('Send AI models through WhatsApp, AirDrop or email.','Отправляйте модели ИИ через WhatsApp, AirDrop или по почте.','通过 WhatsApp、隔空投送或电子邮件发送 AI 模型。')}{' '}
+    <span>{t('Download in seconds. Unfold the exact model on your hardware.','Скачивайте за секунды. Восстанавливайте точную копию модели на своём устройстве.','几秒即可下载，在自己的设备上完整还原模型。')}</span>
+   </p>
    <div class="transfer-links">
     <a href="/torrent#LFM3-1.7B-Peymandc-Heretic-Q4_K_M">{t('Get your first Capsule','Получить капсулу','获取首个胶囊')} <span aria-hidden="true">→</span></a>
     <a href="/torrent">{t('Explore Torrent','Все торренты','浏览 Torrent')}</a>
@@ -23,8 +26,12 @@ const t=torrentCopy(Astro.locals.locale);
     <div><b>2.50s</b><span>{t('unfold','распаковка','还原')}</span></div>
    </div>
    <div class="transfer-rule"></div>
-   <p>{t('Estimated at 75 Mbps with the base in place. Median unfold on an M1 Pro. First use may require an additional download.','Оценка при 75 Мбит/с с готовой базой. Медиана распаковки на M1 Pro. При первом запуске возможна дополнительная загрузка.','基于已有底模和 75 Mbps 的估算。还原为 M1 Pro 实测中位数。首次使用可能需要额外下载。')}</p>
-   <a href="/torrent#benchmark">{t('Try the 3.60 MB Capsule · 291.85× benchmark','Как мы получили 291,85×','了解 291.85 倍测试')} ↗</a>
+   <p>
+    <span>{t('Estimated at 75 Mbps with a matching base.','Оценка при 75 Мбит/с с подходящей базой.','按 75 Mbps 网速和已有匹配底模估算。')}</span>
+    <span>{t('First use may require a 1.03 GB or 1.10 GB base.','При первом запуске может понадобиться база на 1,03 или 1,10 ГБ.','首次使用可能需要下载 1.03 GB 或 1.10 GB 的底模。')}</span>
+    <span>{t('Apple Silicon Macs · Unfold measured on M1 Pro.','Для Mac с Apple Silicon. Время распаковки измерено на M1 Pro.','适用于 Apple 芯片 Mac，还原时间在 M1 Pro 上测得。')}</span>
+   </p>
+   <a href="/torrent#benchmark">{t('See how we achieved 291.85×','Как мы получили 291,85×','了解我们如何实现 291.85 倍的缩减')}&nbsp;↗</a>
   </div>
  </div>
 </section>
@@ -34,10 +41,12 @@ const t=torrentCopy(Astro.locals.locale);
 .transfer-brand,.transfer-line,.transfer-links a,.transfer-meter span,.transfer-display a{font:600 .82rem/1.4 var(--font-mono)}
 .transfer-brand,.transfer-line{display:flex;gap:.8rem;align-items:center;letter-spacing:.04em;color:#ffdf20;text-transform:uppercase}
 .transfer-brand span{color:#777d88}
-.transfer-strip h2{color:white;font:850 clamp(2.25rem,4.1vw,4rem)/.99 var(--font-ui);letter-spacing:-.042em;margin:.8rem 0}
+.transfer-strip h2{color:white;text-wrap:balance;font:850 clamp(2.25rem,4.1vw,4rem)/.99 var(--font-ui);letter-spacing:-.042em;margin:.8rem 0}
 .transfer-strip h2 em{display:block;color:#ffdf20;font-style:normal}
-.transfer-copy p,.transfer-display p{color:#cbd0dd;line-height:1.42;margin:.65rem 0;max-width:50ch}
-.transfer-copy p{font-size:1.07rem}
+.transfer-copy p,.transfer-display p{color:#cbd0dd;line-height:1.42;margin:.65rem 0;text-wrap:balance}
+.transfer-copy p{font-size:1.07rem;max-width:60ch}
+@media(min-width:960px){.transfer-copy p span{display:block}}
+.transfer-display p span{display:block}
 .transfer-tools{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1rem;font:500 .83rem/1.6 var(--font-mono)}
 .transfer-tools a{color:#f3f4f6;text-decoration:none}
 .transfer-tools a:hover,.transfer-tools a:focus-visible{text-decoration:underline;text-underline-offset:.22em;color:#ffdf20}
@@ -58,6 +67,6 @@ const t=torrentCopy(Astro.locals.locale);
 @media(prefers-reduced-motion:no-preference){.transfer-pill{animation:float-pill 3s steps(5) infinite alternate}.transfer-rule::before{animation:meter-fill 3s steps(40) infinite both}}
 @keyframes float-pill{to{transform:translate(3px,-7px)}}
 @keyframes meter-fill{0%{transform:scaleX(.025);opacity:1}90%,96%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-@media(max-width:800px){.transfer-grid{grid-template-columns:1fr;gap:1.6rem}.transfer-copy p,.transfer-display p{max-width:none}.transfer-links a{padding-inline:.65rem}.transfer-meter{margin:1rem 0}}
+@media(max-width:800px){.transfer-grid{grid-template-columns:1fr;gap:1.6rem}.transfer-copy p{max-width:none}.transfer-links a{padding-inline:.65rem}.transfer-meter{margin:1rem 0}}
 @media(max-width:390px){.transfer-links a{flex:1 0 auto}.transfer-display{padding:.8rem}.transfer-meter span{font-size:.7rem}}
 </style>
