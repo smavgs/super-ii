@@ -1,5 +1,5 @@
 import type {APIRoute} from 'astro';
-import {rows,files,client,torrentDownload} from './sii-torrent';
+import {rows,files,hostedClient,torrentDownload} from './sii-torrent';
 import {runtimeBinding} from './db';
 import {ask,deliver,fingerprint,permission,privateHeaders,problem,randomSecret,requireLogin} from './transfer-access';
 import {memberMetainfo,memberMagnet} from './transfer-meta';
@@ -10,7 +10,7 @@ export const releaseFile:APIRoute=async({request,locals})=>{
  const path=url.pathname;
  const torrent=rows.find(r=>r.torrent===path);
  const row=torrent??rows.find(r=>'/'+r.key===path);
- const standalone=path==='/'+client.r2_key;
+ const standalone=hostedClient(path);
  if(!torrent&&!files.has(path))return problem(404,'Unknown file');
  const bucket=runtimeBinding<R2Bucket>(locals,'SHOWCASE_MEDIA');
  try{

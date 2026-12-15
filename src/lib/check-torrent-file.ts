@@ -1,8 +1,10 @@
 import {sha256} from '@noble/hashes/sha2.js';
-import {rows,shaHex} from './sii-torrent';
+import {rows,shaHex,upstream,qwen} from './sii-torrent';
 
 export function possibleReleases(size:number){
- return rows.filter(row=>row.original===size||row.size===size);
+ return rows.filter(row=>row.size===size||(qwen(row)
+   ?upstream.shards.some(s=>s.size_bytes===size)
+   :row.original===size));
 }
 export function previewRelease(size:number,prefixSha:string){
  return rows.find(row=>row.size===size&&row.prefixSha===prefixSha);
@@ -20,6 +22,14 @@ export async function verifyLocalFile(file:Blob,report:(percent:number)=>void,ac
   report(100*Math.min(offset+size,file.size)/file.size);
  }
  const digest=shaHex(hash.digest());
- const row=candidates.find(r=>r.sha===digest||r.target===digest);
- return row?{row,packed:row.sha===digest}:null;
+ for(const row of candidates){
+  if(row.sha===digest&&file.size===row.size)return {row,packed:true,part:''};
+  if(!qwen(row)&&row.target===digest)return {row,packed:false,part:''};
+  if(qwen(row)){
+   if(row.target===digest)return {row,packed:false,part:'Kujirachan · GGUF 1/2'};
+   const index=upstream.shards.findIndex(s=>s.sha256===digest);
+   if(index>=0)return {row,packed:false,part:index===0?'Unsloth · GGUF 1/2':'Unsloth + Kujirachan · GGUF 2/2'};
+  }
+ }
+ return null;
 }

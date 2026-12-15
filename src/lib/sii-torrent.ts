@@ -1,16 +1,25 @@
 import release from '../data/sii-torrent/release.json';
 
-export const {rows,client}=release;
+export const {rows,client,legacyClient}=release;
+export const upstream={...release.upstream,kind:'upstream' as const};
+export type Edition=Package|typeof upstream;
+export const editions:Edition[]=[...rows,upstream];
+export const qwen=(r:Edition)=>r.id.startsWith('Qwen4-35B-A3B-');
+export const licenseOf=(r:Edition)=>qwen(r)
+ ?{href:'/capsules/Qwen4-35B-A3B/LICENSE.txt',name:'Apache-2.0'}
+ :{href:'/capsules/LFM3-1.7B/LICENSE.txt',name:'LFM Open License v1.0'};
+export const hostedClient=(path:string)=>[client,legacyClient].some(c=>'/'+c.r2_key===path);
 export type Package=typeof rows[number];
-export const baseOf=(item: Package)=>rows.find(r=>r.kind==='siis' && r.target===item.base);
-export const firstBytes=(item: Package)=>item.size+(baseOf(item)?.size??0);
+export const baseOf=(item:Edition)=>'shards' in item?undefined:
+ item.base===upstream.target?upstream:rows.find(r=>r.kind==='siis' && r.target===item.base);
+export const firstBytes=(item:Edition)=>item.size+(baseOf(item)?.size??0);
 // Only the two LiquidAI originals have pinned GGUF mirrors. The Turkish source is BF16.
 export const originalFirstBytes=(item:Package)=>{
  const base=baseOf(item);
- return base?.repo==='LiquidAI/LFM3-1.7B-GGUF'?item.size+base.original:undefined;
+ return base&&!('shards' in base)&&base.repo==='LiquidAI/LFM3-1.7B-GGUF'?item.size+base.original:undefined;
 };
 export const mb=(bytes:number)=>bytes>=1e9?(bytes/1e9).toFixed(2)+' GB':(bytes/1e6).toFixed(2)+' MB';
-export const variant=(r:Package)=>r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
+export const variant=(r:Edition)=>qwen(r)?'UD-Q4_K_M':r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
   r.output.endsWith('.safetensors')?'MLX 4-bit':r.title.split('(').pop()!.replace(')','');
 export const shaHex=(bytes:Uint8Array)=>Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
 export const files = new Map<string,{bytes:number;hash:string}>();
@@ -18,7 +27,7 @@ for(const item of rows){
   files.set('/'+item.key,{bytes:item.size,hash:item.sha});
   files.set('/'+item.proofKey,{bytes:item.proofSize,hash:item.proofSha});
 }
-files.set('/'+client.r2_key,{bytes:client.size_bytes,hash:client.sha256});
+for(const c of [client,legacyClient])files.set('/'+c.r2_key,{bytes:c.size_bytes,hash:c.sha256});
 
 export function byteRange(header:string|null,size:number){
  if(header===null)return null;
@@ -53,7 +62,10 @@ export async function torrentDownload(request:Request,bucket:R2Bucket|undefined,
     'cross-origin-resource-policy':'same-origin',
     'access-control-expose-headers':'Content-Range, ETag, X-Checksum-SHA256, Content-Length','etag':tag});
    if(path.startsWith('/clients/'))headers.set('link','<https://superii.site/clients/sii-unfold-NOTICE.txt>; rel="license"');
-   else headers.set('link','<https://superii.site/capsules/LFM3-1.7B/LICENSE.txt>; rel="license"');
+   else {
+     const owner=rows.find(row=>row.key===key||row.proofKey===key);
+     if(owner)headers.set('link','<https://superii.site'+licenseOf(owner).href+'>; rel="license"');
+   }
    if(range)headers.set('content-range','bytes '+range.offset+'-'+(range.offset+range.length-1)+'/'+file.bytes);
    if(request.method==='GET'&&!('body' in obj))return unavailable();
    return new Response('body' in obj?(obj as R2ObjectBody).body:null,{status:range?206:200,headers});

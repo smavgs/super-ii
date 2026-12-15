@@ -1,28 +1,30 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import UpstreamSponge from '@/components/UpstreamSponge.astro';
 import TorrentRow from '@/components/TorrentRow.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
-import {rows,baseOf,mb} from '@/lib/sii-torrent';
+import {rows,editions,licenseOf,baseOf,mb,qwen} from '@/lib/sii-torrent';
 import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
 import '@/styles/torrent.css';
 export const prerender=false;
 const t=torrentCopy(Astro.locals.locale);
-const item=rows.find(r=>r.id===Astro.params.id);
+const item=editions.find(r=>r.id===Astro.params.id);
 if(!item)return new Response('Release not found',{status:404});
 const base=baseOf(item);
 const related=base?[base]:rows.filter(r=>r.base===item.target);
-const description=item.title+' · '+mb(item.original)+' → '+mb(item.size)+' · '+(base?'Sii Capsule':'Sii Sponge');
+const description='shards' in item?item.title+' · Sii Sponge · '+mb(item.size):item.title+' · '+mb(item.original)+' → '+mb(item.size)+' · '+(base?'Sii Capsule':'Sii Sponge');
 ---
 <BaseLayout title={item.title} className="explore-skin torrent-skin" description={description} titleNoTranslate descriptionNoTranslate>
  <div class="tx shell" data-no-translate>
   <nav class="tx-kicker"><a href="/models">{t('Models','Модели','模型')}</a> / <a href={'/models?edition='+(base?'capsules':'sponges')+'#catalog-results'}>{base?'💊 Sii Capsule':'🍰 Sii Sponge'}</a></nav>
   <h1>{item.title}</h1>
-  <p><a href={'https://huggingface.co/'+item.repo+'/tree/'+item.revision} rel="noreferrer">{item.repo} ↗</a> · {t('Packaged by Super ii','Упаковка Super ii','由 Super ii 打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">LFM Open License v1.0</a></p>
+  {qwen(item)&&base&&<p><strong>{t('Save disk space with AI models small enough to send.','Экономьте место на диске и делитесь компактными моделями ИИ.','用小巧易分享的 AI 模型节省磁盘空间。')}</strong> {t('Keep one base and store the Capsule between uses. Restored files take additional space.','Храните одну базу и капсулу. Для распакованных файлов потребуется дополнительное место.','保留一份底模和胶囊。还原后的文件需额外空间。')}</p>}
+  <p><a href={'https://huggingface.co/'+item.repo+'/tree/'+item.revision} rel="noreferrer">{item.repo} ↗</a> · {'shards' in item?'Unsloth · Hugging Face':t('Packaged by Super ii','Упаковка Super ii','由 Super ii 打包')} · <a href={licenseOf(item).href}>{licenseOf(item).name}</a></p>
   <div class="tx-legend">
    <a href={'/torrent#'+item.id}>{torrentLabel}</a>
-   <button id="tx-refresh" type="button"><i class="ph ph-arrows-clockwise"></i> <span>{t('Refresh availability','Обновить статус','刷新状态')}</span></button>
+   {!('shards' in item)&&<button id="tx-refresh" type="button"><i class="ph ph-arrows-clockwise"></i> <span>{t('Refresh availability','Обновить статус','刷新状态')}</span></button>}
   </div>
-  <div class="tx-table"><TorrentRow item={item} standalone /></div>
+  <div class="tx-table">{'shards' in item?<UpstreamSponge standalone />:<TorrentRow item={item} standalone />}</div>
   <TorrentSetup />
   <div class="tx-actions">
    <strong>{base?t('Matching Sponge','Подходящая база','匹配的底模'):t('Matching Capsules','Совместимые капсулы','匹配的胶囊')}</strong>

@@ -1,8 +1,8 @@
 ---
-import {mb,variant,baseOf,firstBytes,type Package} from '@/lib/sii-torrent';
+import {mb,variant,baseOf,firstBytes,type Edition,qwen} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
 import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
-interface Props { items:Package[]; edition:string; featured:boolean }
+interface Props { items:Edition[]; edition:string; featured:boolean }
 const {items,edition,featured}=Astro.props;
 const t=torrentCopy(Astro.locals.locale);
 const href=(mode:string)=>{
@@ -12,7 +12,7 @@ const href=(mode:string)=>{
  return '/models'+(q.size?'?'+q:'')+'#catalog-results';
 };
 const links=[['',t('All models','Все модели','所有模型')],['capsules','💊 Sii Capsule'],['sponges','🍰 Sii Sponge']];
-const shown=featured&&items.length>2?[items[0],items.find(r=>r.id.includes('Turkish-DPO'))??items[1]]:items;
+const shown=featured&&items.length>2?[items.find(r=>qwen(r)&&r.kind==='siic')??items[0],items.find(r=>r.id.includes('Peymandc'))??items[1]]:items;
 ---
 <section class="tx-editions" data-no-translate>
  <nav class="button-row" aria-label={t('Model editions','Версии моделей','模型版本')}>
@@ -20,7 +20,7 @@ const shown=featured&&items.length>2?[items[0],items.find(r=>r.id.includes('Turk
   <a href="/torrent">{torrentLabel} ↗</a>
  </nav>
  {shown.length>0&&<>
-  <p class="catalog-count">{featured?t('Featured Capsules','Популярные капсулы','精选胶囊'):t('Matching releases','Найдено выпусков','匹配版本')+' · '+items.length} <span> · {t('Signed by Super ii · Unfold on Apple Silicon','Подпись Super ii · Распаковка на Apple Silicon','Super ii 签名 · 在 Apple 芯片上还原')}</span></p>
+  <p class="catalog-count">{featured?t('Featured Capsules','Популярные капсулы','精选胶囊'):t('Matching releases','Найдено выпусков','匹配版本')+' · '+items.length} <span> · {t('Sii Unfold · Apple Silicon','Sii Unfold · Apple Silicon','Sii Unfold · Apple Silicon')}</span></p>
   <div class="catalog-results">
    {shown.map(r=>{
     const base=baseOf(r);
@@ -29,10 +29,10 @@ const shown=featured&&items.length>2?[items[0],items.find(r=>r.id.includes('Turk
      <h2><a class="catalog-card__title-link" href={'/models/releases/sii/'+r.id}>{r.title}</a></h2>
      <div class="catalog-card__metadata">
       <span>{variant(r)}</span><span>{r.output.endsWith('.gguf')?'GGUF':'MLX'}</span>
-      <span>{mb(r.original)} → {mb(r.size)}</span>
+      <span>{'shards' in r?'Hugging Face · ':mb(r.original)+' → '}{mb(r.size)}</span>
       {base&&<span>{t('With Sponge','С базой Sponge','含 Sponge')} · {mb(firstBytes(r))}</span>}
      </div>
-     <div class="button-row"><a class="button button--yellow" href={receive(r.id)}>{t('Download','Скачать','下载')} · {mb(r.size)}</a><a href={'/models/releases/sii/'+r.id}>{t('View release','К выпуску','查看发布')} ↗</a></div>
+     <div class="button-row">{r.kind!=='upstream'&&<a class="button button--yellow" href={receive(r.id)}>{t('Download','Скачать','下载')} · {mb(r.size)}</a>}<a class:list={[r.kind==='upstream'&&'button button--yellow']} href={'/models/releases/sii/'+r.id}>{r.kind==='upstream'?t('Get both files','Оба файла','获取两个文件'):t('View release','К выпуску','查看发布')} ↗</a></div>
     </article>;
    })}
   </div>

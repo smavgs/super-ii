@@ -13,9 +13,17 @@ source_pins = json.loads((root/'src/data/sii-torrent/sources.json').read_text())
 catalog = json.loads((src/'catalog.json').read_text())
 origin = 'https://superii.site'
 announce = origin+'/api/torrent/announce'
-license_file = root/'public/capsules/LFM3-1.7B/LICENSE.txt'
+family = catalog['model_family']
+assert family in ('LFM3-1.7B', 'Qwen4-35B-A3B')
+qwen = family == 'Qwen4-35B-A3B'
+registry = root/'src/data/sii-torrent'
+license_file = root/'public/capsules'/family/'LICENSE.txt'
 license_text = license_file.read_bytes()
-assert hashlib.sha256(license_text).hexdigest() == '4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c'
+if qwen:
+    assert hashlib.sha256(license_text).hexdigest() == '70def6c55b62908983417d57d991fb73822d6bfa02c67853fe4bb7fbd0108a0d'
+    assert not catalog['sponges'] and len(catalog['capsules']) == 1
+else:
+    assert hashlib.sha256(license_text).hexdigest() == '4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c'
 assert (root/'public/keys/superii_ed25519.pk').read_text().strip() == catalog['signer_pubkey_ed25519']
 
 
@@ -34,12 +42,16 @@ def digest(file):
         return hashlib.file_digest(f,'sha256').hexdigest()
 
 
+# Keep the other family's approved files and infohashes byte-for-byte intact.
+previous = json.loads((registry/'release.json').read_text())
+other = [r for r in previous['rows'] if not r['id'].startswith(family+'-')]
+old_meta = json.loads((registry/'metainfo.json').read_text())
+metadata = {r['file']:old_meta[r['file']] for r in other}
 rows = []
-metadata = {}
 for c in catalog['capsules'] + catalog['sponges']:
     kind = 'siic' if 'siic_file' in c else 'siis'
     file = c[kind+'_file']
-    assert re.fullmatch(r'LFM3-1\.7B-[A-Za-z0-9_-]+\.sii[cs]',file)
+    assert re.fullmatch(re.escape(family)+r'-[A-Za-z0-9_-]+\.sii[cs]',file)
     p = src/file
     pin = source_pins[c['id']]
     assert pin['target'] == c['target_sha256']
@@ -60,10 +72,19 @@ for c in catalog['capsules'] + catalog['sponges']:
     info = {'name':file,'length':size,'piece length':1048576,'pieces':b''.join(pieces)}
     infohash = hashlib.sha1(encode(info)).hexdigest()
     comment = 'Super ii repackaged the original weights losslessly. Source '+c['upstream_repo']+'@'+pin['revision']+'. LFM Open License v1.0. Package SHA-256 '+c[kind+'_sha256']
+    if qwen:
+        comment = comment.replace('LFM Open License v1.0','Apache-2.0')
+        base = catalog['base_sponge_direct']
+        assert c['required_sponge_sha256'] == base['shards'][0]['sha256']
+        assert pin['companion_sha256'] == base['shards'][1]['sha256'] == c['companion_files'][0]['sha256']
+        assert pin['companion'] == c['companion_files'][0]['filename']
+        assert c['original_size_bytes'] == sum(part['size_bytes'] for part in base['shards'])
+        assert [c['sponge_sources'][0]['url'],c['companion_files'][0]['sources'][0]['url']] == [part['direct_url'] for part in base['shards']]
+        assert all('/resolve/'+base['revision']+'/' in part['direct_url'] for part in base['shards'])
     if pin.get('converted'):
         comment = 'Super ii converted this BF16 model to GGUF Q4_0 before packaging. See https://superii.site/torrents/benchmark.json. ' + comment
     torrent = encode({'info':info,'announce':announce,'url-list':c['public_url'],'comment':comment,'license':license_text})
-    torrent_path = 'torrents/LFM3-1.7B/'+file+'.torrent'
+    torrent_path = 'torrents/'+family+'/'+file+'.torrent'
     metadata[file] = base64.b64encode(torrent).decode('ascii')
     magnet='magnet:?xt=urn:btih:'+infohash+'&'+urlencode({'dn':file,'tr':announce,'xs':origin+'/'+torrent_path,'ws':c['public_url']})
     rows.append(dict(id=c['id'],file=file,kind=kind,repo=c['upstream_repo'],revision=pin['revision'],title=c['title'],
@@ -76,29 +97,45 @@ for c in catalog['capsules'] + catalog['sponges']:
             del c[k]
     c.update(source_revision=pin['revision'],source_file=pin['file'],download_page=origin+'/torrent#'+c['id'],torrent_url=origin+'/'+torrent_path,
              prefix_sha256=rows[-1]['prefixSha'])
-assert len(rows)==len(source_pins) and len(set(r['infohash'] for r in rows))==len(rows)
+rows = (other + rows) if qwen else (rows + other)
+assert set(r['id'] for r in rows) == set(source_pins) and len(set(r['infohash'] for r in rows))==len(rows)
 (root/'src/data/sii-torrent/metainfo.json').write_text(json.dumps(metadata,indent=2)+'\n')
-catalog['generated_at']='2026-12-14'
+catalog['generated_at']='2026-12-15'
 catalog['access']='Free membership for hosted downloads. Open a release page to get current web seeds.'
 for k in ('browser_inspector','client_installer'):
     meta = catalog[k]
     local = root/'public'/meta['r2_key']
     meta.update(size_bytes=local.stat().st_size,sha256=digest(local))
-catalog['license']=origin+'/capsules/LFM3-1.7B/LICENSE.txt'
+catalog['license']=origin+'/capsules/'+family+'/LICENSE.txt'
 catalog['brand'].pop('peer_toggle_term',None)
 catalog['brand']['compression_engine']='Sii Press'
 catalog['client_notice']=origin+'/clients/sii-unfold-NOTICE.txt'
-catalog['packaging']='Sii Press preserves the exact packaged file. Turkish SFT and DPO were converted from BF16 to GGUF Q4_0 by Super ii. See /torrents/benchmark.json.'
+if not qwen:
+    catalog['packaging']='Sii Press preserves the exact packaged file. Turkish SFT and DPO were converted from BF16 to GGUF Q4_0 by Super ii. See /torrents/benchmark.json.'
 for c in catalog['capsules']+catalog['sponges']:
     c.pop('header_bytes',None)
     c['sponge_sources']=[v for v in c.get('sponge_sources',[]) if v['format'] in ('siis','raw') and v['url'].startswith('https://')]
     c['model_page']=origin+'/models/releases/sii/'+c['id']
     c['unfold_command']='sii-open "'+c['public_url'].rsplit('/',1)[-1]+'"'
     for mirror in c['sponge_sources']:
-        if mirror.get('provider')=='huggingface':
+        if not qwen and mirror.get('provider')=='huggingface':
             base_pin=next(pin for pin in source_pins.values() if pin['target']==c['required_sponge_sha256'])
             mirror['url']=mirror['url'].replace('/resolve/main/','/resolve/'+base_pin['revision']+'/')
 client = catalog['client_binaries'][0]
 assert digest(src/client['filename']) == client['sha256']
-(root/'src/data/sii-torrent/release.json').write_text(json.dumps(dict(rows=rows,client=client),indent=2)+'\n')
-(root/'public/capsules/LFM3-1.7B/catalog.json').write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')
+if qwen:
+    current = client
+    upstream = dict(id=base['id'],title=base['title'],file=base['shards'][0]['filename'],
+        output=base['shards'][0]['filename'],repo=base['upstream_repo'],revision=base['revision'],
+        size=sum(s['size_bytes'] for s in base['shards']),target=base['shards'][0]['sha256'],shards=base['shards'])
+else:
+    current = previous['client']
+    upstream = previous['upstream']
+legacy = previous.get('legacyClient',previous['client'])
+(registry/'release.json').write_text(json.dumps(dict(rows=rows,client=current,legacyClient=legacy,upstream=upstream),indent=2)+'\n')
+for name in ('LFM3-1.7B','Qwen4-35B-A3B'):
+    output = root/'public/capsules'/name/'catalog.json'
+    data = catalog if name == family else json.loads(output.read_text())
+    data['client_binaries'] = [current]
+    data['client_installer'] = catalog['client_installer']
+    output.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')

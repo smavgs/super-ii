@@ -1,0 +1,15 @@
+---
+import {upstream as base,mb} from '@/lib/sii-torrent';
+import {torrentCopy} from '@/lib/torrent-copy';
+const t=torrentCopy(Astro.locals.locale);
+const part=t('Part','Часть','分卷');
+---
+<p>{t('Sii Unfold checks your Mac first. It gets missing files directly from Unsloth on Hugging Face and checks both SHA-256 hashes.','Sii Unfold проверяет файлы на Mac, скачивает недостающие файлы Unsloth с Hugging Face и сверяет оба хеша SHA-256.','Sii Unfold 会先检查 Mac，再从 Hugging Face 上的 Unsloth 下载缺少的文件并核对两个 SHA-256 哈希。')}</p>
+<div class="tx-actions">
+ {base.shards.map((file,i)=><a class="tx-btn" href={file.direct_url} rel="noreferrer">↓ {part} {i+1}/2 · {mb(file.size_bytes)}</a>)}
+</div>
+<p class="tx-note">{t('Manual download is optional. Keep both files in Downloads. The exact revision matters, even when the filenames match.','При ручной загрузке оставьте оба файла в папке «Загрузки». При одинаковых названиях версии могут отличаться.','也可以手动下载。请将两个文件都保留在下载文件夹中。文件名相同也需核对版本。')}</p>
+<details class="tx-proof">
+ <summary>SHA-256 · Unsloth · {base.revision.slice(0,7)}</summary>
+ {base.shards.map(file=><div><p class="tx-digest"><code>{file.filename}</code></p><p class="tx-digest"><code>{file.sha256}</code><button class="tx-btn" data-copy={file.sha256}>{t('Copy','Копировать','复制')}</button></p></div>)}
+</details>

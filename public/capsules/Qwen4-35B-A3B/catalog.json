@@ -1,0 +1,135 @@
+{
+  "schema": "superii-capsule-catalog/v2",
+  "generated_at": "2026-12-15",
+  "model_family": "Qwen4-35B-A3B",
+  "brand": {
+    "base_model_term": "Sii Sponge (original GGUF)",
+    "shareable_model_term": "Sii Capsule (.siic)",
+    "compress_verb": "Shrink",
+    "reconstruct_verb": "Unfold",
+    "library_term": "Sii Shelf",
+    "compression_engine": "Sii Press"
+  },
+  "signer_pubkey_ed25519": "95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55",
+  "client_binaries": [
+    {
+      "platform": "macos-arm64",
+      "version": "0.5.1",
+      "filename": "sii-unfold-macos-arm64",
+      "size_bytes": 831040,
+      "sha256": "6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f",
+      "r2_key": "clients/sii-unfold/v0.5.1/sii-unfold-macos-arm64",
+      "decode_only_verified": true,
+      "hardened": true
+    }
+  ],
+  "browser_inspector": {
+    "module_file": "inspect_capsule_browser.mjs",
+    "sha256": "879fb5f8d9085a3a971e36479dc5accc3585325adef97ed2ba87dcd64e1e8348",
+    "size_bytes": 392,
+    "r2_key": "capsules/LFM3-1.7B/inspect_capsule_browser.mjs",
+    "slice_bytes": 4096,
+    "zero_upload": true
+  },
+  "client_installer": {
+    "filename": "install-unfold.sh",
+    "size_bytes": 4803,
+    "sha256": "d47de6a8a6074a4ebab515730c85f798f9aec5cc82f4fb7cb9121fc0d910c226",
+    "r2_key": "install-unfold.sh",
+    "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
+  },
+  "base_sponge_direct": {
+    "id": "Qwen4-35B-A3B-UD-Q4_K_M-93903a4",
+    "title": "Unsloth Qwen4-35B-A3B (UD-Q4_K_M)",
+    "upstream_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "93903a4ac761af2b3f55e5f42e42a5264031f542",
+    "hosted_on_r2": false,
+    "shards": [
+      {
+        "filename": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size_bytes": 23664328800,
+        "sha256": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",
+        "direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/93903a4ac761af2b3f55e5f42e42a5264031f542/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+      },
+      {
+        "filename": "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+        "size_bytes": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/93903a4ac761af2b3f55e5f42e42a5264031f542/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+      }
+    ],
+    "model_page": "https://superii.site/models/releases/sii/Qwen4-35B-A3B-UD-Q4_K_M-93903a4"
+  },
+  "sponges": [],
+  "packaging": "Sii Press preserves the exact Kujirachan GGUF files. The Capsule is the additional transfer for a matching two-file base. The complete model requires both files.",
+  "hardware_requirement": "Unfold on Apple Silicon. For inference use a Qwen4-compatible runtime. Resource requirements depend on runtime and context.",
+  "capsules": [
+    {
+      "id": "Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M",
+      "title": "Kujirachan Qwen4-35B-A3B CHiPS Abliterated (UD-Q4_K_M)",
+      "upstream_repo": "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
+      "target_filename": "Qwen4-35B-A3B-CHiPS-Abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+      "tags": [
+        "qwen4-35b-a3b",
+        "gguf",
+        "ud-q4_k_m",
+        "abliterated",
+        "chips"
+      ],
+      "target_sha256": "e8b3f5eb5b0422609e4e43ce4ab29923a08e1df08e6d4a69387ad8b9ef1a8631",
+      "siic_file": "Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic",
+      "siit_file": "Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siit",
+      "original_shard1_bytes": 23664328800,
+      "original_total_2shard_bytes": 35184587040,
+      "original_size_bytes": 35184587040,
+      "required_sponge_name": "Qwen4-35B-A3B-UD-Q4_K_M-93903a4-00001-of-00002.gguf",
+      "required_sponge_size_bytes": 23664328800,
+      "required_sponge_sha256": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "Unsloth Qwen4 UD-Q4_K_M (1/2) · 93903a4",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/93903a4ac761af2b3f55e5f42e42a5264031f542/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+        }
+      ],
+      "companion_files": [
+        {
+          "filename": "Qwen4-35B-A3B-CHiPS-Abliterated-UD-Q4_K_M-00002-of-00002.gguf",
+          "cache_name": "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+          "size_bytes": 11520258240,
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+          "sources": [
+            {
+              "provider": "huggingface",
+              "format": "raw",
+              "label": "Unsloth Qwen4 UD-Q4_K_M (2/2) · 93903a4",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/93903a4ac761af2b3f55e5f42e42a5264031f542/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+            }
+          ]
+        }
+      ],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 40551932,
+      "siic_sha256": "b61a4a638145912ad7db29b7f8ab0be6e3d695b79617fd1756f9154ecded2fd0",
+      "siit_sha256": "15e89b57dd579be9c00e61aee8e29aeb2bbcb71aa1a5d9860ed1f24dc3c6eed5",
+      "r2_siic_key": "capsules/Qwen4-35B-A3B/Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Qwen4-35B-A3B/Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 36.713,
+      "public_url": "https://superii.site/capsules/Qwen4-35B-A3B/Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic",
+      "first_use_bytes": 35225138972,
+      "timing_scope": "Single offline restore of both GGUF parts with the matching base cached, including verification. Network time excluded.",
+      "source_revision": "f178db47bceddb0fedcfd03f645ce2c1a4bda392",
+      "source_file": "Qwen4-35B-A3B-CHiPS-Abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+      "download_page": "https://superii.site/torrent#Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Qwen4-35B-A3B/Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic.torrent",
+      "prefix_sha256": "64db3d5eae84f2726889dd393409b7b42da1bda1ecc0a7ffac94e19939043cbb",
+      "model_page": "https://superii.site/models/releases/sii/Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M",
+      "unfold_command": "sii-open \"Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic\""
+    }
+  ],
+  "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
+  "license": "https://superii.site/capsules/Qwen4-35B-A3B/LICENSE.txt",
+  "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt"
+}

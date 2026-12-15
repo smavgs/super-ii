@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
 import TorrentGlyph from '@/components/TorrentGlyph.astro';
 import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
-import {rows,mb,baseOf,variant} from '@/lib/sii-torrent';
+import {rows,mb,baseOf,variant,qwen,upstream} from '@/lib/sii-torrent';
 import {unfoldCommand} from '@/lib/torrent-commands';
 import '@/styles/torrent.css';
 export const prerender=false;
@@ -28,7 +28,9 @@ const title=t('Open a Capsule','Открыть капсулу','打开胶囊');
     <h2>{r.title}</h2>
     <p>{mb(r.size)} → {mb(r.original)} · {(r.original/r.size).toFixed(2)}×</p>
     <p class="tx-digest">{t('Output','Результат','输出')} · <code>{r.output}</code></p>
-    <p class="tx-digest">SHA-256 · <code>{r.target}</code></p>
+    <p class="tx-digest">SHA-256 {qwen(r)&&'· 1/2'} · <code>{r.target}</code></p>
+    {qwen(r)&&<><p class="tx-digest">SHA-256 · 2/2 · <code>{upstream.shards[1].sha256}</code></p>
+     <p>{t('Two GGUF files. Sii Unfold 0.5.1 checks both and downloads missing base files from Unsloth on Hugging Face.','Два файла GGUF. Sii Unfold 0.5.1 проверит оба файла и загрузит недостающие с Hugging Face от Unsloth.','共两个 GGUF 文件。Sii Unfold 0.5.1 将校验两者并从 Hugging Face 上的 Unsloth 下载缺少的底模文件。')}</p></>}
     <div class="tx-after" hidden>
      <div class="tx-actions">
       <a href={'/torrent#'+r.id}>{t('View release','Открыть релиз','查看版本')} ↗</a>
@@ -92,6 +94,7 @@ const title=t('Open a Capsule','Открыть капсулу','打开胶囊');
    const {row:matched,packed}=match;
    reveal(matched,true,packed);
    result.textContent=packed?t('✓ Full SHA-256 matches the signed package.','✓ SHA-256 совпадает с подписанным пакетом.','✓ 完整 SHA-256 与签名包匹配。'):t('✓ SHA-256 matches the original weights.','✓ SHA-256 совпадает с исходными весами.','✓ SHA-256 与原始权重匹配。');
+   if(match.part)result.textContent='✓ '+match.part+' · '+t('This part matches. Both files are required.','Эта часть проверена. Необходимы оба файла.','该分卷已通过校验。需要两个文件。');
    if(matched.kind==='siis'){
     try{sessionStorage.setItem('sii-matched-base',matched.target)}catch{}
    }

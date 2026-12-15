@@ -12,27 +12,48 @@ const output=await build({
   b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
  }}]
 });
-const {rows,files,client,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const {rows,files,client,legacyClient,upstream,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
 const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
 const catalog=JSON.parse(await read('public/capsules/LFM3-1.7B/catalog.json'));
+const qwen=JSON.parse(await read('public/capsules/Qwen4-35B-A3B/catalog.json'));
 const proofs=JSON.parse(await read('src/data/sii-torrent/verification.json'));
-const permitted=new Set(['keys/superii_ed25519.pk','clients/sii-unfold-NOTICE.txt','capsules/LFM3-1.7B/catalog.json','capsules/LFM3-1.7B/LICENSE.txt','capsules/LFM3-1.7B/inspect_capsule_browser.mjs','torrents/benchmark.json','install-unfold.sh']);
+const permitted=new Set(['capsules/Qwen4-35B-A3B/catalog.json','capsules/Qwen4-35B-A3B/LICENSE.txt','keys/superii_ed25519.pk','clients/sii-unfold-NOTICE.txt','capsules/LFM3-1.7B/catalog.json','capsules/LFM3-1.7B/LICENSE.txt','capsules/LFM3-1.7B/inspect_capsule_browser.mjs','torrents/benchmark.json','install-unfold.sh']);
 assert.equal(catalog.signer_pubkey_ed25519,(await read('public/keys/superii_ed25519.pk')).trim());
 assert.equal(catalog.signer_pubkey_ed25519,'95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55');
-assert.equal(client.sha256,'4d9ece0453cbf321ff52dad0c0121ae43b4c89b059d991d9c67073d322cd1232');
+assert.equal(client.sha256,'6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f');
+assert.equal(legacyClient.sha256,'4d9ece0453cbf321ff52dad0c0121ae43b4c89b059d991d9c67073d322cd1232');
 assert.ok((await read('public/install-unfold.sh')).includes('expected='+client.sha256));
 assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c');
 for(const ref of [catalog.client_installer,catalog.browser_inspector]){
  const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
 }
-assert.equal(new Set(rows.map(r=>r.infohash)).size,9);
-assert.equal(files.size,2*rows.length+1);
+assert.equal(new Set(rows.map(r=>r.infohash)).size,10);
+assert.equal(qwen.capsules.length,1);
+assert.equal(qwen.sponges.length,0);
+assert.equal(qwen.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
+assert.equal(qwen.client_binaries[0].sha256,client.sha256);
+assert.equal(qwen.base_sponge_direct.hosted_on_r2,false);
+assert.deepEqual(upstream.shards,qwen.base_sponge_direct.shards);
+assert.equal(upstream.size,35184587040);
+assert.equal(upstream.revision,'93903a4ac761af2b3f55e5f42e42a5264031f542');
+const capsule=rows.find(r=>r.base===upstream.target);
+assert.equal(capsule.sha,'b61a4a638145912ad7db29b7f8ab0be6e3d695b79617fd1756f9154ecded2fd0');
+assert.equal(capsule.size,40551932);
+assert.equal(firstBytes(capsule),35225138972);
+assert.equal(qwen.capsules[0].companion_files[0].sha256,upstream.shards[1].sha256);
+assert.equal(qwen.capsules[0].first_use_bytes,firstBytes(capsule));
+for(const part of upstream.shards){
+ assert.equal(part.direct_url,'https://huggingface.co/'+upstream.repo+'/resolve/'+upstream.revision+'/UD-Q4_K_M/'+part.filename);
+ assert.ok(!files.has('/'+part.filename));
+}
+assert.ok((await read('public/capsules/Qwen4-35B-A3B/LICENSE.txt')).includes('Copyright 2026 Alibaba Cloud'));
+assert.equal(files.size,2*rows.length+2);
 for(const r of rows){
- assert.match(r.file,/^LFM3-1\.7B-[\w-]+\.sii[cs]$/);
+ assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B)-[\w-]+\.sii[cs]$/);
  assert.ok(r.key.endsWith('/'+r.file));
- const item=[...catalog.capsules,...catalog.sponges].find(entry=>entry.id===r.id);
+ const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules].find(entry=>entry.id===r.id);
  assert.ok(item.ed25519_signed&&item.bit_exact_verified);
  assert.equal(item[r.kind+'_sha256'],r.sha);assert.equal(item.target_sha256,r.target);
  assert.ok(proofs.some(p=>p.id===r.id&&p.matches&&p.target_sha256===r.target));

@@ -4,8 +4,8 @@ import {build} from 'esbuild';
 import {readFile} from 'node:fs/promises';
 const require=createRequire(import.meta.url);
 const {Miniflare,convertV4MiniflareOptions}=createRequire(require.resolve('wrangler/package.json'))('miniflare');
-const {rows,client}=JSON.parse(await readFile('src/data/sii-torrent/release.json','utf8'));
-const row=rows[5], origin='https://superii.site';
+const {rows,client,legacyClient}=JSON.parse(await readFile('src/data/sii-torrent/release.json','utf8'));
+const row=rows.find(r=>r.id.startsWith('Qwen4-')), origin='https://superii.site';
 // Only this isolated Worker fixture supplies a synthetic Clerk actor and R2 ranges.
 const {outputFiles}=await build({
  stdin:{resolveDir:process.cwd(),contents:`
@@ -49,6 +49,8 @@ const {outputFiles}=await build({
     matchedReleases({query:'Turkish'},'','all').length,matchedReleases({},'capsules','all').length,
     matchedReleases({},'sponges','all').length,matchedReleases({format:'MLX'},'','all').length,
     matchedReleases({},'','external').length,matchedReleases({maxSizeBytes:4000000},'','all').length,
+    matchedReleases({query:'Qwen4', license:'Apache-2.0'},'','all').length,
+    matchedReleases({query:'Qwen4', license:'LFM'},'','all').length,
     !!transferIntent(receive(rows[0].id)),transferIntent(receive(rows[0].id)+'&next=elsewhere'),
     transferIntent('/receive?item=../bad'),transferIntent(receive('U-1234567890','file'))]);
   if(path==='/device')return POST({request,locals});
@@ -75,10 +77,10 @@ const get=(path,headers={},method='GET')=>runtime.dispatchFetch(origin+path,{hea
 const post=(path,body,headers={})=>runtime.dispatchFetch(origin+path,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json',...headers}});
 try{
  assert.deepEqual(await (await get('/trial')).json(),[200,200,200,200,200,200,429,200,200,429,200,202,401,200,401]);
- assert.deepEqual(await (await get('/filters')).json(),[2,6,3,1,0,1,true,null,null,null]);
+ assert.deepEqual(await (await get('/filters')).json(),[2,7,4,1,0,1,2,0,true,null,null,null]);
  const missing=await (await get('/api/torrent/status')).json();
  assert.equal(missing.hosted.entries[row.infohash],false);
- for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/motor']){
+ for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/'+legacyClient.r2_key,'/motor']){
   for(const method of ['GET','HEAD'])assert.equal((await get(path,range,method)).status,401,path);
  }
  assert.equal((await get('/'+row.key,{...user,...range,'sec-fetch-site':'cross-site'})).status,401);
@@ -124,6 +126,7 @@ try{
  assert.equal((await get('/'+row.key,{...range,...device})).status,401);
  assert.equal((await get('/motor',device)).status,401);
  await checkRange('/'+client.r2_key,device);
- await checkRange('/'+rows.at(-1).key,device);
+ await checkRange('/'+legacyClient.r2_key,device);
+ await checkRange('/'+rows.find(r=>r.kind==='siis').key,device);
  console.log('Sii transfers passed in workerd: real SQLite limits, expiry, device approval, scoped seeds, authenticated ranges and catalogue filters.');
 }finally{await runtime.dispose()}
