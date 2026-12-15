@@ -42,7 +42,8 @@ Every reviewed repository exposes README.md, agents.md, manifest.json, api, and 
 ## Explore
 
 - [Home](https://superii.site/): Product overview and launch principles
-- [Sii Torrent catalog](https://superii.site/capsules/LFM3-1.7B/catalog.json) — signed model packages, matching bases, sizes, SHA-256, public downloads and torrent metadata. Ask before downloading or seeding.
+- [Qwen4 Sii Torrent catalog](https://superii.site/capsules/Qwen4-35B-A3B/catalog.json) lists the Kujirachan Capsule and both pinned Unsloth base files. The 40.55 MB transfer requires a matching 35.18 GB base. Use Sii Unfold 0.5.1 on Apple Silicon.
+- [LFM3 Sii Torrent catalog](https://superii.site/capsules/LFM3-1.7B/catalog.json) lists signed packages, matching bases and checksums. Hosted downloads require free membership. Ask before downloading or seeding. Keep temporary web-seed links private.
 - [Use Super ii](https://superii.site/use): Choose a reviewed local-runtime, Python, or public-link workflow
 - [Models](https://superii.site/models): Public model catalog and local browser inference tools
 - [Datasets](https://superii.site/datasets): Public dataset catalog

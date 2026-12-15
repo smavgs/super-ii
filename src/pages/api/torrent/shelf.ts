@@ -2,10 +2,10 @@ import type {APIRoute} from 'astro';
 import {runtimeBinding} from '@/lib/db';
 import {sameOrigin} from '@/lib/auth';
 import {readBoundedJsonObject} from '@/lib/bounded-json';
-import {rows,shaHex} from '@/lib/sii-torrent';
+import {editions,shaHex} from '@/lib/sii-torrent';
 
 // One small private object per member. No uploaded packages, file names or peer addresses.
-const ids=new Set(rows.map(r=>r.id));
+const ids=new Set(editions.map(r=>r.id));
 const reply=(value:object,status=200)=>Response.json(value,{status,headers:{'cache-control':'private, no-store','vary':'Cookie'}});
 const unavailable=()=>reply({error:'shelf unavailable'},503);
 const handle:APIRoute=async({locals,request})=>{

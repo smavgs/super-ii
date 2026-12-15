@@ -22,18 +22,18 @@
   "client_installer": {
     "filename": "install-unfold.sh",
     "size_bytes": 4803,
-    "sha256": "844a1516d9e8480828e675444a14de9d6e89ab2f3705e9a1bee655813655b25c",
+    "sha256": "d47de6a8a6074a4ebab515730c85f798f9aec5cc82f4fb7cb9121fc0d910c226",
     "r2_key": "install-unfold.sh",
     "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
   },
   "client_binaries": [
     {
       "platform": "macos-arm64",
-      "version": "0.4.0",
+      "version": "0.5.1",
       "filename": "sii-unfold-macos-arm64",
-      "size_bytes": 731152,
-      "sha256": "4d9ece0453cbf321ff52dad0c0121ae43b4c89b059d991d9c67073d322cd1232",
-      "r2_key": "clients/sii-unfold/v0.4.0/sii-unfold-macos-arm64",
+      "size_bytes": 831040,
+      "sha256": "6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f",
+      "r2_key": "clients/sii-unfold/v0.5.1/sii-unfold-macos-arm64",
       "decode_only_verified": true,
       "hardened": true
     }

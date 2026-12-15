@@ -206,9 +206,42 @@
       "infohash": "d369baa5af5d948ab9f3a6bb2f7b764b4856ff34",
       "magnet": "magnet:?xt=urn:btih:d369baa5af5d948ab9f3a6bb2f7b764b4856ff34&dn=LFM3-1.7B-Turkish-SFT-Q4_0.siis&tr=https%3A%2F%2Fsuperii.site%2Fapi%2Ftorrent%2Fannounce&xs=https%3A%2F%2Fsuperii.site%2Ftorrents%2FLFM3-1.7B%2FLFM3-1.7B-Turkish-SFT-Q4_0.siis.torrent&ws=https%3A%2F%2Fsuperii.site%2Fsponges%2FLFM3-1.7B%2FLFM3-1.7B-Turkish-SFT-Q4_0.siis",
       "seconds": 5.223
+    },
+    {
+      "id": "Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M",
+      "file": "Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic",
+      "kind": "siic",
+      "repo": "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
+      "revision": "f178db47bceddb0fedcfd03f645ce2c1a4bda392",
+      "title": "Kujirachan Qwen4-35B-A3B CHiPS Abliterated (UD-Q4_K_M)",
+      "output": "Qwen4-35B-A3B-CHiPS-Abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+      "original": 35184587040,
+      "size": 40551932,
+      "sha": "b61a4a638145912ad7db29b7f8ab0be6e3d695b79617fd1756f9154ecded2fd0",
+      "target": "e8b3f5eb5b0422609e4e43ce4ab29923a08e1df08e6d4a69387ad8b9ef1a8631",
+      "base": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",
+      "key": "capsules/Qwen4-35B-A3B/Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic",
+      "proofKey": "torrents/Qwen4-35B-A3B/Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siit",
+      "proofSha": "15e89b57dd579be9c00e61aee8e29aeb2bbcb71aa1a5d9860ed1f24dc3c6eed5",
+      "proofSize": 1976,
+      "prefixSha": "64db3d5eae84f2726889dd393409b7b42da1bda1ecc0a7ffac94e19939043cbb",
+      "torrent": "/torrents/Qwen4-35B-A3B/Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic.torrent",
+      "infohash": "9901f3488174adfa5d9a8ab97392c5feb9517237",
+      "magnet": "magnet:?xt=urn:btih:9901f3488174adfa5d9a8ab97392c5feb9517237&dn=Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic&tr=https%3A%2F%2Fsuperii.site%2Fapi%2Ftorrent%2Fannounce&xs=https%3A%2F%2Fsuperii.site%2Ftorrents%2FQwen4-35B-A3B%2FQwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic.torrent&ws=https%3A%2F%2Fsuperii.site%2Fcapsules%2FQwen4-35B-A3B%2FQwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic",
+      "seconds": 36.713
     }
   ],
   "client": {
+    "platform": "macos-arm64",
+    "version": "0.5.1",
+    "filename": "sii-unfold-macos-arm64",
+    "size_bytes": 831040,
+    "sha256": "6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f",
+    "r2_key": "clients/sii-unfold/v0.5.1/sii-unfold-macos-arm64",
+    "decode_only_verified": true,
+    "hardened": true
+  },
+  "legacyClient": {
     "platform": "macos-arm64",
     "version": "0.4.0",
     "filename": "sii-unfold-macos-arm64",
@@ -217,5 +250,29 @@
     "r2_key": "clients/sii-unfold/v0.4.0/sii-unfold-macos-arm64",
     "decode_only_verified": true,
     "hardened": true
+  },
+  "upstream": {
+    "id": "Qwen4-35B-A3B-UD-Q4_K_M-93903a4",
+    "title": "Unsloth Qwen4-35B-A3B (UD-Q4_K_M)",
+    "file": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "output": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "93903a4ac761af2b3f55e5f42e42a5264031f542",
+    "size": 35184587040,
+    "target": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",
+    "shards": [
+      {
+        "filename": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size_bytes": 23664328800,
+        "sha256": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",
+        "direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/93903a4ac761af2b3f55e5f42e42a5264031f542/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+      },
+      {
+        "filename": "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+        "size_bytes": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "direct_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/93903a4ac761af2b3f55e5f42e42a5264031f542/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+      }
+    ]
   }
 }

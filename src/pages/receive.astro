@@ -4,7 +4,7 @@ import {localizedHref} from '@/lib/i18n';
 import {transferIntent,welcome,receive} from '@/lib/transfer-intent';
 import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
 import {isSignedInUser} from '@/lib/member-actions';
-import {rows,baseOf,mb,firstBytes,originalFirstBytes} from '@/lib/sii-torrent';
+import {rows,baseOf,mb,licenseOf,qwen,firstBytes,originalFirstBytes} from '@/lib/sii-torrent';
 import '@/styles/torrent.css';
 export const prerender=false;
 const path='/receive'+Astro.url.search;
@@ -20,7 +20,7 @@ const row=rows.find(r=>r.id===id);
 const base=row?baseOf(row):undefined;
 const withOriginal=row&&originalFirstBytes(row);
 const title=welcome(action,locale);
-const back=kind==='motor'?'/models#sii-motor':kind==='unfold'?'/unfold':row?'/torrent#'+row.id:'/torrent';
+const back=kind==='motor'?'/models#sii-motor':kind==='unfold'?'/unfold':row||save?'/torrent#'+id:'/torrent';
 ---
 <BaseLayout title={title} noindex className="explore-skin torrent-skin">
  <section class="tx shell transfer" data-no-translate data-mode={mode} data-id={id} data-url={url} data-name={name} data-sha={row?.sha} data-size={row?.size}>
@@ -35,8 +35,9 @@ const back=kind==='motor'?'/models#sii-motor':kind==='unfold'?'/unfold':row?'/to
    <div class="tx-command"><code>{name}{mode==='torrent'?'.torrent':''}</code>{row&&<b>{mb(row.size)}</b>}</div>
    {base&&row&&<p>{t('First use with','При первом запуске с','首次使用时包含')} <a href={'/torrent#'+base.id}>{base.title}</a> · {mb(firstBytes(row))}{withOriginal&&<> · {mb(withOriginal)} {t('via Hugging Face','через Hugging Face','通过 Hugging Face')}</>}</p>}
    {share&&<p>{t('Share the file using your device. If the app cannot attach it, save it first or send the link.','Отправьте файл с устройства. Если приложение его не принимает, сохраните файл или отправьте ссылку.','通过设备分享文件。若应用不接受该附件，请先保存或发送链接。')}</p>}
+   {row&&qwen(row)&&<p>{t('The two base files come directly from Unsloth on Hugging Face. Only the Capsule counts toward your Super ii transfer allowance.','Оба файла базы загружаются с Hugging Face от Unsloth. В лимит Super ii входит только капсула.','两个底模文件直接来自 Hugging Face 上的 Unsloth。只有胶囊计入 Super ii 流量额度。')}</p>}
    {kind==='torrent'&&<p>{t('The web seed works for four hours. This private download uses your allowance. Share the public page instead. Other peers can see your IP.','Веб-сид доступен четыре часа. Личная загрузка учитывается в вашем лимите. Делитесь страницей. Пирам виден ваш IP.','网络种源有效期为四小时，下载计入您的配额。请分享公开页面。其他节点可看到您的 IP。')}</p>}
-   {row&&<small>{t('Model license','Лицензия модели','模型许可')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">LFM Open License v1.0</a></small>}
+   {row&&<small>{t('Model license','Лицензия модели','模型许可')} · <a href={licenseOf(row).href}>{licenseOf(row).name}</a></small>}
   </>}
   <div class="tx-actions">
    {device||save||magnet||share?<button type="button" class="tx-btn tx-primary" id="continue">{device?t('Approve installer','Подтвердить установку','批准安装程序'):save?t('Save to Shelf','На полку','保存到收藏'):share?t('Prepare file','Подготовить файл','准备文件'):mode==='copy'?t('Copy magnet','Копировать магнет','复制磁力链接'):t('Open Magnet','Открыть магнет','打开磁力链接')}</button>:

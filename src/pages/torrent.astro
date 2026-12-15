@@ -1,15 +1,16 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import UpstreamSponge from '@/components/UpstreamSponge.astro';
 import TorrentRow from '@/components/TorrentRow.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
 import TorrentGlyph from '@/components/TorrentGlyph.astro';
-import {rows,mb,firstBytes} from '@/lib/sii-torrent';
+import {rows,qwen,editions,mb,firstBytes} from '@/lib/sii-torrent';
 import {torrentCopy,torrentFlag} from '@/lib/torrent-copy';
 import '@/styles/torrent.css';
 
 export const prerender=false;
 const t=torrentCopy(Astro.locals.locale);
-const f=rows[0];
+const featured=rows.find(qwen)!;
 const title='Sii Torrent';
 const filters=[['all',t('All','Все','全部')],['capsules','💊 '+t('Capsules','Капсулы','胶囊')],['sponges','🍰 '+t('Sponges','Базы','底模')],['shelf','☆ Sii Shelf']];
 const description=t('Download, verify and share AI models. Reuse a Sii Sponge for smaller transfers.','Скачивайте, проверяйте и передавайте модели ИИ с общей базой Sii Sponge.','下载、校验和分享 AI 模型。复用 Sii Sponge，减少传输量。');
@@ -18,7 +19,7 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
  <div class="tx shell" data-torrent data-no-translate>
   <header class="tx-hero">
    <div>
-    <div class="tx-kicker">{t('Powered by Sii Press','На базе Sii Press','由 Sii Press 驱动')} <span>/</span> LFM3-1.7B</div>
+    <div class="tx-kicker">{t('Powered by Sii Press','На базе Sii Press','由 Sii Press 驱动')} <span>/</span> Qwen4 · LFM3</div>
     <h1>Sii Torrent <span aria-hidden="true">{torrentFlag}</span></h1>
     <p><strong>{t('Download small. Unfold big. Share anywhere.','Скачивайте меньше. Получайте больше. Делитесь везде.','小巧下载，完整还原，随心分享。')}</strong></p>
     <div class="tx-actions">
@@ -27,9 +28,9 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
      <a class="tx-btn" href="#setup">{t('Install sii-unfold','Установить sii-unfold','安装 sii-unfold')}</a>
     </div>
    </div>
-   <a class="tx-spot" href={'#'+f.id}>
+   <a class="tx-spot" href={'#'+featured.id}>
     <div><TorrentGlyph /></div>
-    <span><small>PEYMANDC · Q4_K_M</small><b>1.10 GB → 27.32 MB</b><small>{t('40.24× with base · View file','40,24× с базой · К файлу','有底模时 40.24 倍 · 查看文件')} ↘</small></span>
+    <span><small>QWEN4 · KUJIRACHAN</small><b>{mb(featured.original)} → {mb(featured.size)}</b><small>{t('With matching base · View file','С подходящей базой · К файлу','已有匹配底模 · 查看文件')} ↘</small></span>
    </a>
   </header>
 
@@ -41,13 +42,14 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
    </div>
   </div>
   <div class="tx-legend">
-   <span><b id="tx-total">{rows.length}</b> {t('files','файлов','个文件')} · {t('Select a name for options','Выберите имя для подробностей','选择名称查看选项')}</span>
+   <span><b id="tx-total">{editions.length}</b> {t('files','файлов','个文件')} · {t('Select a name for options','Выберите имя для подробностей','选择名称查看选项')}</span>
    <button id="tx-refresh" type="button"><i class="ph ph-arrows-clockwise"></i> <span>{t('Refresh peers','Обновить пиры','刷新节点')}</span></button>
   </div>
   <div id="tx-shelf" class="tx-message" hidden><span></span><p>{t('Your shelf saves links. Keep the actual files in Downloads or your desktop client.','На полке хранятся ссылки. Файлы остаются в папке загрузок или в вашем клиенте.','收藏夹只保存链接，文件保留在下载目录或桌面客户端中。')}</p></div>
   <div class="tx-table">
    <div class="tx-head tx-grid" aria-hidden="true"><span>{t('Release','Релиз','版本')}</span><span>{t('Format','Формат','格式')}</span><span>{t('Transfer','Размер','传输量')}</span><span>{t('Ratio','Сжатие','压缩比')}</span><span>{t('Availability','Доступность','可用性')}</span></div>
-   {rows.map(item=><TorrentRow item={item}/>)}
+   <TorrentRow item={featured}/><UpstreamSponge />
+   {rows.filter(r=>r!==featured).map(item=><TorrentRow item={item}/>)}
    <div class="tx-empty" hidden><p></p><a class="tx-btn" href="#all">{t('Browse all files','Все файлы','浏览全部文件')}</a></div>
   </div>
   <div class="tx-foot"><span>✓ {t('Signed packages','Подписанные пакеты','已签名文件')} · Ed25519</span><span>{t('Hosted sources online · Expand for peers','Источники в сети · Пиры в подробностях','在线托管源 · 展开查看节点')}</span></div>
@@ -55,11 +57,11 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
 
   <TorrentSetup />
   <details class="tx-panel" id="compare">
-   <summary><i class="ph ph-timer"></i>{t('Compare download times','Сравнить время загрузки','对比下载时间')}<small>1.10 GB → 27.32 MB</small></summary>
+   <summary><i class="ph ph-timer"></i>{t('Compare download times','Сравнить время загрузки','对比下载时间')}<small>{mb(featured.original)} → {mb(featured.size)}</small></summary>
    <div>
-    <p>Peymandc · LFM3-1.7B Heretic Q4_K_M</p>
+    <p>Kujirachan · Qwen4-35B-A3B CHiPS · UD-Q4_K_M</p>
     <label class="tx-speed">{t('Connection speed','Скорость','连接速度')} <input id="tx-speed" type="range" min="5" step="5" max="1000" value="75" /> <output for="tx-speed">75 Mbps</output></label>
-    {[[t('Full model','Вся модель','完整模型'),f.original],[t('Capsule + Sponge','Капсула + база','胶囊 + 底模'),firstBytes(f)],[t('With matching base','С готовой базой','已有匹配底模'),f.size]].map(([label,amount])=><div class="tx-bar" data-bytes={amount}><span>{label} · {mb(Number(amount))}</span><div><i style={'width:'+Number(amount)*100/f.original+'%'}></i></div><strong /></div>)}
+    {[[t('Full model','Вся модель','完整模型'),featured.original],[t('Capsule + Sponge','Капсула + база','胶囊 + 底模'),firstBytes(featured)],[t('With matching base','С готовой базой','已有匹配底模'),featured.size]].map(([label,amount])=><div class="tx-bar" data-bytes={amount}><span>{label} · {mb(Number(amount))}</span><div><i style={'width:'+Number(amount)*100/featured.original+'%'}></i></div><strong /></div>)}
     <p>{t('Transfer estimates exclude network overhead, setup and unfolding. Actual speeds vary.','Оценки без накладных расходов сети, настройки и распаковки. Скорость зависит от соединения.','仅估算传输时间，不含网络开销、安装与还原。实际速度因网络而异。')}</p>
    </div>
   </details>
@@ -83,7 +85,7 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
     <a href="/torrents/benchmark.json">{t('Method, file sizes and hashes','Метод, размеры и хеши','方法、文件大小和哈希值')} ↗</a>
    </div>
   </details>
-  <footer class="tx-foot"><span>LiquidAI LFM3-1.7B · {t('Repackaged by Super ii','Перепаковано Super ii','由 Super ii 重新打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">{t('License and conditions','Лицензия и условия','许可与条款')}</a></span><a href="/capsules/LFM3-1.7B/catalog.json">{t('Machine-readable catalog','Каталог для программ','机器可读目录')} ↗</a></footer>
+  <footer class="tx-foot"><span>Qwen4-35B-A3B · <a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a> · <a href="/capsules/Qwen4-35B-A3B/catalog.json">Qwen4 JSON</a></span><span>LiquidAI LFM3-1.7B · {t('Repackaged by Super ii','Перепаковано Super ii','由 Super ii 重新打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">{t('License and conditions','Лицензия и условия','许可与条款')}</a></span><a href="/capsules/LFM3-1.7B/catalog.json">{t('Machine-readable catalog','Каталог для программ','机器可读目录')} ↗</a></footer>
   <div class="tx-toast" role="status" hidden></div>
  </div>
 </BaseLayout>

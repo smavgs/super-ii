@@ -1,0 +1,38 @@
+---
+import {upstream as base,mb,rows} from '@/lib/sii-torrent';
+import {receive} from '@/lib/transfer-intent';
+import {torrentCopy} from '@/lib/torrent-copy';
+import UpstreamFiles from './UpstreamFiles.astro';
+interface Props{standalone?:boolean}
+const {standalone=false}=Astro.props;
+const t=torrentCopy(Astro.locals.locale);
+const page='/models/releases/sii/'+base.id;
+const share='https://superii.site'+page;
+const capsule=rows.find(r=>r.base===base.target)!;
+---
+<article class="tx-row" id={base.id} data-kind="siis" data-search="sii sponge unsloth qwen4-35b-a3b ud-q4_k_m gguf hugging face">
+ <details name="tx-package" open={standalone}>
+  <summary class="tx-grid">
+   <span class="tx-name"><span class="tx-kind" aria-hidden="true">🍰</span><span><b>Unsloth Qwen4-35B-A3B</b><small>Sii Sponge · 2 × GGUF</small></span></span>
+   <span class="tx-format">UD-Q4_K_M</span><span class="tx-size">{mb(base.size)}</span>
+   <span class="tx-ratio">1×</span><span class="tx-counts">🤗 HF</span><i class="ph ph-caret-down" aria-hidden="true"></i>
+  </summary>
+  <div class="tx-detail">
+   <div class="tx-actions">
+    {standalone?<a class="tx-btn" href={receive(base.id,'save')}>☆ Sii Shelf</a>:<button class="tx-btn tx-save" data-save={base.id} aria-pressed="false" disabled>☆ Sii Shelf</button>}
+    <button class="tx-btn" data-share={share}>{t('Share link','Поделиться ссылкой','分享链接')}</button>
+    <button class="tx-btn" data-copy={share}>{t('Copy link','Скопировать ссылку','复制链接')}</button>
+    <a href={'https://huggingface.co/'+base.repo+'/tree/'+base.revision+'/UD-Q4_K_M'} rel="noreferrer">Unsloth ↗</a>
+    <a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a>
+   </div>
+   <div class="tx-pair">
+    <div><h3>{t('Get the base once','Загрузите базу один раз','底模只需下载一次')}</h3><UpstreamFiles /></div>
+    <div><h3>💊 Kujirachan · {mb(capsule.size)}</h3>
+     <p>{t('Start with the Capsule for automatic setup. Keep the base for future restores.','Для автоматической настройки начните с капсулы. Сохраните базу для повторной распаковки.','从胶囊开始即可自动设置。保留底模以便日后还原。')}</p>
+     <a class="tx-btn" href={'/models/releases/sii/'+capsule.id}>{t('Open Capsule','К капсуле','打开胶囊')} ↗</a>
+    </div>
+   </div>
+  </div>
+ </details>
+ {standalone?<a class="tx-btn tx-get" href={'https://huggingface.co/'+base.repo+'/tree/'+base.revision+'/UD-Q4_K_M'} rel="noreferrer">Unsloth ↗</a>:<a class="tx-btn tx-get" aria-label={base.title} href={page}>{t('Get base','К базе','获取底模')} ↗</a>}
+</article>

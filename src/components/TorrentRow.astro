@@ -1,5 +1,6 @@
 ---
-import {baseOf,firstBytes,originalFirstBytes,mb,variant,type Package} from '@/lib/sii-torrent';
+import UpstreamFiles from './UpstreamFiles.astro';
+import {qwen,baseOf,firstBytes,originalFirstBytes,mb,variant,type Package} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
 import {unfoldCommand} from '@/lib/torrent-commands';
 import {torrentCopy} from '@/lib/torrent-copy';
@@ -13,6 +14,9 @@ const base=baseOf(r);
 const withOriginal=originalFirstBytes(r);
 const source='https://huggingface.co/'+r.repo+'/tree/'+r.revision;
 const original='https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+encodeURIComponent(upstream[r.id as keyof typeof upstream].file);
+const split=qwen(r);
+const sourceFile=upstream[r.id as keyof typeof upstream];
+const second='companion' in sourceFile?sourceFile:undefined;
 const converted=r.id.startsWith('LFM3-1.7B-Turkish-');
 const model='/models/releases/sii/'+r.id;
 const link='https://superii.site'+(standalone?model:'/torrent#'+r.id);
@@ -20,14 +24,14 @@ const directory=standalone?'/torrent':'';
 const command=unfoldCommand(r);
 const isMLX=r.output.endsWith('safetensors');
 const ratio=(r.original/r.size).toFixed(2);
-const timing=verified.find(a=>a.id===r.id)!;
-const short=r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B','').replace(/\s+/g,' ').replace('Sponge','').trim();
+const timing=verified.find(a=>a.id===r.id);
+const short=split?'Kujirachan · CHiPS':r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B','').replace(/\s+/g,' ').replace('Sponge','').trim();
 const copy=t('Copy','Копировать','复制');
 ---
 <article class="tx-row" id={r.id} data-kind={r.kind} data-base={r.base} data-search={[r.title,r.file,r.repo,variant(r),isMLX?'apple silicon mlx':'gguf',base?'Sii Capsule':'Sii Sponge'].join(' ').toLowerCase()} data-hash={r.infohash} data-size={r.size}>
  <details name="tx-package" open={standalone}>
   <summary class="tx-grid">
-   <span class="tx-name"><span class="tx-kind" aria-hidden="true">{base?'💊':'🍰'}</span><span><b>{short}</b><small>LFM3-1.7B · {base?'Capsule':'Sponge'} <span class="tx-ready" hidden>✓ {t('Base found','База найдена','底模已匹配')}</span></small></span></span>
+   <span class="tx-name"><span class="tx-kind" aria-hidden="true">{base?'💊':'🍰'}</span><span><b>{short}</b><small>{split?'Qwen4-35B-A3B':'LFM3-1.7B'} · {base?'Capsule':'Sponge'} <span class="tx-ready" hidden>✓ {t('Base found','База найдена','底模已匹配')}</span></small></span></span>
    <span class="tx-format">{variant(r)}</span>
    <span class="tx-size">{mb(r.size)}</span>
    <span class="tx-ratio">{ratio}×</span>
@@ -50,18 +54,21 @@ const copy=t('Copy','Копировать','复制');
    <div class="tx-pair">
     <div>
      <h3>{t('Before you download','Перед загрузкой','下载前')}</h3>
-     <p><strong>{mb(r.size)}</strong> · {((1-r.size/r.original)*100).toFixed(2)}% {t('less than','меньше исходных','节省，原始大小')} {mb(r.original)}.</p>
+     <p>{split&&<>{t('With both base files','С обоими файлами базы','已有两个底模文件')} · </>}<strong>{mb(r.size)}</strong> · {((1-r.size/r.original)*100).toFixed(2)}% {t('less than','меньше исходных','节省，原始大小')} {mb(r.original)}.</p>
      {base?<p>{t('First use','Первый запуск','首次使用')} · <strong>{mb(firstBytes(r))}</strong> {t('with','с','含')} <a href={directory+'#'+base.id}>🍰 {variant(base)}</a> ({mb(base.size)}){withOriginal&&<> · <strong>{mb(withOriginal)}</strong> {t('via Hugging Face','через Hugging Face','通过 Hugging Face')}</>}. {t('Skip the base download if you have a matching file.','Подходящий файл можно использовать повторно.','已有匹配文件，无需重复下载。')}</p>:
       <p>{t('Keep once for matching Capsules.','Сохраните для совместимых капсул.','保留此文件，供匹配的胶囊使用。')}</p>}
+     {split&&<><p>{t('Keep both GGUF files together. Open part 1 in a Qwen4-compatible runtime.','Храните оба файла GGUF вместе. Откройте первую часть в программе с поддержкой Qwen4.','将两个 GGUF 文件放在一起，在支持 Qwen4 的运行时中打开第一个文件。')}</p><UpstreamFiles /></>}
      {converted&&<p>{t('Super ii converted the original BF16 weights to GGUF Q4_0.','Super ii преобразовал исходные веса BF16 в GGUF Q4_0.','Super ii 已将原始 BF16 权重转换为 GGUF Q4_0。')} <a href={directory+'#benchmark'}>{t('Results','Результаты','结果')}</a></p>}
      {isMLX&&<p>{t('Weights only. Get the tokenizer and config from the source and use the filename model.safetensors.','Только веса. Возьмите токенизатор и конфигурацию из источника и назовите файл model.safetensors.','仅含权重。从来源获取分词器和配置，将权重命名为 model.safetensors。')}</p>}
-     <p class="tx-digest">{t('Output','Результат','输出')} · <code>{r.output}</code></p>
+     <p class="tx-digest">{t('Output','Результат','输出')} {split&&'1/2'} · <code>{r.output}</code></p>
+     {second&&<p class="tx-digest">2/2 · <code>{second.companion}</code></p>}
     </div>
     <div>
      <h3>{t('Unfold on Apple Silicon','Распаковка на Apple Silicon','在 Apple 芯片上还原')}</h3>
      <p><a href="#setup">{t('Install once','Установить один раз','安装一次')}</a> · {t('From Downloads in Terminal','Из папки «Загрузки» в Терминале','在终端中从下载目录运行')}</p>
      <div class="tx-command"><code>{command}</code><button class="tx-btn" data-copy={command}>{copy}</button></div>
-     <p>{timing.median_seconds.toFixed(3)}s · M1 Pro · {timing.seconds.length===1?t('one run','один запуск','单次测试'):t('median of 3 runs with base','медиана 3 запусков с базой','已有底模，3 次测试中位数')}</p>
+     {timing&&split&&<p>{timing.median_seconds.toFixed(2)}s · M1 Pro · {t('One offline restore with both base files, including verification','Одна автономная распаковка с обоими файлами базы и проверкой','已有两个底模文件，离线还原一次，含校验')}</p>}
+     {timing&&!split&&timing.seconds.length>0&&<p>{timing.median_seconds.toFixed(3)}s · M1 Pro · {timing.seconds.length===1?t('one run','один запуск','单次测试'):t('median of 3 runs with base','медиана 3 запусков с базой','已有底模，3 次测试中位数')}</p>}
     </div>
    </div>
    <div class="tx-p2p">
@@ -75,9 +82,12 @@ const copy=t('Copy','Копировать','复制');
    <p class="tx-note">{t('Using BitTorrent shares your IP with other peers and may use upload bandwidth. Direct downloads never seed.','В BitTorrent пиры видят ваш IP, возможна отдача трафика. Прямая загрузка не включает раздачу.','使用 BitTorrent 会向其他节点公开 IP，可能占用上传带宽。直接下载不会做种。')}</p>
    <details class="tx-proof">
     <summary>✓ {t('Checksums and source','Хеши и источник','校验值与来源')} · SHA-256 / Ed25519</summary>
-    <p><a href={source} target="_blank" rel="noreferrer">{r.repo} ↗</a> · <a href={original} rel="noreferrer">{t('Original file','Исходный файл','原始文件')} {!converted&&'('+mb(r.original)+')'}</a></p>
+    <p><a href={source} target="_blank" rel="noreferrer">{r.repo} ↗</a> · <a href={original} rel="noreferrer">{t('Original file','Исходный файл','原始文件')} {split?' (GGUF · 1/2)':!converted&&'('+mb(r.original)+')'}</a></p>
+    {second&&<><p><a href={'https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+encodeURIComponent(second.companion)} rel="noreferrer">GGUF · 2/2 ↗</a></p>
+    <p class="tx-digest"><strong>SHA-256 · 2/2</strong> <code>{second.companion_sha256}</code></p>
+    <p><a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a> · <a href={'/'+r.proofKey}>Ed25519 · .siit</a></p></>}
     <p class="tx-digest"><strong>.{r.kind}</strong> <code>{r.sha}</code> <button class="tx-btn" data-copy={r.sha}>{copy}</button></p>
-    <p class="tx-digest"><strong>{t('Output','Результат','输出')}</strong> <code>{r.target}</code> <button class="tx-btn" data-copy={r.target}>{copy}</button></p>
+    <p class="tx-digest"><strong>{t('Output','Результат','输出')}{split?' · 1/2':''}</strong> <code>{r.target}</code> <button class="tx-btn" data-copy={r.target}>{copy}</button></p>
     <p class="tx-digest">BitTorrent v1 · <code>{r.infohash}</code></p>
     <a href="/unfold">{t('Check a local file','Проверить файл','验证本地文件')} ↗</a>
    </details>

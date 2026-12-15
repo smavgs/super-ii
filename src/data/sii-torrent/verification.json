@@ -100,5 +100,17 @@
     ],
     "median_seconds": 2.365,
     "matches": true
+  },
+  {
+    "id": "Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M",
+    "source": "Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M.siic",
+    "target_sha256": "e8b3f5eb5b0422609e4e43ce4ab29923a08e1df08e6d4a69387ad8b9ef1a8631",
+    "seconds": [
+      36.713
+    ],
+    "median_seconds": 36.713,
+    "matches": true,
+    "scope": "Single offline restore of both GGUF parts with the matching base cached, including verification. Network time excluded.",
+    "companion_sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
   }
 ]

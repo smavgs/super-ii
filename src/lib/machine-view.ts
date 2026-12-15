@@ -35,7 +35,7 @@ const protocolLinks = [
 export function machineResources(url: URL): string {
   const path = stripLocalePrefix(url.pathname);
   const links: Array<readonly [string, string]> = [...protocolLinks];
-  if (path==='/torrent'||path==='/unfold')links.unshift(['Sii Torrent catalog (JSON)', '/capsules/LFM3-1.7B/catalog.json'],['Transfer benchmark (JSON)', '/torrents/benchmark.json']);
+  if (path==='/torrent'||path==='/unfold')links.unshift(['Qwen4 · Sii Torrent (JSON)', '/capsules/Qwen4-35B-A3B/catalog.json'],['LFM3 · Sii Torrent (JSON)', '/capsules/LFM3-1.7B/catalog.json'],['Transfer benchmark (JSON)', '/torrents/benchmark.json']);
   if (path.startsWith('/robots')) {
     const query = new URLSearchParams(url.search); query.delete('view');
     const selected = query.get('product') || query.get('company');

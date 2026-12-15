@@ -52,9 +52,9 @@ root.addEventListener('click',e=>{
 });
 revealPanel();
 if(root.hasAttribute('data-torrent'))directory();
-if(root.querySelector('.tx-row'))liveStatus();
+if(root.querySelector('.tx-row[data-hash]'))liveStatus();
 function liveStatus(){
- const cards=all('.tx-row');
+ const cards=all('.tx-row[data-hash]');
  const refresh=find<HTMLButtonElement>('#tx-refresh');
  async function stats(){
   refresh.disabled=true;

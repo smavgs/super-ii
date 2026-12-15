@@ -1,4 +1,4 @@
-Super ii · sii-unfold v0.4.0 for Apple Silicon
+Super ii · sii-unfold v0.5.1 for Apple Silicon
 Copyright © 2026 Super ii. All rights reserved.
 
 Sii Press is Super ii's proprietary compression engine. Super ii provides
@@ -12,5 +12,8 @@ Share the official download link so recipients get a verified copy.
 
 Model weights are governed by their publishers' license terms. The LFM
 model license is available at https://superii.site/capsules/LFM3-1.7B/LICENSE.txt
+
+The Qwen4 release includes its license and attribution at
+https://superii.site/capsules/Qwen4-35B-A3B/LICENSE.txt
 
 For other uses please contact hello@superii.site.
