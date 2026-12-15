@@ -83,6 +83,27 @@ for (const destination of [
 ]) assert.equal(safe(destination, '/account'), destination, `expected safe destination: ${destination}`);
 assert.equal(safe('/ru/account#agent-starter', '/account'), '/account#agent-starter');
 assert.equal(safe('/zh-cn/new?kind=model', '/account'), '/new?kind=model');
+// Switching between Clerk forms expands the relative download URL to an absolute one.
+const capsule = '/receive?item=Qwen4-35B-A3B-Kujirachan-CHiPS-Abliterated-UD-Q4_K_M';
+for (const base of ['https://superii.site', 'https://www.superii.site']) {
+  for (const prefix of ['', '/ru', '/zh-cn']) {
+    for (const suffix of ['', '&mode=torrent', '&mode=magnet', '&mode=save']) {
+      const target = capsule + suffix;
+      assert.equal(safe(base + prefix + target, '/account'), target);
+    }
+  }
+}
+for (const invalid of [
+  'https://superii.site/account',
+  'https://superii.site/receive?item=unknown',
+  'https://superii.site' + capsule + '&next=/account',
+  'https://superii.site' + capsule + '#extra',
+  'https://superii.site/' + capsule,
+  'https://superii.site.example' + capsule,
+  'https://superii.site@example.org' + capsule,
+  'http://superii.site' + capsule,
+  '//superii.site' + capsule,
+]) assert.equal(safe(invalid, '/pricing'), '/pricing');
 for (const unsafe of [
   'https://evil.example/account',
   '//evil.example/account',

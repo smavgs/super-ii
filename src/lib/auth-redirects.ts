@@ -46,6 +46,13 @@ function isSafeReportRedirect(value: string): boolean {
 
 export function safeAuthRedirect(value: string | null, fallback: string): string {
   if (!value) return fallback;
+  // Clerk can expand the download URL when switching between sign-up and sign-in.
+  // Only return a local path that matches a known transfer exactly.
+  for (const origin of ['https://superii.site', 'https://www.superii.site']) {
+    if (!value.startsWith(origin + '/')) continue;
+    const target = stripLocalePrefix(value.slice(origin.length));
+    return transferIntent(target) ? target : fallback;
+  }
   const normalized = normalizeLocalRedirect(value);
   if (!normalized) return fallback;
   return safeExactRedirects.has(normalized)
