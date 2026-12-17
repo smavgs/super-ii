@@ -58,7 +58,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@cloudflare/workers-types": "^5.20260926.1",
-    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/client": "2.5.0",
     "@types/http-cache-semantics": "4.2.0",
     "@types/leaflet": "1.9.23",
     "@types/node": "26.6.11",
