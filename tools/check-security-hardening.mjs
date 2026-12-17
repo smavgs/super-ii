@@ -166,6 +166,7 @@ assert.match(middleware, /"'strict-dynamic'"/);
 assert.match(middleware, /new HTMLRewriter\(\)/);
 assert.match(middleware, /element\.setAttribute\('nonce', nonce\)/);
 assert.match(middleware, /href\.includes\('\/npm\/@clerk\/ui@'\)[\s\S]+element\.remove\(\)/);
+assert.match(middleware, /href\.includes\('\/npm\/@clerk\/clerk-js@'\)[\s\S]+element\.remove\(\)/, 'avoid the Clerk script preload blocked under strict-dynamic');
 assert.match(middleware, /inlineMediaFrame[\s\S]+default-src 'none'; frame-ancestors 'self'/);
 assert.ok(!middleware.includes('content-security-policy-report-only'), 'strict CSP must be enforced after observation');
 assert.ok(!middleware.includes("script-src 'self' 'unsafe-inline' https:"), 'legacy observation policy must be removed');
