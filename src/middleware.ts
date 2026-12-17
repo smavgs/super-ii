@@ -261,7 +261,8 @@ function secure(response: Response, request: Request, locale: SiteLocale = local
     .on('link[rel="preload"][as="script"]', {
       element(element) {
         const href = element.getAttribute('href') ?? '';
-        if (href.includes('/npm/@clerk/ui@')) element.remove();
+        // Clerk's page script loads both libraries. Its preload hints lack a nonce.
+        if (href.includes('/npm/@clerk/ui@') || href.includes('/npm/@clerk/clerk-js@')) element.remove();
       },
     })
     .on('script', {
