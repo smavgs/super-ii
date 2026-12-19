@@ -53,7 +53,7 @@ const languageHref = (targetLocale: SiteLocale) => {
   </div>
 
   <div class="shell footer-bottom">
-    <span>© {year} Super ii{stripLocalePrefix(Astro.url.pathname) === '/' ? ' lab 🧫' : ''}</span>
+    <span>© {year} Super ii lab 🧫</span>
     <a href="/legal/privacy#optional-analytics" data-privacy-open data-no-translate>{welcomeCopy[locale].settings}</a>
     <nav class="footer-policy-links" aria-label="Policies and service status"><a href="/status">Status</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a class="brand-inline" href="https://x.com/superiisite" rel="me external" aria-label="Super ii on X" data-no-translate><BrandMark brand="x" size="xs" label="X" />@superiisite</a></nav>
     {hasTranslation && <span class="footer-language-group" data-no-translate>
