@@ -57,6 +57,7 @@ for (const outcome of ['rag', 'api', 'sft']) {
  const project = generateProject(request, resolved);
  assert.ok(validate(project.recipe), JSON.stringify(validate.errors));
  assert.equal(project.recipe.configuration.seed, 42);
+ if (outcome === 'rag') assert.equal(project.files['ui.py'], await readFile('src/data/recipes/gradio-ui.py', 'utf8'));
  assert.deepEqual(generateProject(request, resolved), project);
  const directory = path.join(temporary, outcome);
  await mkdir(directory);

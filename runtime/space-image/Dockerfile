@@ -14,6 +14,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /runner
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-editable \
+    && .venv/bin/python -c "from importlib.util import find_spec; from pathlib import Path; Path(find_spec('PIL._imagingmath').origin).unlink()" \
+    && .venv/bin/python -c "from importlib.util import find_spec; from PIL import Image; assert find_spec('PIL._imagingmath') is None" \
     && rm -rf /root/.cache/uv \
     && addgroup --system --gid 65532 superii \
     && adduser --system --uid 65532 --gid 65532 --no-create-home superii
