@@ -11,26 +11,26 @@ requires-python = ">=3.12,<3.14"
 license = "LicenseRef-Super-ii-Modified-MIT"
 license-files = ["LICENSE"]
 dependencies = [
-  "cryptography==50.0.2",
+  "cryptography==51.0.1",
   "datasets==5.2.0",
   "ddgs==9.16.1",
-  "fastapi==0.165.0",
+  "fastapi==0.168.3",
   "gguf==0.19.0",
-  "hf-xet==1.8.0",
+  "hf-xet==1.8.2",
   "huggingface-hub==2.4.0",
   "httpx==0.29.0",
   "nbformat==5.11.1",
   "pillow==13.0.0",
-  "psycopg[binary]==3.3.9",
-  "pydantic-settings==2.16.3",
-  "pyarrow==26.0.1",
-  "python-multipart==0.0.34",
+  "psycopg[binary]==3.3.10",
+  "pydantic-settings==2.16.4",
+  "pyarrow==27.0.0",
+  "python-multipart==0.0.37",
   "safetensors==0.8.0",
   "sentencepiece==0.2.3",
   "tiktoken==0.14.0",
-  "tokenizers==0.23.3",
-  "transformers==5.25.1",
-  "uvicorn[standard]==0.54.0",
+  "tokenizers==1.0.0",
+  "transformers==5.27.1",
+  "uvicorn[standard]==0.58.0",
 ]
 
 [project.optional-dependencies]
@@ -39,13 +39,13 @@ diffusion = [
   "torch==2.14.1",
 ]
 spaces = [
-  "gradio==6.32.0",
+  "gradio==6.34.0",
   "meteorjson[orjson]==3.13.0",
 ]
 test = [
-  "httpx2==2.16.2",
+  "httpx2==2.18.1",
   "pytest==9.2.0",
-  "ruff==0.17.6",
+  "ruff==0.17.8",
 ]
 
 [project.scripts]
