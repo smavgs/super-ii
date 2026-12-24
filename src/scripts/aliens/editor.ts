@@ -1,4 +1,4 @@
-import {localDate,utcDate,lastEventDate} from '@/lib/aliens/event-time';
+import {localDate,utcDate,lastEventDate,validEventZone} from '@/lib/aliens/event-time';
 import {append} from './shared';
 import { listingDocument, publicationIssues, hardwareCategories, eventCategories, type ListingDocument, type Listing } from '@/lib/aliens/input';
 import { initLocationMap } from './map';
@@ -13,9 +13,15 @@ if (form) {
     const checked = (name: string) => (field(name) as HTMLInputElement).checked;
     function dateOnlyMode(){const only=checked('all_day');for(const name of ['event_start','event_end']){const input=field(name) as HTMLInputElement;const value=input.value;input.type=only?'date':'datetime-local';input.value=only?value.slice(0,10):value.length===10?value+'T09:00':value;}}
     field('all_day').addEventListener('change',dateOnlyMode);
-    if (documentValue.starts_at)
+    const zoneField = field('timezone') as HTMLSelectElement;
+    const savedZone = documentValue.timezone;
+    if (validEventZone(savedZone)) {
+        zoneField.add(new Option(savedZone.replaceAll('_', ' '), savedZone, true, true));
+    }
+    let zonesLoaded = false;
+    if (documentValue.starts_at && zoneField.value)
         field('event_start').value = localDate(documentValue.starts_at, documentValue.timezone);
-    if (documentValue.ends_at)
+    if (documentValue.ends_at && zoneField.value)
         field('event_end').value = documentValue.all_day?lastEventDate(documentValue.ends_at,documentValue.timezone):localDate(documentValue.ends_at,documentValue.timezone);
     dateOnlyMode();
     function read(): ListingDocument {
@@ -29,11 +35,22 @@ if (form) {
                 specs[key] = value;
         }
         const timezone = val('timezone');
+        if (kind === 'event' && !timezone && (val('event_start') || val('event_end')))
+            throw new Error('Choose a valid event time zone.');
         return listingDocument.parse({ kind, title: val('title'), description: val('description'), category: val('category'), condition: val('condition'), amount: val('amount') === '' ? null : Number(val('amount')), currency: val('currency'), negotiable: checked('negotiable'), delivery: kind === 'event' ? [] : data.getAll('delivery'), city: val('city'), country: val('country'), area: val('area'), lat: val('lat') === '' ? null : Number(val('lat')), lon: val('lon') === '' ? null : Number(val('lon')), specs, photos, original_photos: checked('original_photos'), business: checked('business'), all_day: kind === 'event' && checked('all_day'), organizer: kind === 'event' ? val('organizer') : '', registration_url: kind === 'event' ? val('registration_url') : '', timezone: kind === 'event' ? timezone : '', starts_at: kind === 'event' ? utcDate(val('event_start')+(checked('all_day')&&val('event_start')?'T00:00':''), timezone) : '', ends_at: kind === 'event' ? utcDate(checked('all_day')&&val('event_end')?new Date(Date.parse(val('event_end')+'T00:00:00Z')+864e5).toISOString().slice(0,10)+'T00:00':val('event_end'), timezone) : '', source_url: documentValue.source_url });
     }
     function updateKind() {
         const kind = (new FormData(form!)).get('kind') as string;
         form!.querySelectorAll<HTMLElement>('[data-kind-field]').forEach(el => el.hidden = el.dataset.kindField !== (kind === 'event' ? 'event' : 'hardware'));
+        if (kind === 'event' && !zonesLoaded) {
+            // City lookup supplies the venue zone. Manual pins use this same selector.
+            const existing = new Set(Array.from(zoneField.options, option => option.value));
+            for (const zone of ['UTC', ...(Intl.supportedValuesOf?.('timeZone') ?? [])]) {
+                if (!existing.has(zone))
+                    zoneField.add(new Option(zone.replaceAll('_', ' '), zone));
+            }
+            zonesLoaded = true;
+        }
         const select = field('category') as HTMLSelectElement;
         Array.from(select.options).forEach(option => { const hide = !!option.value && !Object.hasOwn(kind === 'event' ? eventCategories : hardwareCategories, option.value); option.hidden = hide; option.disabled = hide; });
         if (select.selectedOptions[0]?.disabled)

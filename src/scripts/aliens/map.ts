@@ -1,4 +1,5 @@
 import {append} from './shared';
+import {validEventZone} from '@/lib/aliens/event-time';
 import type * as Leaflet from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 type City = [
@@ -99,9 +100,13 @@ export async function initLocationMap() {
             e.preventDefault();
             find.click();
         } });
-        query.addEventListener('input', () => { if (latInput)
-            latInput.value = ''; if (lonInput)
-            lonInput.value = ''; picker.hidden = true; });
+        const timezone = document.querySelector('[name=timezone]') as HTMLSelectElement | null;
+        query.addEventListener('input', () => {
+            if (latInput) latInput.value = '';
+            if (lonInput) lonInput.value = '';
+            if (timezone) timezone.value = '';
+            picker.hidden = true;
+        });
         picker.addEventListener('change', () => {
             if (!picker.value)
                 return;
@@ -113,9 +118,13 @@ export async function initLocationMap() {
             const countrySelect = (document.querySelector('[data-country-select]') as HTMLSelectElement | null);
             if (countrySelect)
                 countrySelect.value = c[1];
-            const timezone = (document.querySelector('[name=timezone]') as HTMLSelectElement | null);
-            if (timezone && ['America/Los_Angeles', 'Asia/Shanghai'].includes(c[4]))
-                timezone.value = c[4];
+            if (timezone) {
+                // Some browsers list an older IANA alias (e.g. Asia/Calcutta).
+                const zone = c[4];
+                if (validEventZone(zone) && !Array.from(timezone.options).some(o => o.value === zone))
+                    timezone.add(new Option(zone.replaceAll('_', ' '), zone));
+                timezone.value = zone;
+            }
             position(c[2], c[3]);
             picker.hidden = true;
             hint.textContent = `${c[0]} · ${c[1]}. Approximate location selected.`;

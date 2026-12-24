@@ -76,6 +76,8 @@ WORKDIR /opt/superii-runtime
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable \
+    && .venv/bin/python -c "from importlib.util import find_spec; from pathlib import Path; Path(find_spec('PIL._imagingmath').origin).unlink()" \
+    && .venv/bin/python -c "from importlib.util import find_spec; from PIL import Image; assert find_spec('PIL._imagingmath') is None" \
     && rm -rf /root/.cache/uv
 
 ENV PATH="/opt/superii-runtime/.venv/bin:/opt/llama:${PATH}" \

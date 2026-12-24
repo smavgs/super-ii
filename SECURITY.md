@@ -27,7 +27,9 @@ not maintained by Super ii.
 When an upstream package has no fixed release, Super ii documents and tests the
 compensating control rather than representing the dependency as patched. The
 current Accelerate shard-index control is recorded in
-[`docs/security/ACCELERATE-CVE-2026-69112.md`](docs/security/ACCELERATE-CVE-2026-69112.md).
+[the Accelerate advisory](docs/security/ACCELERATE-CVE-2026-69112.md).
+The [Pillow advisory](docs/security/PILLOW-CVE-2026-137940.md) covers the
+temporary image math restriction in the runtime, Gradio runner and exported UI.
 
 ## Security boundaries
 

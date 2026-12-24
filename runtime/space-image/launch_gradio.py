@@ -2,7 +2,14 @@ from __future__ import annotations
 
 import os
 import runpy
+import sys
 from pathlib import Path
+
+# CVE-2026-137940. None prevents normal imports of the optional image math modules.
+for _module in ("PIL.ImageMath", "PIL._imagingmath"):
+    if sys.modules.get(_module) is not None:
+        raise RuntimeError("Pillow image math loaded before startup")
+    sys.modules[_module] = None
 
 os.environ.update(
     {
