@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { countryCodes } from '../countries';
+import { validEventZone } from './event-time';
 export const hardwareCategories = { gpu:'GPUs', mac:'Macs', workstation:'PCs & workstations', server:'Servers', edge:'Edge devices', robotics:'Robotics & components', storage:'Storage, RAM & chips', other:'Other AI hardware' } as const;
 export const eventCategories = { ai:'AI & open source', 'robotics-event':'Robotics', 'hardware-event':'Hardware & semiconductors', makers:'Makers & meetups', hackathon:'Hackathons' } as const;
 export const categories = {...hardwareCategories,...eventCategories};
@@ -44,9 +46,10 @@ export function publicationIssues(d:ListingDocument):string[] {
  if(d.kind==='event') {
   if(!Object.hasOwn(eventCategories,d.category))issues.push('Choose an event category.');
   if(!d.organizer||!d.registration_url)issues.push('Add the organizer and official event link.');
-  if(!['san francisco','shenzhen'].includes(d.city.toLowerCase())||!((d.city.toLowerCase()==='san francisco'&&d.country==='US')||(d.city.toLowerCase()==='shenzhen'&&d.country==='CN')))issues.push('Events currently cover San Francisco and Shenzhen.');
+  // GeoNames also uses XK for Kosovo. Keep every city in the picker usable.
+  if(d.country!=='XK'&&!countryCodes.includes(d.country))issues.push('Choose a valid country or region.');
   if(!d.starts_at||!d.ends_at||Date.parse(d.ends_at)<=Date.now()||Date.parse(d.ends_at)<=Date.parse(d.starts_at)||Date.parse(d.ends_at)-Date.parse(d.starts_at)>31*864e5)issues.push('Choose upcoming start and end times, no more than 31 days apart.');
-  try{new Intl.DateTimeFormat('en',{timeZone:d.timezone});}catch{issues.push('Choose a valid event time zone.');}
+  if(!validEventZone(d.timezone))issues.push('Choose a valid event time zone.');
  }else if(!Object.hasOwn(hardwareCategories,d.category))issues.push('Choose a hardware category.');
  return issues;
 }

@@ -83,12 +83,30 @@ try{
  const reminders=await db("select count(*)::int n from app.notifications where event_type='aliens.expiry'",actors[seller]);assert.equal(reminders[0].n,1);checks++;
  item=await ok(await save(seller,id,item.version,'sold'));const closedReminder=await db("select count(*)::int n from app.notifications where event_type='aliens.expiry' and needs_action",actors[seller]);assert.equal(closedReminder[0].n,0);checks++;
  item=await ok(await save(seller,id,item.version,'renew'));
- // Event restrictions and duplicate detection work without a listing fee or photo requirement.
+ // Worldwide events use local time. Duplicate, source and date checks still apply.
  const start=new Date(Date.now()+7*864e5).toISOString(),end=new Date(Date.now()+7*864e5+3600e3).toISOString();
- const event=draft({kind:'event',title:'Builder event '+run,category:'ai',condition:'',photos:[],amount:null,delivery:[],starts_at:start,ends_at:end,timezone:'America/Los_Angeles',organizer:'Fixture organizers',registration_url:'https://example.test/event-'+run});
- const eventId=randomUUID();await expectStatus(save(seller,eventId,0,'publish',{...event,city:'London',country:'GB'}),400);
+ const event=draft({kind:'event',city:'London',country:'GB',lat:51.51,lon:-0.1,title:'Builder event '+run,category:'ai',condition:'',photos:[],amount:null,delivery:[],starts_at:start,ends_at:end,timezone:'Europe/London',organizer:'Fixture organizers',registration_url:'https://example.test/event-'+run});
+ const eventId=randomUUID();
+ for(const change of [{timezone:''},{timezone:'Unknown/City'},{timezone:'+09:00'},{country:''},{country:'ZZ'},{city:' '},{registration_url:''}]){
+  await expectStatus(save(seller,eventId,0,'publish',{...event,...change}),400);
+ }
+ const cities=JSON.parse(await readFile(join(root,'public/aliens/cities.json'),'utf8'));
+ for(const zone of new Set(cities.map(c=>c[4]))){
+  assert.equal(r.time.validEventZone(zone),true,zone);
+ }
+ for(const [city,country,timezone,valid] of [['Pristina','XK','Europe/Belgrade',true],['Seoul','KR','Asia/Seoul',true],['Rio de Janeiro','BR','America/Sao_Paulo',true],['Mumbai','IN','Asia/Kolkata',true],['Montréal','CA','America/Toronto',true],['Dubai','AE','Bogus/City',false],['Lisbon','PT','',false],['Lisbon','PT','+02:00',false]]){
+  const payload={...event,city,country,timezone};
+  assert.equal(r.input.publicationIssues(payload).length===0,valid,city);
+  const rows=await owner(`select app.alien_valid_document(${quote(JSON.stringify(payload))}::jsonb,true) as valid`);
+  assert.equal(rows[0].valid,valid,city);checks+=2;
+ }
+ assert.equal(r.time.utcDate('2027-05-24T00:00','Asia/Seoul'),'2027-05-23T15:00:00.000Z');
+ assert.equal(r.time.lastEventDate('2027-05-28T15:00:00Z','Asia/Seoul').slice(0,10),'2027-05-28');checks+=2;
  await expectStatus(save(seller,eventId,0,'publish',{...event,ends_at:'2020-01-01T00:00:00Z'}),400);
  await expectStatus(save(seller,eventId,0,'publish',event),200);
+ const published=await ok(await getItem(null,eventId));
+ assert.equal(published.document.city,'London');
+ assert.equal(published.document.timezone,'Europe/London');checks+=2;
  await expectStatus(save(other,randomUUID(),0,'publish',{...event,title:'Duplicate event '+run}),409);
  const wantedId=randomUUID();await expectStatus(save(seller,wantedId,0,'publish',draft({kind:'wanted',title:'Wanted GPU '+run,category:'gpu',photos:[],amount:null})),200);
  await expectStatus(save(seller,randomUUID(),0,'publish',draft({kind:'wanted',title:'Fourth listing '+run,photos:[]})),429);

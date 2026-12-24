@@ -1,6 +1,6 @@
 # Aliens List
 
-Approved product: free worldwide used/refurbished/open-box hardware and Wanted ads; AI/hardware events initially San Francisco and Shenzhen. Public browsing, free member posting and private member conversations. No checkout, escrow or shipping service. Community navigation; Workspace gets three shortcuts.
+Approved product: free worldwide used/refurbished/open-box hardware and Wanted ads; AI/hardware events worldwide. San Francisco and Shenzhen remain search shortcuts. City lookup selects the local time zone and the editor also accepts a manual selection. Migration 0060 validates named time zones on publication. Public browsing, free member posting and private member conversations. No checkout, escrow or shipping service. Community navigation; Workspace gets three shortcuts.
 
 Visual thesis: Super ii's warm yellow and navy frame, the same native 👾 emoji used across Super ii, compact working controls, and a readable list beside an approximate-location map.
 Content plan: short identity and two tabs; search and city/radius; useful listings or honest empty state; concise listing detail and contact; small homepage strip after Skills.
