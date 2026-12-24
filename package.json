@@ -68,7 +68,7 @@
     "esbuild": "0.28.2",
     "http-cache-semantics": "file:vendor/http-cache-semantics",
     "sharp": "0.35.5",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "wrangler": "4.168.0"
   },
   "overrides": {
