@@ -100,7 +100,7 @@ export async function initLocationMap() {
             e.preventDefault();
             find.click();
         } });
-        const timezone = document.querySelector<HTMLSelectElement>('[name=timezone]');
+        const timezone = document.querySelector('[name=timezone]') as HTMLSelectElement | null;
         query.addEventListener('input', () => {
             if (latInput) latInput.value = '';
             if (lonInput) lonInput.value = '';
