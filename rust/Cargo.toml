@@ -31,7 +31,7 @@ futures-util = "=0.3.34"
 fs2 = "=0.4.3"
 hex = "=0.4.3"
 http-body-util = "=0.1.5"
-httpdate = "=1.0.3"
+httpdate = "=1.0.4"
 infer = "=0.22.0"
 mime_guess = "=2.0.5"
 reqwest = { version = "=0.13.5", default-features = false, features = ["json", "rustls", "stream"] }
@@ -41,11 +41,11 @@ sha1 = "=0.11.0"
 sha2 = "=0.11.3"
 subtle = "=2.6.1"
 thiserror = "=2.0.21"
-tokio = { version = "=1.54.1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio = { version = "=1.54.2", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tokio-util = { version = "=0.7.20", features = ["io"] }
-toml_edit = "=0.25.21"
-tracing = "=0.1.44"
-tracing-subscriber = { version = "=0.3.23", features = ["env-filter", "fmt"] }
+toml_edit = "=0.25.22"
+tracing = "=0.1.45"
+tracing-subscriber = { version = "=0.3.24", features = ["env-filter", "fmt"] }
 url = { version = "=2.5.9", features = ["serde"] }
 uuid = { version = "=1.29.3", features = ["serde", "v4"] }
 
