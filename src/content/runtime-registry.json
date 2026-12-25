@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-07",
+  "publishedAt": "2026-12-24",
   "reviewCadenceDays": 90,
   "allowedTemplateTokens": [
     "model_dir",
@@ -438,8 +438,8 @@
       "status": "community",
       "summary": "Check and plan CPU + NVIDIA GPU inference for selected very-large MoE models.",
       "documentation": "https://github.com/kvcache-ai/ktransformers/blob/main/doc/en/kt-kernel/kt-cli.md",
-      "verifiedAt": "2026-09-25",
-      "expiresAt": "2026-12-24",
+      "verifiedAt": "2026-12-24",
+      "expiresAt": "2027-03-24",
       "verification": "The official kt-kernel 0.7.0.post4 package, KT CLI contract, environment doctor and dry-run planning path were reviewed. Super ii has not executed a supported large MoE model on the required Linux server hardware.",
       "platforms": ["linux-x64"],
       "formats": ["safetensors"],
