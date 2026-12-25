@@ -14,7 +14,7 @@ dependencies = [
     "httpx>=0.28,<0.30",
     "filelock>=4.3.3,<5",
     "psutil>=7,<8",
-    "cryptography>=46,<51",
+    "cryptography>=46,<52",
     "jsonschema>=4.25,<5",
     "rfc8785>=0.1.4,<1",
 ]
