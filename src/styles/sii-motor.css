@@ -7,6 +7,8 @@
 :root :is(.motor-window,.motor-launcher) :is(.skill-window__header,.skill-launcher__header){background:var(--ws-soft,#f1f3f7);border-color:var(--ws-border,#c3cbd8);padding:.85rem}
 :root :is(.motor-window,.motor-launcher) :is(h2,h3,p,summary){color:var(--ink)}
 :root .motor-window .skill-window__header h2{white-space:normal;line-height:1.2;font-size:1.2rem}
+.motor-notice{font-size:clamp(.625rem,7.5vw - 1.17rem,1em);line-height:1}
+@media(max-width:24rem){.motor-notice{display:inline-block;max-width:calc(100% - 6.25rem);margin-inline-start:.15rem;vertical-align:middle;text-wrap:balance}}
 :root :is(.motor-window,.motor-launcher) :is(.skill-window__mark,.skill-window__header button,.skill-launcher__header button){border:1px solid var(--ws-border,#c3cbd8);border-radius:3px;background:var(--ws-violet,#ceb9ff);color:#071a2f}
 .motor-body{padding:1rem;overflow:auto;overscroll-behavior:contain;min-height:0;display:flex;flex-direction:column;gap:.8rem}
 .motor-body h3{margin:.3rem 0;font-size:1rem}.motor-body p{margin:.45rem 0}.motor-body a{color:var(--ws-violet-ink,#5b30a0)}
