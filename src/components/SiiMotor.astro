@@ -9,7 +9,7 @@ const logos:Record<string,string>={'claude-code':'claude-code.svg',cline:'cline.
   <div class="skill-window__frame motor-frame">
     <header class="skill-window__header">
       <span class="skill-window__mark" aria-hidden="true">⚙️</span>
-      <div><p>{t.local}</p><h2 id="motor-title">Sii Motor ⚙️</h2></div>
+      <div><p>{t.local}</p><h2 id="motor-title">Sii Motor ⚙️<slot name="notice" /></h2></div>
       <button type="button" aria-label={t.close} data-motor-close>×</button>
     </header>
     <div class="motor-body">
