@@ -6,3 +6,16 @@ export function formattedDuration(bytes:number,mbps:number){
  if(seconds>=60)return Math.floor(seconds/60)+'m '+Math.floor(seconds%60)+'s';
  return (seconds<10?seconds.toFixed(2):seconds.toFixed(1))+'s';
 }
+
+// Never interpolate a visitor's filename or URL into the Terminal instructions.
+export function localChatCommand(output:string,sha256:string){
+ if(!/^[A-Za-z0-9][A-Za-z0-9._-]*\.gguf$/.test(output)||!/^[a-f0-9]{64}$/.test(sha256))throw Error('Invalid release metadata');
+ return [
+  'cd "$HOME/Downloads" && (set -e',
+  'helper=$(mktemp)',
+  'trap \'rm -f "$helper"\' EXIT',
+  'curl -fsSL --proto "=https" --proto-redir "=https" https://superii.site/clients/mistral-chat.py -o "$helper"',
+  'echo "'+sha256+'  $helper" | shasum -a 256 -c -',
+  'python3 -I "$helper" "./'+output+'")',
+ ].join('; ');
+}

@@ -1,0 +1,15 @@
+---
+import {localChatCommand} from '@/lib/torrent-commands';
+import {chat} from '@/data/sii-torrent/mistral.json';
+import {torrentCopy} from '@/lib/torrent-copy';
+interface Props {output:string}
+const t=torrentCopy(Astro.locals.locale);
+const command=localChatCommand(Astro.props.output,chat.sha256);
+---
+<details class="tx-proof">
+ <summary>👾 {t('Chat on your Mac','Чат на Mac','在 Mac 上聊天')} · llama.cpp</summary>
+ <p>{t('Keep the GGUF in Downloads. In Terminal, run this with Python 3.9+ and a current llama-server. The command verifies the chat script and the model. Your messages stay on this Mac.','Оставьте GGUF в «Загрузках». Выполните команду в Терминале с Python 3.9+ и актуальным llama-server. Команда проверит скрипт и модель. Сообщения останутся на Mac.','将 GGUF 保存在下载目录，使用 Python 3.9+ 和新版 llama-server 在终端中运行此命令。命令会验证脚本和模型，聊天内容保留在本机。')}</p>
+ <div class="tx-command"><code>{command}</code><button class="tx-btn" data-copy={command}>{t('Copy','Копировать','复制')}</button></div>
+ <p><code>/new</code> {t('New chat','Новый чат','新对话')} · <code>/quit</code> {t('Exit','Выход','退出')} · <a href={chat.path} download>{t('Download script','Скачать скрипт','下载脚本')}</a> · <a href="https://github.com/ggml-org/llama.cpp" rel="noreferrer">llama.cpp ↗</a></p>
+ <p class="tx-note">{t('These variants can give incorrect or unsafe answers. Check important details.','Ответы могут содержать ошибки или опасные советы. Проверяйте важные сведения.','这些模型可能给出错误或不安全的回答，请核实重要细节。')}</p>
+</details>

@@ -1,10 +1,10 @@
 import {sha256} from '@noble/hashes/sha2.js';
-import {rows,shaHex,upstream,qwen} from './sii-torrent';
+import {rows,shaHex,upstream,qwen,mistralBase,finetune} from './sii-torrent';
 
 export function possibleReleases(size:number){
- return rows.filter(row=>row.size===size||(qwen(row)
+ return [...rows,mistralBase,finetune].filter(row=>row.size===size||('original' in row&&(qwen(row)
    ?upstream.shards.some(s=>s.size_bytes===size)
-   :row.original===size));
+   :row.original===size)));
 }
 export function previewRelease(size:number,prefixSha:string){
  return rows.find(row=>row.size===size&&row.prefixSha===prefixSha);
@@ -23,7 +23,7 @@ export async function verifyLocalFile(file:Blob,report:(percent:number)=>void,ac
  }
  const digest=shaHex(hash.digest());
  for(const row of candidates){
-  if(row.sha===digest&&file.size===row.size)return {row,packed:true,part:''};
+  if('sha' in row&&row.sha===digest&&file.size===row.size)return {row,packed:true,part:''};
   if(!qwen(row)&&row.target===digest)return {row,packed:false,part:''};
   if(qwen(row)){
    if(row.target===digest)return {row,packed:false,part:'Kujirachan · GGUF 1/2'};

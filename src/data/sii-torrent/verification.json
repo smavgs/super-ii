@@ -112,5 +112,60 @@
     "matches": true,
     "scope": "Single offline restore of both GGUF parts with the matching base cached, including verification. Network time excluded.",
     "companion_sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+  },
+  {
+    "id": "Mistral-7B-Instruct-v0.3-Heretic-Q4_K_M",
+    "source": "Mistral-7B-Instruct-v0.3-Heretic-Q4_K_M.siic",
+    "target_sha256": "b14339ec70307cbfd9b4f7765a6ba0e195ebe8c8e2f09375b5e48db09419d292",
+    "seconds": [
+      44.21
+    ],
+    "median_seconds": 44.21,
+    "matches": true,
+    "scope": "One offline restore on an M1 Pro with external storage. Network and chat startup excluded."
+  },
+  {
+    "id": "Mistral-7B-Instruct-v0.3-0xA50C1A1-Heretic-Q4_K_M",
+    "source": "Mistral-7B-Instruct-v0.3-0xA50C1A1-Heretic-Q4_K_M.siic",
+    "target_sha256": "be121783c7c43ba2fc2a3d3240cc75e63419ce950114666da7123b912b29d688",
+    "seconds": [
+      46.34
+    ],
+    "median_seconds": 46.34,
+    "matches": true,
+    "scope": "One offline restore on an M1 Pro with external storage. Network and chat startup excluded."
+  },
+  {
+    "id": "Mistral-7B-Instruct-v0.3-ThoxMesh-Open-Q4_K_M",
+    "source": "Mistral-7B-Instruct-v0.3-ThoxMesh-Open-Q4_K_M.siic",
+    "target_sha256": "931f347f14727e6d3dbaa23574bb5f55db3960fa313b884a489992388b45267b",
+    "seconds": [
+      44.98
+    ],
+    "median_seconds": 44.98,
+    "matches": true,
+    "scope": "One offline restore on an M1 Pro with external storage. Network and chat startup excluded."
+  },
+  {
+    "id": "Mistral-7B-Instruct-v0.3-Liberated-Q4_K_M",
+    "source": "Mistral-7B-Instruct-v0.3-Liberated-Q4_K_M.siic",
+    "target_sha256": "17cb3a8ead73680e065d51618428ec41e0f63a305adec37ab8b05d987c9d05ff",
+    "seconds": [
+      43.12
+    ],
+    "median_seconds": 43.12,
+    "matches": true,
+    "scope": "One offline restore on an M1 Pro with external storage. Network and chat startup excluded."
+  },
+  {
+    "id": "Mistral-7B-Instruct-v0.3-Abliterated-Q4_K_M",
+    "source": "Mistral-7B-Instruct-v0.3-Abliterated-Q4_K_M.siic",
+    "target_sha256": "a53f0632d9ffe2a329b0a979626b226b7b0c959219d1ab03d295820cfedd9d15",
+    "seconds": [
+      48.39
+    ],
+    "median_seconds": 48.39,
+    "matches": true,
+    "scope": "One offline restore on an M1 Pro with external storage. Network and chat startup excluded."
   }
 ]
