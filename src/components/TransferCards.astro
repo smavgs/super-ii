@@ -1,7 +1,7 @@
 ---
-import {mb,variant,baseOf,firstBytes,type Edition,qwen,finetune,mistral,editions} from '@/lib/sii-torrent';
+import {mb,variant,baseOf,firstBytes,type Edition,qwen,mistral,rows} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
-import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
+import {torrentCopy,torrentLabel,transferLabel} from '@/lib/torrent-copy';
 interface Props { items:Edition[]; edition:string; featured:boolean }
 const {items,edition,featured}=Astro.props;
 const t=torrentCopy(Astro.locals.locale);
@@ -14,10 +14,10 @@ const href=(mode:string)=>{
 const links=[['',t('All models','Все модели','所有模型')],['capsules','💊 Sii Capsule'],['sponges','🍰 Sii Sponge']];
 const firstMistral=items.find(r=>mistral(r)&&r.kind==='siic');
 const shown=featured?items.filter(r=>r.kind==='siic'&&(qwen(r)||r.id.includes('Peymandc')||r===firstMistral)):items;
-const collection=shown.length===editions.filter(mistral).length&&shown.every(mistral);
 const capsules=shown.filter(r=>r.kind==='siic');
+const collection=shown.every(mistral)&&capsules.length===rows.filter(mistral).length;
 const summary=collection
- ?(capsules.length+1)+' '+t('Mistral variants','вариантов Mistral','个 Mistral 变体')+' · '+capsules.length+' '+t('Capsules','капсул','个胶囊')+' ('+mb(capsules.reduce((sum,r)=>sum+r.size,0))+') + 1 GGUF'
+ ?'Mistral 7B · '+capsules.length+' '+t('Capsules','капсул','个胶囊')+' · '+mb(capsules.reduce((sum,r)=>sum+r.size,0))
  :featured?t('Featured Capsules','Популярные капсулы','精选胶囊'):t('Matching releases','Найдено выпусков','匹配版本')+' · '+items.length;
 ---
 <section class="tx-editions" data-no-translate>
@@ -32,14 +32,14 @@ const summary=collection
    {shown.map(r=>{
     const base=baseOf(r);
     return <article class="catalog-card">
-     <div class="catalog-card__topline"><span>{r.repo.split('/')[0]}</span><span class="origin-badge">{base?'💊 Sii Capsule':r.id===finetune.id?'GGUF':'🍰 Sii Sponge'}</span></div>
+     <div class="catalog-card__topline"><span>{r.repo.split('/')[0]}</span><span class="origin-badge">{base?'💊 Sii Capsule':'🍰 Sii Sponge'}</span></div>
      <h2><a class="catalog-card__title-link" href={'/models/releases/sii/'+r.id}>{r.title}</a></h2>
      <div class="catalog-card__metadata">
       <span>{variant(r)}</span><span>{r.output.endsWith('.gguf')?'GGUF':'MLX'}</span>
       <span>{!('original' in r)?'Hugging Face · ':mb(r.original)+' → '}{mb(r.size)}</span>
       {base&&!mistral(r)&&<span>{t('With Sponge','С базой Sponge','含 Sponge')} · {mb(firstBytes(r))}</span>}
      </div>
-     <div class="button-row">{r.kind!=='upstream'&&<a class="button button--yellow" href={receive(r.id)}>{t('Download','Скачать','下载')} · {mb(r.size)}</a>}<a class:list={[r.kind==='upstream'&&'button button--yellow']} href={'/models/releases/sii/'+r.id}>{'url' in r?t('View GGUF','Открыть GGUF','查看 GGUF'):r.kind==='upstream'?t('Get both files','Оба файла','获取两个文件'):t('View release','К выпуску','查看发布')} ↗</a></div>
+     <div class="button-row">{r.kind!=='upstream'&&<a class="button button--yellow" href={receive(r.id)}>{transferLabel(Astro.locals.locale,r.kind)} · {mb(r.size)}</a>}<a class:list={[r.kind==='upstream'&&'button button--yellow']} href={'/models/releases/sii/'+r.id}>{r.kind==='upstream'?transferLabel(Astro.locals.locale,r.kind):t('View release','К выпуску','查看发布')} ↗</a></div>
     </article>;
    })}
   </div>

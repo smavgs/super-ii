@@ -1,4 +1,4 @@
-import {client,rows,external,finetune} from './sii-torrent';
+import {client,rows,external} from './sii-torrent';
 import {torrentCopy,torrentFlag} from './torrent-copy';
 export type Kind='model'|'sponge'|'motor'|'unfold'|'torrent'|'device';
 export type Intent={kind:Kind;name:string;url:string;mode:string;id:string};
@@ -15,7 +15,7 @@ export function transferIntent(path:string):Intent|null{
  if(mode==='file'&&motorFile.test(id))return {kind:'motor',name:id.split('/')[1],id,url:'/motor/download/'+id,mode};
  if(mode==='file'&&id==='unfold')return {kind:'unfold',name:client.filename,id,url:'/'+client.r2_key,mode};
  const source=external.find(r=>r.id===id);
- if(source&&mode==='save')return {kind:id===finetune.id?'model':'sponge',id,mode,name:source.title,url:''};
+ if(source&&mode==='save')return {kind:'sponge',id,mode,name:source.title,url:''};
  const row=rows.find(r=>r.id===id);
  if(!row||!['file','share','magnet','copy','torrent','save'].includes(mode))return null;
  const torrent=['magnet','copy','torrent'].includes(mode);

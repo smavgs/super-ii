@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import MistralSource from '@/components/MistralSource.astro';
 import UpstreamSponge from '@/components/UpstreamSponge.astro';
 import TorrentRow from '@/components/TorrentRow.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
 import TorrentGlyph from '@/components/TorrentGlyph.astro';
-import {rows,qwen,mistral,mistralBase,finetune,editions,mb,firstBytes} from '@/lib/sii-torrent';
+import {rows,qwen,mistral,mistralBase,editions,mb,firstBytes} from '@/lib/sii-torrent';
 import {torrentCopy,torrentFlag} from '@/lib/torrent-copy';
 import '@/styles/torrent.css';
 
@@ -51,7 +50,7 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
    <div class="tx-head tx-grid" aria-hidden="true"><span>{t('Release','Релиз','版本')}</span><span>{t('Format','Формат','格式')}</span><span>{t('Transfer','Размер','传输量')}</span><span>{t('Ratio','Сжатие','压缩比')}</span><span>{t('Availability','Доступность','可用性')}</span></div>
    <TorrentRow item={featured}/><UpstreamSponge />
    {rows.filter(mistral).map(item=><TorrentRow item={item}/>)}
-   <MistralSource item={finetune}/><MistralSource item={mistralBase}/>
+   <UpstreamSponge base={mistralBase}/>
    {rows.filter(r=>r!==featured&&!mistral(r)).map(item=><TorrentRow item={item}/>)}
    <div class="tx-empty" hidden><p></p><a class="tx-btn" href="#all">{t('Browse all files','Все файлы','浏览全部文件')}</a></div>
   </div>
@@ -88,7 +87,7 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
     <a href="/torrents/benchmark.json">{t('Method, file sizes and hashes','Метод, размеры и хеши','方法、文件大小和哈希值')} ↗</a>
    </div>
   </details>
-  <footer class="tx-foot"><span>Mistral 7B · <a href="/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt">Apache-2.0</a> · <a href="/capsules/Mistral-7B-Instruct-v0.3/catalog.json">Mistral JSON</a></span><span>Qwen4-35B-A3B · <a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a> · <a href="/capsules/Qwen4-35B-A3B/catalog.json">Qwen4 JSON</a></span><span>LiquidAI LFM3-1.7B · {t('Repackaged by Super ii','Перепаковано Super ii','由 Super ii 重新打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">{t('License and conditions','Лицензия и условия','许可与条款')}</a></span><a href="/capsules/LFM3-1.7B/catalog.json">{t('Machine-readable catalog','Каталог для программ','机器可读目录')} ↗</a></footer>
+  <footer class="tx-foot"><span>Mistral 7B · <a href="/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt">{t('Credits & terms','Авторы и условия','署名与条款')}</a> · <a href="/capsules/Mistral-7B-Instruct-v0.3/catalog.json">Mistral JSON</a></span><span>Qwen4-35B-A3B · <a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a> · <a href="/capsules/Qwen4-35B-A3B/catalog.json">Qwen4 JSON</a></span><span>LiquidAI LFM3-1.7B · {t('Repackaged by Super ii','Перепаковано Super ii','由 Super ii 重新打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">{t('License and conditions','Лицензия и условия','许可与条款')}</a></span><a href="/capsules/LFM3-1.7B/catalog.json">{t('Machine-readable catalog','Каталог для программ','机器可读目录')} ↗</a></footer>
   <div class="tx-toast" role="status" hidden></div>
  </div>
 </BaseLayout>

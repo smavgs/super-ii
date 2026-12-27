@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import MistralSource from '@/components/MistralSource.astro';
 import UpstreamSponge from '@/components/UpstreamSponge.astro';
 import TorrentRow from '@/components/TorrentRow.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
@@ -13,21 +12,20 @@ const item=editions.find(r=>r.id===Astro.params.id);
 if(!item)return new Response('Release not found',{status:404});
 const base=baseOf(item);
 const related=base?[base]:rows.filter(r=>r.base===item.target);
-const original=item.id===finetune.id;
-const description=!('original' in item)?item.title+(original?' · GGUF · ':' · Sii Sponge · ')+mb(item.size):item.title+' · '+mb(item.original)+' → '+mb(item.size)+' · '+(base?'Sii Capsule':'Sii Sponge');
+const description=!('original' in item)?item.title+' · Sii Sponge · '+mb(item.size):item.title+' · '+mb(item.original)+' → '+mb(item.size)+' · '+(base?'Sii Capsule':'Sii Sponge');
 ---
 <BaseLayout title={item.title} className="explore-skin torrent-skin" description={description} titleNoTranslate descriptionNoTranslate>
  <div class="tx shell" data-no-translate>
   <nav class="tx-kicker"><a href="/models">{t('Models','Модели','模型')}</a> / <a href={mistral(item)?'/models?q=Mistral+7B+v0.3#catalog-results':'/models?edition='+(base?'capsules':'sponges')+'#catalog-results'}>{mistral(item)?'Mistral 7B v0.3':base?'💊 Sii Capsule':'🍰 Sii Sponge'}</a></nav>
   <h1>{item.title}</h1>
   {qwen(item)&&base&&<p><strong>{t('Save disk space with AI models small enough to send.','Экономьте место на диске и делитесь компактными моделями ИИ.','用小巧易分享的 AI 模型节省磁盘空间。')}</strong> {t('Keep one base and store the Capsule between uses. Restored files take additional space.','Храните одну базу и капсулу. Для распакованных файлов потребуется дополнительное место.','保留一份底模和胶囊。还原后的文件需额外空间。')}</p>}
-  <p><a href={'https://huggingface.co/'+item.repo+'/tree/'+item.revision} rel="noreferrer">{item.repo} ↗</a> · {'url' in item?'Hugging Face':'shards' in item?'Unsloth · Hugging Face':t('Packaged by Super ii','Упаковка Super ii','由 Super ii 打包')} · <a href={licenseOf(item).href}>{original?t('Upstream model card','Карточка модели','原始模型卡'):licenseOf(item).name}</a></p>
+  <p><a href={'https://huggingface.co/'+item.repo+'/tree/'+item.revision} rel="noreferrer">{item.repo} ↗</a> · {'url' in item?'Hugging Face':'shards' in item?'Unsloth · Hugging Face':t('Packaged by Super ii','Упаковка Super ii','由 Super ii 打包')} · <a href={licenseOf(item).href}>{item.id===finetune.id?t('By permission','С разрешения','已获授权'):licenseOf(item).name}</a></p>
   <div class="tx-legend">
    <a href={'/torrent#'+item.id}>{torrentLabel}</a>
    {'sha' in item&&<button id="tx-refresh" type="button"><i class="ph ph-arrows-clockwise"></i> <span>{t('Refresh availability','Обновить статус','刷新状态')}</span></button>}
   </div>
-  <div class="tx-table">{'url' in item?<MistralSource item={item} standalone />:'shards' in item?<UpstreamSponge standalone />:<TorrentRow item={item} standalone />}</div>
-  {!('url' in item)&&<TorrentSetup />}
+  <div class="tx-table">{item.kind==='upstream'?<UpstreamSponge base={item} standalone />:<TorrentRow item={item} standalone />}</div>
+  {item.kind!=='upstream'&&<TorrentSetup />}
   {related.length>0&&<div class="tx-actions">
    <strong>{base?t('Matching Sponge','Подходящая база','匹配的底模'):t('Matching Capsules','Совместимые капсулы','匹配的胶囊')}</strong>
    {related.map(r=><a class="tx-btn" href={'/models/releases/sii/'+r.id}>{r.title} ↗</a>)}

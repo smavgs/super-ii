@@ -10,18 +10,9 @@
     "target": "1234d1ae4fca93ba3c2179c48164b9132f5c309e804696ea427cf1d82ee0ed2a",
     "url": "https://huggingface.co/DuoNeural/Mistral-7B-Instruct-v0.3-GGUF/resolve/faffb3a6b9f31636d7e974217824ee7375621aa1/Mistral-7B-Instruct-v0.3-Q4_K_M.gguf"
   },
-  "original": {
+  "finetune": {
     "id": "Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M",
-    "title": "Mistral 7B Instruct v0.3 · Finetune · Q4_K_M",
-    "size": 4372816096,
-    "output": "Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf",
-    "file": "Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf",
-    "repo": "mradermacher/Mistral-7B-Instruct-v0.3-finetune-GGUF",
-    "revision": "9798cc3261b6589d37b027d55cdd03a3a0dbe3a7",
-    "target": "ef280ef4b83572e7caa559ad9c50738cfc53c0ef5d1ed02ede78cbb54e8332a9",
-    "url": "https://huggingface.co/mradermacher/Mistral-7B-Instruct-v0.3-finetune-GGUF/resolve/9798cc3261b6589d37b027d55cdd03a3a0dbe3a7/Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf",
-    "license": null,
-    "model_page": "https://superii.site/models/releases/sii/Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M"
+    "source": "https://huggingface.co/Norah2030/Mistral-7B-Instruct-v0.3-finetune/tree/d78189138db6c6bbc0f8b5b94fbcf99f710d6ad2"
   },
   "chat": {
     "path": "/clients/mistral-chat.py",

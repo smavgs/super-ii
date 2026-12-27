@@ -22,8 +22,9 @@ registry = root/'src/data/sii-torrent'
 license_file = root/'public/capsules'/family/'LICENSE.txt'
 license_text = license_file.read_bytes()
 if mistral:
-    assert hashlib.sha256(license_text).hexdigest() == 'a67eda321375586efb292ff899ced31829c1f23ebaa142285ac73354029d21ef'
-    assert not catalog['sponges'] and len(catalog['capsules']) == 5
+    assert hashlib.sha256(license_text).hexdigest() == 'ef0cf375191d4006a0ad1e1526f07a38afc326b16f559227acfe3091d79070ac'
+    assert not catalog['sponges'] and len(catalog['capsules']) == 6 and not catalog['upstream_models']
+    finetune_id = family+'-Finetune-Q4_K_M'
     base = catalog['base_sponge_direct']
     assert len(base['shards']) == 1 and base['hosted_on_r2'] is False
     donor = base['shards'][0]
@@ -83,12 +84,20 @@ for c in catalog['capsules'] + catalog['sponges']:
     infohash = hashlib.sha1(encode(info)).hexdigest()
     comment = 'Super ii repackaged the original weights losslessly. Source '+c['upstream_repo']+'@'+pin['revision']+'. LFM Open License v1.0. Package SHA-256 '+c[kind+'_sha256']
     if mistral:
-        assert c['license'] == 'Apache-2.0' and not c['companion_files']
+        assert not c['companion_files']
+        if c['id'] == finetune_id:
+            assert c['license'] is None and c['distribution'] == 'By permission for Super ii and BitTorrent'
+            assert c['siic_sha256'] == 'b2bd002b490c6c6ab91ee7e3e75defb1392aab023b2af2626069dd40920a291f'
+            assert c['target_sha256'] == 'ef280ef4b83572e7caa559ad9c50738cfc53c0ef5d1ed02ede78cbb54e8332a9'
+            assert c['fine_tune_url'].encode() in license_text and c['upstream_repo'].encode() in license_text
+            comment = c['attribution']+'. '+c['distribution']+'. Package SHA-256 '+c[kind+'_sha256']
+        else:
+            assert c['license'] == 'Apache-2.0'
+            comment = comment.replace('LFM Open License v1.0', 'Apache-2.0')
         assert c['required_sponge_sha256'] == donor['sha256']
         assert c['required_sponge_size_bytes'] == donor['size_bytes']
         assert [m['url'] for m in c['sponge_sources']] == [donor['direct_url']]
         assert c['first_use_bytes'] == size + donor['size_bytes']
-        comment = comment.replace('LFM Open License v1.0', 'Apache-2.0')
     if qwen:
         comment = comment.replace('LFM Open License v1.0','Apache-2.0')
         base = catalog['base_sponge_direct']
@@ -152,17 +161,13 @@ else:
 legacy = previous.get('legacyClient',previous['client'])
 (registry/'release.json').write_text(json.dumps(dict(rows=rows,client=current,legacyClient=legacy,upstream=upstream),indent=2)+'\n')
 if mistral:
-    assert len(catalog['upstream_models']) == 1
-    original = catalog['upstream_models'][0]
-    assert original['license'] is None and original['id'] not in source_pins
-    assert original['url'] == 'https://huggingface.co/'+original['repo']+'/resolve/'+original['revision']+'/'+original['file']
+    finetune = next(c for c in catalog['capsules'] if c['id']==finetune_id)
     helper = root/'public/clients/mistral-chat.py'
     catalog['chat_helper'] = {'path':'/clients/mistral-chat.py', 'sha256': digest(helper)}
     base['model_page'] = origin+'/models/releases/sii/'+base['id']
-    original['model_page'] = origin+'/models/releases/sii/'+original['id']
     external = dict(id=base['id'],title=base['title'],repo=base['upstream_repo'],revision=base['revision'],
         output=donor['filename'],file=donor['filename'],size=donor['size_bytes'],target=donor['sha256'],url=donor['direct_url'])
-    (registry/'mistral.json').write_text(json.dumps(dict(base=external,original=original,chat=catalog['chat_helper']),indent=2,ensure_ascii=False)+'\n')
+    (registry/'mistral.json').write_text(json.dumps(dict(base=external,finetune=dict(id=finetune_id,source=finetune['fine_tune_url']),chat=catalog['chat_helper']),indent=2,ensure_ascii=False)+'\n')
 for name in families:
     output = root/'public/capsules'/name/'catalog.json'
     data = catalog if name == family else json.loads(output.read_text())

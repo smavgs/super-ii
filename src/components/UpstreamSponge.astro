@@ -1,20 +1,23 @@
 ---
-import {upstream as base,mb,rows} from '@/lib/sii-torrent';
+import {upstream,mistralBase,licenseOf,mb,rows,variant} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
-import {torrentCopy} from '@/lib/torrent-copy';
+import {torrentCopy,transferLabel} from '@/lib/torrent-copy';
 import UpstreamFiles from './UpstreamFiles.astro';
-interface Props{standalone?:boolean}
-const {standalone=false}=Astro.props;
+interface Props{base?:typeof upstream|typeof mistralBase;standalone?:boolean}
+const {base=upstream,standalone=false}=Astro.props;
 const t=torrentCopy(Astro.locals.locale);
 const page='/models/releases/sii/'+base.id;
 const share='https://superii.site'+page;
+const publisher=base.repo.split('/')[0];
+const source='https://huggingface.co/'+base.repo+'/tree/'+base.revision+('shards' in base?'/UD-Q4_K_M':'');
 const capsule=rows.find(r=>r.base===base.target)!;
+const getBase=transferLabel(Astro.locals.locale,base.kind);
 ---
-<article class="tx-row" id={base.id} data-kind="siis" data-search="sii sponge unsloth qwen4-35b-a3b ud-q4_k_m gguf hugging face">
+<article class="tx-row" id={base.id} data-kind="siis" data-search={['sii sponge',base.title,base.repo,base.file,variant(base),'gguf hugging face'].join(' ').toLowerCase()}>
  <details name="tx-package" open={standalone}>
   <summary class="tx-grid">
-   <span class="tx-name"><span class="tx-kind" aria-hidden="true">🍰</span><span><b>Unsloth Qwen4-35B-A3B</b><small>Sii Sponge · 2 × GGUF</small></span></span>
-   <span class="tx-format">UD-Q4_K_M</span><span class="tx-size">{mb(base.size)}</span>
+   <span class="tx-name"><span class="tx-kind" aria-hidden="true">🍰</span><span><b>{'shards' in base?'Unsloth Qwen4-35B-A3B':'DuoNeural Mistral 7B v0.3'}</b><small>Sii Sponge · {'shards' in base?'2 × GGUF':'GGUF'}</small></span></span>
+   <span class="tx-format">{variant(base)}</span><span class="tx-size">{mb(base.size)}</span>
    <span class="tx-ratio">1×</span><span class="tx-counts">🤗 HF</span><i class="ph ph-caret-down" aria-hidden="true"></i>
   </summary>
   <div class="tx-detail">
@@ -22,17 +25,31 @@ const capsule=rows.find(r=>r.base===base.target)!;
     {standalone?<a class="tx-btn" href={receive(base.id,'save')}>☆ Sii Shelf</a>:<button class="tx-btn tx-save" data-save={base.id} aria-pressed="false" disabled>☆ Sii Shelf</button>}
     <button class="tx-btn" data-share={share}>{t('Share link','Поделиться ссылкой','分享链接')}</button>
     <button class="tx-btn" data-copy={share}>{t('Copy link','Скопировать ссылку','复制链接')}</button>
-    <a href={'https://huggingface.co/'+base.repo+'/tree/'+base.revision+'/UD-Q4_K_M'} rel="noreferrer">Unsloth ↗</a>
-    <a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a>
+    <a href={source} rel="noreferrer">{publisher} ↗</a>
+    <a href={licenseOf(base).href}>{licenseOf(base).name}</a>
    </div>
    <div class="tx-pair">
-    <div><h3>{t('Get the base once','Загрузите базу один раз','底模只需下载一次')}</h3><UpstreamFiles /></div>
-    <div><h3>💊 Kujirachan · {mb(capsule.size)}</h3>
-     <p>{t('Start with the Capsule for automatic setup. Keep the base for future restores.','Для автоматической настройки начните с капсулы. Сохраните базу для повторной распаковки.','从胶囊开始即可自动设置。保留底模以便日后还原。')}</p>
-     <a class="tx-btn" href={'/models/releases/sii/'+capsule.id}>{t('Open Capsule','К капсуле','打开胶囊')} ↗</a>
+    <div><h3>{t('Get the base once','Загрузите базу один раз','底模只需下载一次')}</h3>
+     {'shards' in base?<UpstreamFiles />:<>
+      <p>{t('Sii Unfold checks for this file on your Mac and downloads it from DuoNeural if needed.','Sii Unfold проверит, есть ли файл на Mac, и при необходимости скачает его у DuoNeural.','Sii Unfold 会先检查你的 Mac，需要时从 DuoNeural 下载文件。')}</p>
+      <a class="tx-btn" href={base.url+'?download=true'} rel="noreferrer">↓ GGUF · {mb(base.size)}</a>
+      <details class="tx-proof">
+       <summary>SHA-256 · {publisher} · {base.revision.slice(0,7)}</summary>
+       <p class="tx-digest"><code>{base.file}</code></p>
+       <p class="tx-digest"><code>{base.target}</code> <button class="tx-btn" data-copy={base.target}>{t('Copy','Копировать','复制')}</button></p>
+      </details>
+     </>}
+    </div>
+    <div>
+     {'shards' in base?<><h3>💊 Kujirachan · {mb(capsule.size)}</h3>
+      <p>{t('Start with the Capsule for automatic setup. Keep the base for future restores.','Для автоматической настройки начните с капсулы. Сохраните базу для повторной распаковки.','从胶囊开始即可自动设置。保留底模以便日后还原。')}</p>
+      <a class="tx-btn" href={'/models/releases/sii/'+capsule.id}>{t('Open Capsule','К капсуле','打开胶囊')} ↗</a>
+     </>:<><h3>💊 Mistral 7B v0.3</h3>
+      <a class="tx-btn" href="/models?q=Mistral+7B+v0.3&edition=capsules#catalog-results">{t('View Capsules','Смотреть капсулы','查看胶囊')} ↗</a>
+     </>}
     </div>
    </div>
   </div>
  </details>
- {standalone?<a class="tx-btn tx-get" href={'https://huggingface.co/'+base.repo+'/tree/'+base.revision+'/UD-Q4_K_M'} rel="noreferrer">Unsloth ↗</a>:<a class="tx-btn tx-get" aria-label={base.title} href={page}>{t('Get base','К базе','获取底模')} ↗</a>}
+ {standalone?<a class="tx-btn tx-get" href={source} rel="noreferrer">{publisher} ↗</a>:<a class="tx-btn tx-get" aria-label={getBase+' · '+base.title} href={page}>{getBase} ↗</a>}
 </article>

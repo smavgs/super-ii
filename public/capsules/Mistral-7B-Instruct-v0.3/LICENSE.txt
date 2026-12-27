@@ -37,7 +37,12 @@ https://huggingface.co/mradermacher/Mistral-7B-Instruct-v0.3-abliterated-GGUF/tr
 Mistral-7B-Instruct-v0.3-abliterated.Q4_K_M.gguf
 Original SHA-256 a53f0632d9ffe2a329b0a979626b226b7b0c959219d1ab03d295820cfedd9d15
 
-The separately linked Norah2030 Finetune GGUF has no declared licence. The following terms do not extend to it.
+Finetune · Norah2030, quantized by mradermacher
+https://huggingface.co/Norah2030/Mistral-7B-Instruct-v0.3-finetune/tree/d78189138db6c6bbc0f8b5b94fbcf99f710d6ad2
+https://huggingface.co/mradermacher/Mistral-7B-Instruct-v0.3-finetune-GGUF/tree/9798cc3261b6589d37b027d55cdd03a3a0dbe3a7
+Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf
+Original SHA-256 ef280ef4b83572e7caa559ad9c50738cfc53c0ef5d1ed02ede78cbb54e8332a9
+Distributed by permission on Super ii and BitTorrent. No additional licence is granted for this fine-tune.
 
 Local chat helper · Copyright 2026 Super ii · Apache License 2.0
 

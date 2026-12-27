@@ -56,7 +56,10 @@ const {outputFiles}=await build({
     matchedReleases({query:'Mistral'},'capsules','all').length,
     matchedReleases({query:'Mistral'},'sponges','all').length,
     !!transferIntent(receive(mistralBase.id,'save')),!!transferIntent(receive(finetune.id,'save')),
-    transferIntent(receive(finetune.id,'magnet')),transferIntent(receive(finetune.id)),
+    transferIntent(receive(finetune.id,'magnet'))?.kind,transferIntent(receive(finetune.id))?.kind,
+    transferIntent(receive(mistralBase.id,'magnet')),transferIntent(receive(mistralBase.id)),
+    matchedReleases({query:'Norah2030'},'capsules','all').map(r=>r.id),
+    matchedReleases({author:'Norah2030',license:'Apache-2.0'},'capsules','all').length,
     !!transferIntent(receive(rows[0].id)),transferIntent(receive(rows[0].id)+'&next=elsewhere'),
     transferIntent('/receive?item=../bad'),transferIntent(receive('U-1234567890','file'))]);
   if(path==='/device')return POST({request,locals});
@@ -83,7 +86,7 @@ const get=(path,headers={},method='GET')=>runtime.dispatchFetch(origin+path,{hea
 const post=(path,body,headers={})=>runtime.dispatchFetch(origin+path,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json',...headers}});
 try{
  assert.deepEqual(await (await get('/trial')).json(),[200,200,200,200,200,200,429,200,200,429,200,202,401,200,401]);
- assert.deepEqual(await (await get('/filters')).json(),[2,12,5,1,0,1,2,0,7,6,5,1,true,true,null,null,true,null,null,null]);
+ assert.deepEqual(await (await get('/filters')).json(),[2,13,5,1,0,1,2,0,7,6,6,1,true,true,'torrent','model',null,null,['Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M'],0,true,null,null,null]);
  const missing=await (await get('/api/torrent/status')).json();
  assert.equal(missing.hosted.entries[row.infohash],false);
  for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/'+legacyClient.r2_key,'/motor']){

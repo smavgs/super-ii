@@ -13,12 +13,13 @@ export function matchedReleases(filters:CatalogFilters,edition:string,origin:str
  const date=(id:string)=>id.startsWith('Mistral-')?'2026-12-27':id.startsWith('Qwen4-')?'2026-12-15':id.includes('Turkish-')?'2026-12-14':'2026-12-13';
  const items=editions.filter(r=>{
   const capsule=r.kind==='siic', format=r.output.endsWith('.gguf')?'GGUF':'MLX safetensors';
-  const original=r.id===finetune.id;
-  if(edition&&(original||edition!==(capsule?'capsules':'sponges')))return false;
+  const authors=[r.repo.split('/')[0]];
+  if(r.id===finetune.id)authors.push('Norah2030');
+  if(edition&&edition!==(capsule?'capsules':'sponges'))return false;
   if(f.maxSizeBytes!=null&&r.size>f.maxSizeBytes)return false;
   if((f.createdAfter&&date(r.id)<f.createdAfter)||(f.updatedAfter&&date(r.id)<f.updatedAfter))return false;
-  const text=[r.repo,r.title,r.file,variant(r),format,mistral(r)?'Mistral AI 7B Instruct v0.3':qwen(r)?'Sii Torrent Qwen4 Unsloth':'Sii Torrent LFM3 LiquidAI',original?'GGUF':capsule?'Capsules':'Sponges'].join(' ').toLowerCase();
-  return terms.every(term=>text.includes(term))&&match(r.repo.split('/')[0],f.author)&&match(format+' '+r.kind,f.format)
+  const text=[r.repo,r.title,r.file,variant(r),format,mistral(r)?'Mistral AI 7B Instruct v0.3':qwen(r)?'Sii Torrent Qwen4 Unsloth':'Sii Torrent LFM3 LiquidAI',...authors,capsule?'Capsules':'Sponges'].join(' ').toLowerCase();
+  return terms.every(term=>text.includes(term))&&authors.some(author=>match(author,f.author))&&match(format+' '+r.kind,f.format)
    &&match('text-generation',f.task)&&match('text',f.modality)&&match(licenseOf(r).name,f.license)
    &&match(format==='GGUF'?'llama.cpp':'MLX',f.library);
  });
