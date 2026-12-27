@@ -16,4 +16,7 @@ model license is available at https://superii.site/capsules/LFM3-1.7B/LICENSE.tx
 The Qwen4 release includes its license and attribution at
 https://superii.site/capsules/Qwen4-35B-A3B/LICENSE.txt
 
+The hosted Mistral 7B Instruct v0.3 Capsules include their license and attribution at
+https://superii.site/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt
+
 For other uses please contact hello@superii.site.

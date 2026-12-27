@@ -1,6 +1,7 @@
 ---
+import MistralChat from './MistralChat.astro';
 import UpstreamFiles from './UpstreamFiles.astro';
-import {qwen,baseOf,firstBytes,originalFirstBytes,mb,variant,type Package} from '@/lib/sii-torrent';
+import {qwen,mistral,licenseOf,baseOf,firstBytes,originalFirstBytes,mb,variant,type Package} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
 import {unfoldCommand} from '@/lib/torrent-commands';
 import {torrentCopy} from '@/lib/torrent-copy';
@@ -25,13 +26,13 @@ const command=unfoldCommand(r);
 const isMLX=r.output.endsWith('safetensors');
 const ratio=(r.original/r.size).toFixed(2);
 const timing=verified.find(a=>a.id===r.id);
-const short=split?'Kujirachan · CHiPS':r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B','').replace(/\s+/g,' ').replace('Sponge','').trim();
+const short=mistral(r)?r.title.split(' · ')[1]:split?'Kujirachan · CHiPS':r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B','').replace(/\s+/g,' ').replace('Sponge','').trim();
 const copy=t('Copy','Копировать','复制');
 ---
 <article class="tx-row" id={r.id} data-kind={r.kind} data-base={r.base} data-search={[r.title,r.file,r.repo,variant(r),isMLX?'apple silicon mlx':'gguf',base?'Sii Capsule':'Sii Sponge'].join(' ').toLowerCase()} data-hash={r.infohash} data-size={r.size}>
  <details name="tx-package" open={standalone}>
   <summary class="tx-grid">
-   <span class="tx-name"><span class="tx-kind" aria-hidden="true">{base?'💊':'🍰'}</span><span><b>{short}</b><small>{split?'Qwen4-35B-A3B':'LFM3-1.7B'} · {base?'Capsule':'Sponge'} <span class="tx-ready" hidden>✓ {t('Base found','База найдена','底模已匹配')}</span></small></span></span>
+   <span class="tx-name"><span class="tx-kind" aria-hidden="true">{base?'💊':'🍰'}</span><span><b>{short}</b><small>{split?'Qwen4-35B-A3B':mistral(r)?'Mistral 7B v0.3':'LFM3-1.7B'} · {base?'Capsule':'Sponge'} <span class="tx-ready" hidden>✓ {t('Base found','База найдена','底模已匹配')}</span></small></span></span>
    <span class="tx-format">{variant(r)}</span>
    <span class="tx-size">{mb(r.size)}</span>
    <span class="tx-ratio">{ratio}×</span>
@@ -71,6 +72,7 @@ const copy=t('Copy','Копировать','复制');
      {timing&&!split&&timing.seconds.length>0&&<p>{timing.median_seconds.toFixed(3)}s · M1 Pro · {timing.seconds.length===1?t('one run','один запуск','单次测试'):t('median of 3 runs with base','медиана 3 запусков с базой','已有底模，3 次测试中位数')}</p>}
     </div>
    </div>
+   {mistral(r)&&<MistralChat output={r.output} />}
    <div class="tx-p2p">
     <b>BitTorrent</b>
     <a class="tx-btn" href={receive(r.id,'magnet')}>🧲 {t('Magnet','Магнет','磁力链接')}</a>
@@ -83,6 +85,7 @@ const copy=t('Copy','Копировать','复制');
    <details class="tx-proof">
     <summary>✓ {t('Checksums and source','Хеши и источник','校验值与来源')} · SHA-256 / Ed25519</summary>
     <p><a href={source} target="_blank" rel="noreferrer">{r.repo} ↗</a> · <a href={original} rel="noreferrer">{t('Original file','Исходный файл','原始文件')} {split?' (GGUF · 1/2)':!converted&&'('+mb(r.original)+')'}</a></p>
+    {mistral(r)&&<p><a href={licenseOf(r).href}>Apache-2.0</a> · <a href={'/'+r.proofKey}>Ed25519 · .siit</a></p>}
     {second&&<><p><a href={'https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+encodeURIComponent(second.companion)} rel="noreferrer">GGUF · 2/2 ↗</a></p>
     <p class="tx-digest"><strong>SHA-256 · 2/2</strong> <code>{second.companion_sha256}</code></p>
     <p><a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a> · <a href={'/'+r.proofKey}>Ed25519 · .siit</a></p></>}

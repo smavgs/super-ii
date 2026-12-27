@@ -12,7 +12,7 @@ const {outputFiles}=await build({
  import {releaseFile} from './src/lib/transfer-route';
  import {POST} from './src/pages/api/torrent/device';
  import {GET as motor} from './src/pages/motor/download/[version]/[artifact]';
- import {rows,files} from './src/lib/sii-torrent';
+ import {rows,files,mistralBase,finetune} from './src/lib/sii-torrent';
  import {ledger,initLedger,HOUR} from './src/lib/transfer-ledger';
  import {matchedReleases} from './src/lib/transfer-catalog';
  import {transferIntent,receive} from './src/lib/transfer-intent';
@@ -51,6 +51,12 @@ const {outputFiles}=await build({
     matchedReleases({},'','external').length,matchedReleases({maxSizeBytes:4000000},'','all').length,
     matchedReleases({query:'Qwen4', license:'Apache-2.0'},'','all').length,
     matchedReleases({query:'Qwen4', license:'LFM'},'','all').length,
+    matchedReleases({query:'Mistral 7B v0.3'},'','all').length,
+    matchedReleases({query:'Mistral',license:'Apache-2.0'},'','all').length,
+    matchedReleases({query:'Mistral'},'capsules','all').length,
+    matchedReleases({query:'Mistral'},'sponges','all').length,
+    !!transferIntent(receive(mistralBase.id,'save')),!!transferIntent(receive(finetune.id,'save')),
+    transferIntent(receive(finetune.id,'magnet')),transferIntent(receive(finetune.id)),
     !!transferIntent(receive(rows[0].id)),transferIntent(receive(rows[0].id)+'&next=elsewhere'),
     transferIntent('/receive?item=../bad'),transferIntent(receive('U-1234567890','file'))]);
   if(path==='/device')return POST({request,locals});
@@ -77,7 +83,7 @@ const get=(path,headers={},method='GET')=>runtime.dispatchFetch(origin+path,{hea
 const post=(path,body,headers={})=>runtime.dispatchFetch(origin+path,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json',...headers}});
 try{
  assert.deepEqual(await (await get('/trial')).json(),[200,200,200,200,200,200,429,200,200,429,200,202,401,200,401]);
- assert.deepEqual(await (await get('/filters')).json(),[2,7,4,1,0,1,2,0,true,null,null,null]);
+ assert.deepEqual(await (await get('/filters')).json(),[2,12,5,1,0,1,2,0,7,6,5,1,true,true,null,null,true,null,null,null]);
  const missing=await (await get('/api/torrent/status')).json();
  assert.equal(missing.hosted.entries[row.infohash],false);
  for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/'+legacyClient.r2_key,'/motor']){
@@ -95,6 +101,22 @@ try{
  };
  await checkRange('/'+row.proofKey,{});
  await checkRange('/'+row.key,user);
+ for(const m of rows.filter(r=>r.id.startsWith('Mistral-'))){
+  const member={'x-fixture-user':'member-'+m.id,origin};
+  await checkRange('/'+m.proofKey,{});
+  await checkRange('/'+m.key,member);
+  const issued=await post(m.torrent+'?magnet=1',{},member);
+  assert.equal(issued.status,200);
+  const link=new URL((await issued.json()).magnet);
+  assert.equal(link.searchParams.get('xt'),'urn:btih:'+m.infohash);
+  const source=new URL(link.searchParams.get('ws')),descriptor=new URL(link.searchParams.get('xs'));
+  assert.equal(source.pathname,'/'+m.key);
+  assert.equal(descriptor.pathname,m.torrent);
+  assert.equal(source.search,descriptor.search);
+  assert.ok(Buffer.from(await (await get(descriptor.pathname+descriptor.search)).arrayBuffer()).includes(source.href));
+  await checkRange(source.pathname+source.search,{});
+  assert.equal((await get('/'+row.key+source.search,range)).status,401);
+ }
  assert.equal((await post(row.torrent+'?magnet=1',{},user)).status,403);
  const response=await post(row.torrent+'?magnet=1',{},{...user,origin});
  assert.equal(response.status,200);

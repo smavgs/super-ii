@@ -52,5 +52,30 @@
     "target": "e8b3f5eb5b0422609e4e43ce4ab29923a08e1df08e6d4a69387ad8b9ef1a8631",
     "companion": "Qwen4-35B-A3B-CHiPS-Abliterated-UD-Q4_K_M-00002-of-00002.gguf",
     "companion_sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+  },
+  "Mistral-7B-Instruct-v0.3-Heretic-Q4_K_M": {
+    "revision": "3c709a5f0068587313cfbb098bd0b23f4709099c",
+    "file": "Mistral-7B-Instruct-v0.3-heretic-Q4_K_M.gguf",
+    "target": "b14339ec70307cbfd9b4f7765a6ba0e195ebe8c8e2f09375b5e48db09419d292"
+  },
+  "Mistral-7B-Instruct-v0.3-0xA50C1A1-Heretic-Q4_K_M": {
+    "revision": "2a41351b81be70ca461a05d89712d94d855e6460",
+    "file": "Mistral-7B-Instruct-v0.3-Heretic.Q4_K_M.gguf",
+    "target": "be121783c7c43ba2fc2a3d3240cc75e63419ce950114666da7123b912b29d688"
+  },
+  "Mistral-7B-Instruct-v0.3-ThoxMesh-Open-Q4_K_M": {
+    "revision": "008d08a1e3e78cdc086e2c57662bf90d5447a315",
+    "file": "thoxmesh-open-7b-q4_k_m.gguf",
+    "target": "931f347f14727e6d3dbaa23574bb5f55db3960fa313b884a489992388b45267b"
+  },
+  "Mistral-7B-Instruct-v0.3-Liberated-Q4_K_M": {
+    "revision": "35b47e07611ec33baeae1e341343ad019581ef41",
+    "file": "Mistral-7B-Liberated-Q4_K_M.gguf",
+    "target": "17cb3a8ead73680e065d51618428ec41e0f63a305adec37ab8b05d987c9d05ff"
+  },
+  "Mistral-7B-Instruct-v0.3-Abliterated-Q4_K_M": {
+    "revision": "6dc4ce9ecfbf429d5894ad78e878022061a83750",
+    "file": "Mistral-7B-Instruct-v0.3-abliterated.Q4_K_M.gguf",
+    "target": "a53f0632d9ffe2a329b0a979626b226b7b0c959219d1ab03d295820cfedd9d15"
   }
 }

@@ -1,5 +1,5 @@
 ---
-import {mb,variant,baseOf,firstBytes,type Edition,qwen} from '@/lib/sii-torrent';
+import {mb,variant,baseOf,firstBytes,type Edition,qwen,finetune,mistral,editions} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
 import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
 interface Props { items:Edition[]; edition:string; featured:boolean }
@@ -12,7 +12,13 @@ const href=(mode:string)=>{
  return '/models'+(q.size?'?'+q:'')+'#catalog-results';
 };
 const links=[['',t('All models','Все модели','所有模型')],['capsules','💊 Sii Capsule'],['sponges','🍰 Sii Sponge']];
-const shown=featured&&items.length>2?[items.find(r=>qwen(r)&&r.kind==='siic')??items[0],items.find(r=>r.id.includes('Peymandc'))??items[1]]:items;
+const firstMistral=items.find(r=>mistral(r)&&r.kind==='siic');
+const shown=featured?items.filter(r=>r.kind==='siic'&&(qwen(r)||r.id.includes('Peymandc')||r===firstMistral)):items;
+const collection=shown.length===editions.filter(mistral).length&&shown.every(mistral);
+const capsules=shown.filter(r=>r.kind==='siic');
+const summary=collection
+ ?(capsules.length+1)+' '+t('Mistral variants','вариантов Mistral','个 Mistral 变体')+' · '+capsules.length+' '+t('Capsules','капсул','个胶囊')+' ('+mb(capsules.reduce((sum,r)=>sum+r.size,0))+') + 1 GGUF'
+ :featured?t('Featured Capsules','Популярные капсулы','精选胶囊'):t('Matching releases','Найдено выпусков','匹配版本')+' · '+items.length;
 ---
 <section class="tx-editions" data-no-translate>
  <nav class="button-row" aria-label={t('Model editions','Версии моделей','模型版本')}>
@@ -20,19 +26,20 @@ const shown=featured&&items.length>2?[items.find(r=>qwen(r)&&r.kind==='siic')??i
   <a href="/torrent">{torrentLabel} ↗</a>
  </nav>
  {shown.length>0&&<>
-  <p class="catalog-count">{featured?t('Featured Capsules','Популярные капсулы','精选胶囊'):t('Matching releases','Найдено выпусков','匹配版本')+' · '+items.length} <span> · {t('Sii Unfold · Apple Silicon','Sii Unfold · Apple Silicon','Sii Unfold · Apple Silicon')}</span></p>
+  <p class="catalog-count">{summary} <span> · {t('Sii Unfold · Apple Silicon','Sii Unfold · Apple Silicon','Sii Unfold · Apple Silicon')}</span></p>
+  {featured&&firstMistral&&<p><a href="/models?q=Mistral+7B+v0.3#catalog-results">{t('Explore all six Mistral 7B variants','Все шесть вариантов Mistral 7B','查看所有六个 Mistral 7B 变体')} ↗</a></p>}
   <div class="catalog-results">
    {shown.map(r=>{
     const base=baseOf(r);
     return <article class="catalog-card">
-     <div class="catalog-card__topline"><span>{r.repo.split('/')[0]}</span><span class="origin-badge">{base?'💊 Sii Capsule':'🍰 Sii Sponge'}</span></div>
+     <div class="catalog-card__topline"><span>{r.repo.split('/')[0]}</span><span class="origin-badge">{base?'💊 Sii Capsule':r.id===finetune.id?'GGUF':'🍰 Sii Sponge'}</span></div>
      <h2><a class="catalog-card__title-link" href={'/models/releases/sii/'+r.id}>{r.title}</a></h2>
      <div class="catalog-card__metadata">
       <span>{variant(r)}</span><span>{r.output.endsWith('.gguf')?'GGUF':'MLX'}</span>
-      <span>{'shards' in r?'Hugging Face · ':mb(r.original)+' → '}{mb(r.size)}</span>
-      {base&&<span>{t('With Sponge','С базой Sponge','含 Sponge')} · {mb(firstBytes(r))}</span>}
+      <span>{!('original' in r)?'Hugging Face · ':mb(r.original)+' → '}{mb(r.size)}</span>
+      {base&&!mistral(r)&&<span>{t('With Sponge','С базой Sponge','含 Sponge')} · {mb(firstBytes(r))}</span>}
      </div>
-     <div class="button-row">{r.kind!=='upstream'&&<a class="button button--yellow" href={receive(r.id)}>{t('Download','Скачать','下载')} · {mb(r.size)}</a>}<a class:list={[r.kind==='upstream'&&'button button--yellow']} href={'/models/releases/sii/'+r.id}>{r.kind==='upstream'?t('Get both files','Оба файла','获取两个文件'):t('View release','К выпуску','查看发布')} ↗</a></div>
+     <div class="button-row">{r.kind!=='upstream'&&<a class="button button--yellow" href={receive(r.id)}>{t('Download','Скачать','下载')} · {mb(r.size)}</a>}<a class:list={[r.kind==='upstream'&&'button button--yellow']} href={'/models/releases/sii/'+r.id}>{'url' in r?t('View GGUF','Открыть GGUF','查看 GGUF'):r.kind==='upstream'?t('Get both files','Оба файла','获取两个文件'):t('View release','К выпуску','查看发布')} ↗</a></div>
     </article>;
    })}
   </div>
