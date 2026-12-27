@@ -53,6 +53,11 @@
     "companion": "Qwen4-35B-A3B-CHiPS-Abliterated-UD-Q4_K_M-00002-of-00002.gguf",
     "companion_sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
   },
+  "Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M": {
+    "revision": "9798cc3261b6589d37b027d55cdd03a3a0dbe3a7",
+    "file": "Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf",
+    "target": "ef280ef4b83572e7caa559ad9c50738cfc53c0ef5d1ed02ede78cbb54e8332a9"
+  },
   "Mistral-7B-Instruct-v0.3-Heretic-Q4_K_M": {
     "revision": "3c709a5f0068587313cfbb098bd0b23f4709099c",
     "file": "Mistral-7B-Instruct-v0.3-heretic-Q4_K_M.gguf",

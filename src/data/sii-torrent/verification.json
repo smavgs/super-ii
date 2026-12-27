@@ -114,6 +114,17 @@
     "companion_sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
   },
   {
+    "id": "Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M",
+    "source": "Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M.siic",
+    "target_sha256": "ef280ef4b83572e7caa559ad9c50738cfc53c0ef5d1ed02ede78cbb54e8332a9",
+    "seconds": [
+      42.89
+    ],
+    "median_seconds": 42.89,
+    "matches": true,
+    "scope": "One offline restore on an M1 Pro with external storage. Network and chat startup excluded."
+  },
+  {
     "id": "Mistral-7B-Instruct-v0.3-Heretic-Q4_K_M",
     "source": "Mistral-7B-Instruct-v0.3-Heretic-Q4_K_M.siic",
     "target_sha256": "b14339ec70307cbfd9b4f7765a6ba0e195ebe8c8e2f09375b5e48db09419d292",

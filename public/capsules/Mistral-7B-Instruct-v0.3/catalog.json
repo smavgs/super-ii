@@ -56,6 +56,53 @@
   },
   "capsules": [
     {
+      "id": "Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M",
+      "title": "Mistral 7B Instruct v0.3 · Finetune · Q4_K_M",
+      "upstream_repo": "mradermacher/Mistral-7B-Instruct-v0.3-finetune-GGUF",
+      "target_filename": "Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf",
+      "tags": [
+        "mistral",
+        "gguf"
+      ],
+      "target_sha256": "ef280ef4b83572e7caa559ad9c50738cfc53c0ef5d1ed02ede78cbb54e8332a9",
+      "siic_file": "Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M.siic",
+      "siit_file": "Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M.siit",
+      "original_size_bytes": 4372816096,
+      "required_sponge_name": "DuoNeural-Mistral-7B-Instruct-v0.3-Q4_K_M-faffb3a6.gguf",
+      "required_sponge_size_bytes": 4372815872,
+      "required_sponge_sha256": "1234d1ae4fca93ba3c2179c48164b9132f5c309e804696ea427cf1d82ee0ed2a",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "DuoNeural Mistral 7B Instruct v0.3 Q4_K_M · faffb3a6",
+          "url": "https://huggingface.co/DuoNeural/Mistral-7B-Instruct-v0.3-GGUF/resolve/faffb3a6b9f31636d7e974217824ee7375621aa1/Mistral-7B-Instruct-v0.3-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 88654785,
+      "siic_sha256": "b2bd002b490c6c6ab91ee7e3e75defb1392aab023b2af2626069dd40920a291f",
+      "siit_sha256": "f08bbb2b3875bf4a33d613cc8bf188b56041bd0d9b7d2db54626641ea930096f",
+      "r2_siic_key": "capsules/Mistral-7B-Instruct-v0.3/Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Mistral-7B-Instruct-v0.3/Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 42.89,
+      "license": null,
+      "public_url": "https://superii.site/capsules/Mistral-7B-Instruct-v0.3/Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M.siic",
+      "first_use_bytes": 4461470657,
+      "distribution": "By permission for Super ii and BitTorrent",
+      "attribution": "Fine-tune by Norah2030 · GGUF by mradermacher · Capsule by Super ii",
+      "fine_tune_url": "https://huggingface.co/Norah2030/Mistral-7B-Instruct-v0.3-finetune/tree/d78189138db6c6bbc0f8b5b94fbcf99f710d6ad2",
+      "source_revision": "9798cc3261b6589d37b027d55cdd03a3a0dbe3a7",
+      "source_file": "Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Mistral-7B-Instruct-v0.3/Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M.siic.torrent",
+      "prefix_sha256": "8a372386ac28e625a4cb100af7be28ee04b302b711bcbebeb80152286f34853c",
+      "model_page": "https://superii.site/models/releases/sii/Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M",
+      "unfold_command": "sii-open \"Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M.siic\""
+    },
+    {
       "id": "Mistral-7B-Instruct-v0.3-Heretic-Q4_K_M",
       "title": "Mistral 7B Instruct v0.3 · Heretic · Q4_K_M",
       "upstream_repo": "saidutta69/Mistral-7B-Instruct-v0.3-heretic",
@@ -279,21 +326,7 @@
   "sponges": [],
   "packaging": "Super ii packaged the original Q4_K_M files as signed Sii Capsules. Unfold restores the upstream bytes unchanged.",
   "hardware_requirement": "Sii Unfold 0.5.1 for macOS on Apple Silicon. Local chat requires llama-server and Python 3.9 or later.",
-  "upstream_models": [
-    {
-      "id": "Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M",
-      "title": "Mistral 7B Instruct v0.3 · Finetune · Q4_K_M",
-      "size": 4372816096,
-      "output": "Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf",
-      "file": "Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf",
-      "repo": "mradermacher/Mistral-7B-Instruct-v0.3-finetune-GGUF",
-      "revision": "9798cc3261b6589d37b027d55cdd03a3a0dbe3a7",
-      "target": "ef280ef4b83572e7caa559ad9c50738cfc53c0ef5d1ed02ede78cbb54e8332a9",
-      "url": "https://huggingface.co/mradermacher/Mistral-7B-Instruct-v0.3-finetune-GGUF/resolve/9798cc3261b6589d37b027d55cdd03a3a0dbe3a7/Mistral-7B-Instruct-v0.3-finetune.Q4_K_M.gguf",
-      "license": null,
-      "model_page": "https://superii.site/models/releases/sii/Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M"
-    }
-  ],
+  "upstream_models": [],
   "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
   "license": "https://superii.site/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt",
   "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt",

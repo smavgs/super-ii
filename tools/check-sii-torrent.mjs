@@ -6,13 +6,13 @@ import {build} from 'esbuild';
 import {inspectCapsuleFile} from '../public/capsules/LFM3-1.7B/inspect_capsule_browser.mjs';
 
 const output=await build({
- stdin:{contents:"export * from './src/lib/sii-torrent';export * from './src/lib/sii-swarm';export * from './src/lib/check-torrent-file';export * from './src/lib/torrent-commands';export * from './src/pages/api/torrent/shelf';",resolveDir:process.cwd()},
+ stdin:{contents:"export * from './src/lib/sii-torrent';export * from './src/lib/torrent-copy';export * from './src/lib/sii-swarm';export * from './src/lib/check-torrent-file';export * from './src/lib/torrent-commands';export * from './src/pages/api/torrent/shelf';",resolveDir:process.cwd()},
  bundle:true,write:false,platform:'node',format:'esm',plugins:[{name:'fixture',setup(b){
   b.onResolve({filter:/^@\/lib\/(db|auth)$/},args=>({path:args.path,namespace:'fixture'}));
   b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
  }}]
 });
-const {rows,files,client,legacyClient,upstream,finetune,mistralBase,mistral,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const {rows,editions,transferLabel,files,client,legacyClient,upstream,finetune,mistralBase,mistral,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
 const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
@@ -30,8 +30,8 @@ assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d
 for(const ref of [catalog.client_installer,catalog.browser_inspector]){
  const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
 }
-assert.equal(new Set(rows.map(r=>r.infohash)).size,15);
-assert.equal(m7.capsules.length,5);
+assert.equal(new Set(rows.map(r=>r.infohash)).size,16);
+assert.equal(m7.capsules.length,6);
 assert.equal(m7.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
 assert.equal(m7.client_binaries[0].sha256,client.sha256);
 assert.equal(m7.base_sponge_direct.hosted_on_r2,false);
@@ -41,17 +41,36 @@ assert.equal(m7.base_sponge_direct.shards[0].direct_url,mistralBase.url);
 assert.equal(m7.chat_helper.path,'/clients/mistral-chat.py');
 const helper=await read('public'+m7.chat_helper.path);
 assert.equal(digest(helper),m7.chat_helper.sha256);
-assert.deepEqual(m7.upstream_models.map(r=>r.id),[finetune.id]);
-assert.equal(licenseOf(finetune).name,'Unspecified');
-assert.equal(rows.some(r=>r.target===finetune.target),false);
-for(const r of [mistralBase,finetune]){
- assert.ok(possibleReleases(r.size).some(e=>e.id===r.id));
- assert.equal(r.url,'https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+r.file);
- assert.match(r.revision,/^[0-9a-f]{40}$/);
+assert.deepEqual(m7.upstream_models,[]);
+assert.equal(new Set(editions.map(r=>r.id)).size,editions.length);
+assert.equal(finetune.kind,'siic');
+assert.equal(finetune.size,88654785);
+assert.equal(finetune.sha,'b2bd002b490c6c6ab91ee7e3e75defb1392aab023b2af2626069dd40920a291f');
+assert.equal(finetune.target,'ef280ef4b83572e7caa559ad9c50738cfc53c0ef5d1ed02ede78cbb54e8332a9');
+assert.equal(licenseOf(finetune).name,'By permission');
+const fine=m7.capsules.find(c=>c.id===finetune.id);
+assert.equal(fine.license,null);
+assert.match(fine.attribution,/Norah2030.*mradermacher.*Super ii/);
+assert.equal(fine.distribution,'By permission for Super ii and BitTorrent');
+assert.ok(Buffer.from(metainfo[finetune.file],'base64').includes(Buffer.from(fine.attribution)));
+assert.deepEqual(possibleReleases(finetune.original).map(r=>r.id),[finetune.id]);
+assert.deepEqual(possibleReleases(finetune.size).map(r=>r.id),[finetune.id]);
+for(const lang of ['en','ru','zh-CN']){
+ assert.equal(transferLabel(lang,upstream.kind),transferLabel(lang,mistralBase.kind));
+ assert.equal(transferLabel(lang,'siis'),transferLabel(lang,mistralBase.kind));
+ assert.notEqual(transferLabel(lang,finetune.kind),transferLabel(lang,mistralBase.kind));
 }
+assert.equal(transferLabel('en',mistralBase.kind),'Get base');
+assert.equal(transferLabel('en',finetune.kind),'Download');
+assert.ok(possibleReleases(mistralBase.size).some(e=>e.id===mistralBase.id));
+assert.equal(mistralBase.url,'https://huggingface.co/'+mistralBase.repo+'/resolve/'+mistralBase.revision+'/'+mistralBase.file);
+assert.match(mistralBase.revision,/^[0-9a-f]{40}$/);
 const notice=await read('public/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt');
 assert.ok(notice.includes('Apache License'));
-assert.equal(rows.filter(mistral).reduce((sum,r)=>sum+r.size,0),739660597);
+assert.ok(notice.includes(fine.fine_tune_url)&&notice.includes(finetune.target));
+assert.ok(notice.includes('Distributed by permission on Super ii and BitTorrent.'));
+assert.equal(m7.capsules.filter(c=>c.license==='Apache-2.0').length,5);
+assert.equal(rows.filter(mistral).reduce((sum,r)=>sum+r.size,0),828315382);
 for(const r of rows.filter(mistral)){
  const c=m7.capsules.find(c=>c.id===r.id);
  assert.equal(baseOf(r).target,mistralBase.target);
@@ -61,7 +80,7 @@ for(const r of rows.filter(mistral)){
  assert.equal(r.output,c.target_filename);
  assert.ok(notice.includes(r.repo));
 }
-for(const r of [...rows.filter(mistral),finetune]){
+for(const r of rows.filter(mistral)){
  assert.ok(helper.includes(r.target));
  const command=localChatCommand(r.output,m7.chat_helper.sha256);
  assert.ok(command.includes(m7.chat_helper.sha256)&&command.includes('./'+r.output));
@@ -147,6 +166,8 @@ assert.equal((await POST(session('a',rows[0].id,'https://example.org'))).status,
 assert.equal((await POST(session('a','unlisted'))).status,400);
 assert.equal((await POST(session('a',rows[0].id))).status,200);
 assert.deepEqual((await (await GET(session('a'))).json()).ids,[rows[0].id]);
+assert.equal((await POST(session('a',finetune.id))).status,200);
+assert.deepEqual((await (await GET(session('a'))).json()).ids,[rows[0].id,finetune.id]);
 assert.deepEqual((await (await GET(session('b'))).json()).ids,[]);
 
 // This check runs before the site build, and again on the public output.

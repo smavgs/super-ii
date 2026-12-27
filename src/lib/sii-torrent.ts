@@ -1,18 +1,23 @@
 import mistralData from '../data/sii-torrent/mistral.json';
 import release from '../data/sii-torrent/release.json';
 
-export const {rows,client,legacyClient}=release;
+export const {client,legacyClient}=release;
+export const rows=release.rows.map(row=>{
+ const kind=row.kind;
+ if(kind!=='siic'&&kind!=='siis')throw new Error('Unknown Sii package type');
+ return {...row,kind} as const;
+});
 export const upstream={...release.upstream,kind:'upstream' as const};
 export const mistralBase={...mistralData.base,kind:'upstream' as const};
-export const finetune={...mistralData.original,kind:'upstream' as const};
-export const external=[upstream,finetune,mistralBase];
+export const finetune=rows.find(r=>r.id===mistralData.finetune.id)!;
+export const finetuneSource=mistralData.finetune.source;
+export const external=[upstream,mistralBase];
 export type Edition=Package|typeof external[number];
 export const editions:Edition[]=[...rows,...external];
 export const mistral=(r:Edition)=>r.id.startsWith('Mistral-7B-Instruct-v0.3-');
 export const qwen=(r:Edition)=>r.id.startsWith('Qwen4-35B-A3B-');
-export const licenseOf=(r:Edition)=>r.id===finetune.id
- ?{href:'https://huggingface.co/'+finetune.repo+'/tree/'+finetune.revision,name:'Unspecified'}
- :mistral(r)?{href:'/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt',name:'Apache-2.0'}
+export const licenseOf=(r:Edition)=>mistral(r)
+ ?{href:'/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt',name:r.id===finetune.id?'By permission':'Apache-2.0'}
  :qwen(r)
  ?{href:'/capsules/Qwen4-35B-A3B/LICENSE.txt',name:'Apache-2.0'}
  :{href:'/capsules/LFM3-1.7B/LICENSE.txt',name:'LFM Open License v1.0'};
