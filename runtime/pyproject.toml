@@ -14,21 +14,21 @@ dependencies = [
   "cryptography==51.0.1",
   "datasets==5.2.0",
   "ddgs==9.16.1",
-  "fastapi==0.168.3",
+  "fastapi==0.168.4",
   "gguf==0.19.0",
   "hf-xet==1.8.2",
   "huggingface-hub==2.4.0",
   "httpx==0.29.0",
   "nbformat==5.11.1",
   "pillow==13.0.0",
-  "psycopg[binary]==3.3.10",
+  "psycopg[binary]==3.3.11",
   "pydantic-settings==2.16.4",
   "pyarrow==27.0.0",
   "python-multipart==0.0.37",
   "safetensors==0.8.0",
   "sentencepiece==0.2.3",
   "tiktoken==0.14.0",
-  "tokenizers==0.23.3",
+  "tokenizers==1.0.1",
   "transformers==5.27.1",
   "uvicorn[standard]==0.58.0",
 ]
@@ -43,7 +43,7 @@ spaces = [
   "meteorjson[orjson]==3.13.0",
 ]
 test = [
-  "httpx2==2.18.1",
+  "httpx2==2.18.2",
   "pytest==9.2.0",
   "ruff==0.17.8",
 ]
