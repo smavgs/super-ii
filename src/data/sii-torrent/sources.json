@@ -82,5 +82,55 @@
     "revision": "6dc4ce9ecfbf429d5894ad78e878022061a83750",
     "file": "Mistral-7B-Instruct-v0.3-abliterated.Q4_K_M.gguf",
     "target": "a53f0632d9ffe2a329b0a979626b226b7b0c959219d1ab03d295820cfedd9d15"
+  },
+  "Dory2.0-4B-CHiPS-Abliterated-Q4_K_M": {
+    "revision": "3bbd93108bd40bc25564eabb6a4d31744f62aeae",
+    "file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.gguf",
+    "target": "426bb9d68722ff47a41f8bd6eb5b216675602cdf690f66ea14c844f505e65cef"
+  },
+  "Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M": {
+    "revision": "24c6f01b06c3fc799bdc31aabe0cc6e4f4065df1",
+    "file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-Q4_K_M.gguf",
+    "target": "db5385bfb08b0341a4fa6017387dad723045fb3a8e636f030cbdcf5315d14462"
+  },
+  "Dory2.0-4B-OBLITERATED-INT4-Q4_K_M": {
+    "revision": "a130672d86c42f3084dfedb9e52eeb71e8fa37e6",
+    "file": "Dory2.0-4B-OBLITERATED-Q4_K_M.gguf",
+    "target": "eee9e05aa4b8e5add5a4ee05f8e5e2ec187a44b960c6d1cafacdde5b8d67178f"
+  },
+  "Dory2.0-4B-JA-Agent-v2-Q4_K_M": {
+    "revision": "7bb5bb35bd7434cabccdf76fcd9e43db620569fe",
+    "file": "dory2.0-4b-ja-v2-Q4_K_M.gguf",
+    "target": "eb1b3f8b6dcaf1c434280d177363a8c842caac39432bc113685d412b7842f90a"
+  },
+  "Dory2.0-4B-Chuuni-v2-Q4_K_M": {
+    "revision": "4343924ebef2016442a8c93b6a6642aebb46d198",
+    "file": "Dory2-4B-Chuuni-v2-Q4_K_M.gguf",
+    "target": "a57664b015516e21d54a7987da0cc073488c523aec80712c54f43af87af0c4a3"
+  },
+  "Dory2.0-4B-EEU-Abliterated-Q4_K_M": {
+    "revision": "ed34e2b6d63d398e6b872abdccd20c26ee39b520",
+    "file": "EEU-Dory2.0-4B-Abliterated-Q4_K_M.gguf",
+    "target": "11f0f67bccc75f71bf7546102c98190d27e5b1fae9e2ed1f07c15bd7e510ea6a"
+  },
+  "Dory2.0-4B-CHiPS-Abliterated-Q8_0": {
+    "revision": "3bbd93108bd40bc25564eabb6a4d31744f62aeae",
+    "file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-Q8_0.gguf",
+    "target": "9743b320cee5d576b8d672ee21b611e2a9271b2996a395a8dbfea0ef2a072358"
+  },
+  "Dory2.0-4B-javiermtinez-Abliterated-Q8_0": {
+    "revision": "24c6f01b06c3fc799bdc31aabe0cc6e4f4065df1",
+    "file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-Q8_0.gguf",
+    "target": "24310ec44f3585bc79a2bccd576d98ab4f96fd9fe7219d7ad5bfdd3bc994df42"
+  },
+  "Dory2.0-4B-Chuuni-v2-Q8_0": {
+    "revision": "4343924ebef2016442a8c93b6a6642aebb46d198",
+    "file": "Dory2-4B-Chuuni-v2-Q8_0.gguf",
+    "target": "2c4c01cc1bf575bbd14ef4ae2dbf099d4975fc40aaca604cd310b81078b625f7"
+  },
+  "Dory2.0-4B-OBLITERATED-Q8_0": {
+    "revision": "1df44e114d394e3acfa081487f5ceb88f75ce047",
+    "file": "Dory2.0-4B-OBLITERATED-Q8_0.gguf",
+    "target": "b67665408e92265a1a7a5a71cfa2e7d0521480fe9d185659c47741aa0fdf973f"
   }
 }

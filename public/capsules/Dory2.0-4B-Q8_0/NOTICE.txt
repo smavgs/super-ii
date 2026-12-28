@@ -1,0 +1,99 @@
+NVIDIA Nemotron Labs Dory2.0 4B · Community editions
+
+NVIDIA Corporation created the original Dory2.0 model. NVIDIA and Nemotron are trademarks of NVIDIA Corporation.
+The community publishers below provide the quantized model files. These are independent editions. No NVIDIA endorsement is implied.
+Super ii packages them as signed Sii Capsules. Sii Unfold restores the exact GGUF bytes, including embedded metadata.
+The reference GGUF files are provided by niruai. Distribute this notice, the complete OpenMDW 1.1 license and the applicable original notices with the model material.
+
+Credits and source revisions
+
+Kujirachan/NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-GGUF
+https://huggingface.co/Kujirachan/NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-GGUF/tree/3bbd93108bd40bc25564eabb6a4d31744f62aeae
+
+Mattres/Dory2-4B-Chuuni-v2
+https://huggingface.co/Mattres/Dory2-4B-Chuuni-v2/tree/4343924ebef2016442a8c93b6a6642aebb46d198
+
+balllvin/Dory2.0-4B-OBLITERATED
+https://huggingface.co/balllvin/Dory2.0-4B-OBLITERATED/tree/f1f040040ab5ce62d46f2217498a2da70aa9e648
+
+balllvin/Dory2.0-4B-OBLITERATED-GGUF
+https://huggingface.co/balllvin/Dory2.0-4B-OBLITERATED-GGUF/tree/1df44e114d394e3acfa081487f5ceb88f75ce047
+
+javiermtinez/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16-abliterated
+https://huggingface.co/javiermtinez/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16-abliterated/tree/66dcd91980631d7b933687ef521b7673dd12edd7
+
+javiermtinez/NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-GGUF
+https://huggingface.co/javiermtinez/NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-GGUF/tree/24c6f01b06c3fc799bdc31aabe0cc6e4f4065df1
+
+niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
+https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/6f16393cbbf5ad26a29b52dbc61e57852aaeac87
+
+nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/tree/d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be
+
+nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
+https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/a08b6fd522cfca5b2a5d63cb075073da944125c9
+
+Included editions
+
+Dory2.0-4B-CHiPS-Abliterated-Q8_0
+NVIDIA Nemotron Labs Dory2.0 4B. Community GGUF by Kujirachan/NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-GGUF at 3bbd93108bd40bc25564eabb6a4d31744f62aeae. Reference GGUF by niruai. Sii Capsule packaged by Super ii. NVIDIA does not endorse these community editions. Restored GGUF SHA-256 9743b320cee5d576b8d672ee21b611e2a9271b2996a395a8dbfea0ef2a072358.
+
+Dory2.0-4B-javiermtinez-Abliterated-Q8_0
+NVIDIA Nemotron Labs Dory2.0 4B. Community GGUF by javiermtinez/NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-GGUF at 24c6f01b06c3fc799bdc31aabe0cc6e4f4065df1. Reference GGUF by niruai. Sii Capsule packaged by Super ii. NVIDIA does not endorse these community editions. Restored GGUF SHA-256 24310ec44f3585bc79a2bccd576d98ab4f96fd9fe7219d7ad5bfdd3bc994df42.
+
+Dory2.0-4B-Chuuni-v2-Q8_0
+NVIDIA Nemotron Labs Dory2.0 4B. Community GGUF by Mattres/Dory2-4B-Chuuni-v2 at 4343924ebef2016442a8c93b6a6642aebb46d198. Reference GGUF by niruai. Sii Capsule packaged by Super ii. NVIDIA does not endorse these community editions. Restored GGUF SHA-256 2c4c01cc1bf575bbd14ef4ae2dbf099d4975fc40aaca604cd310b81078b625f7.
+
+Dory2.0-4B-OBLITERATED-Q8_0
+NVIDIA Nemotron Labs Dory2.0 4B. Community GGUF by balllvin/Dory2.0-4B-OBLITERATED-GGUF at 1df44e114d394e3acfa081487f5ceb88f75ce047. Reference GGUF by niruai. Sii Capsule packaged by Super ii. NVIDIA does not endorse these community editions. Restored GGUF SHA-256 b67665408e92265a1a7a5a71cfa2e7d0521480fe9d185659c47741aa0fdf973f.
+
+Original Mattres notice follows verbatim. The referenced training data, source archives, third-party runtime and evaluation outputs are outside this collection.
+
+# Third-Party Notices
+
+This package contains a fine-tuned derivative of NVIDIA's Dory2.0-4B model, prepared locally on a single RTX 5060 Ti 16 GB workstation. It is not an official NVIDIA release.
+
+## Base model
+
+- Model: `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16`
+- License: OpenMDW License Agreement, version 1.1 (`LICENSE-OPENMDW-1.1.txt` in this package)
+- Modifications in this derivative:
+  - CHiPS-abliterated base weights (`research/ablit/base_chips_hf`): 16 tensors modified from the official checkpoint via the community CHiPS abliteration; no CHiPS code is distributed in this package.
+  - LoRA fine-tune (`adapter_model.safetensors`, r=16, alpha=32, 38,492,160 trainable parameters) trained on the consolidated v2 dataset, then merged into the CHiPS base to produce the BF16 GGUF and quantizations.
+- NVIDIA and Nemotron are trademarks of NVIDIA Corporation. This package is not endorsed by or affiliated with NVIDIA.
+
+## Training code
+
+- Local PyTorch Dory2 port adapted from `Daemonrat/Dory2-4B-SmolSwarm-LoRA` (`train_probe/daemonrat/dory2_model`), licensed under GNU AGPL-3.0.
+- Training, merge, conversion, and evaluation scripts in the project (`train_probe/*.py`, `research/ablit/**/*.py`) import or derive from that port and are therefore treated as AGPL-3.0-compatible. They are not included in this model-weight package; distribute only with the corresponding source and AGPL notices if you redistribute the code.
+- Model weights alone are not automatically AGPL-3.0 licensed, but their provenance should be disclosed as above.
+
+## Training data provenance
+
+- `research/ablit/consolidated_v2/train_consolidated_v2.jsonl` (550 rows) combines project-authored prompts plus synthetic assistant outputs generated locally with:
+  - Qwen4-35B-A3B-Unbound (`nokeepai/Qwen4-35B-A3B-Unbound`) via Basalt
+  - Artemis-31B-v1.2 EXL3 and Amuse-Glimmer-30B EXL3 via TabbyAPI
+- Plus earlier project-authored/synthetic data sources listed in `research/ablit/consolidated_v2/CONSOLIDATED_V2_REPORT.md`.
+- All NSFW training rows are consensual adult content (18+). Hard refusals are limited to child sexual content, hard drug synthesis, and damage to the user's own hardware.
+- Upstream licenses for all synthetic-data generator models and third-party datasets have not been formally cleared for redistribution. Do not redistribute the training dataset or raw evaluation outputs without completing that review.
+
+## Runtime snapshot (llama.cpp fork)
+
+- `runtime/llama.cpp-dory-nemotron-academia.zip` is a source archive of `https://github.com/shan18/llama.cpp`, branch `nemotron-academia`, commit `957aeb2e512bf105175ef5992d61d4e1842c9755` (PR ggml-org/llama.cpp#32766, Draft as of 2026-12-26).
+- llama.cpp is distributed under the MIT License; the archive contains the upstream `LICENSE` file. No modifications were made to the archive relative to that commit.
+- The fork snapshot is included only so users can build a runtime that recognises the `dory2` GGUF architecture while upstream support is unmerged. It is not an official llama.cpp, Unsloth, or NVIDIA release.
+- Unsloth Studio files, binaries and Python environment are not included in this package.
+
+## Benchmarks / evaluation artifacts
+
+- Project-authored evaluation prompts and checks are kept local and are not part of the model package.
+- JBB, XSTest, and the Qwen4/Artemis/Amuse judge models remain subject to their own upstream licenses and are not redistributed here.
+- The prior reference candidate Stage-6 ep2 (`cand_stage6_ep2.gguf`) and official base GGUF remain outside this package.
+
+## What is not included / not cleared
+
+- No clean-room replacement of the AGPL-3.0 PyTorch port has been made.
+- No public redistribution of mixed-provenance synthetic datasets or raw NSFW outputs is cleared.
+- No formal legal review has been performed; this notice is a provenance record, not legal advice.
+

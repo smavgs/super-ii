@@ -1,0 +1,31 @@
+{
+  "bases": [
+    {
+      "id": "Dory2.0-4B-niruai-Q4_K_M",
+      "title": "niruai · Dory2.0 4B (Q4_K_M)",
+      "repo": "niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "revision": "6f16393cbbf5ad26a29b52dbc61e57852aaeac87",
+      "output": "Dory2.0-4B-Q4_K_M.gguf",
+      "file": "Dory2.0-4B-Q4_K_M.gguf",
+      "size": 2693927648,
+      "target": "33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99",
+      "url": "https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/6f16393cbbf5ad26a29b52dbc61e57852aaeac87/Dory2.0-4B-Q4_K_M.gguf"
+    },
+    {
+      "id": "Dory2.0-4B-niruai-Q8_0",
+      "title": "niruai · Dory2.0 4B (Q8_0)",
+      "repo": "niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "revision": "6f16393cbbf5ad26a29b52dbc61e57852aaeac87",
+      "output": "Dory2.0-4B-Q8_0.gguf",
+      "file": "Dory2.0-4B-Q8_0.gguf",
+      "size": 4386247392,
+      "target": "135dc9612a8ec0cc9ec32bf7e58b54133abe8c25775ba9402f7ad0b822e6b385",
+      "url": "https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/6f16393cbbf5ad26a29b52dbc61e57852aaeac87/Dory2.0-4B-Q8_0.gguf"
+    }
+  ],
+  "chat": {
+    "path": "/clients/dory-chat.py",
+    "sha256": "d721dc35d639893beca8c48a0da9ce842579597b16ca34b3a334f0f7f85bc331"
+  },
+  "runtime": "https://github.com/shan18/llama.cpp/tree/c7a2009584dce855eb7dece379010e89f1ceb521"
+}

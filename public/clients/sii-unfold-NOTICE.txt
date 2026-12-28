@@ -16,6 +16,10 @@ model license is available at https://superii.site/capsules/LFM3-1.7B/LICENSE.tx
 The Qwen4 release includes its license and attribution at
 https://superii.site/capsules/Qwen4-35B-A3B/LICENSE.txt
 
+NVIDIA Nemotron Labs Dory2.0 4B community credits, OpenMDW 1.1 and notices
+https://superii.site/capsules/Dory2.0-4B-Q4_K_M/LICENSE.txt
+https://superii.site/capsules/Dory2.0-4B-Q8_0/LICENSE.txt
+
 Mistral 7B Instruct v0.3 credits and terms for each variant are at
 https://superii.site/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt
 

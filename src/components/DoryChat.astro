@@ -1,0 +1,16 @@
+---
+import {localChatCommand} from '@/lib/torrent-commands';
+import {chat,runtime} from '@/data/sii-torrent/dory.json';
+import {torrentCopy} from '@/lib/torrent-copy';
+interface Props {output:string}
+const t=torrentCopy(Astro.locals.locale);
+const command=localChatCommand(Astro.props.output,chat.sha256,'dory');
+---
+<details class="tx-proof">
+ <summary>👾 {t('Chat on your Mac','Чат на Mac','在 Mac 上聊天')} · Dory2 · {t('1–4 loops','1–4 цикла','1–4 次循环')}</summary>
+ <p>{t('Use Python 3.9+ and a llama-server built with Dory2 support.','Нужны Python 3.9+ и сборка llama-server с поддержкой Dory2.','请使用 Python 3.9+ 和支持 Dory2 的 llama-server。')} <a href={runtime} rel="noreferrer">{t('Tested source','Проверенный исходный код','已验证源码')} ↗</a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF#llamacpp" rel="noreferrer">{t('Build guide','Инструкция по сборке','编译指南')} ↗</a></p>
+ <p>{t('Keep the restored GGUF in Downloads. If needed, set DORY_SERVER to the full path of your llama-server. Run in Terminal with 2 loops or change the last number to 1, 3 or 4.','Оставьте GGUF в «Загрузках». При необходимости укажите полный путь к llama-server в DORY_SERVER. Запустите в Терминале с двумя циклами или замените последнюю цифру на 1, 3 или 4.','将还原的 GGUF 保存在下载目录。如有需要，将 DORY_SERVER 设为 llama-server 完整路径。在终端运行，默认循环 2 次，也可将末尾的数字改为 1、3 或 4。')}</p>
+ <div class="tx-command"><code>{command}</code><button class="tx-btn" data-copy={command}>{t('Copy','Копировать','复制')}</button></div>
+ <p><code>/new</code> {t('New chat','Новый чат','新对话')} · <code>/quit</code> {t('Exit','Выход','退出')} · <a href={chat.path} download>{t('Download script','Скачать скрипт','下载脚本')}</a></p>
+ <p class="tx-note">{t('The script verifies the GGUF and keeps chats on this Mac. Some community editions change refusal behavior and may produce unsafe answers.','Скрипт проверяет GGUF. Чат остаётся на Mac. В некоторых версиях изменено поведение при отказе, ответы могут быть небезопасными.','脚本会校验 GGUF，对话保留在本机。部分社区版本会改变拒答行为，可能生成不安全的回答。')}</p>
+</details>

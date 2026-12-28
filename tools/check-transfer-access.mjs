@@ -55,6 +55,10 @@ const {outputFiles}=await build({
     matchedReleases({query:'Mistral',license:'Apache-2.0'},'','all').length,
     matchedReleases({query:'Mistral'},'capsules','all').length,
     matchedReleases({query:'Mistral'},'sponges','all').length,
+    matchedReleases({query:'NVIDIA Nemotron Dory2.0'},'capsules','all').length,
+    matchedReleases({query:'Dory2.0 Q4_K_M'},'capsules','all').length,
+    matchedReleases({query:'Dory2.0 Q8_0'},'capsules','all').length,
+    matchedReleases({query:'Dory2.0'},'sponges','all').length,
     !!transferIntent(receive(mistralBase.id,'save')),!!transferIntent(receive(finetune.id,'save')),
     transferIntent(receive(finetune.id,'magnet'))?.kind,transferIntent(receive(finetune.id))?.kind,
     transferIntent(receive(mistralBase.id,'magnet')),transferIntent(receive(mistralBase.id)),
@@ -86,7 +90,7 @@ const get=(path,headers={},method='GET')=>runtime.dispatchFetch(origin+path,{hea
 const post=(path,body,headers={})=>runtime.dispatchFetch(origin+path,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json',...headers}});
 try{
  assert.deepEqual(await (await get('/trial')).json(),[200,200,200,200,200,200,429,200,200,429,200,202,401,200,401]);
- assert.deepEqual(await (await get('/filters')).json(),[2,13,5,1,0,1,2,0,7,6,6,1,true,true,'torrent','model',null,null,['Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M'],0,true,null,null,null]);
+ assert.deepEqual(await (await get('/filters')).json(),[2,23,7,1,0,1,2,0,7,6,6,1,10,6,4,2,true,true,'torrent','model',null,null,['Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M'],0,true,null,null,null]);
  const missing=await (await get('/api/torrent/status')).json();
  assert.equal(missing.hosted.entries[row.infohash],false);
  for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/'+legacyClient.r2_key,'/motor']){
@@ -104,7 +108,7 @@ try{
  };
  await checkRange('/'+row.proofKey,{});
  await checkRange('/'+row.key,user);
- for(const m of rows.filter(r=>r.id.startsWith('Mistral-'))){
+ for(const m of rows.filter(r=>r.id.startsWith('Mistral-')||r.id.startsWith('Dory2.0-'))){
   const member={'x-fixture-user':'member-'+m.id,origin};
   await checkRange('/'+m.proofKey,{});
   await checkRange('/'+m.key,member);

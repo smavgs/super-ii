@@ -12,7 +12,7 @@ const output=await build({
   b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
  }}]
 });
-const {rows,editions,transferLabel,files,client,legacyClient,upstream,finetune,mistralBase,mistral,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const {rows,editions,transferLabel,files,client,legacyClient,upstream,finetune,mistralBase,mistral,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
 const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
@@ -30,7 +30,7 @@ assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d
 for(const ref of [catalog.client_installer,catalog.browser_inspector]){
  const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
 }
-assert.equal(new Set(rows.map(r=>r.infohash)).size,16);
+assert.equal(new Set(rows.map(r=>r.infohash)).size,26);
 assert.equal(m7.capsules.length,6);
 assert.equal(m7.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
 assert.equal(m7.client_binaries[0].sha256,client.sha256);
@@ -88,6 +88,55 @@ for(const r of rows.filter(mistral)){
 }
 for(const bad of ['../escape.gguf','$(uname).gguf','foo".gguf','file;id.gguf'])assert.throws(()=>localChatCommand(bad,m7.chat_helper.sha256));
 assert.throws(()=>localChatCommand(finetune.output,'not-a-hash'));
+const doryItems=[];
+const doryHelper=await read('public/clients/dory-chat.py');
+permitted.add('clients/dory-chat.py');
+assert.equal(doryBases.length,2);
+assert.equal(rows.filter(dory).length,10);
+assert.equal(rows.filter(dory).reduce((sum,r)=>sum+r.size,0),2020035905);
+const doryPins = {
+ Q4_K_M:[6,'33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99','812de5cc4c2b29c0e64832798d441fcf9a8d402e53a09a0666cb51580ed46581'],
+ Q8_0:[4,'135dc9612a8ec0cc9ec32bf7e58b54133abe8c25775ba9402f7ad0b822e6b385','cbc361e2da7d8de7862c611f1880a7c2cceedea2eb7a5af071a982a30c34de2d']
+};
+for(const base of doryBases){
+ const dir=doryGroup(base).slice(1);
+ const [count,hash,termsHash]=doryPins[variant(base)];
+ for(const name of ['LICENSE.txt','catalog.json','NOTICE.txt','LICENSE-OPENMDW-1.1.txt','THIRD_PARTY_NOTICES.md'])permitted.add(dir+'/'+name);
+ const group=JSON.parse(await read('public/'+dir+'/catalog.json'));
+ const terms=await read('public/'+dir+'/LICENSE.txt');
+ assert.equal(digest(terms),termsHash);
+ assert.equal(group.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
+ assert.equal(group.client_binaries[0].sha256,client.sha256);
+ assert.equal(group.chat_helper.path,'/clients/dory-chat.py');
+ assert.equal(group.chat_helper.sha256,digest(doryHelper));
+ assert.equal(group.capsules.length,count);
+ assert.equal(group.base_sponge_direct.hosted_on_r2,false);
+ assert.equal(group.base_sponge_direct.shards[0].direct_url,base.url);
+ assert.equal(base.target,hash);
+ assert.equal(base.url,'https://huggingface.co/'+base.repo+'/resolve/'+base.revision+'/'+base.file);
+ assert.ok(possibleReleases(base.size).some(x=>x.id===base.id));
+ for(const c of group.capsules){
+  const r=rows.find(row=>row.id===c.id);
+  assert.ok(dory(r)&&terms.includes(r.repo)&&terms.includes(r.revision));
+  assert.equal(variant(r),c.quant);
+  assert.equal(licenseOf(r).href,'/'+dir+'/LICENSE.txt');
+  assert.equal(licenseOf(r).name,'OpenMDW-1.1');
+  assert.equal(baseOf(r).target,hash);
+  assert.equal(c.required_sponge_sha256,hash);
+  assert.equal(c.sponge_sources[0].url,base.url);
+  assert.equal(c.first_use_bytes,firstBytes(r));
+  assert.equal(r.infohash,c.infohash);
+  assert.ok(Buffer.from(metainfo[r.file],'base64').includes(Buffer.from(terms)));
+  assert.equal(c.target_filename,r.output);
+  assert.ok(doryHelper.includes(r.target)&&doryHelper.includes(String(r.original)));
+  assert.ok(possibleReleases(r.original).some(x=>x.id===r.id));
+  const cmd=localChatCommand(r.output,group.chat_helper.sha256,'dory');
+  assert.ok(cmd.includes(group.chat_helper.path)&&cmd.includes('./'+r.output)&&cmd.includes('--loops 2'));
+  assert.ok(cmd.includes(group.chat_helper.sha256)&&cmd.indexOf('shasum -a 256 -c -')<cmd.indexOf('python3 -I'));
+  doryItems.push(c);
+ }
+}
+assert.equal(new Set(doryItems.map(c=>c.target_sha256)).size,10);
 assert.equal(qwen.capsules.length,1);
 assert.equal(qwen.sponges.length,0);
 assert.equal(qwen.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
@@ -109,9 +158,9 @@ for(const part of upstream.shards){
 assert.ok((await read('public/capsules/Qwen4-35B-A3B/LICENSE.txt')).includes('Copyright 2026 Alibaba Cloud'));
 assert.equal(files.size,2*rows.length+2);
 for(const r of rows){
- assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B|Mistral-7B-Instruct-v0\.3)-[\w-]+\.sii[cs]$/);
+ assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B|Mistral-7B-Instruct-v0\.3|Dory2\.0-4B)-[\w-]+\.sii[cs]$/);
  assert.ok(r.key.endsWith('/'+r.file));
- const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules,...m7.capsules].find(entry=>entry.id===r.id);
+ const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules,...m7.capsules,...doryItems].find(entry=>entry.id===r.id);
  assert.ok(item.ed25519_signed&&item.bit_exact_verified);
  assert.equal(item[r.kind+'_sha256'],r.sha);assert.equal(item.target_sha256,r.target);
  assert.ok(proofs.some(p=>p.id===r.id&&p.matches&&p.target_sha256===r.target));

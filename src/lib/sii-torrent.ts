@@ -1,3 +1,4 @@
+import doryData from '../data/sii-torrent/dory.json';
 import mistralData from '../data/sii-torrent/mistral.json';
 import release from '../data/sii-torrent/release.json';
 
@@ -11,12 +12,19 @@ export const upstream={...release.upstream,kind:'upstream' as const};
 export const mistralBase={...mistralData.base,kind:'upstream' as const};
 export const finetune=rows.find(r=>r.id===mistralData.finetune.id)!;
 export const finetuneSource=mistralData.finetune.source;
-export const external=[upstream,mistralBase];
+export const doryBases=doryData.bases.map(base=>({...base,kind:'upstream' as const}));
+export const external=[upstream,mistralBase,...doryBases];
 export type Edition=Package|typeof external[number];
 export const editions:Edition[]=[...rows,...external];
 export const mistral=(r:Edition)=>r.id.startsWith('Mistral-7B-Instruct-v0.3-');
 export const qwen=(r:Edition)=>r.id.startsWith('Qwen4-35B-A3B-');
-export const licenseOf=(r:Edition)=>mistral(r)
+export const dory=(r:Edition)=>r.id.startsWith('Dory2.0-4B-');
+export const doryPrecision=(r:Edition)=>r.id.endsWith('-Q8_0')?'Q8_0':'Q4_K_M';
+export const doryGroup=(r:Edition)=>'/capsules/Dory2.0-4B-'+doryPrecision(r);
+export const doryCollection='/models?q=Dory2.0&edition=capsules#catalog-results';
+export const licenseOf=(r:Edition)=>dory(r)
+ ?{href:doryGroup(r)+'/LICENSE.txt',name:'OpenMDW-1.1'}
+ :mistral(r)
  ?{href:'/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt',name:r.id===finetune.id?'By permission':'Apache-2.0'}
  :qwen(r)
  ?{href:'/capsules/Qwen4-35B-A3B/LICENSE.txt',name:'Apache-2.0'}
@@ -24,8 +32,7 @@ export const licenseOf=(r:Edition)=>mistral(r)
 export const hostedClient=(path:string)=>[client,legacyClient].some(c=>'/'+c.r2_key===path);
 export type Package=typeof rows[number];
 export const baseOf=(item:Edition)=>!('base' in item)?undefined:
- item.base===mistralBase.target?mistralBase:
- item.base===upstream.target?upstream:rows.find(r=>r.kind==='siis' && r.target===item.base);
+ external.find(r=>r.target===item.base)??rows.find(r=>r.kind==='siis' && r.target===item.base);
 export const firstBytes=(item:Edition)=>item.size+(baseOf(item)?.size??0);
 // Only the two LiquidAI originals have pinned GGUF mirrors. The Turkish source is BF16.
 export const originalFirstBytes=(item:Package)=>{
@@ -33,7 +40,7 @@ export const originalFirstBytes=(item:Package)=>{
  return base&&'original' in base&&base.repo==='LiquidAI/LFM3-1.7B-GGUF'?item.size+base.original:undefined;
 };
 export const mb=(bytes:number)=>bytes>=1e9?(bytes/1e9).toFixed(2)+' GB':(bytes/1e6).toFixed(2)+' MB';
-export const variant=(r:Edition)=>mistral(r)?'Q4_K_M':qwen(r)?'UD-Q4_K_M':r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
+export const variant=(r:Edition)=>dory(r)?doryPrecision(r):mistral(r)?'Q4_K_M':qwen(r)?'UD-Q4_K_M':r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
   r.output.endsWith('.safetensors')?'MLX 4-bit':r.title.split('(').pop()!.replace(')','');
 export const shaHex=(bytes:Uint8Array)=>Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
 export const files = new Map<string,{bytes:number;hash:string}>();
