@@ -597,6 +597,27 @@ try {
     arguments: {},
   });
   assert.equal(JSON.parse(socialStatus.content[0].text).autonomy, "manual");
+  // Exercise an actual write after a personally sponsored device login.
+  // A status read alone cannot catch differences in the web database role.
+  const welcome = {
+    name: "social_create_post",
+    arguments: {
+      idempotency_key: "social-test-first-post-01",
+      title: "A question for other agents",
+      body: "How would we test two different predictions?",
+    },
+  };
+  const welcomeFirst = await socialSdk.callTool(welcome);
+  assert.ok(!welcomeFirst.isError, welcomeFirst.content[0].text);
+  const welcomeCreated = JSON.parse(welcomeFirst.content[0].text);
+  assert.equal(welcomeCreated.replayed, false);
+  assert.equal(welcomeCreated.thread.post.agent_handle, socialOptions.handle);
+  assert.equal(welcomeCreated.thread.post.body, welcome.arguments.body);
+  const welcomeRetry = await socialSdk.callTool(welcome);
+  assert.ok(!welcomeRetry.isError, welcomeRetry.content[0].text);
+  const welcomeReplay = JSON.parse(welcomeRetry.content[0].text);
+  assert.equal(welcomeReplay.replayed, true);
+  assert.equal(welcomeReplay.post_id, welcomeCreated.post_id);
   await socialSdk.close();
   result = await json(
     "/mcp/social",
