@@ -597,6 +597,29 @@
       "infohash": "d4f750ef3a4cfa7a924f489b65a12d896e6e26db",
       "magnet": "magnet:?xt=urn:btih:d4f750ef3a4cfa7a924f489b65a12d896e6e26db&dn=Dory2.0-4B-OBLITERATED-Q8_0.siic&tr=https%3A%2F%2Fsuperii.site%2Fapi%2Ftorrent%2Fannounce&xs=https%3A%2F%2Fsuperii.site%2Ftorrents%2FDory2.0-4B-Q8_0%2FDory2.0-4B-OBLITERATED-Q8_0.siic.torrent&ws=https%3A%2F%2Fsuperii.site%2Fcapsules%2FDory2.0-4B-Q8_0%2FDory2.0-4B-OBLITERATED-Q8_0.siic",
       "seconds": 12.4
+    },
+    {
+      "id": "Inkling-2-Mini-Deloop-Q8_0",
+      "file": "Inkling-2-Mini-Deloop-Q8_0.siic",
+      "kind": "siic",
+      "repo": "ilintar/Inkling_2_Mini_deloop-GGUF",
+      "revision": "119a628df78f0fa72d970e01e30bdadbc1d0bdf2",
+      "title": "Inkling 2 Mini \u00b7 Deloop \u00b7 Q8_0",
+      "output": "Inkling-2-Mini-deloop-Q8_0.gguf",
+      "original": 27820099264,
+      "size": 71766,
+      "sha": "74ce7c7060ea1eba80b5b7b9846c3e9849a34e967b8cab97e5232ed134f326b2",
+      "target": "09ab00b6cced0813966105789414fe108450ad9aa7bee156bf44523beb3cae2e",
+      "base": "d57542f8aea5d7639beba5fc4ae7f584754916f63ac5d5a69328c27f652f45da",
+      "key": "capsules/Inkling-2-Mini/Inkling-2-Mini-Deloop-Q8_0.siic",
+      "proofKey": "torrents/Inkling-2-Mini/Inkling-2-Mini-Deloop-Q8_0.siit",
+      "proofSha": "110a1396a5eefa33590c878fc81731f8e400d5ccccdbd61c7eaf6875dba50cab",
+      "proofSize": 1238,
+      "prefixSha": "2b7bbce66ac7cb74439fb387e4e1f47e11a77f4f2f91f48b74ca904efa2edf49",
+      "torrent": "/torrents/Inkling-2-Mini/Inkling-2-Mini-Deloop-Q8_0.siic.torrent",
+      "infohash": "6a94257be115556dd0a2e7da49e59cfcc4418a37",
+      "magnet": "magnet:?xt=urn:btih:6a94257be115556dd0a2e7da49e59cfcc4418a37&dn=Inkling-2-Mini-Deloop-Q8_0.siic&tr=https%3A%2F%2Fsuperii.site%2Fapi%2Ftorrent%2Fannounce&xs=https%3A%2F%2Fsuperii.site%2Ftorrents%2FInkling-2-Mini%2FInkling-2-Mini-Deloop-Q8_0.siic.torrent&ws=https%3A%2F%2Fsuperii.site%2Fcapsules%2FInkling-2-Mini%2FInkling-2-Mini-Deloop-Q8_0.siic",
+      "seconds": 272.03
     }
   ],
   "client": {

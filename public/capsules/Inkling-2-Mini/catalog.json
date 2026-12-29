@@ -1,0 +1,130 @@
+{
+  "schema": "superii-capsule-catalog/v2",
+  "brand": {
+    "base_model_term": "Sii Sponge (original GGUF)",
+    "shareable_model_term": "Sii Capsule (.siic)",
+    "compress_verb": "Shrink",
+    "reconstruct_verb": "Unfold",
+    "library_term": "Sii Shelf",
+    "compression_engine": "Sii Press"
+  },
+  "signer_pubkey_ed25519": "95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55",
+  "client_binaries": [
+    {
+      "platform": "macos-arm64",
+      "version": "0.5.1",
+      "filename": "sii-unfold-macos-arm64",
+      "size_bytes": 831040,
+      "sha256": "6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f",
+      "r2_key": "clients/sii-unfold/v0.5.1/sii-unfold-macos-arm64",
+      "decode_only_verified": true,
+      "hardened": true
+    }
+  ],
+  "browser_inspector": {
+    "module_file": "inspect_capsule_browser.mjs",
+    "sha256": "879fb5f8d9085a3a971e36479dc5accc3585325adef97ed2ba87dcd64e1e8348",
+    "size_bytes": 392,
+    "r2_key": "capsules/LFM3-1.7B/inspect_capsule_browser.mjs",
+    "slice_bytes": 4096,
+    "zero_upload": true
+  },
+  "client_installer": {
+    "filename": "install-unfold.sh",
+    "size_bytes": 4803,
+    "sha256": "d47de6a8a6074a4ebab515730c85f798f9aec5cc82f4fb7cb9121fc0d910c226",
+    "r2_key": "install-unfold.sh",
+    "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
+  },
+  "model_family": "Inkling-2-Mini",
+  "generated_at": "2026-12-29",
+  "base_sponge_direct": {
+    "id": "Inkling-2-Mini-ggml-org-Q8_0",
+    "title": "ggml-org · Inkling 2 Mini (Q8_0)",
+    "upstream_repo": "ggml-org/Inkling-2-Mini-GGUF",
+    "hosted_on_r2": false,
+    "revision": "0bdc580634ceac4c4d921f452777bf44228de9af",
+    "shards": [
+      {
+        "filename": "Inkling-2-Mini-Q8_0.gguf",
+        "size_bytes": 27820099264,
+        "sha256": "d57542f8aea5d7639beba5fc4ae7f584754916f63ac5d5a69328c27f652f45da",
+        "direct_url": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/0bdc580634ceac4c4d921f452777bf44228de9af/Inkling-2-Mini-Q8_0.gguf"
+      }
+    ],
+    "model_page": "https://superii.site/models/releases/sii/Inkling-2-Mini-ggml-org-Q8_0"
+  },
+  "capsules": [
+    {
+      "id": "Inkling-2-Mini-Deloop-Q8_0",
+      "title": "Inkling 2 Mini · Deloop · Q8_0",
+      "upstream_repo": "ilintar/Inkling_2_Mini_deloop-GGUF",
+      "upstream_revision": "119a628df78f0fa72d970e01e30bdadbc1d0bdf2",
+      "upstream_url": "https://huggingface.co/ilintar/Inkling_2_Mini_deloop-GGUF/resolve/119a628df78f0fa72d970e01e30bdadbc1d0bdf2/Inkling-2-Mini-deloop-Q8_0.gguf",
+      "target_filename": "Inkling-2-Mini-deloop-Q8_0.gguf",
+      "tags": [
+        "inkling2",
+        "gguf"
+      ],
+      "target_sha256": "09ab00b6cced0813966105789414fe108450ad9aa7bee156bf44523beb3cae2e",
+      "siic_file": "Inkling-2-Mini-Deloop-Q8_0.siic",
+      "siit_file": "Inkling-2-Mini-Deloop-Q8_0.siit",
+      "original_size_bytes": 27820099264,
+      "required_sponge_name": "ggml-org-Inkling-2-Mini-Q8_0-0bdc5806.gguf",
+      "required_sponge_size_bytes": 27820099264,
+      "required_sponge_sha256": "d57542f8aea5d7639beba5fc4ae7f584754916f63ac5d5a69328c27f652f45da",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "ggml-org Inkling 2 Mini Q8_0 · 0bdc5806",
+          "url": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/0bdc580634ceac4c4d921f452777bf44228de9af/Inkling-2-Mini-Q8_0.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 71766,
+      "siic_sha256": "74ce7c7060ea1eba80b5b7b9846c3e9849a34e967b8cab97e5232ed134f326b2",
+      "siit_sha256": "110a1396a5eefa33590c878fc81731f8e400d5ccccdbd61c7eaf6875dba50cab",
+      "r2_siic_key": "capsules/Inkling-2-Mini/Inkling-2-Mini-Deloop-Q8_0.siic",
+      "r2_siit_key": "torrents/Inkling-2-Mini/Inkling-2-Mini-Deloop-Q8_0.siit",
+      "unfold_seconds_m1_pro": 272.03,
+      "license": "Apache-2.0",
+      "attribution": "Thinking Machines Lab · Q8_0 by ggml-org · Deloop by ilintar · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q8_0",
+      "infohash": "6a94257be115556dd0a2e7da49e59cfcc4418a37",
+      "first_use_bytes": 27820171030,
+      "chat_checks": {
+        "text_answers_matched": 3,
+        "backend": "llama-server 1.1.1 build 12977",
+        "device": "Apple Silicon CPU",
+        "scope": "Three short text checks including one follow-up."
+      },
+      "edition": "Deloop",
+      "publisher": "ilintar",
+      "source_revision": "119a628df78f0fa72d970e01e30bdadbc1d0bdf2",
+      "source_file": "Inkling-2-Mini-deloop-Q8_0.gguf",
+      "public_url": "https://superii.site/capsules/Inkling-2-Mini/Inkling-2-Mini-Deloop-Q8_0.siic",
+      "download_page": "https://superii.site/torrent#Inkling-2-Mini-Deloop-Q8_0",
+      "torrent_url": "https://superii.site/torrents/Inkling-2-Mini/Inkling-2-Mini-Deloop-Q8_0.siic.torrent",
+      "prefix_sha256": "2b7bbce66ac7cb74439fb387e4e1f47e11a77f4f2f91f48b74ca904efa2edf49",
+      "model_page": "https://superii.site/models/releases/sii/Inkling-2-Mini-Deloop-Q8_0",
+      "unfold_command": "sii-open \"Inkling-2-Mini-Deloop-Q8_0.siic\""
+    }
+  ],
+  "sponges": [],
+  "upstream_models": [],
+  "packaging": "Experimental community edition. Two tensor edits relative to the matching Q8_0 GGUF. The text model keeps all three passes. See NOTICE.txt for attribution.",
+  "hardware_requirement": "Sii Unfold v0.5.1 on Apple Silicon. For local text chat use an Inkling 2 compatible llama-server. An SSD is recommended.",
+  "runtime_url": "https://github.com/ggml-org/llama.cpp",
+  "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
+  "license": "https://superii.site/capsules/Inkling-2-Mini/LICENSE.txt",
+  "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt",
+  "chat_helper": {
+    "path": "/clients/inkling-chat.py",
+    "sha256": "19792bd6c093f1870da2087cfc697b760f32b3b26cabe6356a64a13ba28e9485"
+  }
+}

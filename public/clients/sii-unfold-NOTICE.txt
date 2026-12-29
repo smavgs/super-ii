@@ -24,3 +24,6 @@ Mistral 7B Instruct v0.3 credits and terms for each variant are at
 https://superii.site/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt
 
 For other uses please contact hello@superii.site.
+
+Inkling 2 Mini · Deloop Q8_0 · Thinking Machines Lab, ggml-org and ilintar
+https://superii.site/capsules/Inkling-2-Mini/LICENSE.txt

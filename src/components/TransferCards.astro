@@ -1,5 +1,5 @@
 ---
-import {mb,variant,baseOf,firstBytes,type Edition,qwen,mistral,dory,doryCollection,rows} from '@/lib/sii-torrent';
+import {mb,variant,baseOf,firstBytes,type Edition,qwen,mistral,dory,inkling,doryCollection,rows} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
 import {torrentCopy,torrentLabel,transferLabel} from '@/lib/torrent-copy';
 interface Props { items:Edition[]; edition:string; featured:boolean }
@@ -14,7 +14,7 @@ const href=(mode:string)=>{
 const links=[['',t('All models','Все модели','所有模型')],['capsules','💊 Sii Capsule'],['sponges','🍰 Sii Sponge']];
 const firstDory=items.find(r=>dory(r)&&r.kind==='siic');
 const firstMistral=items.find(r=>mistral(r)&&r.kind==='siic');
-const shown=featured?items.filter(r=>r.kind==='siic'&&(qwen(r)||r.id.includes('Peymandc')||r===firstMistral||r===firstDory)):items;
+const shown=featured?items.filter(r=>r.kind==='siic'&&(qwen(r)||r.id.includes('Peymandc')||r===firstMistral||inkling(r)||r===firstDory)):items;
 const capsules=shown.filter(r=>r.kind==='siic');
 const collection=shown.every(dory)&&capsules.length===rows.filter(dory).length?'Dory2.0 4B':
  shown.every(mistral)&&capsules.length===rows.filter(mistral).length?'Mistral 7B':'';
@@ -39,8 +39,8 @@ const summary=collection
      <h2><a class="catalog-card__title-link" href={'/models/releases/sii/'+r.id}>{r.title}</a></h2>
      <div class="catalog-card__metadata">
       <span>{variant(r)}</span><span>{r.output.endsWith('.gguf')?'GGUF':'MLX'}</span>
-      <span>{!('original' in r)?'Hugging Face · ':mb(r.original)+' → '}{mb(r.size)}</span>
-      {base&&!mistral(r)&&!dory(r)&&<span>{t('With Sponge','С базой Sponge','含 Sponge')} · {mb(firstBytes(r))}</span>}
+      <span>{!('original' in r)?'Hugging Face · ':inkling(r)?'Deloop · ':mb(r.original)+' → '}{mb(r.size)}</span>
+      {base&&!mistral(r)&&!dory(r)&&!inkling(r)&&<span>{t('With Sponge','С базой Sponge','含 Sponge')} · {mb(firstBytes(r))}</span>}
      </div>
      <div class="button-row">{r.kind!=='upstream'&&<a class="button button--yellow" href={receive(r.id)}>{transferLabel(Astro.locals.locale,r.kind)} · {mb(r.size)}</a>}<a class:list={[r.kind==='upstream'&&'button button--yellow']} href={'/models/releases/sii/'+r.id}>{r.kind==='upstream'?transferLabel(Astro.locals.locale,r.kind):t('View release','К выпуску','查看发布')} ↗</a></div>
     </article>;

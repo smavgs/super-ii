@@ -132,5 +132,10 @@
     "revision": "1df44e114d394e3acfa081487f5ceb88f75ce047",
     "file": "Dory2.0-4B-OBLITERATED-Q8_0.gguf",
     "target": "b67665408e92265a1a7a5a71cfa2e7d0521480fe9d185659c47741aa0fdf973f"
+  },
+  "Inkling-2-Mini-Deloop-Q8_0": {
+    "revision": "119a628df78f0fa72d970e01e30bdadbc1d0bdf2",
+    "file": "Inkling-2-Mini-deloop-Q8_0.gguf",
+    "target": "09ab00b6cced0813966105789414fe108450ad9aa7bee156bf44523beb3cae2e"
   }
 }

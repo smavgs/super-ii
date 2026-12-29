@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
 import TorrentGlyph from '@/components/TorrentGlyph.astro';
 import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
-import {rows,mb,baseOf,variant,qwen,upstream,mistralBase,doryBases} from '@/lib/sii-torrent';
+import {rows,mb,baseOf,variant,qwen,upstream,singleFileBases} from '@/lib/sii-torrent';
 import {unfoldCommand} from '@/lib/torrent-commands';
 import '@/styles/torrent.css';
 export const prerender=false;
@@ -43,7 +43,7 @@ const title=t('Open a Capsule','Открыть капсулу','打开胶囊');
      </div>
     </div>
   </article>)}
-  {[mistralBase,...doryBases].map(base=><article class="tx-match" data-id={base.id} hidden>
+  {singleFileBases.map(base=><article class="tx-match" data-id={base.id} hidden>
    <h2>{base.title}</h2>
    <p class="tx-digest">GGUF · SHA-256 · <code>{base.target}</code></p>
    <div class="tx-after" hidden><a class="tx-btn" href={'/models/releases/sii/'+base.id}>{t('Open model','Открыть модель','打开模型')} ↗</a></div>
