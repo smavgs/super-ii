@@ -1,0 +1,19 @@
+Inkling 2 Mini · Deloop Q8_0
+Experimental community edition · Text GGUF
+
+Thinking Machines Lab created Inkling 2 Mini.
+https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c
+
+ggml-org provided the matching Q8_0 GGUF.
+https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/tree/0bdc580634ceac4c4d921f452777bf44228de9af
+
+ilintar modified the final attention output and output normalization to
+reduce repetitive reasoning. The model still runs three passes.
+https://huggingface.co/ilintar/Inkling_2_Mini_deloop-GGUF/tree/119a628df78f0fa72d970e01e30bdadbc1d0bdf2
+
+Super ii packaged the changes and verified that Sii Unfold restores the
+published Deloop GGUF byte for byte. The package contains no vision projector.
+Restored file  Inkling-2-Mini-deloop-Q8_0.gguf
+SHA-256  09ab00b6cced0813966105789414fe108450ad9aa7bee156bf44523beb3cae2e
+
+The original model and Deloop model cards specify Apache License 2.0.

@@ -288,5 +288,16 @@
     "median_seconds": 12.4,
     "matches": true,
     "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Inkling-2-Mini-Deloop-Q8_0",
+    "source": "Inkling-2-Mini-Deloop-Q8_0.siic",
+    "target_sha256": "09ab00b6cced0813966105789414fe108450ad9aa7bee156bf44523beb3cae2e",
+    "seconds": [
+      272.03
+    ],
+    "median_seconds": 272.03,
+    "matches": true,
+    "scope": "One offline Sii Unfold v0.5.1 restore on Apple Silicon with an external USB hard drive. Full byte comparison and SHA-256 match."
   }
 ]

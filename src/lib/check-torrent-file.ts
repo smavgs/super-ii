@@ -1,8 +1,8 @@
 import {sha256} from '@noble/hashes/sha2.js';
-import {rows,shaHex,upstream,qwen,mistralBase,doryBases} from './sii-torrent';
+import {rows,shaHex,upstream,qwen,singleFileBases} from './sii-torrent';
 
 export function possibleReleases(size:number){
- return [...rows,mistralBase,...doryBases].filter(row=>row.size===size||('original' in row&&(qwen(row)
+ return [...rows,...singleFileBases].filter(row=>row.size===size||('original' in row&&(qwen(row)
    ?upstream.shards.some(s=>s.size_bytes===size)
    :row.original===size)));
 }

@@ -42,6 +42,7 @@ Every reviewed repository exposes README.md, agents.md, manifest.json, api, and 
 ## Explore
 
 - [Home](https://superii.site/): Product overview and launch principles
+- [Inkling 2 Mini Deloop Q8_0](https://superii.site/capsules/Inkling-2-Mini/catalog.json) lists one 71.77 KB signed Capsule by Super ii for ilintar’s experimental text edition and the matching ggml-org Q8_0 file. [Model page](https://superii.site/models/releases/sii/Inkling-2-Mini-Deloop-Q8_0).
 - [Dory2.0 4B Q4_K_M](https://superii.site/capsules/Dory2.0-4B-Q4_K_M/catalog.json) and [Q8_0](https://superii.site/capsules/Dory2.0-4B-Q8_0/catalog.json) list ten signed community Capsules. Match the exact niruai GGUF by SHA-256. Chat requires a Dory2-enabled llama-server. Some editions change refusal behavior.
 - [Mistral 7B collection](https://superii.site/capsules/Mistral-7B-Instruct-v0.3/catalog.json) lists six signed Q4_K_M Capsules (828.32 MB total) and checksums for local chat. Finetune has separate distribution terms. Use the model pages for instructions. Obtain approval before transferring files or starting a local runner.
 - [Qwen4 Sii Torrent catalog](https://superii.site/capsules/Qwen4-35B-A3B/catalog.json) lists the Kujirachan Capsule and both pinned Unsloth base files. The 40.55 MB transfer requires a matching 35.18 GB base. Use Sii Unfold 0.5.1 on Apple Silicon.

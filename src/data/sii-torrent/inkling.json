@@ -1,0 +1,18 @@
+{
+  "base": {
+    "id": "Inkling-2-Mini-ggml-org-Q8_0",
+    "title": "ggml-org · Inkling 2 Mini (Q8_0)",
+    "repo": "ggml-org/Inkling-2-Mini-GGUF",
+    "revision": "0bdc580634ceac4c4d921f452777bf44228de9af",
+    "output": "Inkling-2-Mini-Q8_0.gguf",
+    "file": "Inkling-2-Mini-Q8_0.gguf",
+    "size": 27820099264,
+    "target": "d57542f8aea5d7639beba5fc4ae7f584754916f63ac5d5a69328c27f652f45da",
+    "url": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/0bdc580634ceac4c4d921f452777bf44228de9af/Inkling-2-Mini-Q8_0.gguf"
+  },
+  "chat": {
+    "path": "/clients/inkling-chat.py",
+    "sha256": "19792bd6c093f1870da2087cfc697b760f32b3b26cabe6356a64a13ba28e9485"
+  },
+  "runtime": "https://github.com/ggml-org/llama.cpp"
+}

@@ -3,13 +3,14 @@ import type {Package} from './sii-torrent';
 export const unfoldCommand=(item:Package)=>'cd "$HOME/Downloads" && "$HOME/.local/bin/sii-open" "'+item.file+'"';
 export function formattedDuration(bytes:number,mbps:number){
  const seconds=bytes*8/1e6/mbps;
+ if(seconds>0&&seconds<0.01)return '<0.01s';
  if(seconds>=60)return Math.floor(seconds/60)+'m '+Math.floor(seconds%60)+'s';
  return (seconds<10?seconds.toFixed(2):seconds.toFixed(1))+'s';
 }
 
 // Never interpolate a visitor's filename or URL into the Terminal instructions.
-export function localChatCommand(output:string,sha256:string,family:'mistral'|'dory'='mistral'){
- const helper=family==='dory'?'dory-chat.py':'mistral-chat.py';
+export function localChatCommand(output:string,sha256:string,family:'mistral'|'dory'|'inkling'='mistral'){
+ const helper=family==='inkling'?'inkling-chat.py':family==='dory'?'dory-chat.py':'mistral-chat.py';
  if(!/^[A-Za-z0-9][A-Za-z0-9._-]*\.gguf$/.test(output)||!/^[a-f0-9]{64}$/.test(sha256))throw Error('Invalid release metadata');
  return [
   'cd "$HOME/Downloads" && (set -e',

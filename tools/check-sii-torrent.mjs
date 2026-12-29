@@ -12,7 +12,7 @@ const output=await build({
   b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
  }}]
 });
-const {rows,editions,transferLabel,files,client,legacyClient,upstream,finetune,mistralBase,mistral,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const {rows,editions,transferLabel,files,client,legacyClient,upstream,finetune,mistralBase,mistral,inkling,inklingBase,mb,transferRatio,savingsPercent,formattedDuration,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
 const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
@@ -30,7 +30,7 @@ assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d
 for(const ref of [catalog.client_installer,catalog.browser_inspector]){
  const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
 }
-assert.equal(new Set(rows.map(r=>r.infohash)).size,26);
+assert.equal(new Set(rows.map(r=>r.infohash)).size,27);
 assert.equal(m7.capsules.length,6);
 assert.equal(m7.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
 assert.equal(m7.client_binaries[0].sha256,client.sha256);
@@ -88,6 +88,50 @@ for(const r of rows.filter(mistral)){
 }
 for(const bad of ['../escape.gguf','$(uname).gguf','foo".gguf','file;id.gguf'])assert.throws(()=>localChatCommand(bad,m7.chat_helper.sha256));
 assert.throws(()=>localChatCommand(finetune.output,'not-a-hash'));
+const inklingDir='capsules/Inkling-2-Mini';
+for(const file of ['catalog.json','NOTICE.txt','LICENSE.txt'])permitted.add(inklingDir+'/'+file);
+permitted.add('clients/inkling-chat.py');
+const inklingCatalog=JSON.parse(await read('public/'+inklingDir+'/catalog.json'));
+const inklingHelper=await read('public/clients/inkling-chat.py');
+assert.equal(inklingCatalog.capsules.length,1);
+const [ic]=inklingCatalog.capsules;
+const [ir]=rows.filter(inkling);
+assert.equal(rows.filter(inkling).length,1);
+assert.equal(ir.id,'Inkling-2-Mini-Deloop-Q8_0');
+assert.equal(ir.size,71766);
+assert.equal(mb(ir.size),'71.77 KB');
+assert.equal(savingsPercent(ir),'99.99974');
+assert.equal(transferRatio(ir),'387650');
+assert.equal(formattedDuration(ir.size,1000),'<0.01s');
+assert.equal(ir.sha,'74ce7c7060ea1eba80b5b7b9846c3e9849a34e967b8cab97e5232ed134f326b2');
+assert.equal(ir.proofSha,'110a1396a5eefa33590c878fc81731f8e400d5ccccdbd61c7eaf6875dba50cab');
+assert.equal(ir.target,'09ab00b6cced0813966105789414fe108450ad9aa7bee156bf44523beb3cae2e');
+assert.equal(ir.infohash,'6a94257be115556dd0a2e7da49e59cfcc4418a37');
+assert.equal(inklingBase.target,'d57542f8aea5d7639beba5fc4ae7f584754916f63ac5d5a69328c27f652f45da');
+assert.equal(inklingBase.url,'https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/0bdc580634ceac4c4d921f452777bf44228de9af/Inkling-2-Mini-Q8_0.gguf');
+assert.equal(inklingCatalog.base_sponge_direct.hosted_on_r2,false);
+assert.equal(ic.sponge_sources[0].url,inklingBase.url);
+assert.equal(baseOf(ir),inklingBase);
+assert.equal(firstBytes(ir),ic.first_use_bytes);
+assert.equal(ic.siit_sha256,ir.proofSha);
+assert.equal(ic.infohash,ir.infohash);
+assert.equal(inklingCatalog.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
+assert.equal(inklingCatalog.client_binaries[0].sha256,client.sha256);
+assert.equal(inklingCatalog.chat_helper.path,'/clients/inkling-chat.py');
+assert.equal(inklingCatalog.chat_helper.sha256,digest(inklingHelper));
+assert.ok(inklingHelper.includes(ir.target)&&inklingHelper.includes(String(ir.original)));
+const inklingCommand=localChatCommand(ir.output,digest(inklingHelper),'inkling');
+assert.ok(inklingCommand.includes(inklingCatalog.chat_helper.path)&&inklingCommand.includes('./'+ir.output));
+assert.ok(!inklingCommand.includes('--loops'));
+const terms=await read('public/'+inklingDir+'/LICENSE.txt');
+assert.equal(digest(terms),'79edf7ef7605cb26d558277a7cb363e4c11f13b85c810cd418bfc117ca2dcb89');
+for(const entry of [ir,inklingBase]){
+ assert.equal(licenseOf(entry).name,'Apache-2.0');
+ assert.equal(licenseOf(entry).href,'/'+inklingDir+'/LICENSE.txt');
+ assert.ok(terms.includes(entry.repo)&&terms.includes(entry.revision));
+ assert.equal(variant(entry),'Q8_0');
+ assert.ok(possibleReleases(ir.original).includes(entry));
+}
 const doryItems=[];
 const doryHelper=await read('public/clients/dory-chat.py');
 permitted.add('clients/dory-chat.py');
@@ -158,9 +202,9 @@ for(const part of upstream.shards){
 assert.ok((await read('public/capsules/Qwen4-35B-A3B/LICENSE.txt')).includes('Copyright 2026 Alibaba Cloud'));
 assert.equal(files.size,2*rows.length+2);
 for(const r of rows){
- assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B|Mistral-7B-Instruct-v0\.3|Dory2\.0-4B)-[\w-]+\.sii[cs]$/);
+ assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B|Mistral-7B-Instruct-v0\.3|Dory2\.0-4B|Inkling-2-Mini)-[\w-]+\.sii[cs]$/);
  assert.ok(r.key.endsWith('/'+r.file));
- const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules,...m7.capsules,...doryItems].find(entry=>entry.id===r.id);
+ const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules,...m7.capsules,...doryItems,ic].find(entry=>entry.id===r.id);
  assert.ok(item.ed25519_signed&&item.bit_exact_verified);
  assert.equal(item[r.kind+'_sha256'],r.sha);assert.equal(item.target_sha256,r.target);
  assert.ok(proofs.some(p=>p.id===r.id&&p.matches&&p.target_sha256===r.target));
