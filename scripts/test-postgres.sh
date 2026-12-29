@@ -82,6 +82,10 @@ docker exec -i "$container_name" \
 
 docker exec -i "$container_name" \
   psql -v ON_ERROR_STOP=1 -U postgres -d superii_test \
+  < "$project_root/database/tests/social_sponsorship_smoke.sql" >/dev/null
+
+docker exec -i "$container_name" \
+  psql -v ON_ERROR_STOP=1 -U postgres -d superii_test \
   < "$project_root/database/tests/participation_smoke.sql" >/dev/null
 
 docker exec -i "$container_name" \
