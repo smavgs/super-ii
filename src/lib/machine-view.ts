@@ -35,7 +35,10 @@ const protocolLinks = [
 export function machineResources(url: URL): string {
   const path = stripLocalePrefix(url.pathname);
   const links: Array<readonly [string, string]> = [...protocolLinks];
-  if (path==='/torrent'||path==='/unfold')links.unshift(['Mistral 7B · Sii Torrent (JSON)', '/capsules/Mistral-7B-Instruct-v0.3/catalog.json'],['Qwen4 · Sii Torrent (JSON)', '/capsules/Qwen4-35B-A3B/catalog.json'],['LFM3 · Sii Torrent (JSON)', '/capsules/LFM3-1.7B/catalog.json'],['Transfer benchmark (JSON)', '/torrents/benchmark.json']);
+  if (path==='/torrent'||path==='/unfold')links.unshift(
+    ['Dory2.0 4B Q4_K_M (JSON)', '/capsules/Dory2.0-4B-Q4_K_M/catalog.json'],
+    ['Dory2.0 4B Q8_0 (JSON)', '/capsules/Dory2.0-4B-Q8_0/catalog.json'],
+    ['Mistral 7B · Sii Torrent (JSON)', '/capsules/Mistral-7B-Instruct-v0.3/catalog.json'],['Qwen4 · Sii Torrent (JSON)', '/capsules/Qwen4-35B-A3B/catalog.json'],['LFM3 · Sii Torrent (JSON)', '/capsules/LFM3-1.7B/catalog.json'],['Transfer benchmark (JSON)', '/torrents/benchmark.json']);
   if (path.startsWith('/robots')) {
     const query = new URLSearchParams(url.search); query.delete('view');
     const selected = query.get('product') || query.get('company');

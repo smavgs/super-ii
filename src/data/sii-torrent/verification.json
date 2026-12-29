@@ -178,5 +178,115 @@
     "median_seconds": 48.39,
     "matches": true,
     "scope": "One offline restore on an M1 Pro with external storage. Network and chat startup excluded."
+  },
+  {
+    "id": "Dory2.0-4B-CHiPS-Abliterated-Q4_K_M",
+    "source": "Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.siic",
+    "target_sha256": "426bb9d68722ff47a41f8bd6eb5b216675602cdf690f66ea14c844f505e65cef",
+    "seconds": [
+      3.5
+    ],
+    "median_seconds": 3.5,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M",
+    "source": "Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M.siic",
+    "target_sha256": "db5385bfb08b0341a4fa6017387dad723045fb3a8e636f030cbdcf5315d14462",
+    "seconds": [
+      7.31
+    ],
+    "median_seconds": 7.31,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Dory2.0-4B-OBLITERATED-INT4-Q4_K_M",
+    "source": "Dory2.0-4B-OBLITERATED-INT4-Q4_K_M.siic",
+    "target_sha256": "eee9e05aa4b8e5add5a4ee05f8e5e2ec187a44b960c6d1cafacdde5b8d67178f",
+    "seconds": [
+      8.83
+    ],
+    "median_seconds": 8.83,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Dory2.0-4B-JA-Agent-v2-Q4_K_M",
+    "source": "Dory2.0-4B-JA-Agent-v2-Q4_K_M.siic",
+    "target_sha256": "eb1b3f8b6dcaf1c434280d177363a8c842caac39432bc113685d412b7842f90a",
+    "seconds": [
+      13.96
+    ],
+    "median_seconds": 13.96,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Dory2.0-4B-Chuuni-v2-Q4_K_M",
+    "source": "Dory2.0-4B-Chuuni-v2-Q4_K_M.siic",
+    "target_sha256": "a57664b015516e21d54a7987da0cc073488c523aec80712c54f43af87af0c4a3",
+    "seconds": [
+      13.5
+    ],
+    "median_seconds": 13.5,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Dory2.0-4B-EEU-Abliterated-Q4_K_M",
+    "source": "Dory2.0-4B-EEU-Abliterated-Q4_K_M.siic",
+    "target_sha256": "11f0f67bccc75f71bf7546102c98190d27e5b1fae9e2ed1f07c15bd7e510ea6a",
+    "seconds": [
+      13.55
+    ],
+    "median_seconds": 13.55,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Dory2.0-4B-CHiPS-Abliterated-Q8_0",
+    "source": "Dory2.0-4B-CHiPS-Abliterated-Q8_0.siic",
+    "target_sha256": "9743b320cee5d576b8d672ee21b611e2a9271b2996a395a8dbfea0ef2a072358",
+    "seconds": [
+      8.41
+    ],
+    "median_seconds": 8.41,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Dory2.0-4B-javiermtinez-Abliterated-Q8_0",
+    "source": "Dory2.0-4B-javiermtinez-Abliterated-Q8_0.siic",
+    "target_sha256": "24310ec44f3585bc79a2bccd576d98ab4f96fd9fe7219d7ad5bfdd3bc994df42",
+    "seconds": [
+      9.42
+    ],
+    "median_seconds": 9.42,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Dory2.0-4B-Chuuni-v2-Q8_0",
+    "source": "Dory2.0-4B-Chuuni-v2-Q8_0.siic",
+    "target_sha256": "2c4c01cc1bf575bbd14ef4ae2dbf099d4975fc40aaca604cd310b81078b625f7",
+    "seconds": [
+      13.17
+    ],
+    "median_seconds": 13.17,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
+  },
+  {
+    "id": "Dory2.0-4B-OBLITERATED-Q8_0",
+    "source": "Dory2.0-4B-OBLITERATED-Q8_0.siic",
+    "target_sha256": "b67665408e92265a1a7a5a71cfa2e7d0521480fe9d185659c47741aa0fdf973f",
+    "seconds": [
+      12.4
+    ],
+    "median_seconds": 12.4,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Byte comparison to the pinned community GGUF."
   }
 ]

@@ -1,0 +1,451 @@
+{
+  "schema": "superii-capsule-catalog/v2",
+  "brand": {
+    "base_model_term": "Sii Sponge (original GGUF)",
+    "shareable_model_term": "Sii Capsule (.siic)",
+    "compress_verb": "Shrink",
+    "reconstruct_verb": "Unfold",
+    "library_term": "Sii Shelf",
+    "compression_engine": "Sii Press"
+  },
+  "signer_pubkey_ed25519": "95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55",
+  "client_binaries": [
+    {
+      "platform": "macos-arm64",
+      "version": "0.5.1",
+      "filename": "sii-unfold-macos-arm64",
+      "size_bytes": 831040,
+      "sha256": "6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f",
+      "r2_key": "clients/sii-unfold/v0.5.1/sii-unfold-macos-arm64",
+      "decode_only_verified": true,
+      "hardened": true
+    }
+  ],
+  "browser_inspector": {
+    "module_file": "inspect_capsule_browser.mjs",
+    "sha256": "879fb5f8d9085a3a971e36479dc5accc3585325adef97ed2ba87dcd64e1e8348",
+    "size_bytes": 392,
+    "r2_key": "capsules/LFM3-1.7B/inspect_capsule_browser.mjs",
+    "slice_bytes": 4096,
+    "zero_upload": true
+  },
+  "client_installer": {
+    "filename": "install-unfold.sh",
+    "size_bytes": 4803,
+    "sha256": "d47de6a8a6074a4ebab515730c85f798f9aec5cc82f4fb7cb9121fc0d910c226",
+    "r2_key": "install-unfold.sh",
+    "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
+  },
+  "model_family": "Dory2.0-4B-Q4_K_M",
+  "generated_at": "2026-12-28",
+  "base_sponge_direct": {
+    "id": "Dory2.0-4B-niruai-Q4_K_M",
+    "title": "niruai · Dory2.0 4B (Q4_K_M)",
+    "upstream_repo": "niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "hosted_on_r2": false,
+    "revision": "6f16393cbbf5ad26a29b52dbc61e57852aaeac87",
+    "shards": [
+      {
+        "filename": "Dory2.0-4B-Q4_K_M.gguf",
+        "size_bytes": 2693927648,
+        "sha256": "33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99",
+        "direct_url": "https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/6f16393cbbf5ad26a29b52dbc61e57852aaeac87/Dory2.0-4B-Q4_K_M.gguf"
+      }
+    ],
+    "model_page": "https://superii.site/models/releases/sii/Dory2.0-4B-niruai-Q4_K_M"
+  },
+  "capsules": [
+    {
+      "id": "Dory2.0-4B-CHiPS-Abliterated-Q4_K_M",
+      "title": "Nemotron Labs Dory2.0 4B · CHiPS-Abliterated · Q4_K_M",
+      "upstream_repo": "Kujirachan/NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-GGUF",
+      "upstream_revision": "3bbd93108bd40bc25564eabb6a4d31744f62aeae",
+      "upstream_url": "https://huggingface.co/Kujirachan/NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-GGUF/resolve/3bbd93108bd40bc25564eabb6a4d31744f62aeae/NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.gguf",
+      "target_filename": "NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.gguf",
+      "tags": [
+        "dory2",
+        "gguf"
+      ],
+      "target_sha256": "426bb9d68722ff47a41f8bd6eb5b216675602cdf690f66ea14c844f505e65cef",
+      "siic_file": "Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.siic",
+      "siit_file": "Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.siit",
+      "original_size_bytes": 2693942304,
+      "required_sponge_name": "niruai-Dory2.0-4B-Q4_K_M-6f16393c.gguf",
+      "required_sponge_size_bytes": 2693927648,
+      "required_sponge_sha256": "33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "niruai Dory2.0 4B Q4_K_M · 6f16393c",
+          "url": "https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/6f16393cbbf5ad26a29b52dbc61e57852aaeac87/Dory2.0-4B-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 22892854,
+      "siic_sha256": "a63dbf013fa754b952aa2c2ae86460ef62e73b9de43aa7d493c77bec539a5b1f",
+      "siit_sha256": "21d4e8479fef29b3276a5db025d1f7c117f6b96e25318e1d683ea551bca28876",
+      "r2_siic_key": "capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 3.5,
+      "license": "OpenMDW-1.1",
+      "attribution": "NVIDIA Nemotron Labs Dory2.0 4B · Community edition by Kujirachan · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "823838df38edd45871cc7788bb0f49e8549de778",
+      "first_use_bytes": 2716820502,
+      "chat_checks": {
+        "backend_commit": "c7a2009584dce855eb7dece379010e89f1ceb521",
+        "k2_original_answers_matched": 3,
+        "loop_smoke_pass": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        }
+      },
+      "edition": "CHiPS Abliterated",
+      "publisher": "Kujirachan",
+      "public_url": "https://superii.site/capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.siic",
+      "source_revision": "3bbd93108bd40bc25564eabb6a4d31744f62aeae",
+      "source_file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Dory2.0-4B-CHiPS-Abliterated-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.siic.torrent",
+      "prefix_sha256": "f772303fa0fa3190c3c0095c933415d5b07490b2419e3de8f82cdd817532f255",
+      "model_page": "https://superii.site/models/releases/sii/Dory2.0-4B-CHiPS-Abliterated-Q4_K_M",
+      "unfold_command": "sii-open \"Dory2.0-4B-CHiPS-Abliterated-Q4_K_M.siic\""
+    },
+    {
+      "id": "Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M",
+      "title": "Nemotron Labs Dory2.0 4B · javiermtinez-Abliterated · Q4_K_M",
+      "upstream_repo": "javiermtinez/NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-GGUF",
+      "upstream_revision": "24c6f01b06c3fc799bdc31aabe0cc6e4f4065df1",
+      "upstream_url": "https://huggingface.co/javiermtinez/NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-GGUF/resolve/24c6f01b06c3fc799bdc31aabe0cc6e4f4065df1/NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-Q4_K_M.gguf",
+      "target_filename": "NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-Q4_K_M.gguf",
+      "tags": [
+        "dory2",
+        "gguf"
+      ],
+      "target_sha256": "db5385bfb08b0341a4fa6017387dad723045fb3a8e636f030cbdcf5315d14462",
+      "siic_file": "Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M.siic",
+      "siit_file": "Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M.siit",
+      "original_size_bytes": 2693928128,
+      "required_sponge_name": "niruai-Dory2.0-4B-Q4_K_M-6f16393c.gguf",
+      "required_sponge_size_bytes": 2693927648,
+      "required_sponge_sha256": "33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "niruai Dory2.0 4B Q4_K_M · 6f16393c",
+          "url": "https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/6f16393cbbf5ad26a29b52dbc61e57852aaeac87/Dory2.0-4B-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 81007842,
+      "siic_sha256": "41b185750ffd107152d942e94c60cc058695edd783078e05a2f5befbb1c5395a",
+      "siit_sha256": "02c7f44345c52f294213188d296dd506b7a9fcc2b2a7a0218d2658f5fddfe9fd",
+      "r2_siic_key": "capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 7.31,
+      "license": "OpenMDW-1.1",
+      "attribution": "NVIDIA Nemotron Labs Dory2.0 4B · Community edition by javiermtinez · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "a997c08cd361cc0c2d5aba9679b0f50c86363564",
+      "first_use_bytes": 2774935490,
+      "chat_checks": {
+        "backend_commit": "c7a2009584dce855eb7dece379010e89f1ceb521",
+        "k2_original_answers_matched": 3,
+        "loop_smoke_pass": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        }
+      },
+      "edition": "Abliterated",
+      "publisher": "javiermtinez",
+      "public_url": "https://superii.site/capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M.siic",
+      "source_revision": "24c6f01b06c3fc799bdc31aabe0cc6e4f4065df1",
+      "source_file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-abliterated-Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M.siic.torrent",
+      "prefix_sha256": "eda0bb3e78c7f201b162f9450c76a52c86995704826ef3367dc88b9d53432311",
+      "model_page": "https://superii.site/models/releases/sii/Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M",
+      "unfold_command": "sii-open \"Dory2.0-4B-javiermtinez-Abliterated-Q4_K_M.siic\""
+    },
+    {
+      "id": "Dory2.0-4B-OBLITERATED-INT4-Q4_K_M",
+      "title": "Nemotron Labs Dory2.0 4B · OBLITERATED-INT4 · Q4_K_M",
+      "upstream_repo": "balllvin/Dory2.0-4B-OBLITERATED-INT4-GGUF",
+      "upstream_revision": "a130672d86c42f3084dfedb9e52eeb71e8fa37e6",
+      "upstream_url": "https://huggingface.co/balllvin/Dory2.0-4B-OBLITERATED-INT4-GGUF/resolve/a130672d86c42f3084dfedb9e52eeb71e8fa37e6/Dory2.0-4B-OBLITERATED-Q4_K_M.gguf",
+      "target_filename": "Dory2.0-4B-OBLITERATED-Q4_K_M.gguf",
+      "tags": [
+        "dory2",
+        "gguf"
+      ],
+      "target_sha256": "eee9e05aa4b8e5add5a4ee05f8e5e2ec187a44b960c6d1cafacdde5b8d67178f",
+      "siic_file": "Dory2.0-4B-OBLITERATED-INT4-Q4_K_M.siic",
+      "siit_file": "Dory2.0-4B-OBLITERATED-INT4-Q4_K_M.siit",
+      "original_size_bytes": 2693927968,
+      "required_sponge_name": "niruai-Dory2.0-4B-Q4_K_M-6f16393c.gguf",
+      "required_sponge_size_bytes": 2693927648,
+      "required_sponge_sha256": "33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "niruai Dory2.0 4B Q4_K_M · 6f16393c",
+          "url": "https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/6f16393cbbf5ad26a29b52dbc61e57852aaeac87/Dory2.0-4B-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 143008217,
+      "siic_sha256": "159c0012925bc567ab90a8410c6d2a6eafe9606e903ea41236bb75463db4a879",
+      "siit_sha256": "88be40846cdd84ea2028bf537f63d166d11caf911f9bb8d1ace50d49e7e785eb",
+      "r2_siic_key": "capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-OBLITERATED-INT4-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-OBLITERATED-INT4-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 8.83,
+      "license": "OpenMDW-1.1",
+      "attribution": "NVIDIA Nemotron Labs Dory2.0 4B · Community edition by balllvin · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "e7471aebf2bede869170ce2bf057bb1673e3da9c",
+      "first_use_bytes": 2836935865,
+      "chat_checks": {
+        "backend_commit": "c7a2009584dce855eb7dece379010e89f1ceb521",
+        "k2_original_answers_matched": 3,
+        "loop_smoke_pass": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        }
+      },
+      "edition": "OBLITERATED",
+      "publisher": "balllvin",
+      "public_url": "https://superii.site/capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-OBLITERATED-INT4-Q4_K_M.siic",
+      "source_revision": "a130672d86c42f3084dfedb9e52eeb71e8fa37e6",
+      "source_file": "Dory2.0-4B-OBLITERATED-Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Dory2.0-4B-OBLITERATED-INT4-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-OBLITERATED-INT4-Q4_K_M.siic.torrent",
+      "prefix_sha256": "ce769bcd865675edf6c931e4f4dc0683975413852ef63629b1a298e92d34f37f",
+      "model_page": "https://superii.site/models/releases/sii/Dory2.0-4B-OBLITERATED-INT4-Q4_K_M",
+      "unfold_command": "sii-open \"Dory2.0-4B-OBLITERATED-INT4-Q4_K_M.siic\""
+    },
+    {
+      "id": "Dory2.0-4B-JA-Agent-v2-Q4_K_M",
+      "title": "Nemotron Labs Dory2.0 4B · JA-Agent-v2 · Q4_K_M",
+      "upstream_repo": "tak633b/dory2.0-4b-ja-agent-gguf",
+      "upstream_revision": "7bb5bb35bd7434cabccdf76fcd9e43db620569fe",
+      "upstream_url": "https://huggingface.co/tak633b/dory2.0-4b-ja-agent-gguf/resolve/7bb5bb35bd7434cabccdf76fcd9e43db620569fe/dory2.0-4b-ja-v2-Q4_K_M.gguf",
+      "target_filename": "dory2.0-4b-ja-v2-Q4_K_M.gguf",
+      "tags": [
+        "dory2",
+        "gguf"
+      ],
+      "target_sha256": "eb1b3f8b6dcaf1c434280d177363a8c842caac39432bc113685d412b7842f90a",
+      "siic_file": "Dory2.0-4B-JA-Agent-v2-Q4_K_M.siic",
+      "siit_file": "Dory2.0-4B-JA-Agent-v2-Q4_K_M.siit",
+      "original_size_bytes": 2693928320,
+      "required_sponge_name": "niruai-Dory2.0-4B-Q4_K_M-6f16393c.gguf",
+      "required_sponge_size_bytes": 2693927648,
+      "required_sponge_sha256": "33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "niruai Dory2.0 4B Q4_K_M · 6f16393c",
+          "url": "https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/6f16393cbbf5ad26a29b52dbc61e57852aaeac87/Dory2.0-4B-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 277764945,
+      "siic_sha256": "040e0bf5dc19d67379039df750aa1eab0c5b77a4b23cb6493867fb793a37ea5f",
+      "siit_sha256": "541c0a355a4143755153a2bc2af03e71f0584075dc9ac4c9d90a151c48d67bf5",
+      "r2_siic_key": "capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-JA-Agent-v2-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-JA-Agent-v2-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 13.96,
+      "license": "OpenMDW-1.1",
+      "attribution": "NVIDIA Nemotron Labs Dory2.0 4B · Community edition by tak633b · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "7158bc88c4e641260c1b68d2f5fdc30d82781ef8",
+      "first_use_bytes": 2971692593,
+      "chat_checks": {
+        "backend_commit": "c7a2009584dce855eb7dece379010e89f1ceb521",
+        "k2_original_answers_matched": 3,
+        "loop_smoke_pass": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        }
+      },
+      "edition": "JA Agent v2",
+      "publisher": "tak633b",
+      "public_url": "https://superii.site/capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-JA-Agent-v2-Q4_K_M.siic",
+      "source_revision": "7bb5bb35bd7434cabccdf76fcd9e43db620569fe",
+      "source_file": "dory2.0-4b-ja-v2-Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Dory2.0-4B-JA-Agent-v2-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-JA-Agent-v2-Q4_K_M.siic.torrent",
+      "prefix_sha256": "9bd22d2dc2917806a7906b5a05574ea60a5f38794375bb2fc9bca222a835e14e",
+      "model_page": "https://superii.site/models/releases/sii/Dory2.0-4B-JA-Agent-v2-Q4_K_M",
+      "unfold_command": "sii-open \"Dory2.0-4B-JA-Agent-v2-Q4_K_M.siic\""
+    },
+    {
+      "id": "Dory2.0-4B-Chuuni-v2-Q4_K_M",
+      "title": "Nemotron Labs Dory2.0 4B · Chuuni-v2 · Q4_K_M",
+      "upstream_repo": "Mattres/Dory2-4B-Chuuni-v2",
+      "upstream_revision": "4343924ebef2016442a8c93b6a6642aebb46d198",
+      "upstream_url": "https://huggingface.co/Mattres/Dory2-4B-Chuuni-v2/resolve/4343924ebef2016442a8c93b6a6642aebb46d198/Dory2-4B-Chuuni-v2-Q4_K_M.gguf",
+      "target_filename": "Dory2-4B-Chuuni-v2-Q4_K_M.gguf",
+      "tags": [
+        "dory2",
+        "gguf"
+      ],
+      "target_sha256": "a57664b015516e21d54a7987da0cc073488c523aec80712c54f43af87af0c4a3",
+      "siic_file": "Dory2.0-4B-Chuuni-v2-Q4_K_M.siic",
+      "siit_file": "Dory2.0-4B-Chuuni-v2-Q4_K_M.siit",
+      "original_size_bytes": 2693942304,
+      "required_sponge_name": "niruai-Dory2.0-4B-Q4_K_M-6f16393c.gguf",
+      "required_sponge_size_bytes": 2693927648,
+      "required_sponge_sha256": "33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "niruai Dory2.0 4B Q4_K_M · 6f16393c",
+          "url": "https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/6f16393cbbf5ad26a29b52dbc61e57852aaeac87/Dory2.0-4B-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 294024313,
+      "siic_sha256": "b6d4447624d3d68a06070821e865c819c8f74a997aea626930833182287862ba",
+      "siit_sha256": "e9a0fa8207d0aee7792d6ef981221fd140ad38485306a7edba644f2ec8e1a3d5",
+      "r2_siic_key": "capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-Chuuni-v2-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-Chuuni-v2-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 13.5,
+      "license": "OpenMDW-1.1",
+      "attribution": "NVIDIA Nemotron Labs Dory2.0 4B · Community edition by Mattres · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "5c3dae5a75f6dec4917edd8b5da403ce56209881",
+      "first_use_bytes": 2987951961,
+      "chat_checks": {
+        "backend_commit": "c7a2009584dce855eb7dece379010e89f1ceb521",
+        "k2_original_answers_matched": 3,
+        "loop_smoke_pass": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        }
+      },
+      "edition": "Chuuni v2",
+      "publisher": "Mattres",
+      "third_party_notice": "THIRD_PARTY_NOTICES.md",
+      "public_url": "https://superii.site/capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-Chuuni-v2-Q4_K_M.siic",
+      "source_revision": "4343924ebef2016442a8c93b6a6642aebb46d198",
+      "source_file": "Dory2-4B-Chuuni-v2-Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Dory2.0-4B-Chuuni-v2-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-Chuuni-v2-Q4_K_M.siic.torrent",
+      "prefix_sha256": "46d6f627fc5d5f8dac693b2cbd60dd89bfb1425f47cb35b981748c0cfe942d43",
+      "model_page": "https://superii.site/models/releases/sii/Dory2.0-4B-Chuuni-v2-Q4_K_M",
+      "unfold_command": "sii-open \"Dory2.0-4B-Chuuni-v2-Q4_K_M.siic\""
+    },
+    {
+      "id": "Dory2.0-4B-EEU-Abliterated-Q4_K_M",
+      "title": "Nemotron Labs Dory2.0 4B · EEU-Abliterated · Q4_K_M",
+      "upstream_repo": "EEU/EEU-Dory2.0-4B-Abliterated-GGUF",
+      "upstream_revision": "ed34e2b6d63d398e6b872abdccd20c26ee39b520",
+      "upstream_url": "https://huggingface.co/EEU/EEU-Dory2.0-4B-Abliterated-GGUF/resolve/ed34e2b6d63d398e6b872abdccd20c26ee39b520/EEU-Dory2.0-4B-Abliterated-Q4_K_M.gguf",
+      "target_filename": "EEU-Dory2.0-4B-Abliterated-Q4_K_M.gguf",
+      "tags": [
+        "dory2",
+        "gguf"
+      ],
+      "target_sha256": "11f0f67bccc75f71bf7546102c98190d27e5b1fae9e2ed1f07c15bd7e510ea6a",
+      "siic_file": "Dory2.0-4B-EEU-Abliterated-Q4_K_M.siic",
+      "siit_file": "Dory2.0-4B-EEU-Abliterated-Q4_K_M.siit",
+      "original_size_bytes": 2693942400,
+      "required_sponge_name": "niruai-Dory2.0-4B-Q4_K_M-6f16393c.gguf",
+      "required_sponge_size_bytes": 2693927648,
+      "required_sponge_sha256": "33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "niruai Dory2.0 4B Q4_K_M · 6f16393c",
+          "url": "https://huggingface.co/niruai/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/6f16393cbbf5ad26a29b52dbc61e57852aaeac87/Dory2.0-4B-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 302009681,
+      "siic_sha256": "f0898ae6da0eff6312c6514b91ada8f8aa0e27f6e8539ab76f06f0d2a5feafef",
+      "siit_sha256": "56bdb21c9f9308e8e130e1bf6fd9820130b85ceedfe578e8fc1b7de7e105ed5d",
+      "r2_siic_key": "capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-EEU-Abliterated-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-EEU-Abliterated-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 13.55,
+      "license": "OpenMDW-1.1",
+      "attribution": "NVIDIA Nemotron Labs Dory2.0 4B · Community edition by EEU · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "17f181616c1d8ce5dccaac72eda608a1c35b97e6",
+      "first_use_bytes": 2995937329,
+      "chat_checks": {
+        "backend_commit": "c7a2009584dce855eb7dece379010e89f1ceb521",
+        "k2_original_answers_matched": 3,
+        "loop_smoke_pass": {
+          "1": true,
+          "2": true,
+          "3": true,
+          "4": true
+        }
+      },
+      "edition": "EEU Abliterated",
+      "publisher": "EEU",
+      "public_url": "https://superii.site/capsules/Dory2.0-4B-Q4_K_M/Dory2.0-4B-EEU-Abliterated-Q4_K_M.siic",
+      "source_revision": "ed34e2b6d63d398e6b872abdccd20c26ee39b520",
+      "source_file": "EEU-Dory2.0-4B-Abliterated-Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Dory2.0-4B-EEU-Abliterated-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Dory2.0-4B-Q4_K_M/Dory2.0-4B-EEU-Abliterated-Q4_K_M.siic.torrent",
+      "prefix_sha256": "b70568c4db6c7270be80ec6a03fb9789a1d15ee6c6507f81823ba45ac3ecdc85",
+      "model_page": "https://superii.site/models/releases/sii/Dory2.0-4B-EEU-Abliterated-Q4_K_M",
+      "unfold_command": "sii-open \"Dory2.0-4B-EEU-Abliterated-Q4_K_M.siic\""
+    }
+  ],
+  "sponges": [],
+  "upstream_models": [],
+  "packaging": "Signed GGUF Capsules. See LICENSE.txt and NOTICE.txt for credits and license terms.",
+  "hardware_requirement": "Sii Unfold v0.5.1 on Apple Silicon. Chat requires a Dory2-enabled llama-server.",
+  "llama_cpp_revision": "c7a2009584dce855eb7dece379010e89f1ceb521",
+  "runtime_url": "https://github.com/shan18/llama.cpp/tree/c7a2009584dce855eb7dece379010e89f1ceb521",
+  "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
+  "license": "https://superii.site/capsules/Dory2.0-4B-Q4_K_M/LICENSE.txt",
+  "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt",
+  "chat_helper": {
+    "path": "/clients/dory-chat.py",
+    "sha256": "d721dc35d639893beca8c48a0da9ce842579597b16ca34b3a334f0f7f85bc331"
+  }
+}
