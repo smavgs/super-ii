@@ -1,0 +1,73 @@
+{
+  "bases": [
+    {
+      "family": "MiniCPM5-2B-Q4_K_M",
+      "id": "MiniCPM5-2B-Q4_K_M-openbmb",
+      "title": "MiniCPM5 2B · OpenBMB · Q4_K_M",
+      "repo": "openbmb/MiniCPM5-2B-GGUF",
+      "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+      "output": "MiniCPM5-2B-Q4_K_M.gguf",
+      "file": "MiniCPM5-2B-Q4_K_M.gguf",
+      "size": 1561318368,
+      "target": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/resolve/8ad02b786ab81e33d465e1c80562640c55ab2877/MiniCPM5-2B-Q4_K_M.gguf"
+    }
+  ],
+  "variants": {
+    "MiniCPM5-2B-Jafra-Z-v2-Q4_K_M": {
+      "publisher": "jafra-io",
+      "task": "Agent workflows and tool selection",
+      "upstream_model": "https://huggingface.co/jafra-io/jafra-z-minicpm5-2b-v2/tree/08bd8e24d252fa1b6910e863f1b1fc9e8941d133"
+    },
+    "MiniCPM5-2B-CellSentry-Formula-v2-Q4_K_M": {
+      "publisher": "OriginTone",
+      "task": "Spreadsheet formula review",
+      "upstream_model": "https://huggingface.co/OriginTone/cellsentry-minicpm5-2b-formula-v2-GGUF/tree/fc64e6c150870ae3ef7e2e4732bb34803c1964a8"
+    },
+    "MiniCPM5-2B-Agentic-Coding-Q4_K_M": {
+      "publisher": "TreyPrograms",
+      "task": "Coding and tool selection",
+      "upstream_model": "https://huggingface.co/TreyPrograms/Agentic-MiniCPM5-2B-GGUF/tree/b0507de867256a0e7855169f6a47515e1efd8777"
+    },
+    "MiniCPM5-2B-GrugSpeech-Native-Q4_K_M": {
+      "publisher": "Novasaki",
+      "task": "Compact reasoning",
+      "upstream_model": "https://huggingface.co/Novasaki/MiniCPM5-2B-GrugSpeech-Native/tree/c75dd0f906724dcbdf59a789ef63989c1b7605bd"
+    },
+    "MiniCPM5-2B-Exeter-Hugo-Q4_K_M": {
+      "publisher": "hendrix1",
+      "task": "Conversational character",
+      "upstream_model": "https://huggingface.co/hendrix1/minicpm5-2b-exeter-hugo-GGUF/tree/fd53c35ec39965874493b9399975d8e2c9b7ee52"
+    },
+    "MiniCPM5-2B-Compras-PT-BR-Q4_K_M": {
+      "publisher": "ad3digital2",
+      "task": "Purchasing in Brazilian Portuguese",
+      "upstream_model": "https://huggingface.co/ad3digital2/MiniCPM5-2B-PTBR-Compras-GGUF/tree/e76192cd25d646a42f7565db6e59d852c2354ea5"
+    },
+    "MiniCPM5-2B-Distilled-Reasoning-Q4_K_M": {
+      "publisher": "jigs97022",
+      "task": "Reasoning tasks",
+      "upstream_model": "https://huggingface.co/jigs97022/minicpm5-2b-distilled-reasoning/tree/361232ea7e9b124164c6dda033997f9cdb6999e7"
+    },
+    "MiniCPM5-2B-Systema-v6-Q4_K_M": {
+      "publisher": "saidthefox",
+      "task": "Taxonomy entries and links",
+      "upstream_model": "https://huggingface.co/saidthefox/systema-v6-minicpm5-2b-GGUF/tree/a9ba9c2d5b131c765f26129489e859b983993501"
+    },
+    "MiniCPM5-2B-Supertool-Q4_K_M": {
+      "publisher": "saidutta69",
+      "task": "Tool use",
+      "upstream_model": "https://huggingface.co/saidutta69/MiniCPM5-2B-Supertool/tree/ef27362c0a711540110ae4e5e254376bd3546f32"
+    },
+    "MiniCPM5-2B-SRIQ-v1.5-Q4_K_M": {
+      "publisher": "sriq-ai",
+      "task": "Compressed Chinese reasoning",
+      "upstream_model": "https://huggingface.co/sriq-ai/sriq-MiniCPM5-2B-v1.5/tree/4af92dfd079fce8d25f6d6120019d1aa975af65c"
+    }
+  },
+  "chat": {
+    "path": "/clients/minicpm5-chat.py",
+    "sha256": "0b2dc24161998f105132d7316de6dc80850c1f3fe54aa8bcd3a5406e2c92ac74"
+  },
+  "runtime": "https://github.com/ggml-org/llama.cpp"
+}
