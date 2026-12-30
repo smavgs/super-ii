@@ -28,6 +28,9 @@ For other uses please contact hello@superii.site.
 Inkling 2 Mini · Deloop Q8_0 · Thinking Machines Lab, ggml-org and ilintar
 https://superii.site/capsules/Inkling-2-Mini/LICENSE.txt
 
+Gemma 4 E4B community editions · credits, Apache 2.0 and notices
+https://superii.site/capsules/Gemma-4-E4B-Q4_K_M/LICENSE.txt
+
 Qwen3.5 4B community editions · credits, Apache 2.0 and notices
 https://superii.site/capsules/Qwen3.5-4B-Q4_K_M/LICENSE.txt
 https://superii.site/capsules/Qwen3.5-4B-MTP-Q4_K_M/LICENSE.txt

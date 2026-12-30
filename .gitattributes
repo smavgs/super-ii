@@ -3,3 +3,5 @@ public/capsules/LFM3-1.7B/LICENSE.txt -text -diff
 public/capsules/Qwen3.5-4B-Q4_K_M/LICENSE.txt -text whitespace=cr-at-eol
 public/capsules/Qwen3.5-4B-MTP-Q4_K_M/LICENSE.txt -text whitespace=cr-at-eol
 public/capsules/Qwen3.5-4B-MTP-Q4_K_M/NOTICE.txt -text whitespace=cr-at-eol
+public/capsules/Gemma-4-E4B-Q4_K_M/LICENSE.txt -text whitespace=cr-at-eol
+public/capsules/Gemma-4-E4B-Q4_K_M/NOTICE.txt -text whitespace=cr-at-eol
