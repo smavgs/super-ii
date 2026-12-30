@@ -1,3 +1,4 @@
+import qwen35Data from '../data/sii-torrent/qwen35.json';
 import inklingData from '../data/sii-torrent/inkling.json';
 import doryData from '../data/sii-torrent/dory.json';
 import mistralData from '../data/sii-torrent/mistral.json';
@@ -15,19 +16,32 @@ export const finetune=rows.find(r=>r.id===mistralData.finetune.id)!;
 export const finetuneSource=mistralData.finetune.source;
 export const doryBases=doryData.bases.map(base=>({...base,kind:'upstream' as const}));
 export const inklingBase={...inklingData.base,kind:'upstream' as const};
-export const singleFileBases=[mistralBase,...doryBases,inklingBase];
+export const qwen35Bases=qwen35Data.bases.map(base=>({...base,kind:'upstream' as const}));
+export const singleFileBases=[mistralBase,...doryBases,inklingBase,...qwen35Bases];
 export const external=[upstream,...singleFileBases];
 export type Edition=Package|typeof external[number];
 export const editions:Edition[]=[...rows,...external];
 export const mistral=(r:Edition)=>r.id.startsWith('Mistral-7B-Instruct-v0.3-');
 export const qwen=(r:Edition)=>r.id.startsWith('Qwen4-35B-A3B-');
 export const dory=(r:Edition)=>r.id.startsWith('Dory2.0-4B-');
+export const qwen35=(r:Edition)=>r.id.startsWith('Qwen3.5-4B-');
+export const qwen35Collection='/models?q=Qwen3.5+4B&edition=capsules#catalog-results';
+const qwen35Variants=new Map(Object.entries(qwen35Data.variants));
+export const qwen35Details=(r:Edition)=>qwen35Variants.get(r.id);
+export const qwen35Group=(r:Edition)=>{
+ const digest=r.kind==='upstream'?r.target:r.base;
+ const source=qwen35Bases.find(ref=>ref.target===digest);
+ if(!source)throw Error('Unknown Qwen3.5 reference');
+ return '/capsules/'+source.family;
+};
 export const inkling=(r:Edition)=>r.id.startsWith('Inkling-2-Mini-');
 export const inklingCollection='/models?q=Inkling+2+Mini&edition=capsules#catalog-results';
 export const doryPrecision=(r:Edition)=>r.id.endsWith('-Q8_0')?'Q8_0':'Q4_K_M';
 export const doryGroup=(r:Edition)=>'/capsules/Dory2.0-4B-'+doryPrecision(r);
 export const doryCollection='/models?q=Dory2.0&edition=capsules#catalog-results';
-export const licenseOf=(r:Edition)=>inkling(r)
+export const licenseOf=(r:Edition)=>qwen35(r)
+ ?{href:qwen35Group(r)+'/LICENSE.txt',name:'Apache-2.0'}
+ :inkling(r)
  ?{href:'/capsules/Inkling-2-Mini/LICENSE.txt',name:'Apache-2.0'}
  :dory(r)
  ?{href:doryGroup(r)+'/LICENSE.txt',name:'OpenMDW-1.1'}
@@ -50,7 +64,7 @@ export const mb=(bytes:number)=>bytes>=1e9?(bytes/1e9).toFixed(2)+' GB':bytes>=1
 // Keep large relative transfer ratios inside the narrow Torrent column.
 export const transferRatio=(r:Package)=>r.original/r.size>=1e4?Math.round(r.original/r.size).toString():(r.original/r.size).toFixed(2);
 export const savingsPercent=(r:Package)=>((1-r.size/r.original)*100).toFixed(r.size/r.original<0.00005?5:2);
-export const variant=(r:Edition)=>inkling(r)?'Q8_0':dory(r)?doryPrecision(r):mistral(r)?'Q4_K_M':qwen(r)?'UD-Q4_K_M':r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
+export const variant=(r:Edition)=>qwen35(r)?'Q4_K_M':inkling(r)?'Q8_0':dory(r)?doryPrecision(r):mistral(r)?'Q4_K_M':qwen(r)?'UD-Q4_K_M':r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
   r.output.endsWith('.safetensors')?'MLX 4-bit':r.title.split('(').pop()!.replace(')','');
 export const shaHex=(bytes:Uint8Array)=>Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
 export const files = new Map<string,{bytes:number;hash:string}>();

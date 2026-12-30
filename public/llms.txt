@@ -42,6 +42,7 @@ Every reviewed repository exposes README.md, agents.md, manifest.json, api, and 
 ## Explore
 
 - [Home](https://superii.site/): Product overview and launch principles
+- [Qwen3.5 4B](https://superii.site/models?q=Qwen3.5+4B&edition=capsules#catalog-results) has eight signed community Capsules. Use the matching SHA-256 in the [LM Studio catalogue](https://superii.site/capsules/Qwen3.5-4B-Q4_K_M/catalog.json) or [MTP catalogue](https://superii.site/capsules/Qwen3.5-4B-MTP-Q4_K_M/catalog.json). Check the edition notes for changes to refusal behaviour. Hosted downloads require membership.
 - [Inkling 2 Mini Deloop Q8_0](https://superii.site/capsules/Inkling-2-Mini/catalog.json) lists one 71.77 KB signed Capsule by Super ii for ilintar’s experimental text edition and the matching ggml-org Q8_0 file. [Model page](https://superii.site/models/releases/sii/Inkling-2-Mini-Deloop-Q8_0).
 - [Dory2.0 4B Q4_K_M](https://superii.site/capsules/Dory2.0-4B-Q4_K_M/catalog.json) and [Q8_0](https://superii.site/capsules/Dory2.0-4B-Q8_0/catalog.json) list ten signed community Capsules. Match the exact niruai GGUF by SHA-256. Chat requires a Dory2-enabled llama-server. Some editions change refusal behavior.
 - [Mistral 7B collection](https://superii.site/capsules/Mistral-7B-Instruct-v0.3/catalog.json) lists six signed Q4_K_M Capsules (828.32 MB total) and checksums for local chat. Finetune has separate distribution terms. Use the model pages for instructions. Obtain approval before transferring files or starting a local runner.

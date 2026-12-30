@@ -1,0 +1,32 @@
+Qwen3.5 4B  |  Super ii community Capsules
+
+Original model by the Qwen Team, Alibaba Cloud. Community fine-tunes and GGUF conversions are credited below.
+Super ii packages the published GGUF files for lossless restoration. No affiliation or endorsement is implied.
+The restored files retain the original weights and metadata. Model cards identify Apache License 2.0.
+
+These three community editions modify refusal behavior. Review suitability before use.
+
+SOMPOA Heresy v2  ·  Modified refusal behavior
+Fine-tune   https://huggingface.co/MuXodious/Qwen3.5-4B-SOMPOA-heresy-v2/tree/91b7f84e3be526654a87f52b7e850bc5caa56144
+GGUF   https://huggingface.co/mradermacher/Qwen3.5-4B-SOMPOA-heresy-v2-GGUF/tree/cf9a0672d872d5cb0c26d33013868f39d8db7f58
+
+Heretic v2  ·  Modified refusal behavior
+Fine-tune   https://huggingface.co/tvall43/Qwen3.5-4B-heretic-v2/tree/1e5898a664ccf8c8b3e5827138b533136b6d6d7f
+GGUF   https://huggingface.co/mradermacher/Qwen3.5-4B-heretic-v2-GGUF/tree/c8c1f93fe13f1d3998ff8e21154658bd64990fc3
+
+ARA Heresy v2  ·  Modified refusal behavior
+Fine-tune   https://huggingface.co/MuXodious/Qwen3.5-4B-ARA-heresy-v2/tree/3b457804ca7f6a3ae70f62d6a6f49064ab6b8022
+GGUF   https://huggingface.co/mradermacher/Qwen3.5-4B-ARA-heresy-v2-GGUF/tree/cb99ba922216e14480ddb28af5dd7ee1bc29a5d1
+
+Reference   https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/tree/f9f88ac3e234be915e23811a6d28ea287bdb927e
+
+Provenance
+https://huggingface.co/MuXodious/Qwen3.5-4B-ARA-heresy-v2/tree/3b457804ca7f6a3ae70f62d6a6f49064ab6b8022
+https://huggingface.co/MuXodious/Qwen3.5-4B-SOMPOA-heresy-v2/tree/91b7f84e3be526654a87f52b7e850bc5caa56144
+https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+https://huggingface.co/Qwen/Qwen3.5-4B-Base/tree/1001bb4d826a52d1f399e183466143f4da7b741b
+https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/tree/f9f88ac3e234be915e23811a6d28ea287bdb927e
+https://huggingface.co/mradermacher/Qwen3.5-4B-ARA-heresy-v2-GGUF/tree/cb99ba922216e14480ddb28af5dd7ee1bc29a5d1
+https://huggingface.co/mradermacher/Qwen3.5-4B-SOMPOA-heresy-v2-GGUF/tree/cf9a0672d872d5cb0c26d33013868f39d8db7f58
+https://huggingface.co/mradermacher/Qwen3.5-4B-heretic-v2-GGUF/tree/c8c1f93fe13f1d3998ff8e21154658bd64990fc3
+https://huggingface.co/tvall43/Qwen3.5-4B-heretic-v2/tree/1e5898a664ccf8c8b3e5827138b533136b6d6d7f

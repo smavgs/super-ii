@@ -137,5 +137,45 @@
     "revision": "119a628df78f0fa72d970e01e30bdadbc1d0bdf2",
     "file": "Inkling-2-Mini-deloop-Q8_0.gguf",
     "target": "09ab00b6cced0813966105789414fe108450ad9aa7bee156bf44523beb3cae2e"
+  },
+  "Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M": {
+    "revision": "cf9a0672d872d5cb0c26d33013868f39d8db7f58",
+    "file": "Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf",
+    "target": "e0949e3bb57f790a992b05294c234fa6fc32c74ac139dd5c63e745b4f251ee93"
+  },
+  "Qwen3.5-4B-Heretic-v2-Q4_K_M": {
+    "revision": "c8c1f93fe13f1d3998ff8e21154658bd64990fc3",
+    "file": "Qwen3.5-4B-heretic-v2.Q4_K_M.gguf",
+    "target": "58b9819a5b3ae9959a8bbf3824dd615959d2237a7244271dd4b7e1305529ea44"
+  },
+  "Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M": {
+    "revision": "cb99ba922216e14480ddb28af5dd7ee1bc29a5d1",
+    "file": "Qwen3.5-4B-ARA-heresy-v2.Q4_K_M.gguf",
+    "target": "3c6f29f05f53dc73a31ed69bd35ddac6b5f78e29727371ed54c84b904255f9c7"
+  },
+  "Qwen3.5-4B-YouTube-Summariser-Q4_K_M": {
+    "revision": "ed601b1b92311f5c79ff9cbf0e69d59df0b28726",
+    "file": "youtube-summariser-qwen3.5-4b.Q4_K_M.gguf",
+    "target": "d187890585c6f965a4f9caf9a24d901b7e04b020c1f683055600be4a5db2dfe8"
+  },
+  "Qwen3.5-4B-AgentMercury-Q4_K_M": {
+    "revision": "8751c57bdd9128d03cb4968afb028410700259a4",
+    "file": "AgentMercury-Qwen3.5-4B.Q4_K_M.gguf",
+    "target": "fda07e90d80421b232e61d67b9c0ab8685147f375acb5ec9590ce1cda66263b1"
+  },
+  "Qwen3.5-4B-Unloop-Q4_K_M": {
+    "revision": "a4de10b4660835dfdd0569e2385124faf542c074",
+    "file": "Qwen3.5-4B-Unloop-Q4_K_M.gguf",
+    "target": "36f669b5a9da9ae8eda2c7f4722e1ce1840b6899acc01722e3ed4353284d5979"
+  },
+  "Qwen3.5-4B-Agentic-Coding-Q4_K_M": {
+    "revision": "700f19356a9d7c8134ce7de34ec49c40a45bd51a",
+    "file": "Qwen3.5-4B-Agentic-Coding.Q4_K_M.gguf",
+    "target": "c377cdb30233aa1cae3c68bcb8a4c3956a448974b102f0cfe084e8e7f3694a6d"
+  },
+  "Qwen3.5-4B-Memory-v2-Q4_K_M": {
+    "revision": "f55662a90ccfd3b71311e6d816c1f5211a364d17",
+    "file": "qwen3.5-4b-memory-v2-Q4_K_M.gguf",
+    "target": "58d2b7939b43069cc2c610107a2f802f6c869ac30707bd183fc36dd670784e66"
   }
 }

@@ -299,5 +299,93 @@
     "median_seconds": 272.03,
     "matches": true,
     "scope": "One offline Sii Unfold v0.5.1 restore on Apple Silicon with an external USB hard drive. Full byte comparison and SHA-256 match."
+  },
+  {
+    "id": "Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M",
+    "source": "Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M.siic",
+    "target_sha256": "e0949e3bb57f790a992b05294c234fa6fc32c74ac139dd5c63e745b4f251ee93",
+    "seconds": [
+      7.03
+    ],
+    "median_seconds": 7.03,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Qwen3.5-4B-Heretic-v2-Q4_K_M",
+    "source": "Qwen3.5-4B-Heretic-v2-Q4_K_M.siic",
+    "target_sha256": "58b9819a5b3ae9959a8bbf3824dd615959d2237a7244271dd4b7e1305529ea44",
+    "seconds": [
+      6.44
+    ],
+    "median_seconds": 6.44,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M",
+    "source": "Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M.siic",
+    "target_sha256": "3c6f29f05f53dc73a31ed69bd35ddac6b5f78e29727371ed54c84b904255f9c7",
+    "seconds": [
+      6.09
+    ],
+    "median_seconds": 6.09,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Qwen3.5-4B-YouTube-Summariser-Q4_K_M",
+    "source": "Qwen3.5-4B-YouTube-Summariser-Q4_K_M.siic",
+    "target_sha256": "d187890585c6f965a4f9caf9a24d901b7e04b020c1f683055600be4a5db2dfe8",
+    "seconds": [
+      3.91
+    ],
+    "median_seconds": 3.91,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Qwen3.5-4B-AgentMercury-Q4_K_M",
+    "source": "Qwen3.5-4B-AgentMercury-Q4_K_M.siic",
+    "target_sha256": "fda07e90d80421b232e61d67b9c0ab8685147f375acb5ec9590ce1cda66263b1",
+    "seconds": [
+      5.4
+    ],
+    "median_seconds": 5.4,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Qwen3.5-4B-Unloop-Q4_K_M",
+    "source": "Qwen3.5-4B-Unloop-Q4_K_M.siic",
+    "target_sha256": "36f669b5a9da9ae8eda2c7f4722e1ce1840b6899acc01722e3ed4353284d5979",
+    "seconds": [
+      5.62
+    ],
+    "median_seconds": 5.62,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Qwen3.5-4B-Agentic-Coding-Q4_K_M",
+    "source": "Qwen3.5-4B-Agentic-Coding-Q4_K_M.siic",
+    "target_sha256": "c377cdb30233aa1cae3c68bcb8a4c3956a448974b102f0cfe084e8e7f3694a6d",
+    "seconds": [
+      6.86
+    ],
+    "median_seconds": 6.86,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Qwen3.5-4B-Memory-v2-Q4_K_M",
+    "source": "Qwen3.5-4B-Memory-v2-Q4_K_M.siic",
+    "target_sha256": "58d2b7939b43069cc2c610107a2f802f6c869ac30707bd183fc36dd670784e66",
+    "seconds": [
+      7.36
+    ],
+    "median_seconds": 7.36,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
   }
 ]

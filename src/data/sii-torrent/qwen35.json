@@ -1,0 +1,75 @@
+{
+  "bases": [
+    {
+      "family": "Qwen3.5-4B-Q4_K_M",
+      "id": "Qwen3.5-4B-Q4_K_M-lmstudio-community",
+      "title": "Qwen3.5 4B · LM Studio · Q4_K_M",
+      "repo": "lmstudio-community/Qwen3.5-4B-GGUF",
+      "revision": "f9f88ac3e234be915e23811a6d28ea287bdb927e",
+      "output": "Qwen3.5-4B-Q4_K_M.gguf",
+      "file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "size": 2707513696,
+      "target": "25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/resolve/f9f88ac3e234be915e23811a6d28ea287bdb927e/Qwen3.5-4B-Q4_K_M.gguf"
+    },
+    {
+      "family": "Qwen3.5-4B-MTP-Q4_K_M",
+      "id": "Qwen3.5-4B-MTP-Q4_K_M-prithivMLmods",
+      "title": "Qwen3.5 4B · prithivMLmods MTP · Q4_K_M",
+      "repo": "prithivMLmods/Qwen3.5-4B-MTP-GGUF",
+      "revision": "dd65086bdcdd7a8f242a2e54cfe11caf8cd51097",
+      "output": "Qwen3.5-4B.Q4_K_M.gguf",
+      "file": "Qwen3.5-4B.Q4_K_M.gguf",
+      "size": 2783446752,
+      "target": "71c4ae76c0154a1cd746c3cda0a10228536446c888fc3647dfd6998fa8cb2862",
+      "url": "https://huggingface.co/prithivMLmods/Qwen3.5-4B-MTP-GGUF/resolve/dd65086bdcdd7a8f242a2e54cfe11caf8cd51097/Qwen3.5-4B.Q4_K_M.gguf"
+    }
+  ],
+  "variants": {
+    "Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M": {
+      "publisher": "MuXodious",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/MuXodious/Qwen3.5-4B-SOMPOA-heresy-v2/tree/91b7f84e3be526654a87f52b7e850bc5caa56144"
+    },
+    "Qwen3.5-4B-Heretic-v2-Q4_K_M": {
+      "publisher": "tvall43",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/tvall43/Qwen3.5-4B-heretic-v2/tree/1e5898a664ccf8c8b3e5827138b533136b6d6d7f"
+    },
+    "Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M": {
+      "publisher": "MuXodious",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/MuXodious/Qwen3.5-4B-ARA-heresy-v2/tree/3b457804ca7f6a3ae70f62d6a6f49064ab6b8022"
+    },
+    "Qwen3.5-4B-YouTube-Summariser-Q4_K_M": {
+      "publisher": "weijianzhg",
+      "task": "Transcript summaries",
+      "upstream_model": "https://huggingface.co/weijianzhg/youtube-summariser-qwen3.5-4b/tree/ef51d3093ce40d158af4c980c93b32736b200661"
+    },
+    "Qwen3.5-4B-AgentMercury-Q4_K_M": {
+      "publisher": "Minbyul",
+      "task": "Tool selection",
+      "upstream_model": "https://huggingface.co/Minbyul/AgentMercury-Qwen3.5-4B/tree/a392d4a6fec590144c06e3d816854f9da30a437c"
+    },
+    "Qwen3.5-4B-Unloop-Q4_K_M": {
+      "publisher": "occ-ai",
+      "task": "Reasoning with less repetition",
+      "upstream_model": "https://huggingface.co/occ-ai/Qwen3.5-4B-Unloop/tree/230a484192cd8ab8414b608672e39cbf046aa527"
+    },
+    "Qwen3.5-4B-Agentic-Coding-Q4_K_M": {
+      "publisher": "khazarai",
+      "task": "Coding tasks",
+      "upstream_model": "https://huggingface.co/khazarai/Qwen3.5-4B-Agentic-Coding/tree/2d2e13e5198e98ea0f888993eef0865314c3a96f"
+    },
+    "Qwen3.5-4B-Memory-v2-Q4_K_M": {
+      "publisher": "IMLIULIAN",
+      "task": "Fact extraction and verification",
+      "upstream_model": "https://huggingface.co/IMLIULIAN/qwen3.5-4b-memory-v2/tree/f55662a90ccfd3b71311e6d816c1f5211a364d17"
+    }
+  },
+  "chat": {
+    "path": "/clients/qwen35-chat.py",
+    "sha256": "b9bcf26757bcd231e8a4ebf27a0743f55d6e93764d9eb2a2c9342ebdc7a134ae"
+  },
+  "runtime": "https://github.com/ggml-org/llama.cpp"
+}

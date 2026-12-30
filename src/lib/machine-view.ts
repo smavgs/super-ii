@@ -36,6 +36,8 @@ export function machineResources(url: URL): string {
   const path = stripLocalePrefix(url.pathname);
   const links: Array<readonly [string, string]> = [...protocolLinks];
   if (path==='/torrent'||path==='/unfold')links.unshift(
+    ['Qwen3.5 4B · LM Studio (JSON)', '/capsules/Qwen3.5-4B-Q4_K_M/catalog.json'],
+    ['Qwen3.5 4B · prithivMLmods MTP (JSON)', '/capsules/Qwen3.5-4B-MTP-Q4_K_M/catalog.json'],
     ['Inkling 2 Mini · Deloop Q8_0 (JSON)', '/capsules/Inkling-2-Mini/catalog.json'],
     ['Dory2.0 4B Q4_K_M (JSON)', '/capsules/Dory2.0-4B-Q4_K_M/catalog.json'],
     ['Dory2.0 4B Q8_0 (JSON)', '/capsules/Dory2.0-4B-Q8_0/catalog.json'],

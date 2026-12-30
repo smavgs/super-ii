@@ -9,8 +9,8 @@ export function formattedDuration(bytes:number,mbps:number){
 }
 
 // Never interpolate a visitor's filename or URL into the Terminal instructions.
-export function localChatCommand(output:string,sha256:string,family:'mistral'|'dory'|'inkling'='mistral'){
- const helper=family==='inkling'?'inkling-chat.py':family==='dory'?'dory-chat.py':'mistral-chat.py';
+export function localChatCommand(output:string,sha256:string,family:'mistral'|'dory'|'inkling'|'qwen35'='mistral'){
+ const helper=family==='qwen35'?'qwen35-chat.py':family==='inkling'?'inkling-chat.py':family==='dory'?'dory-chat.py':'mistral-chat.py';
  if(!/^[A-Za-z0-9][A-Za-z0-9._-]*\.gguf$/.test(output)||!/^[a-f0-9]{64}$/.test(sha256))throw Error('Invalid release metadata');
  return [
   'cd "$HOME/Downloads" && (set -e',
