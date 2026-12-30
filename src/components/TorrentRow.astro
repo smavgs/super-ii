@@ -1,10 +1,10 @@
 ---
-import Qwen35Chat from './Qwen35Chat.astro';
+import CommunityChat from './CommunityChat.astro';
 import InklingChat from './InklingChat.astro';
 import DoryChat from './DoryChat.astro';
 import MistralChat from './MistralChat.astro';
 import UpstreamFiles from './UpstreamFiles.astro';
-import {qwen,qwen35,qwen35Details,mistral,inkling,transferRatio,savingsPercent,dory,finetune,finetuneSource,licenseOf,baseOf,firstBytes,originalFirstBytes,mb,variant,type Package} from '@/lib/sii-torrent';
+import {qwen,qwen35,gemma4,communityDetails,mistral,inkling,transferRatio,savingsPercent,dory,finetune,finetuneSource,licenseOf,baseOf,firstBytes,originalFirstBytes,mb,variant,type Package} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
 import {unfoldCommand} from '@/lib/torrent-commands';
 import {torrentCopy,transferLabel} from '@/lib/torrent-copy';
@@ -31,21 +31,24 @@ const command=unfoldCommand(r);
 const isMLX=r.output.endsWith('safetensors');
 const ratio=transferRatio(r);
 const timing=verified.find(a=>a.id===r.id);
-const info=qwen35Details(r);
+const info=communityDetails(r);
 const purpose: Record<string,string>={
+ 'Arabic language':t('Arabic language','Арабский язык','阿拉伯语'),
+ 'Community fine-tune':t('Community fine-tune','Дообученная модель сообщества','社区微调模型'),
+ 'Site reliability engineering':t('Site reliability engineering','Надёжность сервисов','站点可靠性工程'),
  'Transcript summaries':t('Transcript summaries','Краткие пересказы расшифровок','转录文本摘要'),
  'Tool selection':t('Tool selection','Выбор инструментов','工具选择'),
  'Reasoning with less repetition':t('Reasoning with less repetition','Рассуждения с меньшим числом повторов','减少推理中的重复'),
  'Coding tasks':t('Coding tasks','Программирование','编程任务'),
  'Fact extraction and verification':t('Fact extraction and verification','Извлечение и проверка фактов','事实提取与核实')
 };
-const short=mistral(r)||dory(r)||inkling(r)||qwen35(r)?r.title.split(' · ')[1]:split?'Kujirachan · CHiPS':r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B','').replace(/\s+/g,' ').replace('Sponge','').trim();
+const short=mistral(r)||dory(r)||inkling(r)||qwen35(r)||gemma4(r)?r.title.split(' · ')[1]:split?'Kujirachan · CHiPS':r.title.replace(/ \([^)]+\)$/,'').replace('LFM3-1.7B','').replace(/\s+/g,' ').replace('Sponge','').trim();
 const copy=t('Copy','Копировать','复制');
 ---
-<article class="tx-row" id={r.id} data-kind={r.kind} data-base={r.base} data-search={[r.title,r.file,r.repo,info?.publisher,info?.task,info&&purpose[info.task],inkling(r)?'Thinking Machines Lab 26.4B':dory(r)?'NVIDIA Nemotron Dory 2.0':'',attributed?'Norah2030':'',variant(r),isMLX?'apple silicon mlx':'gguf',base?'Sii Capsule':'Sii Sponge'].join(' ').toLowerCase()} data-hash={r.infohash} data-size={r.size}>
+<article class="tx-row" id={r.id} data-kind={r.kind} data-base={r.base} data-search={[r.title,r.file,r.repo,info?.publisher,info?.task,info&&purpose[info.task],gemma4(r)?'Google DeepMind Gemma4':inkling(r)?'Thinking Machines Lab 26.4B':dory(r)?'NVIDIA Nemotron Dory 2.0':'',attributed?'Norah2030':'',variant(r),isMLX?'apple silicon mlx':'gguf',base?'Sii Capsule':'Sii Sponge'].join(' ').toLowerCase()} data-hash={r.infohash} data-size={r.size}>
  <details name="tx-package" open={standalone}>
   <summary class="tx-grid">
-   <span class="tx-name"><span class="tx-kind" aria-hidden="true">{base?'💊':'🍰'}</span><span><b>{short}</b><small>{split?'Qwen4-35B-A3B':qwen35(r)?'Qwen3.5 4B':inkling(r)?'Inkling 2 Mini':dory(r)?'Dory2.0 4B':mistral(r)?'Mistral 7B v0.3':'LFM3-1.7B'} · {base?'Capsule':'Sponge'} <span class="tx-ready" hidden>✓ {t('Base found','База найдена','底模已匹配')}</span></small></span></span>
+   <span class="tx-name"><span class="tx-kind" aria-hidden="true">{base?'💊':'🍰'}</span><span><b>{short}</b><small>{split?'Qwen4-35B-A3B':gemma4(r)?'Gemma 4 E4B':qwen35(r)?'Qwen3.5 4B':inkling(r)?'Inkling 2 Mini':dory(r)?'Dory2.0 4B':mistral(r)?'Mistral 7B v0.3':'LFM3-1.7B'} · {base?'Capsule':'Sponge'} <span class="tx-ready" hidden>✓ {t('Base found','База найдена','底模已匹配')}</span></small></span></span>
    <span class="tx-format">{variant(r)}</span>
    <span class="tx-size">{mb(r.size)}</span>
    <span class="tx-ratio">{ratio}×</span>
@@ -74,7 +77,7 @@ const copy=t('Copy','Копировать','复制');
     <div>
      <h3>{t('Before you download','Перед загрузкой','下载前')}</h3>
      <p>{split&&<>{t('With both base files','С обоими файлами базы','已有两个底模文件')} · </>}<strong>{mb(r.size)}</strong> · {savingsPercent(r)}% {t('less than','меньше исходных','节省，原始大小')} {mb(r.original)}.</p>
-     {base&&(mistral(r)||dory(r)||inkling(r)||qwen35(r))?<p><a href={directory+'#'+base.id}>🍰 {base.repo.split('/')[0]} · {mb(base.size)}</a> · {t('Sii Unfold gets it once if needed.','Sii Unfold скачает базу один раз при необходимости.','Sii Unfold 会在需要时下载一次。')}</p>:base?<p>{t('First use','Первый запуск','首次使用')} · <strong>{mb(firstBytes(r))}</strong> {t('with','с','含')} <a href={directory+'#'+base.id}>🍰 {variant(base)}</a> ({mb(base.size)}){withOriginal&&<> · <strong>{mb(withOriginal)}</strong> {t('via Hugging Face','через Hugging Face','通过 Hugging Face')}</>}. {t('Skip the base download if you have a matching file.','Подходящий файл можно использовать повторно.','已有匹配文件，无需重复下载。')}</p>:
+     {base&&(mistral(r)||dory(r)||inkling(r)||qwen35(r)||gemma4(r))?<p><a href={directory+'#'+base.id}>🍰 {base.repo.split('/')[0]} · {mb(base.size)}</a> · {t('Sii Unfold gets it once if needed.','Sii Unfold скачает базу один раз при необходимости.','Sii Unfold 会在需要时下载一次。')}</p>:base?<p>{t('First use','Первый запуск','首次使用')} · <strong>{mb(firstBytes(r))}</strong> {t('with','с','含')} <a href={directory+'#'+base.id}>🍰 {variant(base)}</a> ({mb(base.size)}){withOriginal&&<> · <strong>{mb(withOriginal)}</strong> {t('via Hugging Face','через Hugging Face','通过 Hugging Face')}</>}. {t('Skip the base download if you have a matching file.','Подходящий файл можно использовать повторно.','已有匹配文件，无需重复下载。')}</p>:
       <p>{t('Keep once for matching Capsules.','Сохраните для совместимых капсул.','保留此文件，供匹配的胶囊使用。')}</p>}
      {split&&<><p>{t('Keep both GGUF files together. Open part 1 in a Qwen4-compatible runtime.','Храните оба файла GGUF вместе. Откройте первую часть в программе с поддержкой Qwen4.','将两个 GGUF 文件放在一起，在支持 Qwen4 的运行时中打开第一个文件。')}</p><UpstreamFiles /></>}
      {converted&&<p>{t('Super ii converted the original BF16 weights to GGUF Q4_0.','Super ii преобразовал исходные веса BF16 в GGUF Q4_0.','Super ii 已将原始 BF16 权重转换为 GGUF Q4_0。')} <a href={directory+'#benchmark'}>{t('Results','Результаты','结果')}</a></p>}
@@ -90,7 +93,7 @@ const copy=t('Copy','Копировать','复制');
      {timing&&!split&&timing.seconds.length>0&&<p>{timing.median_seconds.toFixed(3)}s · M1 Pro {inkling(r)&&'· USB HDD'} · {timing.seconds.length===1?t('one run','один запуск','单次测试'):t('median of 3 runs with base','медиана 3 запусков с базой','已有底模，3 次测试中位数')}</p>}
     </div>
    </div>
-   {info&&<Qwen35Chat output={r.output} />}
+   {info&&<CommunityChat family={gemma4(r)?'gemma4':'qwen35'} output={r.output} />}
    {inkling(r)&&<InklingChat output={r.output} />}
    {dory(r)&&<DoryChat output={r.output} />}
    {mistral(r)&&<MistralChat output={r.output} />}
@@ -106,7 +109,7 @@ const copy=t('Copy','Копировать','复制');
    <details class="tx-proof">
     <summary>✓ {t('Checksums and source','Хеши и источник','校验值与来源')} · SHA-256 / Ed25519</summary>
     <p><a href={source} target="_blank" rel="noreferrer">{r.repo} ↗</a> · <a href={original} rel="noreferrer">{t('Get original','Скачать оригинал','获取原始文件')} {split?' (GGUF · 1/2)':!converted&&'('+mb(r.original)+')'}</a></p>
-    {(mistral(r)||dory(r)||inkling(r)||qwen35(r))&&<p><a href={licenseOf(r).href}>{attributed?t('Credits & terms','Авторы и условия','署名与条款'):licenseOf(r).name}</a> · <a href={'/'+r.proofKey}>Ed25519 · .siit</a></p>}
+    {(mistral(r)||dory(r)||inkling(r)||qwen35(r)||gemma4(r))&&<p><a href={licenseOf(r).href}>{attributed?t('Credits & terms','Авторы и условия','署名与条款'):licenseOf(r).name}</a> · <a href={'/'+r.proofKey}>Ed25519 · .siit</a></p>}
     {second&&<><p><a href={'https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+encodeURIComponent(second.companion)} rel="noreferrer">GGUF · 2/2 ↗</a></p>
     <p class="tx-digest"><strong>SHA-256 · 2/2</strong> <code>{second.companion_sha256}</code></p>
     <p><a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a> · <a href={'/'+r.proofKey}>Ed25519 · .siit</a></p></>}

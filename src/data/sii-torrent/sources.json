@@ -177,5 +177,55 @@
     "revision": "f55662a90ccfd3b71311e6d816c1f5211a364d17",
     "file": "qwen3.5-4b-memory-v2-Q4_K_M.gguf",
     "target": "58d2b7939b43069cc2c610107a2f802f6c869ac30707bd183fc36dd670784e66"
+  },
+  "Gemma-4-E4B-Heretic-Q4_K_M": {
+    "revision": "715aab1b43768f22b53b39da94077a5c50d89473",
+    "file": "gemma-4-E4B-it-heretic.Q4_K_M.gguf",
+    "target": "143bd8fb408735770fa61c0c9b7a99f5ce5ddb210650b27a7a861b03cee713a9"
+  },
+  "Gemma-4-E4B-SCA-Q4_K_M": {
+    "revision": "f01895c2a84b9bdfb0e29db9866f4facfb822be5",
+    "file": "gemma-4-E4B-it-SCA-heresy.Q4_K_M.gguf",
+    "target": "035fe80037e969387c23d8bbff2abca8bba6cbb574d8b38ad9e39b0dcf2b0872"
+  },
+  "Gemma-4-E4B-ARA-Q4_K_M": {
+    "revision": "9159d7ab230c5ad814cae49726bde2c2a6ca21f5",
+    "file": "gemma-4-E4B-it-ARA-heresy.Q4_K_M.gguf",
+    "target": "e55e3e24cee5823f545905631d6c581b0155d25dbbb0202f2c85215189bcec83"
+  },
+  "Gemma-4-E4B-Arabic-Max-Q4_K_M": {
+    "revision": "917bae48fc0f6e234a653dd256aa4714645c1293",
+    "file": "Gemma-4-E4B-Arabic-Max-It.Q4_K_M.gguf",
+    "target": "848c4364b0cc0655d001ae9e3d2f7092ddfb79908bc61aa4421cc2a192a75870"
+  },
+  "Gemma-4-E4B-Fable-Distill-Q4_K_M": {
+    "revision": "60a3e88dcbe05a0f0eade33689950dacfbf5a6d2",
+    "file": "Gemma-4-E4B-it-Fable-Distill.Q4_K_M.gguf",
+    "target": "69c1ec59532205928f63f087926ba9c10cedb25bf3adbae1ca09d222b3b5c579"
+  },
+  "Gemma-4-E4B-DuoNeural-Q4_K_M": {
+    "revision": "0daa1103302b34780b87e2456b8ea74fc8d658e0",
+    "file": "Gemma-4-E4B-Abliterated.Q4_K_M.gguf",
+    "target": "0200809d6a34a9e205f0c5bf31729916f4ae8f62e175c83f8575fb0f2b53af22"
+  },
+  "Gemma-4-E4B-SRE-Q4_K_M": {
+    "revision": "9166e7024904e515553a9de5fc1e998bf63e3ab3",
+    "file": "gemma-4-E4B-it-SRE.Q4_K_M.gguf",
+    "target": "1c6be38ff753bdeb361ff589119482b6c66018afa64df347013e78ee05b14d23"
+  },
+  "Gemma-4-E4B-SOMPOA-Q4_K_M": {
+    "revision": "3e6907340b978d0023aae341ed3de6eddba6dcb8",
+    "file": "gemma-4-E4B-it-SOMPOA-heresy.Q4_K_M.gguf",
+    "target": "a9ba84d1f4dd1a3a6882c61b375d507bce50d88da95258ef0a8864d0d64d906f"
+  },
+  "Gemma-4-E4B-Huihui-Q4_K_M": {
+    "revision": "580a4a13e9633a0f123befcfab222cfcd9a36b77",
+    "file": "Huihui-gemma-4-E4B-it-abliterated.Q4_K_M.gguf",
+    "target": "d793116ec11cacac0228e7c907a40e9765969d76dd45708f0f638df008718f87"
+  },
+  "Gemma-4-E4B-Coder-Q4_K_M": {
+    "revision": "dbad0aee0bb6254f247fa4fcda6ffa4df7041db3",
+    "file": "gemma-4-E4B-it-Coder.Q4_K_M.gguf",
+    "target": "9879cf68bb10f0f06670c7e85d6c6749e63b8c477d04bcf1376f13882214ff3b"
   }
 }

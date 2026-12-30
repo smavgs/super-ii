@@ -12,7 +12,7 @@ const output=await build({
   b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
  }}]
 });
-const {rows,editions,transferLabel,files,client,legacyClient,upstream,finetune,mistralBase,mistral,qwen35,qwen35Bases,qwen35Group,qwen35Details,inkling,inklingBase,mb,transferRatio,savingsPercent,formattedDuration,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const {rows,editions,transferLabel,files,client,legacyClient,upstream,finetune,mistralBase,mistral,qwen35,qwen35Bases,gemma4,gemma4Bases,communityGroup,communityDetails,inkling,inklingBase,mb,transferRatio,savingsPercent,formattedDuration,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
 const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
@@ -30,7 +30,7 @@ assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d
 for(const ref of [catalog.client_installer,catalog.browser_inspector]){
  const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
 }
-assert.equal(new Set(rows.map(r=>r.infohash)).size,35);
+assert.equal(new Set(rows.map(r=>r.infohash)).size,45);
 assert.equal(m7.capsules.length,6);
 assert.equal(m7.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
 assert.equal(m7.client_binaries[0].sha256,client.sha256);
@@ -132,7 +132,7 @@ for(const entry of [ir,inklingBase]){
  assert.equal(variant(entry),'Q8_0');
  assert.ok(possibleReleases(ir.original).includes(entry));
 }
-const q35Items=[];
+const communityItems=[];
 const q35Helper=await read('public/clients/qwen35-chat.py');
 permitted.add('clients/qwen35-chat.py');
 assert.equal(qwen35Bases.length,2);
@@ -160,53 +160,85 @@ const q35Targets={
   "Qwen3.5-4B-Agentic-Coding-Q4_K_M": "c377cdb30233aa1cae3c68bcb8a4c3956a448974b102f0cfe084e8e7f3694a6d",
   "Qwen3.5-4B-Memory-v2-Q4_K_M": "58d2b7939b43069cc2c610107a2f802f6c869ac30707bd183fc36dd670784e66"
 };
-for(const base of qwen35Bases){
- const dir=qwen35Group(base).slice(1);
- const [count,hash,termsHash]=q35Pins[base.id];
- for(const name of ['LICENSE.txt','catalog.json','NOTICE.txt'])permitted.add(dir+'/'+name);
- const group=JSON.parse(await read('public/'+dir+'/catalog.json'));
- const terms=await read('public/'+dir+'/LICENSE.txt');
- assert.equal(digest(terms),termsHash);
- assert.equal(group.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
- assert.equal(group.client_binaries[0].sha256,client.sha256);
- assert.equal(group.chat_helper.path,'/clients/qwen35-chat.py');
- assert.equal(group.chat_helper.sha256,digest(q35Helper));
- assert.equal(group.capsules.length,count);
- assert.equal(group.base_sponge_direct.hosted_on_r2,false);
- assert.equal(group.base_sponge_direct.shards[0].direct_url,base.url);
- assert.equal(base.target,hash);
- assert.equal(base.url,'https://huggingface.co/'+base.repo+'/resolve/'+base.revision+'/'+base.file);
- assert.ok(possibleReleases(base.size).some(x=>x.id===base.id));
- for(const c of group.capsules){
-  const r=rows.find(row=>row.id===c.id);
-  assert.ok(qwen35(r)&&terms.includes(r.repo)&&terms.includes(r.revision));
-  assert.equal(variant(r),c.quant);
-  assert.equal(c.quant,'Q4_K_M');
-  assert.equal(q35Targets[r.id],r.target);
-  assert.equal(qwen35Details(r).publisher,c.publisher);
-  assert.equal(qwen35Details(r).upstream_model,c.upstream_model);
-  assert.equal(c.chat_checks.matched_text_replies,3);
-  assert.ok(terms.includes(c.upstream_model));
-  if(c.edition==='Memory V2')assert.ok(terms.includes('ZeroZoneX'));
-  assert.equal(c.upstream_url,'https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+r.output);
-  assert.equal(licenseOf(r).href,'/'+dir+'/LICENSE.txt');
-  assert.equal(licenseOf(r).name,'Apache-2.0');
-  assert.equal(baseOf(r).target,hash);
-  assert.equal(c.required_sponge_sha256,hash);
-  assert.equal(c.sponge_sources[0].url,base.url);
-  assert.equal(c.first_use_bytes,firstBytes(r));
-  assert.equal(r.infohash,c.infohash);
-  assert.ok(Buffer.from(metainfo[r.file],'base64').includes(Buffer.from(terms)));
-  assert.equal(c.target_filename,r.output);
-  assert.ok(q35Helper.includes(r.target)&&q35Helper.includes(String(r.original)));
-  assert.ok(possibleReleases(r.original).some(x=>x.id===r.id));
-  const cmd=localChatCommand(r.output,group.chat_helper.sha256,'qwen35');
-  assert.ok(cmd.includes(group.chat_helper.path)&&cmd.includes('./'+r.output)&&!cmd.includes('--loops'));
-  assert.ok(cmd.includes(group.chat_helper.sha256)&&cmd.indexOf('shasum -a 256 -c -')<cmd.indexOf('python3 -I'));
-  q35Items.push(c);
+const gemmaHelper=await read('public/clients/gemma4-chat.py');
+permitted.add('clients/gemma4-chat.py');
+assert.equal(gemma4Bases.length,1);
+assert.equal(rows.filter(gemma4).length,10);
+assert.equal(rows.filter(gemma4).reduce((sum,r)=>sum+r.size,0),1073102951);
+assert.equal(rows.filter(gemma4).filter(r=>communityDetails(r).task==='Modified refusal behavior').length,6);
+const gemmaPins={
+  "Gemma-4-E4B-Q4_K_M-mradermacher": [
+    10,
+    "e5555564868766605415f0e1401feac79c9327333c051521934c90aea67df897",
+    "5a975c897b9bc51bf4eed8d5315ce36202b417e6f0ab8fab263df0b1fe0a2dce"
+  ]
+};
+const gemmaTargets={
+  "Gemma-4-E4B-Heretic-Q4_K_M": "143bd8fb408735770fa61c0c9b7a99f5ce5ddb210650b27a7a861b03cee713a9",
+  "Gemma-4-E4B-SCA-Q4_K_M": "035fe80037e969387c23d8bbff2abca8bba6cbb574d8b38ad9e39b0dcf2b0872",
+  "Gemma-4-E4B-ARA-Q4_K_M": "e55e3e24cee5823f545905631d6c581b0155d25dbbb0202f2c85215189bcec83",
+  "Gemma-4-E4B-Arabic-Max-Q4_K_M": "848c4364b0cc0655d001ae9e3d2f7092ddfb79908bc61aa4421cc2a192a75870",
+  "Gemma-4-E4B-Fable-Distill-Q4_K_M": "69c1ec59532205928f63f087926ba9c10cedb25bf3adbae1ca09d222b3b5c579",
+  "Gemma-4-E4B-DuoNeural-Q4_K_M": "0200809d6a34a9e205f0c5bf31729916f4ae8f62e175c83f8575fb0f2b53af22",
+  "Gemma-4-E4B-SRE-Q4_K_M": "1c6be38ff753bdeb361ff589119482b6c66018afa64df347013e78ee05b14d23",
+  "Gemma-4-E4B-SOMPOA-Q4_K_M": "a9ba84d1f4dd1a3a6882c61b375d507bce50d88da95258ef0a8864d0d64d906f",
+  "Gemma-4-E4B-Huihui-Q4_K_M": "d793116ec11cacac0228e7c907a40e9765969d76dd45708f0f638df008718f87",
+  "Gemma-4-E4B-Coder-Q4_K_M": "9879cf68bb10f0f06670c7e85d6c6749e63b8c477d04bcf1376f13882214ff3b"
+};
+for(const [family,bases,matches,pins,targets,helper] of [
+ ['qwen35',qwen35Bases,qwen35,q35Pins,q35Targets,q35Helper],
+ ['gemma4',gemma4Bases,gemma4,gemmaPins,gemmaTargets,gemmaHelper]
+]){
+ for(const base of bases){
+  const dir=communityGroup(base).slice(1);
+  const [count,hash,termsHash]=pins[base.id];
+  for(const name of ['LICENSE.txt','catalog.json','NOTICE.txt'])permitted.add(dir+'/'+name);
+  const group=JSON.parse(await read('public/'+dir+'/catalog.json'));
+  const terms=await read('public/'+dir+'/LICENSE.txt');
+  assert.equal(digest(terms),termsHash);
+  assert.equal(group.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
+  assert.equal(group.client_binaries[0].sha256,client.sha256);
+  assert.equal(group.chat_helper.path,'/clients/'+family+'-chat.py');
+  assert.equal(group.chat_helper.sha256,digest(helper));
+  assert.equal(group.capsules.length,count);
+  assert.equal(group.base_sponge_direct.hosted_on_r2,false);
+  assert.equal(group.base_sponge_direct.shards[0].direct_url,base.url);
+  assert.equal(base.target,hash);
+  assert.equal(base.url,'https://huggingface.co/'+base.repo+'/resolve/'+base.revision+'/'+base.file);
+  assert.ok(possibleReleases(base.size).some(x=>x.id===base.id));
+  for(const c of group.capsules){
+   const r=rows.find(row=>row.id===c.id);
+   assert.ok(matches(r)&&terms.includes(r.repo)&&terms.includes(r.revision));
+   assert.equal(variant(r),c.quant);
+   assert.equal(c.quant,'Q4_K_M');
+   assert.equal(targets[r.id],r.target);
+   assert.equal(communityDetails(r).publisher,c.publisher);
+   assert.equal(communityDetails(r).task,c.task);
+   assert.equal(c.chat_checks.template,'Embedded chat template');
+   assert.equal(communityDetails(r).upstream_model,c.upstream_model);
+   assert.equal(c.chat_checks.matched_text_replies,3);
+   assert.ok(terms.includes(c.upstream_model));
+   if(c.edition==='Memory V2')assert.ok(terms.includes('ZeroZoneX'));
+   assert.equal(c.upstream_url,'https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+r.output);
+   assert.equal(licenseOf(r).href,'/'+dir+'/LICENSE.txt');
+   assert.equal(licenseOf(r).name,'Apache-2.0');
+   assert.equal(baseOf(r).target,hash);
+   assert.equal(c.required_sponge_sha256,hash);
+   assert.equal(c.sponge_sources[0].url,base.url);
+   assert.equal(c.first_use_bytes,firstBytes(r));
+   assert.equal(r.infohash,c.infohash);
+   assert.ok(Buffer.from(metainfo[r.file],'base64').includes(Buffer.from(terms)));
+   assert.equal(c.target_filename,r.output);
+   assert.ok(helper.includes(r.target)&&helper.includes(String(r.original)));
+   assert.ok(possibleReleases(r.original).some(x=>x.id===r.id));
+   const cmd=localChatCommand(r.output,group.chat_helper.sha256,family);
+   assert.ok(cmd.includes(group.chat_helper.path)&&cmd.includes('./'+r.output)&&!cmd.includes('--loops'));
+   assert.ok(cmd.includes(group.chat_helper.sha256)&&cmd.indexOf('shasum -a 256 -c -')<cmd.indexOf('python3 -I'));
+   communityItems.push(c);
+  }
  }
 }
-assert.equal(new Set(q35Items.map(c=>c.target_sha256)).size,8);
+assert.equal(new Set(communityItems.map(c=>c.target_sha256)).size,18);
 const doryItems=[];
 const doryHelper=await read('public/clients/dory-chat.py');
 permitted.add('clients/dory-chat.py');
@@ -277,9 +309,9 @@ for(const part of upstream.shards){
 assert.ok((await read('public/capsules/Qwen4-35B-A3B/LICENSE.txt')).includes('Copyright 2026 Alibaba Cloud'));
 assert.equal(files.size,2*rows.length+2);
 for(const r of rows){
- assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B|Mistral-7B-Instruct-v0\.3|Dory2\.0-4B|Inkling-2-Mini|Qwen3\.5-4B)-[\w-]+\.sii[cs]$/);
+ assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B|Mistral-7B-Instruct-v0\.3|Dory2\.0-4B|Inkling-2-Mini|Qwen3\.5-4B|Gemma-4-E4B)-[\w-]+\.sii[cs]$/);
  assert.ok(r.key.endsWith('/'+r.file));
- const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules,...m7.capsules,...doryItems,...q35Items,ic].find(entry=>entry.id===r.id);
+ const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules,...m7.capsules,...doryItems,...communityItems,ic].find(entry=>entry.id===r.id);
  assert.ok(item.ed25519_signed&&item.bit_exact_verified);
  assert.equal(item[r.kind+'_sha256'],r.sha);assert.equal(item.target_sha256,r.target);
  assert.ok(proofs.some(p=>p.id===r.id&&p.matches&&p.target_sha256===r.target));

@@ -1,0 +1,73 @@
+{
+  "bases": [
+    {
+      "family": "Gemma-4-E4B-Q4_K_M",
+      "id": "Gemma-4-E4B-Q4_K_M-mradermacher",
+      "title": "Gemma 4 E4B · mradermacher · Q4_K_M",
+      "repo": "mradermacher/gemma-4-E4B-it-GGUF",
+      "revision": "bccd4df108bbde6cd495f2594c17a5182bc59304",
+      "output": "gemma-4-E4B-it.Q4_K_M.gguf",
+      "file": "gemma-4-E4B-it.Q4_K_M.gguf",
+      "size": 5335290304,
+      "target": "e5555564868766605415f0e1401feac79c9327333c051521934c90aea67df897",
+      "url": "https://huggingface.co/mradermacher/gemma-4-E4B-it-GGUF/resolve/bccd4df108bbde6cd495f2594c17a5182bc59304/gemma-4-E4B-it.Q4_K_M.gguf"
+    }
+  ],
+  "variants": {
+    "Gemma-4-E4B-Heretic-Q4_K_M": {
+      "publisher": "coder3101",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/coder3101/gemma-4-E4B-it-heretic/tree/d41b20c69f61a9ec8cb7f3ad7c9dc0fc7defa10e"
+    },
+    "Gemma-4-E4B-SCA-Q4_K_M": {
+      "publisher": "MuXodious",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/MuXodious/gemma-4-E4B-it-SCA-heresy/tree/d42a1a8d8850ec64483e42b46fe5504502cd19fc"
+    },
+    "Gemma-4-E4B-ARA-Q4_K_M": {
+      "publisher": "MuXodious",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/MuXodious/gemma-4-E4B-it-ARA-heresy/tree/0512ee354e2c34eb7661e533188db20c37ca1d5e"
+    },
+    "Gemma-4-E4B-Arabic-Max-Q4_K_M": {
+      "publisher": "noman-asif",
+      "task": "Arabic language",
+      "upstream_model": "https://huggingface.co/noman-asif/Gemma-4-E4B-Arabic-Max-It/tree/e62f42cab3a0061e39a92d97a583cc2d52b0a552"
+    },
+    "Gemma-4-E4B-Fable-Distill-Q4_K_M": {
+      "publisher": "armand0e",
+      "task": "Community fine-tune",
+      "upstream_model": "https://huggingface.co/armand0e/Gemma-4-E4B-it-Fable-Distill/tree/8a07fb0667d0544de2d48098d9e04def4dc8627d"
+    },
+    "Gemma-4-E4B-DuoNeural-Q4_K_M": {
+      "publisher": "DuoNeural",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/DuoNeural/Gemma-4-E4B-Abliterated-GGUF/tree/0daa1103302b34780b87e2456b8ea74fc8d658e0"
+    },
+    "Gemma-4-E4B-SRE-Q4_K_M": {
+      "publisher": "Rumiii",
+      "task": "Site reliability engineering",
+      "upstream_model": "https://huggingface.co/Rumiii/gemma-4-E4B-it-SRE/tree/534c373ce8a5ea237c3ae89ced3b598f4fae7242"
+    },
+    "Gemma-4-E4B-SOMPOA-Q4_K_M": {
+      "publisher": "MuXodious",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/MuXodious/gemma-4-E4B-it-SOMPOA-heresy/tree/19543d321a0a6aa6457613ca1fd9cb1a9398bda9"
+    },
+    "Gemma-4-E4B-Huihui-Q4_K_M": {
+      "publisher": "huihui-ai",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/huihui-ai/Huihui-gemma-4-E4B-it-abliterated/tree/03ce1f3a982b544afb03878ce80e7f042bcdc172"
+    },
+    "Gemma-4-E4B-Coder-Q4_K_M": {
+      "publisher": "josephmayo",
+      "task": "Coding tasks",
+      "upstream_model": "https://huggingface.co/josephmayo/gemma-4-E4B-it-Coder/tree/a956f63adb7974df5373c9e35411cb2dca03e4db"
+    }
+  },
+  "chat": {
+    "path": "/clients/gemma4-chat.py",
+    "sha256": "eb58630a42f505fed62e36faa303d8fb4671b5bfc58fdb23fdbc5a01736b3b29"
+  },
+  "runtime": "https://github.com/ggml-org/llama.cpp"
+}
