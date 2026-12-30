@@ -1,0 +1,135 @@
+MiniCPM5-2B  |  Super ii community Capsules
+
+Original model by OpenBMB. The publishers of the ten community GGUF files list Apache License 2.0.
+Super ii repackaged the files as signed Capsules. The restored GGUF files retain their original bytes.
+Each Capsule uses one shared OpenBMB reference downloaded directly from Hugging Face.
+No affiliation or endorsement is implied.
+
+MiniCPM5-2B by OpenBMB. Community edition: Jafra Z v2.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Community GGUF: https://huggingface.co/jafra-io/jafra-z-minicpm5-2b-v2/tree/08bd8e24d252fa1b6910e863f1b1fc9e8941d133
+gguf/jafra-z-minicpm5-2b-Q4_K_M.gguf
+Restored SHA-256: 603f7552fbb401ccb525838baf649bb9ff4e42fe0b238d27e880c6ab9d696786
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+
+MiniCPM5-2B by OpenBMB. Community edition: CellSentry Formula Review v2.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Community GGUF: https://huggingface.co/OriginTone/cellsentry-minicpm5-2b-formula-v2-GGUF/tree/fc64e6c150870ae3ef7e2e4732bb34803c1964a8
+cellsentry-minicpm5-2b-cancel2-q4_k_m.gguf
+Restored SHA-256: 61d9c8ab8007dbbde0eb004089d1411fb6ec7167031f9d6fcc5b521fe8ebe49a
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+Upstream NOTICE.txt for the original GGUF:
+Derived from OpenBMB MiniCPM5-2B, licensed under Apache-2.0.
+Base revision: f97400052a43d642bbc6e9975e2397e3ae6a6b52
+CellSentry formula-review v2 continues formula-only LoRA training, merges the adapter into the official chat base, and quantizes the merged weights to Q4_K_M GGUF.
+The standalone GGUF includes inference weights; no additional base or LoRA is required.
+This is not a CPM-jev decision-head model.
+
+
+MiniCPM5-2B by OpenBMB. Community edition: Agentic Coding.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Community GGUF: https://huggingface.co/TreyPrograms/Agentic-MiniCPM5-2B-GGUF/tree/b0507de867256a0e7855169f6a47515e1efd8777
+agentic-minicpm5-2b-Q4_K_M.gguf
+Restored SHA-256: 5c3c047fd02ebf38124046e10283b9b17a1d717c58c0774121e4dc7fa95cc031
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+
+MiniCPM5-2B by OpenBMB. Community edition: GrugSpeech Native.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Community GGUF: https://huggingface.co/Novasaki/MiniCPM5-2B-GrugSpeech-Native/tree/c75dd0f906724dcbdf59a789ef63989c1b7605bd
+MiniCPM5-2B-GrugSpeech-Q4_K_M.gguf
+Restored SHA-256: 92bd69f4bdb58880cab33b546cb6d4f3ec77c9865cccfc0d6cfe0e19582e661e
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+
+MiniCPM5-2B by OpenBMB. Community edition: Exeter Hugo.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Upstream edition: hendrix1/minicpm5-2b-exeter-hugo (attributed in the GGUF card, separate parent record unavailable)
+Community GGUF: https://huggingface.co/hendrix1/minicpm5-2b-exeter-hugo-GGUF/tree/fd53c35ec39965874493b9399975d8e2c9b7ee52
+hugo-minicpm5-2b-exeter-Q4_K_M.gguf
+Restored SHA-256: 5d765de8f1a6da94dc30dd1e2a23b7789914e0b0c030b81b90887b677ea73711
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+
+MiniCPM5-2B by OpenBMB. Community edition: Compras PT-BR.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Community GGUF: https://huggingface.co/ad3digital2/MiniCPM5-2B-PTBR-Compras-GGUF/tree/e76192cd25d646a42f7565db6e59d852c2354ea5
+MiniCPM5-2B-PTBR-Compras-Q4_K_M.gguf
+Restored SHA-256: 920022e5216cd5977e1a029b5369c343454c804c03590cb13fefc0ba41f2ed9e
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+
+MiniCPM5-2B by OpenBMB. Community edition: Distilled Reasoning.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Upstream edition: https://huggingface.co/jigs97022/minicpm5-2b-distilled-reasoning/tree/361232ea7e9b124164c6dda033997f9cdb6999e7
+Community GGUF: https://huggingface.co/jigs97022/minicpm5-2b-distilled-reasoning-gguf/tree/0652a311c39546dd891caafdd5420559287b5047
+minicpm5-distilled-merged.Q4_K_M.gguf
+Restored SHA-256: 353bc2f45ce9143ae502e54e16ca702d83b8e179edccf6f97269fcfd1be97216
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+
+MiniCPM5-2B by OpenBMB. Community edition: Systema v6.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Community GGUF: https://huggingface.co/saidthefox/systema-v6-minicpm5-2b-GGUF/tree/a9ba9c2d5b131c765f26129489e859b983993501
+systema-v6-minicpm5-2b-all-Q4_K_M.gguf
+Restored SHA-256: 08f2b28606a76587fe93c2171cdd78bd9618746baf8a5e7bf34d727d5386631e
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+
+MiniCPM5-2B by OpenBMB. Community edition: Supertool.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Upstream edition: https://huggingface.co/saidutta69/MiniCPM5-2B-Supertool/tree/ef27362c0a711540110ae4e5e254376bd3546f32
+Community GGUF: https://huggingface.co/mradermacher/MiniCPM5-2B-Supertool-GGUF/tree/fd63b48b5dc293b9b171b9cf6475fb58e9dda213
+MiniCPM5-2B-Supertool.Q4_K_M.gguf
+Restored SHA-256: f6622f42b8607a8232ec8040d37e1114d795f4ae3a6532756b3928a0d1715932
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+
+MiniCPM5-2B by OpenBMB. Community edition: SRIQ v1.5.
+Super ii lab packaged this community GGUF as a Sii Capsule. Restoring it with the specified shared reference preserves the exact bytes of the community GGUF. No endorsement is implied.
+Original family: https://huggingface.co/openbmb/MiniCPM5-2B/tree/d51d4c66ed6602a87bb6db31e61f0517e04cac22
+Upstream edition: https://huggingface.co/sriq-ai/sriq-MiniCPM5-2B-v1.5/tree/4af92dfd079fce8d25f6d6120019d1aa975af65c
+Community GGUF: https://huggingface.co/sriq-ai/sriq-MiniCPM5-2B-v1.5-GGUF/tree/7ef61dcd10729fd0f3ad3be11e75611995fd6ac4
+MiniCPM5-2B.Q4_K_M.gguf
+Restored SHA-256: e020c8c7552e4c823bbcd30946a198b27f3bc2bf687a5632a53413e357fe284b
+Reference GGUF: https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/tree/8ad02b786ab81e33d465e1c80562640c55ab2877
+MiniCPM5-2B-Q4_K_M.gguf
+Reference SHA-256: ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd
+The source GGUF cards list Apache-2.0.
+
+Upstream notice for CellSentry Formula Review v2 by OriginTone
+
+Derived from OpenBMB MiniCPM5-2B, licensed under Apache-2.0.
+Base revision: f97400052a43d642bbc6e9975e2397e3ae6a6b52
+CellSentry formula-review v2 continues formula-only LoRA training, merges the adapter into the official chat base, and quantizes the merged weights to Q4_K_M GGUF.
+The standalone GGUF includes inference weights; no additional base or LoRA is required.
+This is not a CPM-jev decision-head model.

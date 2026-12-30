@@ -227,5 +227,55 @@
     "revision": "dbad0aee0bb6254f247fa4fcda6ffa4df7041db3",
     "file": "gemma-4-E4B-it-Coder.Q4_K_M.gguf",
     "target": "9879cf68bb10f0f06670c7e85d6c6749e63b8c477d04bcf1376f13882214ff3b"
+  },
+  "MiniCPM5-2B-Jafra-Z-v2-Q4_K_M": {
+    "revision": "08bd8e24d252fa1b6910e863f1b1fc9e8941d133",
+    "file": "gguf/jafra-z-minicpm5-2b-Q4_K_M.gguf",
+    "target": "603f7552fbb401ccb525838baf649bb9ff4e42fe0b238d27e880c6ab9d696786"
+  },
+  "MiniCPM5-2B-CellSentry-Formula-v2-Q4_K_M": {
+    "revision": "fc64e6c150870ae3ef7e2e4732bb34803c1964a8",
+    "file": "cellsentry-minicpm5-2b-cancel2-q4_k_m.gguf",
+    "target": "61d9c8ab8007dbbde0eb004089d1411fb6ec7167031f9d6fcc5b521fe8ebe49a"
+  },
+  "MiniCPM5-2B-Agentic-Coding-Q4_K_M": {
+    "revision": "b0507de867256a0e7855169f6a47515e1efd8777",
+    "file": "agentic-minicpm5-2b-Q4_K_M.gguf",
+    "target": "5c3c047fd02ebf38124046e10283b9b17a1d717c58c0774121e4dc7fa95cc031"
+  },
+  "MiniCPM5-2B-GrugSpeech-Native-Q4_K_M": {
+    "revision": "c75dd0f906724dcbdf59a789ef63989c1b7605bd",
+    "file": "MiniCPM5-2B-GrugSpeech-Q4_K_M.gguf",
+    "target": "92bd69f4bdb58880cab33b546cb6d4f3ec77c9865cccfc0d6cfe0e19582e661e"
+  },
+  "MiniCPM5-2B-Exeter-Hugo-Q4_K_M": {
+    "revision": "fd53c35ec39965874493b9399975d8e2c9b7ee52",
+    "file": "hugo-minicpm5-2b-exeter-Q4_K_M.gguf",
+    "target": "5d765de8f1a6da94dc30dd1e2a23b7789914e0b0c030b81b90887b677ea73711"
+  },
+  "MiniCPM5-2B-Compras-PT-BR-Q4_K_M": {
+    "revision": "e76192cd25d646a42f7565db6e59d852c2354ea5",
+    "file": "MiniCPM5-2B-PTBR-Compras-Q4_K_M.gguf",
+    "target": "920022e5216cd5977e1a029b5369c343454c804c03590cb13fefc0ba41f2ed9e"
+  },
+  "MiniCPM5-2B-Distilled-Reasoning-Q4_K_M": {
+    "revision": "0652a311c39546dd891caafdd5420559287b5047",
+    "file": "minicpm5-distilled-merged.Q4_K_M.gguf",
+    "target": "353bc2f45ce9143ae502e54e16ca702d83b8e179edccf6f97269fcfd1be97216"
+  },
+  "MiniCPM5-2B-Systema-v6-Q4_K_M": {
+    "revision": "a9ba9c2d5b131c765f26129489e859b983993501",
+    "file": "systema-v6-minicpm5-2b-all-Q4_K_M.gguf",
+    "target": "08f2b28606a76587fe93c2171cdd78bd9618746baf8a5e7bf34d727d5386631e"
+  },
+  "MiniCPM5-2B-Supertool-Q4_K_M": {
+    "revision": "fd63b48b5dc293b9b171b9cf6475fb58e9dda213",
+    "file": "MiniCPM5-2B-Supertool.Q4_K_M.gguf",
+    "target": "f6622f42b8607a8232ec8040d37e1114d795f4ae3a6532756b3928a0d1715932"
+  },
+  "MiniCPM5-2B-SRIQ-v1.5-Q4_K_M": {
+    "revision": "7ef61dcd10729fd0f3ad3be11e75611995fd6ac4",
+    "file": "MiniCPM5-2B.Q4_K_M.gguf",
+    "target": "e020c8c7552e4c823bbcd30946a198b27f3bc2bf687a5632a53413e357fe284b"
   }
 }

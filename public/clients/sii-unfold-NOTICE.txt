@@ -34,3 +34,6 @@ https://superii.site/capsules/Gemma-4-E4B-Q4_K_M/LICENSE.txt
 Qwen3.5 4B community editions · credits, Apache 2.0 and notices
 https://superii.site/capsules/Qwen3.5-4B-Q4_K_M/LICENSE.txt
 https://superii.site/capsules/Qwen3.5-4B-MTP-Q4_K_M/LICENSE.txt
+
+MiniCPM5 2B community editions · OpenBMB and community publishers · Apache 2.0
+https://superii.site/capsules/MiniCPM5-2B-Q4_K_M/LICENSE.txt

@@ -497,5 +497,115 @@
     "median_seconds": 17.48,
     "matches": true,
     "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-Jafra-Z-v2-Q4_K_M",
+    "source": "MiniCPM5-2B-Jafra-Z-v2-Q4_K_M.siic",
+    "target_sha256": "603f7552fbb401ccb525838baf649bb9ff4e42fe0b238d27e880c6ab9d696786",
+    "seconds": [
+      4.34
+    ],
+    "median_seconds": 4.34,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-CellSentry-Formula-v2-Q4_K_M",
+    "source": "MiniCPM5-2B-CellSentry-Formula-v2-Q4_K_M.siic",
+    "target_sha256": "61d9c8ab8007dbbde0eb004089d1411fb6ec7167031f9d6fcc5b521fe8ebe49a",
+    "seconds": [
+      4.84
+    ],
+    "median_seconds": 4.84,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-Agentic-Coding-Q4_K_M",
+    "source": "MiniCPM5-2B-Agentic-Coding-Q4_K_M.siic",
+    "target_sha256": "5c3c047fd02ebf38124046e10283b9b17a1d717c58c0774121e4dc7fa95cc031",
+    "seconds": [
+      5.94
+    ],
+    "median_seconds": 5.94,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-GrugSpeech-Native-Q4_K_M",
+    "source": "MiniCPM5-2B-GrugSpeech-Native-Q4_K_M.siic",
+    "target_sha256": "92bd69f4bdb58880cab33b546cb6d4f3ec77c9865cccfc0d6cfe0e19582e661e",
+    "seconds": [
+      6.1
+    ],
+    "median_seconds": 6.1,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-Exeter-Hugo-Q4_K_M",
+    "source": "MiniCPM5-2B-Exeter-Hugo-Q4_K_M.siic",
+    "target_sha256": "5d765de8f1a6da94dc30dd1e2a23b7789914e0b0c030b81b90887b677ea73711",
+    "seconds": [
+      6.36
+    ],
+    "median_seconds": 6.36,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-Compras-PT-BR-Q4_K_M",
+    "source": "MiniCPM5-2B-Compras-PT-BR-Q4_K_M.siic",
+    "target_sha256": "920022e5216cd5977e1a029b5369c343454c804c03590cb13fefc0ba41f2ed9e",
+    "seconds": [
+      6.64
+    ],
+    "median_seconds": 6.64,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-Distilled-Reasoning-Q4_K_M",
+    "source": "MiniCPM5-2B-Distilled-Reasoning-Q4_K_M.siic",
+    "target_sha256": "353bc2f45ce9143ae502e54e16ca702d83b8e179edccf6f97269fcfd1be97216",
+    "seconds": [
+      7.24
+    ],
+    "median_seconds": 7.24,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-Systema-v6-Q4_K_M",
+    "source": "MiniCPM5-2B-Systema-v6-Q4_K_M.siic",
+    "target_sha256": "08f2b28606a76587fe93c2171cdd78bd9618746baf8a5e7bf34d727d5386631e",
+    "seconds": [
+      7.42
+    ],
+    "median_seconds": 7.42,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-Supertool-Q4_K_M",
+    "source": "MiniCPM5-2B-Supertool-Q4_K_M.siic",
+    "target_sha256": "f6622f42b8607a8232ec8040d37e1114d795f4ae3a6532756b3928a0d1715932",
+    "seconds": [
+      7.4
+    ],
+    "median_seconds": 7.4,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "MiniCPM5-2B-SRIQ-v1.5-Q4_K_M",
+    "source": "MiniCPM5-2B-SRIQ-v1.5-Q4_K_M.siic",
+    "target_sha256": "e020c8c7552e4c823bbcd30946a198b27f3bc2bf687a5632a53413e357fe284b",
+    "seconds": [
+      7.96
+    ],
+    "median_seconds": 7.96,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
   }
 ]

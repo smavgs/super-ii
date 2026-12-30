@@ -1,14 +1,14 @@
 ---
 import {localChatCommand} from '@/lib/torrent-commands';
+import mini from '@/data/sii-torrent/minicpm5.json';
 import gemma from '@/data/sii-torrent/gemma4.json';
 import qwen from '@/data/sii-torrent/qwen35.json';
 import {torrentCopy} from '@/lib/torrent-copy';
-interface Props {output:string;family:'gemma4'|'qwen35'}
+interface Props {output:string;family:'minicpm5'|'gemma4'|'qwen35'}
 const {family,output}=Astro.props;
-const isGemma=family==='gemma4';
-const {chat,runtime}=isGemma?gemma:qwen;
-const name=isGemma?'Gemma 4 E4B':'Qwen3.5 4B';
-const variable=isGemma?'GEMMA4_SERVER':'QWEN35_SERVER';
+const {chat,runtime}={minicpm5:mini,gemma4:gemma,qwen35:qwen}[family];
+const name={minicpm5:'MiniCPM5 2B',gemma4:'Gemma 4 E4B',qwen35:'Qwen3.5 4B'}[family];
+const variable=family.toUpperCase()+'_SERVER';
 const t=torrentCopy(Astro.locals.locale);
 const command=localChatCommand(output,chat.sha256,family);
 ---

@@ -36,6 +36,7 @@ export function machineResources(url: URL): string {
   const path = stripLocalePrefix(url.pathname);
   const links: Array<readonly [string, string]> = [...protocolLinks];
   if (path==='/torrent'||path==='/unfold')links.unshift(
+    ['MiniCPM5 2B · OpenBMB (JSON)', '/capsules/MiniCPM5-2B-Q4_K_M/catalog.json'],
     ['Gemma 4 E4B (JSON)', '/capsules/Gemma-4-E4B-Q4_K_M/catalog.json'],
     ['Qwen3.5 4B · LM Studio (JSON)', '/capsules/Qwen3.5-4B-Q4_K_M/catalog.json'],
     ['Qwen3.5 4B · prithivMLmods MTP (JSON)', '/capsules/Qwen3.5-4B-MTP-Q4_K_M/catalog.json'],

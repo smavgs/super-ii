@@ -42,14 +42,23 @@ gemma4_groups = {'Gemma-4-E4B-Q4_K_M': (10,
                         5335290304,
                         'e5555564868766605415f0e1401feac79c9327333c051521934c90aea67df897',
                         '5a975c897b9bc51bf4eed8d5315ce36202b417e6f0ab8fab263df0b1fe0a2dce')}
+minicpm_groups = {'MiniCPM5-2B-Q4_K_M': (
+    10,
+    'openbmb/MiniCPM5-2B-GGUF',
+    '8ad02b786ab81e33d465e1c80562640c55ab2877',
+    'MiniCPM5-2B-Q4_K_M.gguf',
+    1561318368,
+    'ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd',
+    '84b1a63efd6a160be037098a0b39f26814731577580b4a14d08e319a874542ed')}
 group_name, family_prefix, community_groups = next((
     (name, prefix, groups) for name, prefix, groups in (
         ('qwen35', 'Qwen3.5-4B', qwen35_groups),
+        ('minicpm5', 'MiniCPM5-2B', minicpm_groups),
         ('gemma4', 'Gemma-4-E4B', gemma4_groups),
     ) if family in groups
 ), (None, None, {}))
 community = group_name is not None
-families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups)
+families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups, *minicpm_groups)
 inkling = family == 'Inkling-2-Mini'
 dory = family in dory_groups
 assert family in families
@@ -130,7 +139,8 @@ for c in catalog['capsules'] + catalog['sponges']:
     kind = 'siic' if 'siic_file' in c else 'siis'
     file = c[kind+'_file']
     prefix_id = 'Dory2.0-4B' if dory else family_prefix if community else family
-    assert re.fullmatch(re.escape(prefix_id)+r'-[A-Za-z0-9_-]+\.sii[cs]',file)
+    suffix = r'-(?:[A-Za-z0-9_-]+|SRIQ-v1[.]5-Q4_K_M)' if group_name == 'minicpm5' else r'-[A-Za-z0-9_-]+'
+    assert re.fullmatch(re.escape(prefix_id)+suffix+r'\.sii[cs]',file)
     p = src/file
     pin = source_pins[c['id']]
     assert pin['target'] == c['target_sha256']
@@ -177,7 +187,10 @@ for c in catalog['capsules'] + catalog['sponges']:
         assert file == c['id']+'.siic' and c['siit_file'] == c['id']+'.siit'
         assert c['r2_siic_key'] == 'capsules/'+family+'/'+file
         assert c['r2_siit_key'] == 'torrents/'+family+'/'+proof.name
-        assert c['upstream_revision'] == pin['revision'] and c['target_filename'] == pin['file']
+        assert c['upstream_revision'] == pin['revision']
+        # Only the Jafra release lives under gguf/ in its source repository.
+        folder = 'gguf/' if group_name == 'minicpm5' and c['id'] == 'MiniCPM5-2B-Jafra-Z-v2-Q4_K_M' else ''
+        assert '/' not in c['target_filename'] and pin['file'] == folder + c['target_filename']
         comment = comment.replace('LFM Open License v1.0', c['license'])
     if mistral:
         if c['id'] == finetune_id:
