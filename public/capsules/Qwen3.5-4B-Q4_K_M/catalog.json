@@ -1,0 +1,255 @@
+{
+  "schema": "superii-capsule-catalog/v2",
+  "brand": {
+    "base_model_term": "Sii Sponge (original GGUF)",
+    "shareable_model_term": "Sii Capsule (.siic)",
+    "compress_verb": "Shrink",
+    "reconstruct_verb": "Unfold",
+    "library_term": "Sii Shelf",
+    "compression_engine": "Sii Press"
+  },
+  "signer_pubkey_ed25519": "95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55",
+  "client_binaries": [
+    {
+      "platform": "macos-arm64",
+      "version": "0.5.1",
+      "filename": "sii-unfold-macos-arm64",
+      "size_bytes": 831040,
+      "sha256": "6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f",
+      "r2_key": "clients/sii-unfold/v0.5.1/sii-unfold-macos-arm64",
+      "decode_only_verified": true,
+      "hardened": true
+    }
+  ],
+  "browser_inspector": {
+    "module_file": "inspect_capsule_browser.mjs",
+    "sha256": "879fb5f8d9085a3a971e36479dc5accc3585325adef97ed2ba87dcd64e1e8348",
+    "size_bytes": 392,
+    "r2_key": "capsules/LFM3-1.7B/inspect_capsule_browser.mjs",
+    "slice_bytes": 4096,
+    "zero_upload": true
+  },
+  "client_installer": {
+    "filename": "install-unfold.sh",
+    "size_bytes": 4803,
+    "sha256": "d47de6a8a6074a4ebab515730c85f798f9aec5cc82f4fb7cb9121fc0d910c226",
+    "r2_key": "install-unfold.sh",
+    "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
+  },
+  "model_family": "Qwen3.5-4B-Q4_K_M",
+  "generated_at": "2026-12-30",
+  "base_sponge_direct": {
+    "id": "Qwen3.5-4B-Q4_K_M-lmstudio-community",
+    "title": "Qwen3.5 4B · LM Studio · Q4_K_M",
+    "upstream_repo": "lmstudio-community/Qwen3.5-4B-GGUF",
+    "hosted_on_r2": false,
+    "revision": "f9f88ac3e234be915e23811a6d28ea287bdb927e",
+    "shards": [
+      {
+        "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+        "size_bytes": 2707513696,
+        "sha256": "25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c",
+        "direct_url": "https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/resolve/f9f88ac3e234be915e23811a6d28ea287bdb927e/Qwen3.5-4B-Q4_K_M.gguf"
+      }
+    ],
+    "model_page": "https://superii.site/models/releases/sii/Qwen3.5-4B-Q4_K_M-lmstudio-community"
+  },
+  "capsules": [
+    {
+      "id": "Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M",
+      "title": "Qwen3.5 4B · SOMPOA Heresy v2 · Q4_K_M",
+      "upstream_repo": "mradermacher/Qwen3.5-4B-SOMPOA-heresy-v2-GGUF",
+      "upstream_revision": "cf9a0672d872d5cb0c26d33013868f39d8db7f58",
+      "upstream_url": "https://huggingface.co/mradermacher/Qwen3.5-4B-SOMPOA-heresy-v2-GGUF/resolve/cf9a0672d872d5cb0c26d33013868f39d8db7f58/Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf",
+      "target_filename": "Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf",
+      "tags": [
+        "qwen3.5",
+        "gguf"
+      ],
+      "target_sha256": "e0949e3bb57f790a992b05294c234fa6fc32c74ac139dd5c63e745b4f251ee93",
+      "siic_file": "Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M.siic",
+      "siit_file": "Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M.siit",
+      "original_size_bytes": 2707514784,
+      "required_sponge_name": "lmstudio-community-Qwen3.5-4B-Q4_K_M-f9f88ac3.gguf",
+      "required_sponge_size_bytes": 2707513696,
+      "required_sponge_sha256": "25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "lmstudio-community Qwen3.5 4B Q4_K_M · f9f88ac3",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/resolve/f9f88ac3e234be915e23811a6d28ea287bdb927e/Qwen3.5-4B-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 30681606,
+      "siic_sha256": "f4a769bb02a6625a3d2e3b53a51fa24414586cd22b4f21b9addc328034d613b1",
+      "siit_sha256": "f2da7f42fc4ec981197bbcc329f788acdaba2c6f5ef0fc12459c37963d49b3b8",
+      "r2_siic_key": "capsules/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 7.03,
+      "license": "Apache-2.0",
+      "attribution": "Qwen Team · MuXodious/Qwen3.5-4B-SOMPOA-heresy-v2 · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "d67fd88a85eb376ccd46e765d779333082a8bce1",
+      "first_use_bytes": 2738195302,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "SOMPOA Heresy v2",
+      "publisher": "MuXodious",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/MuXodious/Qwen3.5-4B-SOMPOA-heresy-v2/tree/91b7f84e3be526654a87f52b7e850bc5caa56144",
+      "public_url": "https://superii.site/capsules/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M.siic",
+      "source_revision": "cf9a0672d872d5cb0c26d33013868f39d8db7f58",
+      "source_file": "Qwen3.5-4B-SOMPOA-heresy-v2.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M.siic.torrent",
+      "prefix_sha256": "8ba81d9e9c88fcd6fc20aa4ed916666fbb45c3978631a01bdb008d1eae2c7c37",
+      "model_page": "https://superii.site/models/releases/sii/Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M",
+      "unfold_command": "sii-open \"Qwen3.5-4B-SOMPOA-Heresy-v2-Q4_K_M.siic\""
+    },
+    {
+      "id": "Qwen3.5-4B-Heretic-v2-Q4_K_M",
+      "title": "Qwen3.5 4B · Heretic v2 · Q4_K_M",
+      "upstream_repo": "mradermacher/Qwen3.5-4B-heretic-v2-GGUF",
+      "upstream_revision": "c8c1f93fe13f1d3998ff8e21154658bd64990fc3",
+      "upstream_url": "https://huggingface.co/mradermacher/Qwen3.5-4B-heretic-v2-GGUF/resolve/c8c1f93fe13f1d3998ff8e21154658bd64990fc3/Qwen3.5-4B-heretic-v2.Q4_K_M.gguf",
+      "target_filename": "Qwen3.5-4B-heretic-v2.Q4_K_M.gguf",
+      "tags": [
+        "qwen3.5",
+        "gguf"
+      ],
+      "target_sha256": "58b9819a5b3ae9959a8bbf3824dd615959d2237a7244271dd4b7e1305529ea44",
+      "siic_file": "Qwen3.5-4B-Heretic-v2-Q4_K_M.siic",
+      "siit_file": "Qwen3.5-4B-Heretic-v2-Q4_K_M.siit",
+      "original_size_bytes": 2707514784,
+      "required_sponge_name": "lmstudio-community-Qwen3.5-4B-Q4_K_M-f9f88ac3.gguf",
+      "required_sponge_size_bytes": 2707513696,
+      "required_sponge_sha256": "25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "lmstudio-community Qwen3.5 4B Q4_K_M · f9f88ac3",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/resolve/f9f88ac3e234be915e23811a6d28ea287bdb927e/Qwen3.5-4B-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 37986382,
+      "siic_sha256": "1c326a9df87faa6f6e1e3bbe2f98c9700dcc9b73c3891869082ff138c9be66f3",
+      "siit_sha256": "5c48e2f4d4938710c592a51137e1f2a5dac34f4e08956ad9cb1c9f81e320f241",
+      "r2_siic_key": "capsules/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-Heretic-v2-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-Heretic-v2-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 6.44,
+      "license": "Apache-2.0",
+      "attribution": "Qwen Team · tvall43/Qwen3.5-4B-heretic-v2 · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "1fa30ad3d20ced8fe00e19ec1d37adceac05af25",
+      "first_use_bytes": 2745500078,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Heretic v2",
+      "publisher": "tvall43",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/tvall43/Qwen3.5-4B-heretic-v2/tree/1e5898a664ccf8c8b3e5827138b533136b6d6d7f",
+      "public_url": "https://superii.site/capsules/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-Heretic-v2-Q4_K_M.siic",
+      "source_revision": "c8c1f93fe13f1d3998ff8e21154658bd64990fc3",
+      "source_file": "Qwen3.5-4B-heretic-v2.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Qwen3.5-4B-Heretic-v2-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-Heretic-v2-Q4_K_M.siic.torrent",
+      "prefix_sha256": "ce89e1fd3e7ae4acb243a366b7b2400183305fcb8655b461e218e6aa91335cd4",
+      "model_page": "https://superii.site/models/releases/sii/Qwen3.5-4B-Heretic-v2-Q4_K_M",
+      "unfold_command": "sii-open \"Qwen3.5-4B-Heretic-v2-Q4_K_M.siic\""
+    },
+    {
+      "id": "Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M",
+      "title": "Qwen3.5 4B · ARA Heresy v2 · Q4_K_M",
+      "upstream_repo": "mradermacher/Qwen3.5-4B-ARA-heresy-v2-GGUF",
+      "upstream_revision": "cb99ba922216e14480ddb28af5dd7ee1bc29a5d1",
+      "upstream_url": "https://huggingface.co/mradermacher/Qwen3.5-4B-ARA-heresy-v2-GGUF/resolve/cb99ba922216e14480ddb28af5dd7ee1bc29a5d1/Qwen3.5-4B-ARA-heresy-v2.Q4_K_M.gguf",
+      "target_filename": "Qwen3.5-4B-ARA-heresy-v2.Q4_K_M.gguf",
+      "tags": [
+        "qwen3.5",
+        "gguf"
+      ],
+      "target_sha256": "3c6f29f05f53dc73a31ed69bd35ddac6b5f78e29727371ed54c84b904255f9c7",
+      "siic_file": "Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M.siic",
+      "siit_file": "Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M.siit",
+      "original_size_bytes": 2707514752,
+      "required_sponge_name": "lmstudio-community-Qwen3.5-4B-Q4_K_M-f9f88ac3.gguf",
+      "required_sponge_size_bytes": 2707513696,
+      "required_sponge_sha256": "25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "lmstudio-community Qwen3.5 4B Q4_K_M · f9f88ac3",
+          "url": "https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF/resolve/f9f88ac3e234be915e23811a6d28ea287bdb927e/Qwen3.5-4B-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 49169582,
+      "siic_sha256": "43c7d0cb27a73cde1a580995269e5a73bbff76cdb0504af6646d7f0c3533dc7c",
+      "siit_sha256": "8ecd090791d1eb113d7000d1eb4445fd79afaacf7af0f8a0f52845251cba4b95",
+      "r2_siic_key": "capsules/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 6.09,
+      "license": "Apache-2.0",
+      "attribution": "Qwen Team · MuXodious/Qwen3.5-4B-ARA-heresy-v2 · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "29ec64446aa5a25abf7eb189e8768ebe8dd6a99b",
+      "first_use_bytes": 2756683278,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "ARA Heresy v2",
+      "publisher": "MuXodious",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/MuXodious/Qwen3.5-4B-ARA-heresy-v2/tree/3b457804ca7f6a3ae70f62d6a6f49064ab6b8022",
+      "public_url": "https://superii.site/capsules/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M.siic",
+      "source_revision": "cb99ba922216e14480ddb28af5dd7ee1bc29a5d1",
+      "source_file": "Qwen3.5-4B-ARA-heresy-v2.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Qwen3.5-4B-Q4_K_M/Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M.siic.torrent",
+      "prefix_sha256": "56273e4261c9e9b522b4dfbfd5e6f6e19e28eb145f8487721ecee1dd961a91e0",
+      "model_page": "https://superii.site/models/releases/sii/Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M",
+      "unfold_command": "sii-open \"Qwen3.5-4B-ARA-Heresy-v2-Q4_K_M.siic\""
+    }
+  ],
+  "sponges": [],
+  "upstream_models": [],
+  "packaging": "Signed GGUF Capsules. See LICENSE.txt and NOTICE.txt for credits and license terms.",
+  "hardware_requirement": "Sii Unfold 0.5.1 on Apple Silicon. Local text chat tested with llama.cpp build 12977.",
+  "llama_cpp_revision": "1579b0254",
+  "runtime_url": "https://github.com/ggml-org/llama.cpp",
+  "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
+  "license": "https://superii.site/capsules/Qwen3.5-4B-Q4_K_M/LICENSE.txt",
+  "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt",
+  "chat_helper": {
+    "path": "/clients/qwen35-chat.py",
+    "sha256": "b9bcf26757bcd231e8a4ebf27a0743f55d6e93764d9eb2a2c9342ebdc7a134ae"
+  }
+}

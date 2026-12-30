@@ -21,7 +21,22 @@ dory_groups = {
     'Dory2.0-4B-Q8_0': (4, '135dc9612a8ec0cc9ec32bf7e58b54133abe8c25775ba9402f7ad0b822e6b385',
                        'cbc361e2da7d8de7862c611f1880a7c2cceedea2eb7a5af071a982a30c34de2d'),
 }
-families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini')
+qwen35_groups = {'Qwen3.5-4B-Q4_K_M': (3,
+                       'lmstudio-community/Qwen3.5-4B-GGUF',
+                       'f9f88ac3e234be915e23811a6d28ea287bdb927e',
+                       'Qwen3.5-4B-Q4_K_M.gguf',
+                       2707513696,
+                       '25082a7dd3776cc3c741c6347d3bd04523f05796607b3fbc32fa3a25dfa1418c',
+                       '0fa1fcd8424e5125cba71e0726329b90a4ee04d4cf0fa0920ed96a28298c0536'),
+ 'Qwen3.5-4B-MTP-Q4_K_M': (5,
+                           'prithivMLmods/Qwen3.5-4B-MTP-GGUF',
+                           'dd65086bdcdd7a8f242a2e54cfe11caf8cd51097',
+                           'Qwen3.5-4B.Q4_K_M.gguf',
+                           2783446752,
+                           '71c4ae76c0154a1cd746c3cda0a10228536446c888fc3647dfd6998fa8cb2862',
+                           '5cd0b76659c4768d4a8fbf9a7619d336684adee891bd8b95bf5b3a625c5e8a26')}
+qwen35 = family in qwen35_groups
+families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups)
 inkling = family == 'Inkling-2-Mini'
 dory = family in dory_groups
 assert family in families
@@ -30,7 +45,16 @@ qwen = family == 'Qwen4-35B-A3B'
 registry = root/'src/data/sii-torrent'
 license_file = root/'public/capsules'/family/'LICENSE.txt'
 license_text = license_file.read_bytes()
-if inkling:
+if qwen35:
+    count, repo, revision, filename, size, expected, license_sha = qwen35_groups[family]
+    assert hashlib.sha256(license_text).hexdigest() == license_sha
+    assert not catalog['sponges'] and len(catalog['capsules']) == count and not catalog['upstream_models']
+    base = catalog['base_sponge_direct']
+    donor, = base['shards']
+    assert base['hosted_on_r2'] is False and base['upstream_repo'] == repo and base['revision'] == revision
+    assert donor['filename'] == filename and donor['size_bytes'] == size and donor['sha256'] == expected
+    assert donor['direct_url'] == 'https://huggingface.co/'+repo+'/resolve/'+revision+'/'+filename
+elif inkling:
     assert hashlib.sha256(license_text).hexdigest() == '79edf7ef7605cb26d558277a7cb363e4c11f13b85c810cd418bfc117ca2dcb89'
     assert not catalog['sponges'] and len(catalog['capsules']) == 1 and not catalog['upstream_models']
     base = catalog['base_sponge_direct']
@@ -92,7 +116,7 @@ rows = []
 for c in catalog['capsules'] + catalog['sponges']:
     kind = 'siic' if 'siic_file' in c else 'siis'
     file = c[kind+'_file']
-    prefix_id = 'Dory2.0-4B' if dory else family
+    prefix_id = 'Dory2.0-4B' if dory else 'Qwen3.5-4B' if qwen35 else family
     assert re.fullmatch(re.escape(prefix_id)+r'-[A-Za-z0-9_-]+\.sii[cs]',file)
     p = src/file
     pin = source_pins[c['id']]
@@ -114,16 +138,21 @@ for c in catalog['capsules'] + catalog['sponges']:
     info = {'name':file,'length':size,'piece length':1048576,'pieces':b''.join(pieces)}
     infohash = hashlib.sha1(encode(info)).hexdigest()
     comment = 'Super ii repackaged the original weights losslessly. Source '+c['upstream_repo']+'@'+pin['revision']+'. LFM Open License v1.0. Package SHA-256 '+c[kind+'_sha256']
-    if dory or mistral or inkling:
+    if dory or mistral or inkling or qwen35:
         assert not c['companion_files']
         assert c['required_sponge_sha256'] == donor['sha256']
         assert c['required_sponge_size_bytes'] == donor['size_bytes']
         assert [m['url'] for m in c['sponge_sources']] == [donor['direct_url']]
         assert c['first_use_bytes'] == size + donor['size_bytes']
-    if dory or inkling:
+    if dory or inkling or qwen35:
         assert c['infohash'] == infohash
         assert c['upstream_repo'].encode() in license_text and pin['revision'].encode() in license_text
-        if inkling:
+        if qwen35:
+            assert c['license'] == 'Apache-2.0' and c['quant'] == 'Q4_K_M'
+            assert file.endswith('-Q4_K_M.siic')
+            assert c['upstream_url'] == 'https://huggingface.co/'+c['upstream_repo']+'/resolve/'+pin['revision']+'/'+pin['file']
+            assert c['upstream_model'].encode() in license_text
+        elif inkling:
             assert c['license'] == 'Apache-2.0' and c['quant'] == 'Q8_0'
             assert c['id'] == 'Inkling-2-Mini-Deloop-Q8_0' and c['upstream_repo'] == 'ilintar/Inkling_2_Mini_deloop-GGUF'
             assert c['siic_sha256'] == '74ce7c7060ea1eba80b5b7b9846c3e9849a34e967b8cab97e5232ed134f326b2'
@@ -175,7 +204,7 @@ for c in catalog['capsules'] + catalog['sponges']:
 rows = sorted(other + rows, key=lambda r: families.index(r['key'].split('/')[1]))
 assert set(r['id'] for r in rows) == set(source_pins) and len(set(r['infohash'] for r in rows))==len(rows)
 (root/'src/data/sii-torrent/metainfo.json').write_text(json.dumps(metadata,indent=2)+'\n')
-if not mistral and not dory and not inkling:
+if not mistral and not dory and not inkling and not qwen35:
     catalog['generated_at']='2026-12-15'
 catalog['access']='Free membership for hosted downloads. Open a release page to get current web seeds.'
 for k in ('browser_inspector','client_installer'):
@@ -186,7 +215,7 @@ catalog['license']=origin+'/capsules/'+family+'/LICENSE.txt'
 catalog['brand'].pop('peer_toggle_term',None)
 catalog['brand']['compression_engine']='Sii Press'
 catalog['client_notice']=origin+'/clients/sii-unfold-NOTICE.txt'
-if not qwen and not mistral and not dory and not inkling:
+if not qwen and not mistral and not dory and not inkling and not qwen35:
     catalog['packaging']='Sii Press preserves the exact packaged file. Turkish SFT and DPO were converted from BF16 to GGUF Q4_0 by Super ii. See /torrents/benchmark.json.'
 for c in catalog['capsules']+catalog['sponges']:
     c.pop('header_bytes',None)
@@ -194,7 +223,7 @@ for c in catalog['capsules']+catalog['sponges']:
     c['model_page']=origin+'/models/releases/sii/'+c['id']
     c['unfold_command']='sii-open "'+c['public_url'].rsplit('/',1)[-1]+'"'
     for mirror in c['sponge_sources']:
-        if not qwen and not mistral and not dory and not inkling and mirror.get('provider')=='huggingface':
+        if not qwen and not mistral and not dory and not inkling and not qwen35 and mirror.get('provider')=='huggingface':
             base_pin=next(pin for pin in source_pins.values() if pin['target']==c['required_sponge_sha256'])
             mirror['url']=mirror['url'].replace('/resolve/main/','/resolve/'+base_pin['revision']+'/')
 client = catalog['client_binaries'][0]
@@ -224,6 +253,23 @@ if inkling:
     external = dict(id=base['id'],title=base['title'],repo=base['upstream_repo'],revision=base['revision'],
         output=donor['filename'],file=donor['filename'],size=donor['size_bytes'],target=donor['sha256'],url=donor['direct_url'])
     (registry/'inkling.json').write_text(json.dumps(dict(base=external,chat=catalog['chat_helper'],
+        runtime=catalog['runtime_url']),indent=2,ensure_ascii=False)+'\n')
+if qwen35:
+    helper = root/'public/clients/qwen35-chat.py'
+    catalog['chat_helper'] = {'path':'/clients/qwen35-chat.py', 'sha256':digest(helper)}
+    base['model_page'] = origin+'/models/releases/sii/'+base['id']
+    bases = []
+    variants = {}
+    for name, config in qwen35_groups.items():
+        group = catalog if name == family else json.loads((root/'public/capsules'/name/'catalog.json').read_text())
+        ref = group['base_sponge_direct']
+        part, = ref['shards']
+        assert part['sha256'] == config[5]
+        bases.append(dict(family=name,id=ref['id'],title=ref['title'],repo=ref['upstream_repo'],revision=ref['revision'],
+            output=part['filename'],file=part['filename'],size=part['size_bytes'],target=part['sha256'],url=part['direct_url']))
+        for entry in group['capsules']:
+            variants[entry['id']] = {key:entry[key] for key in ('publisher','task','upstream_model')}
+    (registry/'qwen35.json').write_text(json.dumps(dict(bases=bases,variants=variants,chat=catalog['chat_helper'],
         runtime=catalog['runtime_url']),indent=2,ensure_ascii=False)+'\n')
 if dory:
     helper = root/'public/clients/dory-chat.py'
