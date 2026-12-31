@@ -12,7 +12,7 @@ const output=await build({
   b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
  }}]
 });
-const {rows,editions,transferLabel,files,client,previousClient,legacyClient,upstream,finetune,mistralBase,mistral,qwen35,qwen35Bases,gptoss,gptossBases,minicpm,miniBases,gemma4,gemma4Bases,communityGroup,communityDetails,inkling,inklingBase,mb,transferRatio,savingsPercent,formattedDuration,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const {rows,editions,transferLabel,files,client,previousClient,legacyClient,upstream,finetune,mistralBase,mistral,qwen35,qwen35Bases,ornith,ornithBases,gptoss,gptossBases,minicpm,miniBases,gemma4,gemma4Bases,communityGroup,communityDetails,inkling,inklingBase,mb,transferRatio,savingsPercent,formattedDuration,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
 const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
@@ -35,7 +35,7 @@ assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d
 for(const ref of [catalog.client_installer,catalog.browser_inspector]){
  const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
 }
-assert.equal(new Set(rows.map(r=>r.infohash)).size,65);
+assert.equal(new Set(rows.map(r=>r.infohash)).size,71);
 assert.equal(m7.capsules.length,6);
 assert.equal(m7.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
 assert.equal(m7.client_binaries[0].sha256,client.sha256);
@@ -206,12 +206,34 @@ const miniPins={
   ]
 };
 // Pin all ten public (edition ID, GGUF checksum) pairs independently of catalog order.
-const communitySource=JSON.parse(await read('src/data/sii-torrent/sources.json'));
-const miniPairs=Object.entries(communitySource).filter(([id])=>id.startsWith('MiniCPM5-2B-'))
+const communitySources=JSON.parse(await read('src/data/sii-torrent/sources.json'));
+const miniPairs=Object.entries(communitySources).filter(([id])=>id.startsWith('MiniCPM5-2B-'))
  .map(([id,pin])=>[id,pin.target]).sort();
 assert.equal(miniPairs.length,10);
 assert.equal(digest(JSON.stringify(miniPairs)),'dd404d794de1934c6f6f751961ecfb22c5d4bf2d0ea69fef5673a4f707be3e36');
 const miniTargets=Object.fromEntries(miniPairs);
+const ornithHelper=await read('public/clients/ornith-chat.py');
+permitted.add('clients/ornith-chat.py');
+assert.equal(ornithBases.length,1);
+assert.equal(rows.filter(ornith).length,6);
+assert.equal(rows.filter(ornith).reduce((sum,r)=>sum+r.size,0),749537257);
+assert.equal(rows.filter(ornith).reduce((sum,r)=>sum+r.proofSize,0),20526);
+assert.equal(ornithBases[0].url,'https://huggingface.co/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/resolve/5957ee5dcb88e9a9f4cd9a23c649320d20a574cd/Ornith-1.5-9B-MTP-Q4_K_M.gguf');
+assert.equal(ornithBases[0].size,5780090432);
+assert.equal(licenseOf(ornithBases[0]).name,'MIT');
+assert.ok(![...files].some(([key,value])=>key.endsWith('.gguf')||value.hash===ornithBases[0].target));
+const ornithPins={
+  "Ornith-1.5-9B-Q4_K_M-protoLabsAI": [
+    6,
+    "f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997",
+    "9649c4ee055ba62f99367aa73a9a9ec34a4c7cf22e5ccdf5fee05d4923c288a6"
+  ]
+};
+const ornithPairs=Object.entries(communitySources).filter(([id])=>id.startsWith('Ornith-1.5-9B-'))
+ .map(([id,pin])=>[id,pin.target]).sort();
+assert.equal(ornithPairs.length,6);
+assert.equal(digest(JSON.stringify(ornithPairs)),'33104166a45761c582861d79336d0094253a52ee7ad8afbea9ebfb58fd128839');
+const ornithTargets=Object.fromEntries(ornithPairs);
 const gptossHelper=await read('public/clients/gptoss-chat.py');
 permitted.add('clients/gptoss-chat.py');
 assert.equal(gptossBases.length,1);
@@ -228,12 +250,13 @@ const gptossPins={
   ]
 };
 // Pin all ten public (edition ID, GGUF checksum) pairs independently of catalog order.
-const gptossPairs=Object.entries(communitySource).filter(([id])=>id.startsWith('GPT-OSS-20B-'))
+const gptossPairs=Object.entries(communitySources).filter(([id])=>id.startsWith('GPT-OSS-20B-'))
  .map(([id,pin])=>[id,pin.target]).sort();
 assert.equal(gptossPairs.length,10);
 assert.equal(digest(JSON.stringify(gptossPairs)),'38036aec349291403017f5a72c70169593d74cde22b1c7474b46ad47ca7a34a1');
 const gptossTargets=Object.fromEntries(gptossPairs);
 for(const [family,bases,matches,pins,targets,helper] of [
+ ['ornith',ornithBases,ornith,ornithPins,ornithTargets,ornithHelper],
  ['gptoss',gptossBases,gptoss,gptossPins,gptossTargets,gptossHelper],
  ['minicpm5',miniBases,minicpm,miniPins,miniTargets,miniHelper],
  ['qwen35',qwen35Bases,qwen35,q35Pins,q35Targets,q35Helper],
@@ -277,7 +300,9 @@ for(const [family,bases,matches,pins,targets,helper] of [
     assert.equal(firstBytes(r),r.size+base.size);
    }
    assert.equal(licenseOf(r).href,'/'+dir+'/LICENSE.txt');
-   assert.equal(licenseOf(r).name,'Apache-2.0');
+   const expectedLicense=ornith(r)&&r.id!=='Ornith-1.5-9B-Junafinity-Uncensored-Q4_K_M'?'MIT':'Apache-2.0';
+   assert.equal(licenseOf(r).name,expectedLicense);
+   assert.equal(c.license,expectedLicense);
    assert.equal(baseOf(r).target,hash);
    assert.equal(c.required_sponge_sha256,hash);
    assert.equal(c.sponge_sources[0].url,base.url);
@@ -294,7 +319,7 @@ for(const [family,bases,matches,pins,targets,helper] of [
   }
  }
 }
-assert.equal(new Set(communityItems.map(c=>c.target_sha256)).size,38);
+assert.equal(new Set(communityItems.map(c=>c.target_sha256)).size,44);
 const doryItems=[];
 const doryHelper=await read('public/clients/dory-chat.py');
 permitted.add('clients/dory-chat.py');
@@ -365,7 +390,8 @@ for(const part of upstream.shards){
 assert.ok((await read('public/capsules/Qwen4-35B-A3B/LICENSE.txt')).includes('Copyright 2026 Alibaba Cloud'));
 assert.equal(files.size,2*rows.length+3);
 for(const r of rows){
- if(gptoss(r))assert.match(r.file,/^GPT-OSS-20B-(?:[\w-]+|GLM-4\.6-Distill)-MXFP4\.siic$/);
+ if(ornith(r))assert.match(r.file,/^Ornith-1\.5-9B-[\w-]+-Q4_K_M\.siic$/);
+ else if(gptoss(r))assert.match(r.file,/^GPT-OSS-20B-(?:[\w-]+|GLM-4\.6-Distill)-MXFP4\.siic$/);
  else if(minicpm(r))assert.match(r.file,/^MiniCPM5-2B-(?:[\w-]+|SRIQ-v1\.5)-Q4_K_M\.siic$/);
  else assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B|Mistral-7B-Instruct-v0\.3|Dory2\.0-4B|Inkling-2-Mini|Qwen3\.5-4B|Gemma-4-E4B)-[\w-]+\.sii[cs]$/);
  assert.ok(r.key.endsWith('/'+r.file));

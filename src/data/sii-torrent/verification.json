@@ -609,6 +609,72 @@
     "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
   },
   {
+    "id": "Ornith-1.5-9B-Junafinity-Uncensored-Q4_K_M",
+    "source": "Ornith-1.5-9B-Junafinity-Uncensored-Q4_K_M.siic",
+    "target_sha256": "ee180b66bc2dcd49f41e0d3c991d2eaab3078d651d97595852d16ae6d9af3c9e",
+    "seconds": [
+      70.78
+    ],
+    "median_seconds": 70.78,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Ornith-1.5-9B-PocketAiHub-Abliterated-Q4_K_M",
+    "source": "Ornith-1.5-9B-PocketAiHub-Abliterated-Q4_K_M.siic",
+    "target_sha256": "114e34e69f70abfcbcfb5d3143ebb40eef10c4c72ba87d40e2523933d6bf5cce",
+    "seconds": [
+      94.46
+    ],
+    "median_seconds": 94.46,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Ornith-1.5-9B-3MPER0RR-Abliterated-Q4_K_M",
+    "source": "Ornith-1.5-9B-3MPER0RR-Abliterated-Q4_K_M.siic",
+    "target_sha256": "0240b0b63e9208a3cc522d513a6bf7f0e85e58f20d4cfa09ee16c9a9c9971957",
+    "seconds": [
+      84.43
+    ],
+    "median_seconds": 84.43,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Ornith-1.5-9B-Huihui-Abliterated-Q4_K_M",
+    "source": "Ornith-1.5-9B-Huihui-Abliterated-Q4_K_M.siic",
+    "target_sha256": "84779a40e0a237f1f0275ac86bb92ae1a0fb5245f127b7b2e25a4ddabf7d03ad",
+    "seconds": [
+      77.69
+    ],
+    "median_seconds": 77.69,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Ornith-1.5-9B-Zaakirio-Uncensored-Q4_K_M",
+    "source": "Ornith-1.5-9B-Zaakirio-Uncensored-Q4_K_M.siic",
+    "target_sha256": "f7b1fb87339e9eb3cd8cbf3e5d69ebbbd79a569508c50bdcf75cfc0f675637a9",
+    "seconds": [
+      95.31
+    ],
+    "median_seconds": 95.31,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
+    "id": "Ornith-1.5-9B-Dingdust-Heretic-Q4_K_M",
+    "source": "Ornith-1.5-9B-Dingdust-Heretic-Q4_K_M.siic",
+    "target_sha256": "3e07136e22586cb2c4f77bc4c702e1540e4966559349e562adfd1620290b7b82",
+    "seconds": [
+      83.51
+    ],
+    "median_seconds": 83.51,
+    "matches": true,
+    "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.1. Full byte comparison against the pinned community GGUF."
+  },
+  {
     "id": "GPT-OSS-20B-Eddy-MXFP4",
     "source": "GPT-OSS-20B-Eddy-MXFP4.siic",
     "target_sha256": "cb76813d88da8481b76073efd9a3a382545079152f076bdb3dced981338847f0",

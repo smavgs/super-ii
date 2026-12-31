@@ -50,6 +50,15 @@ minicpm_groups = {'MiniCPM5-2B-Q4_K_M': (
     1561318368,
     'ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd',
     '84b1a63efd6a160be037098a0b39f26814731577580b4a14d08e319a874542ed')}
+ornith_groups = {'Ornith-1.5-9B-Q4_K_M': (
+    6,
+    'protoLabsAI/Ornith-1.5-9B-MTP-GGUF',
+    '5957ee5dcb88e9a9f4cd9a23c649320d20a574cd',
+    'Ornith-1.5-9B-MTP-Q4_K_M.gguf',
+    5780090432,
+    'f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997',
+    '9649c4ee055ba62f99367aa73a9a9ec34a4c7cf22e5ccdf5fee05d4923c288a6')}
+
 gptoss_groups = {'GPT-OSS-20B-MXFP4': (
     10,
     'ggml-org/gpt-oss-20b-GGUF',
@@ -61,13 +70,14 @@ gptoss_groups = {'GPT-OSS-20B-MXFP4': (
 group_name, family_prefix, community_groups = next((
     (name, prefix, groups) for name, prefix, groups in (
         ('qwen35', 'Qwen3.5-4B', qwen35_groups),
+        ('ornith', 'Ornith-1.5-9B', ornith_groups),
         ('gptoss', 'GPT-OSS-20B', gptoss_groups),
         ('minicpm5', 'MiniCPM5-2B', minicpm_groups),
         ('gemma4', 'Gemma-4-E4B', gemma4_groups),
     ) if family in groups
 ), (None, None, {}))
 community = group_name is not None
-families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups, *minicpm_groups, *gptoss_groups)
+families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups, *minicpm_groups, *ornith_groups, *gptoss_groups)
 inkling = family == 'Inkling-2-Mini'
 dory = family in dory_groups
 assert family in families
@@ -182,8 +192,11 @@ for c in catalog['capsules'] + catalog['sponges']:
         assert c['infohash'] == infohash
         assert c['upstream_repo'].encode() in license_text and pin['revision'].encode() in license_text
         if community:
+            expected_license = 'Apache-2.0'
+            if group_name == 'ornith' and c['id'] != 'Ornith-1.5-9B-Junafinity-Uncensored-Q4_K_M':
+                expected_license = 'MIT'
             quant = 'MXFP4' if group_name == 'gptoss' else 'Q4_K_M'
-            assert c['license'] == 'Apache-2.0' and c['quant'] == quant
+            assert c['license'] == expected_license and c['quant'] == quant
             assert file.endswith('-'+quant+'.siic')
             assert c['upstream_url'] == 'https://huggingface.co/'+c['upstream_repo']+'/resolve/'+pin['revision']+'/'+pin['file']
             assert c['upstream_model'].encode() in license_text
@@ -312,6 +325,8 @@ if community:
             output=part['filename'],file=part['filename'],size=part['size_bytes'],target=part['sha256'],url=part['direct_url']))
         for entry in group['capsules']:
             variants[entry['id']] = {key:entry[key] for key in ('publisher','task','upstream_model')}
+            if group_name == 'ornith':
+                variants[entry['id']]['license'] = entry['license']
     (registry/f'{group_name}.json').write_text(json.dumps(dict(bases=bases,variants=variants,chat=catalog['chat_helper'],
         runtime=catalog['runtime_url']),indent=2,ensure_ascii=False)+'\n')
 if dory:
