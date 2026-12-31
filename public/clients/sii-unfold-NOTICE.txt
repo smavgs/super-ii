@@ -1,4 +1,4 @@
-Super ii · sii-unfold v0.5.1 for Apple Silicon
+Super ii · sii-unfold v0.5.2 for Apple Silicon
 Copyright © 2026 Super ii. All rights reserved.
 
 Sii Press is Super ii's proprietary compression engine. Super ii provides
@@ -22,6 +22,9 @@ https://superii.site/capsules/Dory2.0-4B-Q8_0/LICENSE.txt
 
 Mistral 7B Instruct v0.3 credits and terms for each variant are at
 https://superii.site/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt
+
+GPT-OSS 20B community editions · OpenAI, ggml-org and community publishers
+https://superii.site/capsules/GPT-OSS-20B-MXFP4/LICENSE.txt
 
 For other uses please contact hello@superii.site.
 

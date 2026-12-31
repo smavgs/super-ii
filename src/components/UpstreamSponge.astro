@@ -1,5 +1,5 @@
 ---
-import {upstream,mistralBase,minicpm,gemma4,qwen35,inkling,dory,licenseOf,mb,rows,variant} from '@/lib/sii-torrent';
+import {upstream,mistralBase,gptoss,minicpm,gemma4,qwen35,inkling,dory,licenseOf,mb,rows,variant} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
 import {torrentCopy,transferLabel} from '@/lib/torrent-copy';
 import UpstreamFiles from './UpstreamFiles.astro';
@@ -16,7 +16,7 @@ const getBase=transferLabel(Astro.locals.locale,base.kind);
 <article class="tx-row" id={base.id} data-kind="siis" data-search={['sii sponge',base.title,base.repo,base.file,variant(base),'gguf hugging face'].join(' ').toLowerCase()}>
  <details name="tx-package" open={standalone}>
   <summary class="tx-grid">
-   <span class="tx-name"><span class="tx-kind" aria-hidden="true">🍰</span><span><b>{'shards' in base?'Unsloth Qwen4-35B-A3B':minicpm(base)?'OpenBMB MiniCPM5 2B':gemma4(base)?publisher+' Gemma 4 E4B':qwen35(base)?publisher+' Qwen3.5 4B':inkling(base)?'ggml-org Inkling 2 Mini':dory(base)?publisher+' Dory2.0 4B':'DuoNeural Mistral 7B v0.3'}</b><small>Sii Sponge · {'shards' in base?'2 × GGUF':'GGUF'}</small></span></span>
+   <span class="tx-name"><span class="tx-kind" aria-hidden="true">🍰</span><span><b>{'shards' in base?'Unsloth Qwen4-35B-A3B':gptoss(base)?'ggml-org GPT-OSS 20B':minicpm(base)?'OpenBMB MiniCPM5 2B':gemma4(base)?publisher+' Gemma 4 E4B':qwen35(base)?publisher+' Qwen3.5 4B':inkling(base)?'ggml-org Inkling 2 Mini':dory(base)?publisher+' Dory2.0 4B':'DuoNeural Mistral 7B v0.3'}</b><small>Sii Sponge · {'shards' in base?'2 × GGUF':'GGUF'}</small></span></span>
    <span class="tx-format">{variant(base)}</span><span class="tx-size">{mb(base.size)}</span>
    <span class="tx-ratio">1×</span><span class="tx-counts">🤗 HF</span><i class="ph ph-caret-down" aria-hidden="true"></i>
   </summary>
@@ -44,8 +44,8 @@ const getBase=transferLabel(Astro.locals.locale,base.kind);
      {('shards' in base||inkling(base))?<><h3>💊 {inkling(base)?'Deloop':'Kujirachan'} · {mb(capsule.size)}</h3>
       <p>{t('Start with the Capsule for automatic setup. Keep the base for future restores.','Для автоматической настройки начните с капсулы. Сохраните базу для повторной распаковки.','从胶囊开始即可自动设置。保留底模以便日后还原。')}</p>
       <a class="tx-btn" href={'/models/releases/sii/'+capsule.id}>{t('Open Capsule','К капсуле','打开胶囊')} ↗</a>
-     </>:<><h3>💊 {minicpm(base)?'MiniCPM5 2B':gemma4(base)?'Gemma 4 E4B · '+publisher:qwen35(base)?'Qwen3.5 4B · '+publisher:dory(base)?'Dory2.0 4B · '+variant(base):'Mistral 7B v0.3'}</h3>
-      <a class="tx-btn" href={'/models?q='+(minicpm(base)?'MiniCPM5-2B':gemma4(base)?'Gemma+4+E4B':qwen35(base)?'Qwen3.5+4B':dory(base)?'Dory2.0+'+variant(base):'Mistral+7B+v0.3')+'&edition=capsules#catalog-results'}>{t('View Capsules','Смотреть капсулы','查看胶囊')} ↗</a>
+     </>:<><h3>💊 {gptoss(base)?'GPT-OSS 20B':minicpm(base)?'MiniCPM5 2B':gemma4(base)?'Gemma 4 E4B · '+publisher:qwen35(base)?'Qwen3.5 4B · '+publisher:dory(base)?'Dory2.0 4B · '+variant(base):'Mistral 7B v0.3'}</h3>
+      <a class="tx-btn" href={'/models?q='+(gptoss(base)?'GPT-OSS+20B':minicpm(base)?'MiniCPM5-2B':gemma4(base)?'Gemma+4+E4B':qwen35(base)?'Qwen3.5+4B':dory(base)?'Dory2.0+'+variant(base):'Mistral+7B+v0.3')+'&edition=capsules#catalog-results'}>{t('View Capsules','Смотреть капсулы','查看胶囊')} ↗</a>
      </>}
     </div>
    </div>

@@ -1,0 +1,93 @@
+GPT-OSS 20B · Heretic ARA v3 · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 646e85a132eeb91cd4cc35c8258677e26af29546e7b52628ee2696ea189e9013
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+p-e-w/gpt-oss-20b-heretic-ara-v3 · https://huggingface.co/p-e-w/gpt-oss-20b-heretic-ara-v3/tree/7d46be54f6923be923eaa3a81580305dbf7db308
+mradermacher/gpt-oss-20b-heretic-ara-v3-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-ara-v3-GGUF/tree/8d6180dc546fe498ec76b0577550145991ed597b
+
+GPT-OSS 20B · Heretic ARA · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 2e2800f848d1da09af087e3450429f6782e17ebab5095e4e3317b1dd14237cce
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+p-e-w/gpt-oss-20b-heretic-ara · https://huggingface.co/p-e-w/gpt-oss-20b-heretic-ara/tree/1388de5d87ff90e3f7c2ad7b9902d3cb39db7aed
+mradermacher/gpt-oss-20b-heretic-ara-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-ara-GGUF/tree/1dda8057d86cef1c5ebf47935c77c588d72c590e
+
+GPT-OSS 20B · Heretic v3 · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 0eb853e8eb8795779f748ad203f578ee3f29064455ae78427790b89276a1d1fd
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+p-e-w/gpt-oss-20b-heretic-v3 · https://huggingface.co/p-e-w/gpt-oss-20b-heretic-v3/tree/deda20a8a8ee42c162249d6a8021739ee9e2ca2a
+mradermacher/gpt-oss-20b-heretic-v3-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-v3-GGUF/tree/cbdbd4ebfff0de6a018f42e2e8b85a058ccf862d
+
+GPT-OSS 20B · Heretic Heretic · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 c64eae8c3aa64793585e5450005b596ff50117ad3e9e932174e33873a29435d2
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+dec0dedd/gpt-oss-20b-heretic-heretic · https://huggingface.co/dec0dedd/gpt-oss-20b-heretic-heretic/tree/42ca4d64d122076d1f8cc97fa64843cdca170ea6
+mradermacher/gpt-oss-20b-heretic-heretic-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-heretic-GGUF/tree/a5139a9bf6ab6b59c06d351049c93957eaf57461
+
+GPT-OSS 20B · Heretic B · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 b66294e02e19ebfb191fa323c0ae0cea33968a4a97a3e860fd4aebd83f2bbf28
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+vlx1/gpt-oss-20b-heretic-B · https://huggingface.co/vlx1/gpt-oss-20b-heretic-B/tree/652972621dca2495c19e064c31c73131ad378204
+mradermacher/gpt-oss-20b-heretic-B-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-B-GGUF/tree/519a39f69c7d12f6672444dc9c180d2dd35c59c1
+
+GPT-OSS 20B · GLM 4.6 Distill · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Community distillation. Text chat only in these tests.
+Restored SHA-256 cc37e9c16ae23c21480df593c3f9b1bf52a6ed032b634a8620b7d0dc5daf6b26
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+armand0e/gpt-oss-20b-glm-4.6-distill · https://huggingface.co/armand0e/gpt-oss-20b-glm-4.6-distill/tree/ac4c479350a610a0a8dbc40b5a256b3b0e125954
+unsloth/gpt-oss-20b-unsloth-bnb-4bit · https://huggingface.co/unsloth/gpt-oss-20b-unsloth-bnb-4bit/tree/4e0b9dea13d69ffbe5b848cd5c9b01a32e85dd74
+mradermacher/gpt-oss-20b-glm-4.6-distill-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-glm-4.6-distill-GGUF/tree/86d6e30fa488e8ef058ef803d59120013430239d
+
+GPT-OSS 20B · RSI · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Reasoning research. Text chat only in these tests.
+Restored SHA-256 832728171e872ed50b0f697239477f7393f1c08b49d284f3def49cc13c123f85
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+EpistemeAI/rsi-gpt-oss-20b · https://huggingface.co/EpistemeAI/rsi-gpt-oss-20b/tree/e6fbf05d160271e5bcb98738b98479b9609b428a
+unsloth/gpt-oss-20b-unsloth-bnb-4bit · https://huggingface.co/unsloth/gpt-oss-20b-unsloth-bnb-4bit/tree/4e0b9dea13d69ffbe5b848cd5c9b01a32e85dd74
+mradermacher/rsi-gpt-oss-20b-GGUF · https://huggingface.co/mradermacher/rsi-gpt-oss-20b-GGUF/tree/727dbb1d93127b9757aef1cdf399f2e31f4593fd
+
+GPT-OSS 20B · Roleplay SFT · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Roleplay fine-tune. Text chat only in these tests.
+Restored SHA-256 7bd806ea4af4a165d15bd336ca26d8ebb48005b43a3a2e87b1eb992e58d2416e
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+CultriX/GPT-oss-20B-RoleplaySFT-mxfp4 · https://huggingface.co/CultriX/GPT-oss-20B-RoleplaySFT-mxfp4/tree/f8111c9839504690914b01a034e607b4f0fe9837
+unsloth/gpt-oss-20b-unsloth-bnb-4bit · https://huggingface.co/unsloth/gpt-oss-20b-unsloth-bnb-4bit/tree/4e0b9dea13d69ffbe5b848cd5c9b01a32e85dd74
+mradermacher/GPT-oss-20B-RoleplaySFT-mxfp4-GGUF · https://huggingface.co/mradermacher/GPT-oss-20B-RoleplaySFT-mxfp4-GGUF/tree/20d5b8421dedfeb3e59ea70b1ddf835085f2fddf
+
+GPT-OSS 20B · Eddy · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Korean instruction tuning. Text chat only in these tests.
+Restored SHA-256 cb76813d88da8481b76073efd9a3a382545079152f076bdb3dced981338847f0
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+Teddysum/gpt-oss-20b-eddy · https://huggingface.co/Teddysum/gpt-oss-20b-eddy/tree/ce8107e7d74b588bab14edf7f571b226a644fb10
+mradermacher/gpt-oss-20b-eddy-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-eddy-GGUF/tree/1559a994cb2702fd5a17d1201a1f4b10e567b31c
+
+GPT-OSS 20B · Coding Distill · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Programming. Text chat only in these tests.
+Restored SHA-256 0456678675c3ef6ed11b3ef7b1cd5f56c3aa4e0183be9187b7603bc5cf4cb04f
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+midorin-Linux/gpt-oss-20b-Coding-Distill · https://huggingface.co/midorin-Linux/gpt-oss-20b-Coding-Distill/tree/21fc28a2343c0c6e82e8795aeb2cccfc68b8757a
+unsloth/gpt-oss-20b · https://huggingface.co/unsloth/gpt-oss-20b/tree/30061408d1b88e5da5a2ca4583adc4ee93028781
+mradermacher/gpt-oss-20b-Coding-Distill-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-Coding-Distill-GGUF/tree/6f273edff0d4109f0f3dfd07a7b0c7838d9fcb07

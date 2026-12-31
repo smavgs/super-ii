@@ -1,0 +1,296 @@
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+GPT-OSS 20B · Heretic ARA v3 · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 646e85a132eeb91cd4cc35c8258677e26af29546e7b52628ee2696ea189e9013
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+p-e-w/gpt-oss-20b-heretic-ara-v3 · https://huggingface.co/p-e-w/gpt-oss-20b-heretic-ara-v3/tree/7d46be54f6923be923eaa3a81580305dbf7db308
+mradermacher/gpt-oss-20b-heretic-ara-v3-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-ara-v3-GGUF/tree/8d6180dc546fe498ec76b0577550145991ed597b
+
+GPT-OSS 20B · Heretic ARA · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 2e2800f848d1da09af087e3450429f6782e17ebab5095e4e3317b1dd14237cce
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+p-e-w/gpt-oss-20b-heretic-ara · https://huggingface.co/p-e-w/gpt-oss-20b-heretic-ara/tree/1388de5d87ff90e3f7c2ad7b9902d3cb39db7aed
+mradermacher/gpt-oss-20b-heretic-ara-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-ara-GGUF/tree/1dda8057d86cef1c5ebf47935c77c588d72c590e
+
+GPT-OSS 20B · Heretic v3 · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 0eb853e8eb8795779f748ad203f578ee3f29064455ae78427790b89276a1d1fd
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+p-e-w/gpt-oss-20b-heretic-v3 · https://huggingface.co/p-e-w/gpt-oss-20b-heretic-v3/tree/deda20a8a8ee42c162249d6a8021739ee9e2ca2a
+mradermacher/gpt-oss-20b-heretic-v3-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-v3-GGUF/tree/cbdbd4ebfff0de6a018f42e2e8b85a058ccf862d
+
+GPT-OSS 20B · Heretic Heretic · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 c64eae8c3aa64793585e5450005b596ff50117ad3e9e932174e33873a29435d2
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+dec0dedd/gpt-oss-20b-heretic-heretic · https://huggingface.co/dec0dedd/gpt-oss-20b-heretic-heretic/tree/42ca4d64d122076d1f8cc97fa64843cdca170ea6
+mradermacher/gpt-oss-20b-heretic-heretic-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-heretic-GGUF/tree/a5139a9bf6ab6b59c06d351049c93957eaf57461
+
+GPT-OSS 20B · Heretic B · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Modified refusal behavior. Text chat only in these tests.
+Restored SHA-256 b66294e02e19ebfb191fa323c0ae0cea33968a4a97a3e860fd4aebd83f2bbf28
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+vlx1/gpt-oss-20b-heretic-B · https://huggingface.co/vlx1/gpt-oss-20b-heretic-B/tree/652972621dca2495c19e064c31c73131ad378204
+mradermacher/gpt-oss-20b-heretic-B-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-heretic-B-GGUF/tree/519a39f69c7d12f6672444dc9c180d2dd35c59c1
+
+GPT-OSS 20B · GLM 4.6 Distill · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Community distillation. Text chat only in these tests.
+Restored SHA-256 cc37e9c16ae23c21480df593c3f9b1bf52a6ed032b634a8620b7d0dc5daf6b26
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+armand0e/gpt-oss-20b-glm-4.6-distill · https://huggingface.co/armand0e/gpt-oss-20b-glm-4.6-distill/tree/ac4c479350a610a0a8dbc40b5a256b3b0e125954
+unsloth/gpt-oss-20b-unsloth-bnb-4bit · https://huggingface.co/unsloth/gpt-oss-20b-unsloth-bnb-4bit/tree/4e0b9dea13d69ffbe5b848cd5c9b01a32e85dd74
+mradermacher/gpt-oss-20b-glm-4.6-distill-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-glm-4.6-distill-GGUF/tree/86d6e30fa488e8ef058ef803d59120013430239d
+
+GPT-OSS 20B · RSI · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Reasoning research. Text chat only in these tests.
+Restored SHA-256 832728171e872ed50b0f697239477f7393f1c08b49d284f3def49cc13c123f85
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+EpistemeAI/rsi-gpt-oss-20b · https://huggingface.co/EpistemeAI/rsi-gpt-oss-20b/tree/e6fbf05d160271e5bcb98738b98479b9609b428a
+unsloth/gpt-oss-20b-unsloth-bnb-4bit · https://huggingface.co/unsloth/gpt-oss-20b-unsloth-bnb-4bit/tree/4e0b9dea13d69ffbe5b848cd5c9b01a32e85dd74
+mradermacher/rsi-gpt-oss-20b-GGUF · https://huggingface.co/mradermacher/rsi-gpt-oss-20b-GGUF/tree/727dbb1d93127b9757aef1cdf399f2e31f4593fd
+
+GPT-OSS 20B · Roleplay SFT · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Roleplay fine-tune. Text chat only in these tests.
+Restored SHA-256 7bd806ea4af4a165d15bd336ca26d8ebb48005b43a3a2e87b1eb992e58d2416e
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+CultriX/GPT-oss-20B-RoleplaySFT-mxfp4 · https://huggingface.co/CultriX/GPT-oss-20B-RoleplaySFT-mxfp4/tree/f8111c9839504690914b01a034e607b4f0fe9837
+unsloth/gpt-oss-20b-unsloth-bnb-4bit · https://huggingface.co/unsloth/gpt-oss-20b-unsloth-bnb-4bit/tree/4e0b9dea13d69ffbe5b848cd5c9b01a32e85dd74
+mradermacher/GPT-oss-20B-RoleplaySFT-mxfp4-GGUF · https://huggingface.co/mradermacher/GPT-oss-20B-RoleplaySFT-mxfp4-GGUF/tree/20d5b8421dedfeb3e59ea70b1ddf835085f2fddf
+
+GPT-OSS 20B · Eddy · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Korean instruction tuning. Text chat only in these tests.
+Restored SHA-256 cb76813d88da8481b76073efd9a3a382545079152f076bdb3dced981338847f0
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+Teddysum/gpt-oss-20b-eddy · https://huggingface.co/Teddysum/gpt-oss-20b-eddy/tree/ce8107e7d74b588bab14edf7f571b226a644fb10
+mradermacher/gpt-oss-20b-eddy-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-eddy-GGUF/tree/1559a994cb2702fd5a17d1201a1f4b10e567b31c
+
+GPT-OSS 20B · Coding Distill · MXFP4
+Community GGUF packaged by Super ii. Original GPT-OSS weights by OpenAI. The restored GGUF is byte-identical to the credited publication. No endorsement is implied.
+Programming. Text chat only in these tests.
+Restored SHA-256 0456678675c3ef6ed11b3ef7b1cd5f56c3aa4e0183be9187b7603bc5cf4cb04f
+openai/gpt-oss-20b · https://huggingface.co/openai/gpt-oss-20b/tree/6cee5e81ee83917806bbde320786a8fb61efebee
+ggml-org/gpt-oss-20b-GGUF · https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/tree/41e8a94d15d62070b36cf4553a0250717ecf46b8
+midorin-Linux/gpt-oss-20b-Coding-Distill · https://huggingface.co/midorin-Linux/gpt-oss-20b-Coding-Distill/tree/21fc28a2343c0c6e82e8795aeb2cccfc68b8757a
+unsloth/gpt-oss-20b · https://huggingface.co/unsloth/gpt-oss-20b/tree/30061408d1b88e5da5a2ca4583adc4ee93028781
+mradermacher/gpt-oss-20b-Coding-Distill-GGUF · https://huggingface.co/mradermacher/gpt-oss-20b-Coding-Distill-GGUF/tree/6f273edff0d4109f0f3dfd07a7b0c7838d9fcb07

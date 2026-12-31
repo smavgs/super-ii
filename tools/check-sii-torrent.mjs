@@ -12,7 +12,7 @@ const output=await build({
   b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
  }}]
 });
-const {rows,editions,transferLabel,files,client,legacyClient,upstream,finetune,mistralBase,mistral,qwen35,qwen35Bases,minicpm,miniBases,gemma4,gemma4Bases,communityGroup,communityDetails,inkling,inklingBase,mb,transferRatio,savingsPercent,formattedDuration,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const {rows,editions,transferLabel,files,client,previousClient,legacyClient,upstream,finetune,mistralBase,mistral,qwen35,qwen35Bases,gptoss,gptossBases,minicpm,miniBases,gemma4,gemma4Bases,communityGroup,communityDetails,inkling,inklingBase,mb,transferRatio,savingsPercent,formattedDuration,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
 const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
@@ -23,14 +23,19 @@ const proofs=JSON.parse(await read('src/data/sii-torrent/verification.json'));
 const permitted=new Set(['clients/mistral-chat.py','capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt','capsules/Mistral-7B-Instruct-v0.3/catalog.json','capsules/Qwen4-35B-A3B/catalog.json','capsules/Qwen4-35B-A3B/LICENSE.txt','keys/superii_ed25519.pk','clients/sii-unfold-NOTICE.txt','capsules/LFM3-1.7B/catalog.json','capsules/LFM3-1.7B/LICENSE.txt','capsules/LFM3-1.7B/inspect_capsule_browser.mjs','torrents/benchmark.json','install-unfold.sh']);
 assert.equal(catalog.signer_pubkey_ed25519,(await read('public/keys/superii_ed25519.pk')).trim());
 assert.equal(catalog.signer_pubkey_ed25519,'95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55');
-assert.equal(client.sha256,'6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f');
+assert.equal(client.version,'0.5.2');
+assert.equal(client.r2_key,'clients/sii-unfold/v0.5.2/sii-unfold-macos-arm64');
+assert.equal(client.sha256,'32ac42dabd3a7ddb29d475407a2a0d1298faba6f078fcd328860fc6ba1644dd7');
+assert.ok((await read('public/install-unfold.sh')).includes('acquire '+client.r2_key+' '));
+assert.equal(previousClient.version,'0.5.1');
+assert.equal(previousClient.sha256,'6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f');
 assert.equal(legacyClient.sha256,'4d9ece0453cbf321ff52dad0c0121ae43b4c89b059d991d9c67073d322cd1232');
 assert.ok((await read('public/install-unfold.sh')).includes('expected='+client.sha256));
 assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c');
 for(const ref of [catalog.client_installer,catalog.browser_inspector]){
  const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
 }
-assert.equal(new Set(rows.map(r=>r.infohash)).size,55);
+assert.equal(new Set(rows.map(r=>r.infohash)).size,65);
 assert.equal(m7.capsules.length,6);
 assert.equal(m7.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
 assert.equal(m7.client_binaries[0].sha256,client.sha256);
@@ -201,13 +206,35 @@ const miniPins={
   ]
 };
 // Pin all ten public (edition ID, GGUF checksum) pairs independently of catalog order.
-const miniSource=JSON.parse(await read('src/data/sii-torrent/sources.json'));
-const miniPairs=Object.entries(miniSource).filter(([id])=>id.startsWith('MiniCPM5-2B-'))
+const communitySource=JSON.parse(await read('src/data/sii-torrent/sources.json'));
+const miniPairs=Object.entries(communitySource).filter(([id])=>id.startsWith('MiniCPM5-2B-'))
  .map(([id,pin])=>[id,pin.target]).sort();
 assert.equal(miniPairs.length,10);
 assert.equal(digest(JSON.stringify(miniPairs)),'dd404d794de1934c6f6f751961ecfb22c5d4bf2d0ea69fef5673a4f707be3e36');
 const miniTargets=Object.fromEntries(miniPairs);
+const gptossHelper=await read('public/clients/gptoss-chat.py');
+permitted.add('clients/gptoss-chat.py');
+assert.equal(gptossBases.length,1);
+assert.equal(rows.filter(gptoss).length,10);
+assert.equal(rows.filter(gptoss).reduce((sum,r)=>sum+r.size,0),687407443);
+assert.equal(gptossBases[0].url,'https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf');
+assert.equal(gptossBases[0].size,12109566624);
+assert.ok(![...files].some(([key,value])=>key.endsWith('.gguf')||value.hash===gptossBases[0].target));
+const gptossPins={
+  "GPT-OSS-20B-MXFP4-ggml-org": [
+    10,
+    "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+    "50e53174d2c20537d861a40959b04b02edb2f506303398ae9d675b0575c498c4"
+  ]
+};
+// Pin all ten public (edition ID, GGUF checksum) pairs independently of catalog order.
+const gptossPairs=Object.entries(communitySource).filter(([id])=>id.startsWith('GPT-OSS-20B-'))
+ .map(([id,pin])=>[id,pin.target]).sort();
+assert.equal(gptossPairs.length,10);
+assert.equal(digest(JSON.stringify(gptossPairs)),'38036aec349291403017f5a72c70169593d74cde22b1c7474b46ad47ca7a34a1');
+const gptossTargets=Object.fromEntries(gptossPairs);
 for(const [family,bases,matches,pins,targets,helper] of [
+ ['gptoss',gptossBases,gptoss,gptossPins,gptossTargets,gptossHelper],
  ['minicpm5',miniBases,minicpm,miniPins,miniTargets,miniHelper],
  ['qwen35',qwen35Bases,qwen35,q35Pins,q35Targets,q35Helper],
  ['gemma4',gemma4Bases,gemma4,gemmaPins,gemmaTargets,gemmaHelper]
@@ -233,7 +260,7 @@ for(const [family,bases,matches,pins,targets,helper] of [
    const r=rows.find(row=>row.id===c.id);
    assert.ok(matches(r)&&terms.includes(r.repo)&&terms.includes(r.revision));
    assert.equal(variant(r),c.quant);
-   assert.equal(c.quant,'Q4_K_M');
+   assert.equal(c.quant,gptoss(r)?'MXFP4':'Q4_K_M');
    assert.equal(targets[r.id],r.target);
    assert.equal(communityDetails(r).publisher,c.publisher);
    assert.equal(communityDetails(r).task,c.task);
@@ -245,7 +272,7 @@ for(const [family,bases,matches,pins,targets,helper] of [
    const sourceFile=(r.id==='MiniCPM5-2B-Jafra-Z-v2-Q4_K_M'?'gguf/':'')+r.output;
    assert.equal(c.source_file,sourceFile);
    assert.equal(c.upstream_url,'https://huggingface.co/'+r.repo+'/resolve/'+r.revision+'/'+sourceFile);
-   if(minicpm(r)){
+   if(minicpm(r)||gptoss(r)){
     assert.deepEqual(c.sponge_sources.map(s=>s.url),[base.url]);
     assert.equal(firstBytes(r),r.size+base.size);
    }
@@ -267,7 +294,7 @@ for(const [family,bases,matches,pins,targets,helper] of [
   }
  }
 }
-assert.equal(new Set(communityItems.map(c=>c.target_sha256)).size,28);
+assert.equal(new Set(communityItems.map(c=>c.target_sha256)).size,38);
 const doryItems=[];
 const doryHelper=await read('public/clients/dory-chat.py');
 permitted.add('clients/dory-chat.py');
@@ -336,9 +363,10 @@ for(const part of upstream.shards){
  assert.ok(!files.has('/'+part.filename));
 }
 assert.ok((await read('public/capsules/Qwen4-35B-A3B/LICENSE.txt')).includes('Copyright 2026 Alibaba Cloud'));
-assert.equal(files.size,2*rows.length+2);
+assert.equal(files.size,2*rows.length+3);
 for(const r of rows){
- if(minicpm(r))assert.match(r.file,/^MiniCPM5-2B-(?:[\w-]+|SRIQ-v1\.5)-Q4_K_M\.siic$/);
+ if(gptoss(r))assert.match(r.file,/^GPT-OSS-20B-(?:[\w-]+|GLM-4\.6-Distill)-MXFP4\.siic$/);
+ else if(minicpm(r))assert.match(r.file,/^MiniCPM5-2B-(?:[\w-]+|SRIQ-v1\.5)-Q4_K_M\.siic$/);
  else assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B|Mistral-7B-Instruct-v0\.3|Dory2\.0-4B|Inkling-2-Mini|Qwen3\.5-4B|Gemma-4-E4B)-[\w-]+\.sii[cs]$/);
  assert.ok(r.key.endsWith('/'+r.file));
  const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules,...m7.capsules,...doryItems,...communityItems,ic].find(entry=>entry.id===r.id);

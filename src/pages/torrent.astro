@@ -4,7 +4,7 @@ import UpstreamSponge from '@/components/UpstreamSponge.astro';
 import TorrentRow from '@/components/TorrentRow.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
 import TorrentGlyph from '@/components/TorrentGlyph.astro';
-import {rows,qwen,mistral,mistralBase,minicpm,miniBases,gemma4,gemma4Bases,qwen35,qwen35Bases,communityGroup,inkling,inklingBase,dory,doryBases,doryGroup,variant,editions,mb,firstBytes} from '@/lib/sii-torrent';
+import {rows,qwen,mistral,mistralBase,gptoss,gptossBases,minicpm,miniBases,gemma4,gemma4Bases,qwen35,qwen35Bases,communityGroup,inkling,inklingBase,dory,doryBases,doryGroup,variant,editions,mb,firstBytes} from '@/lib/sii-torrent';
 import {torrentCopy,torrentFlag} from '@/lib/torrent-copy';
 import '@/styles/torrent.css';
 
@@ -51,13 +51,13 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
    <TorrentRow item={featured}/><UpstreamSponge />
    {rows.filter(inkling).map(item=><TorrentRow item={item}/>)}
    <UpstreamSponge base={inklingBase}/>
-   {[...miniBases,...gemma4Bases,...qwen35Bases,...doryBases].map(base=><>
+   {[...gptossBases,...miniBases,...gemma4Bases,...qwen35Bases,...doryBases].map(base=><>
     {rows.filter(r=>r.base===base.target).map(item=><TorrentRow item={item}/>)}
     <UpstreamSponge base={base}/>
    </>)}
    {rows.filter(mistral).map(item=><TorrentRow item={item}/>)}
    <UpstreamSponge base={mistralBase}/>
-   {rows.filter(r=>r!==featured&&!minicpm(r)&&!gemma4(r)&&!qwen35(r)&&!inkling(r)&&!mistral(r)&&!dory(r)).map(item=><TorrentRow item={item}/>)}
+   {rows.filter(r=>r!==featured&&!gptoss(r)&&!minicpm(r)&&!gemma4(r)&&!qwen35(r)&&!inkling(r)&&!mistral(r)&&!dory(r)).map(item=><TorrentRow item={item}/>)}
    <div class="tx-empty" hidden><p></p><a class="tx-btn" href="#all">{t('Browse all files','Все файлы','浏览全部文件')}</a></div>
   </div>
   <div class="tx-foot"><span>✓ {t('Signed packages','Подписанные пакеты','已签名文件')} · Ed25519</span><span>{t('Hosted sources online · Expand for peers','Источники в сети · Пиры в подробностях','在线托管源 · 展开查看节点')}</span></div>
@@ -94,7 +94,7 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
    </div>
   </details>
   <footer class="tx-foot">
-   {[...miniBases,...gemma4Bases,...qwen35Bases].map(base=><span>{minicpm(base)?'MiniCPM5 2B':gemma4(base)?'Gemma 4 E4B':'Qwen3.5 4B'} · {base.repo.split('/')[0]} · <a href={communityGroup(base)+'/LICENSE.txt'}>Apache-2.0</a> · <a href={communityGroup(base)+'/catalog.json'}>JSON</a></span>)}
+   {[...gptossBases,...miniBases,...gemma4Bases,...qwen35Bases].map(base=><span>{gptoss(base)?'GPT-OSS 20B':minicpm(base)?'MiniCPM5 2B':gemma4(base)?'Gemma 4 E4B':'Qwen3.5 4B'} · {base.repo.split('/')[0]} · <a href={communityGroup(base)+'/LICENSE.txt'}>Apache-2.0</a> · <a href={communityGroup(base)+'/catalog.json'}>JSON</a></span>)}
    <span>Inkling 2 Mini · <a href="/capsules/Inkling-2-Mini/LICENSE.txt">Apache-2.0</a> · <a href="/capsules/Inkling-2-Mini/catalog.json">JSON</a></span>
    {doryBases.map(base=><span>Dory2.0 4B · {variant(base)} · <a href={doryGroup(base)+'/LICENSE.txt'}>OpenMDW-1.1</a> · <a href={doryGroup(base)+'/catalog.json'}>JSON</a></span>)}
    <span>Mistral 7B · <a href="/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt">{t('Credits & terms','Авторы и условия','署名与条款')}</a> · <a href="/capsules/Mistral-7B-Instruct-v0.3/catalog.json">Mistral JSON</a></span><span>Qwen4-35B-A3B · <a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a> · <a href="/capsules/Qwen4-35B-A3B/catalog.json">Qwen4 JSON</a></span><span>LiquidAI LFM3-1.7B · {t('Repackaged by Super ii','Перепаковано Super ii','由 Super ii 重新打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">{t('License and conditions','Лицензия и условия','许可与条款')}</a></span><a href="/capsules/LFM3-1.7B/catalog.json">{t('Machine-readable catalog','Каталог для программ','机器可读目录')} ↗</a></footer>

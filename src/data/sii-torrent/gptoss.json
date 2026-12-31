@@ -1,0 +1,73 @@
+{
+  "bases": [
+    {
+      "family": "GPT-OSS-20B-MXFP4",
+      "id": "GPT-OSS-20B-MXFP4-ggml-org",
+      "title": "GPT-OSS 20B · ggml-org · MXFP4",
+      "repo": "ggml-org/gpt-oss-20b-GGUF",
+      "revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+      "output": "gpt-oss-20b-MXFP4.gguf",
+      "file": "gpt-oss-20b-MXFP4.gguf",
+      "size": 12109566624,
+      "target": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+      "url": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf"
+    }
+  ],
+  "variants": {
+    "GPT-OSS-20B-Eddy-MXFP4": {
+      "publisher": "Teddysum",
+      "task": "Korean instruction tuning",
+      "upstream_model": "https://huggingface.co/Teddysum/gpt-oss-20b-eddy/tree/ce8107e7d74b588bab14edf7f571b226a644fb10"
+    },
+    "GPT-OSS-20B-GLM-4.6-Distill-MXFP4": {
+      "publisher": "armand0e",
+      "task": "Community distillation",
+      "upstream_model": "https://huggingface.co/armand0e/gpt-oss-20b-glm-4.6-distill/tree/ac4c479350a610a0a8dbc40b5a256b3b0e125954"
+    },
+    "GPT-OSS-20B-Heretic-ARA-v3-MXFP4": {
+      "publisher": "p-e-w",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/p-e-w/gpt-oss-20b-heretic-ara-v3/tree/7d46be54f6923be923eaa3a81580305dbf7db308"
+    },
+    "GPT-OSS-20B-RSI-MXFP4": {
+      "publisher": "EpistemeAI",
+      "task": "Reasoning research",
+      "upstream_model": "https://huggingface.co/EpistemeAI/rsi-gpt-oss-20b/tree/e6fbf05d160271e5bcb98738b98479b9609b428a"
+    },
+    "GPT-OSS-20B-Heretic-ARA-MXFP4": {
+      "publisher": "p-e-w",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/p-e-w/gpt-oss-20b-heretic-ara/tree/1388de5d87ff90e3f7c2ad7b9902d3cb39db7aed"
+    },
+    "GPT-OSS-20B-Heretic-v3-MXFP4": {
+      "publisher": "p-e-w",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/p-e-w/gpt-oss-20b-heretic-v3/tree/deda20a8a8ee42c162249d6a8021739ee9e2ca2a"
+    },
+    "GPT-OSS-20B-Coding-Distill-MXFP4": {
+      "publisher": "midorin-Linux",
+      "task": "Programming",
+      "upstream_model": "https://huggingface.co/midorin-Linux/gpt-oss-20b-Coding-Distill/tree/21fc28a2343c0c6e82e8795aeb2cccfc68b8757a"
+    },
+    "GPT-OSS-20B-Heretic-B-MXFP4": {
+      "publisher": "vlx1",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/vlx1/gpt-oss-20b-heretic-B/tree/652972621dca2495c19e064c31c73131ad378204"
+    },
+    "GPT-OSS-20B-Heretic-Heretic-MXFP4": {
+      "publisher": "dec0dedd",
+      "task": "Modified refusal behavior",
+      "upstream_model": "https://huggingface.co/dec0dedd/gpt-oss-20b-heretic-heretic/tree/42ca4d64d122076d1f8cc97fa64843cdca170ea6"
+    },
+    "GPT-OSS-20B-Roleplay-SFT-MXFP4": {
+      "publisher": "CultriX",
+      "task": "Roleplay fine-tune",
+      "upstream_model": "https://huggingface.co/CultriX/GPT-oss-20B-RoleplaySFT-mxfp4/tree/f8111c9839504690914b01a034e607b4f0fe9837"
+    }
+  },
+  "chat": {
+    "path": "/clients/gptoss-chat.py",
+    "sha256": "ab302d85f20f7a855ffcb2845a559aef7a2312a57c63f08a8791f342f103ee60"
+  },
+  "runtime": "https://github.com/ggml-org/llama.cpp"
+}
