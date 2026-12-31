@@ -37,3 +37,6 @@ https://superii.site/capsules/Qwen3.5-4B-MTP-Q4_K_M/LICENSE.txt
 
 MiniCPM5 2B community editions · OpenBMB and community publishers · Apache 2.0
 https://superii.site/capsules/MiniCPM5-2B-Q4_K_M/LICENSE.txt
+
+Ornith 1.5 9B community editions · Ornith Team and community publishers · MIT and Apache 2.0 by edition
+https://superii.site/capsules/Ornith-1.5-9B-Q4_K_M/LICENSE.txt

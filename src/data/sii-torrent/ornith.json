@@ -1,0 +1,59 @@
+{
+  "bases": [
+    {
+      "family": "Ornith-1.5-9B-Q4_K_M",
+      "id": "Ornith-1.5-9B-Q4_K_M-protoLabsAI",
+      "title": "Ornith 1.5 9B · protoLabsAI · Q4_K_M",
+      "repo": "protoLabsAI/Ornith-1.5-9B-MTP-GGUF",
+      "revision": "5957ee5dcb88e9a9f4cd9a23c649320d20a574cd",
+      "output": "Ornith-1.5-9B-MTP-Q4_K_M.gguf",
+      "file": "Ornith-1.5-9B-MTP-Q4_K_M.gguf",
+      "size": 5780090432,
+      "target": "f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997",
+      "url": "https://huggingface.co/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/resolve/5957ee5dcb88e9a9f4cd9a23c649320d20a574cd/Ornith-1.5-9B-MTP-Q4_K_M.gguf"
+    }
+  ],
+  "variants": {
+    "Ornith-1.5-9B-Junafinity-Uncensored-Q4_K_M": {
+      "publisher": "junafinity",
+      "task": "General chat",
+      "upstream_model": "https://huggingface.co/junafinity/Ornith-1.5-9B-uncensored/tree/4d910f531ffce93800147003a4fd8b1b3432dd26",
+      "license": "Apache-2.0"
+    },
+    "Ornith-1.5-9B-PocketAiHub-Abliterated-Q4_K_M": {
+      "publisher": "PocketAiHub",
+      "task": "General chat",
+      "upstream_model": "https://huggingface.co/PocketAiHub/Ornith-1.5-9B-Abliterated/tree/51bde1665606b54995ad6a0b662bd61641c6da11",
+      "license": "MIT"
+    },
+    "Ornith-1.5-9B-3MPER0RR-Abliterated-Q4_K_M": {
+      "publisher": "3MPER0RR",
+      "task": "General chat",
+      "upstream_model": "https://huggingface.co/3MPER0RR/Ornith1.5-9B-3MPER0RR-abliterated/tree/dbf5c72b4a1bb3e0562c962f2b53a0d8963c7f58",
+      "license": "MIT"
+    },
+    "Ornith-1.5-9B-Huihui-Abliterated-Q4_K_M": {
+      "publisher": "huihui-ai",
+      "task": "General chat",
+      "upstream_model": "https://huggingface.co/huihui-ai/Huihui-Ornith-1.5-9B-abliterated/tree/1768a092b98864c4d32b6803d3a1d1be4413f092",
+      "license": "MIT"
+    },
+    "Ornith-1.5-9B-Zaakirio-Uncensored-Q4_K_M": {
+      "publisher": "zaakirio",
+      "task": "General chat",
+      "upstream_model": "https://huggingface.co/zaakirio/Ornith-1.5-9B-Uncensored-GGUF/tree/d8b4144534ace7c265894b57f10d6c4d3592e252",
+      "license": "MIT"
+    },
+    "Ornith-1.5-9B-Dingdust-Heretic-Q4_K_M": {
+      "publisher": "Dingdust",
+      "task": "General chat",
+      "upstream_model": "https://huggingface.co/Dingdust/Ornith-1.5-9B-heretic/tree/432c8e57e6d5d240adeaa0f809a67092581e648c",
+      "license": "MIT"
+    }
+  },
+  "chat": {
+    "path": "/clients/ornith-chat.py",
+    "sha256": "93ae2c8ee903f0d0629557f026bdea17cc7cbf2c7a62d2c36af1bb2c28fdcfdc"
+  },
+  "runtime": "https://github.com/ggml-org/llama.cpp"
+}

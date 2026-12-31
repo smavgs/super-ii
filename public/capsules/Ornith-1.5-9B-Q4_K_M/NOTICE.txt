@@ -1,0 +1,128 @@
+Ornith-1.5-9B  |  Super ii community Capsules
+
+The Ornith Team created the original model. Six community editions share one
+Q4_K_M reference published by protoLabsAI on Hugging Face. Super ii lab
+packaged each GGUF as a signed Capsule. No affiliation or endorsement is implied.
+
+Ornith-1.5-9B by the Ornith Team. Community edition Junafinity · Uncensored.
+Super ii lab packaged the published GGUF as a Sii Capsule. Restoration reproduces the original GGUF bytes. Text chat only was tested. No separate vision projector is supplied.
+Original model https://huggingface.co/ornith-ai/Ornith-1.5-9B/tree/489cb97981b8654bcfcf30ce1f94ed1b62e07b53
+Upstream edition https://huggingface.co/junafinity/Ornith-1.5-9B-uncensored/tree/4d910f531ffce93800147003a4fd8b1b3432dd26
+Target https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/tree/6fd9d4f96fc8efe5032032a2635898f744903d01
+Ornith-1.5-9B-uncensored.Q4_K_M.gguf
+Original SHA-256 ee180b66bc2dcd49f41e0d3c991d2eaab3078d651d97595852d16ae6d9af3c9e
+Target GGUF license declared by publisher — Apache-2.0
+Shared reference https://huggingface.co/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/tree/5957ee5dcb88e9a9f4cd9a23c649320d20a574cd
+Ornith-1.5-9B-MTP-Q4_K_M.gguf
+Reference SHA-256 f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997
+Reference GGUF license declared by publisher — MIT
+
+Ornith-1.5-9B by the Ornith Team. Community edition PocketAiHub · Abliterated.
+Super ii lab packaged the published GGUF as a Sii Capsule. Restoration reproduces the original GGUF bytes. Text chat only was tested. No separate vision projector is supplied.
+Original model https://huggingface.co/ornith-ai/Ornith-1.5-9B/tree/489cb97981b8654bcfcf30ce1f94ed1b62e07b53
+Upstream edition https://huggingface.co/PocketAiHub/Ornith-1.5-9B-Abliterated/tree/51bde1665606b54995ad6a0b662bd61641c6da11
+Target https://huggingface.co/mradermacher/Ornith-1.5-9B-Abliterated-GGUF/tree/1ff1c92ebb6668f23b06419b90e51569c65ad15d
+Ornith-1.5-9B-Abliterated.Q4_K_M.gguf
+Original SHA-256 114e34e69f70abfcbcfb5d3143ebb40eef10c4c72ba87d40e2523933d6bf5cce
+Target GGUF license declared by publisher — MIT
+Shared reference https://huggingface.co/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/tree/5957ee5dcb88e9a9f4cd9a23c649320d20a574cd
+Ornith-1.5-9B-MTP-Q4_K_M.gguf
+Reference SHA-256 f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997
+Reference GGUF license declared by publisher — MIT
+
+PocketAiHub/Ornith-1.5-9B-Abliterated / LICENSE
+MIT License
+
+Copyright (c) 2026 Deep Reinforce
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Ornith-1.5-9B by the Ornith Team. Community edition 3MPER0RR · Abliterated.
+Super ii lab packaged the published GGUF as a Sii Capsule. Restoration reproduces the original GGUF bytes. Text chat only was tested. No separate vision projector is supplied.
+Original model https://huggingface.co/ornith-ai/Ornith-1.5-9B/tree/489cb97981b8654bcfcf30ce1f94ed1b62e07b53
+Upstream edition https://huggingface.co/3MPER0RR/Ornith1.5-9B-3MPER0RR-abliterated/tree/dbf5c72b4a1bb3e0562c962f2b53a0d8963c7f58
+Target https://huggingface.co/mradermacher/Ornith1.5-9B-3MPER0RR-abliterated-GGUF/tree/0efdb41b38bba4f1cb7b3ce219cd778909b0ef02
+Ornith1.5-9B-3MPER0RR-abliterated.Q4_K_M.gguf
+Original SHA-256 0240b0b63e9208a3cc522d513a6bf7f0e85e58f20d4cfa09ee16c9a9c9971957
+Target GGUF license declared by publisher — MIT
+Shared reference https://huggingface.co/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/tree/5957ee5dcb88e9a9f4cd9a23c649320d20a574cd
+Ornith-1.5-9B-MTP-Q4_K_M.gguf
+Reference SHA-256 f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997
+Reference GGUF license declared by publisher — MIT
+
+3MPER0RR/Ornith1.5-9B-3MPER0RR-abliterated / LICENSE
+MIT License
+
+Copyright (c) 2026 3MPER0RR
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Ornith-1.5-9B by the Ornith Team. Community edition Huihui · Abliterated.
+Super ii lab packaged the published GGUF as a Sii Capsule. Restoration reproduces the original GGUF bytes. Text chat only was tested. No separate vision projector is supplied.
+Original model https://huggingface.co/ornith-ai/Ornith-1.5-9B/tree/489cb97981b8654bcfcf30ce1f94ed1b62e07b53
+Upstream edition https://huggingface.co/huihui-ai/Huihui-Ornith-1.5-9B-abliterated/tree/1768a092b98864c4d32b6803d3a1d1be4413f092
+Target https://huggingface.co/mradermacher/Huihui-Ornith-1.5-9B-abliterated-GGUF/tree/ea07de5ddbf7bac67aee9db5d525e9ea830e9e0d
+Huihui-Ornith-1.5-9B-abliterated.Q4_K_M.gguf
+Original SHA-256 84779a40e0a237f1f0275ac86bb92ae1a0fb5245f127b7b2e25a4ddabf7d03ad
+Target GGUF license declared by publisher — MIT
+Shared reference https://huggingface.co/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/tree/5957ee5dcb88e9a9f4cd9a23c649320d20a574cd
+Ornith-1.5-9B-MTP-Q4_K_M.gguf
+Reference SHA-256 f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997
+Reference GGUF license declared by publisher — MIT
+
+Ornith-1.5-9B by the Ornith Team. Community edition Zaakirio · Uncensored.
+Super ii lab packaged the published GGUF as a Sii Capsule. Restoration reproduces the original GGUF bytes. Text chat only was tested. No separate vision projector is supplied.
+Original model https://huggingface.co/ornith-ai/Ornith-1.5-9B/tree/489cb97981b8654bcfcf30ce1f94ed1b62e07b53
+Target https://huggingface.co/zaakirio/Ornith-1.5-9B-Uncensored-GGUF/tree/d8b4144534ace7c265894b57f10d6c4d3592e252
+Ornith-1.5-9B-Uncensored-Q4_K_M.gguf
+Original SHA-256 f7b1fb87339e9eb3cd8cbf3e5d69ebbbd79a569508c50bdcf75cfc0f675637a9
+Target GGUF license declared by publisher — MIT
+Shared reference https://huggingface.co/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/tree/5957ee5dcb88e9a9f4cd9a23c649320d20a574cd
+Ornith-1.5-9B-MTP-Q4_K_M.gguf
+Reference SHA-256 f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997
+Reference GGUF license declared by publisher — MIT
+
+Ornith-1.5-9B by the Ornith Team. Community edition Dingdust · Heretic.
+Super ii lab packaged the published GGUF as a Sii Capsule. Restoration reproduces the original GGUF bytes. Text chat only was tested. No separate vision projector is supplied.
+Original model https://huggingface.co/ornith-ai/Ornith-1.5-9B/tree/489cb97981b8654bcfcf30ce1f94ed1b62e07b53
+Upstream edition https://huggingface.co/Dingdust/Ornith-1.5-9B-heretic/tree/432c8e57e6d5d240adeaa0f809a67092581e648c
+Target https://huggingface.co/mradermacher/Ornith-1.5-9B-heretic-GGUF/tree/5f02c63db2b630810ef226213c795e8a7678e6cc
+Ornith-1.5-9B-heretic.Q4_K_M.gguf
+Original SHA-256 3e07136e22586cb2c4f77bc4c702e1540e4966559349e562adfd1620290b7b82
+Target GGUF license declared by publisher — MIT
+Shared reference https://huggingface.co/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/tree/5957ee5dcb88e9a9f4cd9a23c649320d20a574cd
+Ornith-1.5-9B-MTP-Q4_K_M.gguf
+Reference SHA-256 f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997
+Reference GGUF license declared by publisher — MIT

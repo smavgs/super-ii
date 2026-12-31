@@ -277,5 +277,35 @@
     "revision": "7ef61dcd10729fd0f3ad3be11e75611995fd6ac4",
     "file": "MiniCPM5-2B.Q4_K_M.gguf",
     "target": "e020c8c7552e4c823bbcd30946a198b27f3bc2bf687a5632a53413e357fe284b"
+  },
+  "Ornith-1.5-9B-Junafinity-Uncensored-Q4_K_M": {
+    "revision": "6fd9d4f96fc8efe5032032a2635898f744903d01",
+    "file": "Ornith-1.5-9B-uncensored.Q4_K_M.gguf",
+    "target": "ee180b66bc2dcd49f41e0d3c991d2eaab3078d651d97595852d16ae6d9af3c9e"
+  },
+  "Ornith-1.5-9B-PocketAiHub-Abliterated-Q4_K_M": {
+    "revision": "1ff1c92ebb6668f23b06419b90e51569c65ad15d",
+    "file": "Ornith-1.5-9B-Abliterated.Q4_K_M.gguf",
+    "target": "114e34e69f70abfcbcfb5d3143ebb40eef10c4c72ba87d40e2523933d6bf5cce"
+  },
+  "Ornith-1.5-9B-3MPER0RR-Abliterated-Q4_K_M": {
+    "revision": "0efdb41b38bba4f1cb7b3ce219cd778909b0ef02",
+    "file": "Ornith1.5-9B-3MPER0RR-abliterated.Q4_K_M.gguf",
+    "target": "0240b0b63e9208a3cc522d513a6bf7f0e85e58f20d4cfa09ee16c9a9c9971957"
+  },
+  "Ornith-1.5-9B-Huihui-Abliterated-Q4_K_M": {
+    "revision": "ea07de5ddbf7bac67aee9db5d525e9ea830e9e0d",
+    "file": "Huihui-Ornith-1.5-9B-abliterated.Q4_K_M.gguf",
+    "target": "84779a40e0a237f1f0275ac86bb92ae1a0fb5245f127b7b2e25a4ddabf7d03ad"
+  },
+  "Ornith-1.5-9B-Zaakirio-Uncensored-Q4_K_M": {
+    "revision": "d8b4144534ace7c265894b57f10d6c4d3592e252",
+    "file": "Ornith-1.5-9B-Uncensored-Q4_K_M.gguf",
+    "target": "f7b1fb87339e9eb3cd8cbf3e5d69ebbbd79a569508c50bdcf75cfc0f675637a9"
+  },
+  "Ornith-1.5-9B-Dingdust-Heretic-Q4_K_M": {
+    "revision": "5f02c63db2b630810ef226213c795e8a7678e6cc",
+    "file": "Ornith-1.5-9B-heretic.Q4_K_M.gguf",
+    "target": "3e07136e22586cb2c4f77bc4c702e1540e4966559349e562adfd1620290b7b82"
   }
 }
