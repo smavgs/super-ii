@@ -1,5 +1,5 @@
 ---
-import {mb,variant,baseOf,firstBytes,type Edition,qwen,qwen35,minicpm,miniCollection,gemma4,gemma4Collection,communityDetails,qwen35Collection,mistral,dory,inkling,doryCollection,rows} from '@/lib/sii-torrent';
+import {mb,variant,baseOf,firstBytes,type Edition,qwen,qwen35,ornith,ornithCollection,minicpm,miniCollection,gemma4,gemma4Collection,communityDetails,qwen35Collection,mistral,dory,inkling,doryCollection,rows} from '@/lib/sii-torrent';
 import {receive} from '@/lib/transfer-intent';
 import {torrentCopy,torrentLabel,transferLabel} from '@/lib/torrent-copy';
 interface Props { items:Edition[]; edition:string; featured:boolean }
@@ -12,14 +12,16 @@ const href=(mode:string)=>{
  return '/models'+(q.size?'?'+q:'')+'#catalog-results';
 };
 const links=[['',t('All models','Все модели','所有模型')],['capsules','💊 Sii Capsule'],['sponges','🍰 Sii Sponge']];
+const firstOrnith=items.find(r=>ornith(r)&&r.kind==='siic');
 const firstMini=items.find(r=>minicpm(r)&&r.kind==='siic');
 const firstGemma=items.find(r=>r.id==='Gemma-4-E4B-Arabic-Max-Q4_K_M');
 const firstQwen35=items.find(r=>qwen35(r)&&r.kind==='siic'&&r.id.includes('YouTube-Summariser'));
 const firstDory=items.find(r=>dory(r)&&r.kind==='siic');
 const firstMistral=items.find(r=>mistral(r)&&r.kind==='siic');
-const shown=featured?items.filter(r=>r.kind==='siic'&&(qwen(r)||r.id.includes('Peymandc')||r===firstMistral||inkling(r)||r===firstMini||r===firstGemma||r===firstQwen35||r===firstDory)):items;
+const shown=featured?items.filter(r=>r.kind==='siic'&&(qwen(r)||r.id.includes('Peymandc')||r===firstMistral||inkling(r)||r===firstOrnith||r===firstMini||r===firstGemma||r===firstQwen35||r===firstDory)):items;
 const capsules=shown.filter(r=>r.kind==='siic');
-const collection=shown.every(minicpm)&&capsules.length===rows.filter(minicpm).length?'MiniCPM5 2B':
+const collection=shown.every(ornith)&&capsules.length===rows.filter(ornith).length?'Ornith 1.5 9B':
+ shown.every(minicpm)&&capsules.length===rows.filter(minicpm).length?'MiniCPM5 2B':
  shown.every(gemma4)&&capsules.length===rows.filter(gemma4).length?'Gemma 4 E4B':
  shown.every(qwen35)&&capsules.length===rows.filter(qwen35).length?'Qwen3.5 4B':
  shown.every(dory)&&capsules.length===rows.filter(dory).length?'Dory2.0 4B':
@@ -35,6 +37,7 @@ const summary=collection
  </nav>
  {shown.length>0&&<>
   <p class="catalog-count">{summary} <span> · {t('Sii Unfold · Apple Silicon','Sii Unfold · Apple Silicon','Sii Unfold · Apple Silicon')}</span></p>
+  {featured&&firstOrnith&&<p><a href={ornithCollection}>{t('Explore all six Ornith 1.5 9B Capsules','Все шесть капсул Ornith 1.5 9B','查看全部六个 Ornith 1.5 9B 胶囊')} ↗</a></p>}
   {featured&&firstMini&&<p><a href={miniCollection}>{t('Explore all ten MiniCPM5 2B Capsules','Все десять капсул MiniCPM5 2B','查看全部十个 MiniCPM5 2B 胶囊')} ↗</a></p>}
   {featured&&firstGemma&&<p><a href={gemma4Collection}>{t('Explore all ten Gemma 4 E4B Capsules','Все десять капсул Gemma 4 E4B','查看全部十个 Gemma 4 E4B 胶囊')} ↗</a></p>}
   {featured&&firstQwen35&&<p><a href={qwen35Collection}>{t('Explore all eight Qwen3.5 4B Capsules','Все восемь капсул Qwen3.5 4B','查看全部八个 Qwen3.5 4B 胶囊')} ↗</a></p>}
@@ -49,7 +52,7 @@ const summary=collection
      <div class="catalog-card__metadata">
       <span>{variant(r)}</span><span>{r.output.endsWith('.gguf')?'GGUF':'MLX'}</span>
       <span>{!('original' in r)?'Hugging Face · ':inkling(r)?'Deloop · ':mb(r.original)+' → '}{mb(r.size)}</span>
-      {base&&!mistral(r)&&!dory(r)&&!inkling(r)&&!qwen35(r)&&!gemma4(r)&&!minicpm(r)&&<span>{t('With Sponge','С базой Sponge','含 Sponge')} · {mb(firstBytes(r))}</span>}
+      {base&&!mistral(r)&&!dory(r)&&!inkling(r)&&!qwen35(r)&&!gemma4(r)&&!ornith(r)&&!minicpm(r)&&<span>{t('With Sponge','С базой Sponge','含 Sponge')} · {mb(firstBytes(r))}</span>}
      </div>
      <div class="button-row">{r.kind!=='upstream'&&<a class="button button--yellow" href={receive(r.id)}>{transferLabel(Astro.locals.locale,r.kind)} · {mb(r.size)}</a>}<a class:list={[r.kind==='upstream'&&'button button--yellow']} href={'/models/releases/sii/'+r.id}>{r.kind==='upstream'?transferLabel(Astro.locals.locale,r.kind):t('View release','К выпуску','查看发布')} ↗</a></div>
     </article>;
