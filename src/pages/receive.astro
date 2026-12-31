@@ -4,7 +4,7 @@ import {localizedHref} from '@/lib/i18n';
 import {transferIntent,welcome,receive} from '@/lib/transfer-intent';
 import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
 import {isSignedInUser} from '@/lib/member-actions';
-import {rows,baseOf,mb,licenseOf,qwen,mistral,inkling,ornith,minicpm,qwen35,gemma4,dory,finetune,firstBytes,originalFirstBytes} from '@/lib/sii-torrent';
+import {rows,baseOf,mb,licenseOf,qwen,mistral,inkling,ornith,gptoss,minicpm,qwen35,gemma4,dory,finetune,firstBytes,originalFirstBytes} from '@/lib/sii-torrent';
 import '@/styles/torrent.css';
 export const prerender=false;
 const path='/receive'+Astro.url.search;
@@ -51,7 +51,7 @@ const back=kind==='motor'?'/models#sii-motor':kind==='unfold'?'/unfold':row||sav
   </div>
   {!save&&<small class="tx-note">{t('Free downloads · 8 GiB per account each day · Up to 6 simultaneous transfers · Resets at 00:00 UTC.','Бесплатно · 8 ГиБ в день на аккаунт · До 6 загрузок одновременно · Сброс в 00:00 UTC.','免费下载 · 每个账号每天 8 GiB · 最多同时 6 项 · 每日 UTC 00:00 重置。')}</small>}
   <p id="feedback" role="status"></p>
-  {row&&!save&&<p class="tx-note">{t('On an Apple Silicon Mac,','На Mac с Apple Silicon','在 Apple 芯片 Mac 上，')} <a href="/torrent#setup">{t('install Sii Unfold','установите Sii Unfold','安装 Sii Unfold')}</a> · <a href={back}>{t('Show the command','Показать команду','查看命令')}</a></p>}
+  {row&&!save&&<p class="tx-note">{t('On an Apple Silicon Mac,','На Mac с Apple Silicon','在 Apple 芯片 Mac 上，')} <a href="/torrent#setup">{gptoss(row)?t('install or update Sii Unfold 0.5.2','установите или обновите Sii Unfold 0.5.2','安装或更新 Sii Unfold 0.5.2'):t('install Sii Unfold','установите Sii Unfold','安装 Sii Unfold')}</a> · <a href={back}>{t('Show the command','Показать команду','查看命令')}</a></p>}
  </section>
 </BaseLayout>
 <style>

@@ -37,6 +37,7 @@ export function machineResources(url: URL): string {
   const links: Array<readonly [string, string]> = [...protocolLinks];
   if (path==='/torrent'||path==='/unfold')links.unshift(
     ['Ornith 1.5 9B · protoLabsAI (JSON)', '/capsules/Ornith-1.5-9B-Q4_K_M/catalog.json'],
+    ['GPT-OSS 20B · OpenAI community editions (JSON)', '/capsules/GPT-OSS-20B-MXFP4/catalog.json'],
     ['MiniCPM5 2B · OpenBMB (JSON)', '/capsules/MiniCPM5-2B-Q4_K_M/catalog.json'],
     ['Gemma 4 E4B (JSON)', '/capsules/Gemma-4-E4B-Q4_K_M/catalog.json'],
     ['Qwen3.5 4B · LM Studio (JSON)', '/capsules/Qwen3.5-4B-Q4_K_M/catalog.json'],

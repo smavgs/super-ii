@@ -59,16 +59,25 @@ ornith_groups = {'Ornith-1.5-9B-Q4_K_M': (
     'f92b36b167d67867c6304cad7d16405ba873aebe877d86e811757d713fd8a997',
     '9649c4ee055ba62f99367aa73a9a9ec34a4c7cf22e5ccdf5fee05d4923c288a6')}
 
+gptoss_groups = {'GPT-OSS-20B-MXFP4': (
+    10,
+    'ggml-org/gpt-oss-20b-GGUF',
+    '41e8a94d15d62070b36cf4553a0250717ecf46b8',
+    'gpt-oss-20b-MXFP4.gguf',
+    12109566624,
+    '27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901',
+    '50e53174d2c20537d861a40959b04b02edb2f506303398ae9d675b0575c498c4')}
 group_name, family_prefix, community_groups = next((
     (name, prefix, groups) for name, prefix, groups in (
         ('qwen35', 'Qwen3.5-4B', qwen35_groups),
         ('ornith', 'Ornith-1.5-9B', ornith_groups),
+        ('gptoss', 'GPT-OSS-20B', gptoss_groups),
         ('minicpm5', 'MiniCPM5-2B', minicpm_groups),
         ('gemma4', 'Gemma-4-E4B', gemma4_groups),
     ) if family in groups
 ), (None, None, {}))
 community = group_name is not None
-families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups, *minicpm_groups, *ornith_groups)
+families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups, *minicpm_groups, *ornith_groups, *gptoss_groups)
 inkling = family == 'Inkling-2-Mini'
 dory = family in dory_groups
 assert family in families
@@ -150,6 +159,8 @@ for c in catalog['capsules'] + catalog['sponges']:
     file = c[kind+'_file']
     prefix_id = 'Dory2.0-4B' if dory else family_prefix if community else family
     suffix = r'-(?:[A-Za-z0-9_-]+|SRIQ-v1[.]5-Q4_K_M)' if group_name == 'minicpm5' else r'-[A-Za-z0-9_-]+'
+    if group_name == 'gptoss':
+        suffix = r'-(?:[A-Za-z0-9_-]+|GLM-4[.]6-Distill)-MXFP4'
     assert re.fullmatch(re.escape(prefix_id)+suffix+r'\.sii[cs]',file)
     p = src/file
     pin = source_pins[c['id']]
@@ -184,8 +195,9 @@ for c in catalog['capsules'] + catalog['sponges']:
             expected_license = 'Apache-2.0'
             if group_name == 'ornith' and c['id'] != 'Ornith-1.5-9B-Junafinity-Uncensored-Q4_K_M':
                 expected_license = 'MIT'
-            assert c['license'] == expected_license and c['quant'] == 'Q4_K_M'
-            assert file.endswith('-Q4_K_M.siic')
+            quant = 'MXFP4' if group_name == 'gptoss' else 'Q4_K_M'
+            assert c['license'] == expected_license and c['quant'] == quant
+            assert file.endswith('-'+quant+'.siic')
             assert c['upstream_url'] == 'https://huggingface.co/'+c['upstream_repo']+'/resolve/'+pin['revision']+'/'+pin['file']
             assert c['upstream_model'].encode() in license_text
         elif inkling:
@@ -267,16 +279,21 @@ for c in catalog['capsules']+catalog['sponges']:
             mirror['url']=mirror['url'].replace('/resolve/main/','/resolve/'+base_pin['revision']+'/')
 client = catalog['client_binaries'][0]
 assert digest(src/client['filename']) == client['sha256']
+# Keep archived installers working even when an older family is repacked.
+current = previous['client']
+archived = previous.get('previousClient', current)
+if group_name == 'gptoss':
+    assert client['version'] == '0.5.2' and client['sha256'] == '32ac42dabd3a7ddb29d475407a2a0d1298faba6f078fcd328860fc6ba1644dd7'
+    if current['version'] == '0.5.1':
+        archived, current = current, client
 if qwen:
-    current = client
     upstream = dict(id=base['id'],title=base['title'],file=base['shards'][0]['filename'],
         output=base['shards'][0]['filename'],repo=base['upstream_repo'],revision=base['revision'],
         size=sum(s['size_bytes'] for s in base['shards']),target=base['shards'][0]['sha256'],shards=base['shards'])
 else:
-    current = previous['client']
     upstream = previous['upstream']
 legacy = previous.get('legacyClient',previous['client'])
-(registry/'release.json').write_text(json.dumps(dict(rows=rows,client=current,legacyClient=legacy,upstream=upstream),indent=2)+'\n')
+(registry/'release.json').write_text(json.dumps(dict(rows=rows,client=current,previousClient=archived,legacyClient=legacy,upstream=upstream),indent=2)+'\n')
 if mistral:
     finetune = next(c for c in catalog['capsules'] if c['id']==finetune_id)
     helper = root/'public/clients/mistral-chat.py'

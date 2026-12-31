@@ -25,7 +25,7 @@ set -eu
 umask 077
 origin=https://superii.site
 bin=$(dirname "$0")/sii-unfold
-expected=6be955b30c6e10c175275eff7c7aef1e76d7ceb0735a334ec41dce66357a803f
+expected=32ac42dabd3a7ddb29d475407a2a0d1298faba6f078fcd328860fc6ba1644dd7
 verify() {
   sum=$(shasum -a 256 "$1")
   [ "${sum%% *}" = "$2" ] || { echo 'File verification failed. Nothing was installed.' >&2; exit 2; }
@@ -57,7 +57,7 @@ acquire() {
   exit 3
 }
 if [ "$1" = '--install' ] && [ ! -e "$bin" ]; then
-  acquire clients/sii-unfold/v0.5.1/sii-unfold-macos-arm64 "$bin"
+  acquire clients/sii-unfold/v0.5.2/sii-unfold-macos-arm64 "$bin"
   verify "$bin" "$expected"
   exit 0
 fi
@@ -107,4 +107,4 @@ chmod 755 "$tmp/sii-open"
 chmod 755 "$tmp/sii-unfold"
 mv -f "$tmp/sii-unfold" "$dir/sii-unfold"
 mv -f "$tmp/sii-open" "$dir/sii-open"
-echo "Verified and installed sii-unfold v0.5.1 and sii-open at $dir"
+echo "Verified and installed sii-unfold v0.5.2 and sii-open at $dir"

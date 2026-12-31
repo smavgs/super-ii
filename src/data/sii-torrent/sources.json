@@ -307,5 +307,55 @@
     "revision": "5f02c63db2b630810ef226213c795e8a7678e6cc",
     "file": "Ornith-1.5-9B-heretic.Q4_K_M.gguf",
     "target": "3e07136e22586cb2c4f77bc4c702e1540e4966559349e562adfd1620290b7b82"
+  },
+  "GPT-OSS-20B-Eddy-MXFP4": {
+    "revision": "1559a994cb2702fd5a17d1201a1f4b10e567b31c",
+    "file": "gpt-oss-20b-eddy.MXFP4_MOE.gguf",
+    "target": "cb76813d88da8481b76073efd9a3a382545079152f076bdb3dced981338847f0"
+  },
+  "GPT-OSS-20B-GLM-4.6-Distill-MXFP4": {
+    "revision": "86d6e30fa488e8ef058ef803d59120013430239d",
+    "file": "gpt-oss-20b-glm-4.6-distill.MXFP4_MOE.gguf",
+    "target": "cc37e9c16ae23c21480df593c3f9b1bf52a6ed032b634a8620b7d0dc5daf6b26"
+  },
+  "GPT-OSS-20B-Heretic-ARA-v3-MXFP4": {
+    "revision": "8d6180dc546fe498ec76b0577550145991ed597b",
+    "file": "gpt-oss-20b-heretic-ara-v3.MXFP4_MOE.gguf",
+    "target": "646e85a132eeb91cd4cc35c8258677e26af29546e7b52628ee2696ea189e9013"
+  },
+  "GPT-OSS-20B-RSI-MXFP4": {
+    "revision": "727dbb1d93127b9757aef1cdf399f2e31f4593fd",
+    "file": "rsi-gpt-oss-20b.MXFP4_MOE.gguf",
+    "target": "832728171e872ed50b0f697239477f7393f1c08b49d284f3def49cc13c123f85"
+  },
+  "GPT-OSS-20B-Heretic-ARA-MXFP4": {
+    "revision": "1dda8057d86cef1c5ebf47935c77c588d72c590e",
+    "file": "gpt-oss-20b-heretic-ara.MXFP4_MOE.gguf",
+    "target": "2e2800f848d1da09af087e3450429f6782e17ebab5095e4e3317b1dd14237cce"
+  },
+  "GPT-OSS-20B-Heretic-v3-MXFP4": {
+    "revision": "cbdbd4ebfff0de6a018f42e2e8b85a058ccf862d",
+    "file": "gpt-oss-20b-heretic-v3.MXFP4_MOE.gguf",
+    "target": "0eb853e8eb8795779f748ad203f578ee3f29064455ae78427790b89276a1d1fd"
+  },
+  "GPT-OSS-20B-Coding-Distill-MXFP4": {
+    "revision": "6f273edff0d4109f0f3dfd07a7b0c7838d9fcb07",
+    "file": "gpt-oss-20b-Coding-Distill.MXFP4_MOE.gguf",
+    "target": "0456678675c3ef6ed11b3ef7b1cd5f56c3aa4e0183be9187b7603bc5cf4cb04f"
+  },
+  "GPT-OSS-20B-Heretic-B-MXFP4": {
+    "revision": "519a39f69c7d12f6672444dc9c180d2dd35c59c1",
+    "file": "gpt-oss-20b-heretic-B.MXFP4_MOE.gguf",
+    "target": "b66294e02e19ebfb191fa323c0ae0cea33968a4a97a3e860fd4aebd83f2bbf28"
+  },
+  "GPT-OSS-20B-Heretic-Heretic-MXFP4": {
+    "revision": "a5139a9bf6ab6b59c06d351049c93957eaf57461",
+    "file": "gpt-oss-20b-heretic-heretic.MXFP4_MOE.gguf",
+    "target": "c64eae8c3aa64793585e5450005b596ff50117ad3e9e932174e33873a29435d2"
+  },
+  "GPT-OSS-20B-Roleplay-SFT-MXFP4": {
+    "revision": "20d5b8421dedfeb3e59ea70b1ddf835085f2fddf",
+    "file": "GPT-oss-20B-RoleplaySFT-mxfp4.MXFP4_MOE.gguf",
+    "target": "7bd806ea4af4a165d15bd336ca26d8ebb48005b43a3a2e87b1eb992e58d2416e"
   }
 }

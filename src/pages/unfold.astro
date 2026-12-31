@@ -30,7 +30,7 @@ const title=t('Open a Capsule','Открыть капсулу','打开胶囊');
     <p class="tx-digest">{t('Output','Результат','输出')} · <code>{r.output}</code></p>
     <p class="tx-digest">SHA-256 {qwen(r)&&'· 1/2'} · <code>{r.target}</code></p>
     {qwen(r)&&<><p class="tx-digest">SHA-256 · 2/2 · <code>{upstream.shards[1].sha256}</code></p>
-     <p>{t('Two GGUF files. Sii Unfold 0.5.1 checks both and downloads missing base files from Unsloth on Hugging Face.','Два файла GGUF. Sii Unfold 0.5.1 проверит оба файла и загрузит недостающие с Hugging Face от Unsloth.','共两个 GGUF 文件。Sii Unfold 0.5.1 将校验两者并从 Hugging Face 上的 Unsloth 下载缺少的底模文件。')}</p></>}
+     <p>{t('Two GGUF files. Sii Unfold 0.5.2 checks both and downloads missing base files from Unsloth on Hugging Face.','Два файла GGUF. Sii Unfold 0.5.2 проверит оба файла и загрузит недостающие с Hugging Face от Unsloth.','共两个 GGUF 文件。Sii Unfold 0.5.2 将校验两者并从 Hugging Face 上的 Unsloth 下载缺少的底模文件。')}</p></>}
     <div class="tx-after" hidden>
      <div class="tx-actions">
       <a href={'/torrent#'+r.id}>{t('View release','Открыть релиз','查看版本')} ↗</a>

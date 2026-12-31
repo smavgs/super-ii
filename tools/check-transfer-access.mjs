@@ -4,7 +4,7 @@ import {build} from 'esbuild';
 import {readFile} from 'node:fs/promises';
 const require=createRequire(import.meta.url);
 const {Miniflare,convertV4MiniflareOptions}=createRequire(require.resolve('wrangler/package.json'))('miniflare');
-const {rows,client,legacyClient}=JSON.parse(await readFile('src/data/sii-torrent/release.json','utf8'));
+const {rows,client,previousClient,legacyClient}=JSON.parse(await readFile('src/data/sii-torrent/release.json','utf8'));
 const row=rows.find(r=>r.id.startsWith('Qwen4-')), origin='https://superii.site';
 // Only this isolated Worker fixture supplies a synthetic Clerk actor and R2 ranges.
 const {outputFiles}=await build({
@@ -70,6 +70,10 @@ const {outputFiles}=await build({
     matchedReleases({query:'Gemma4',author:'MuXodious'},'capsules','all').length,
     matchedReleases({query:'Gemma 4 E4B',maxSizeBytes:200000000},'capsules','all').length,
     matchedReleases({query:'Google DeepMind Arabic Max'},'capsules','all').length,
+    matchedReleases({query:'GPT-OSS 20B',license:'Apache-2.0'},'capsules','all').length,
+    matchedReleases({query:'gpt-oss-20b',author:'ggml-org'},'sponges','all').length,
+    matchedReleases({query:'OpenAI GPT OSS MXFP4',maxSizeBytes:6000000},'capsules','all').length,
+    matchedReleases({query:'GPT-OSS GLM 4.6'},'capsules','all').length,
     matchedReleases({query:'MiniCPM5-2B',license:'Apache-2.0'},'capsules','all').length,
     matchedReleases({query:'OpenBMB MiniCPM5 2B',author:'openbmb'},'sponges','all').length,
     matchedReleases({query:'MiniCPM5',author:'saidutta69'},'capsules','all').length,
@@ -111,10 +115,10 @@ const get=(path,headers={},method='GET')=>runtime.dispatchFetch(origin+path,{hea
 const post=(path,body,headers={})=>runtime.dispatchFetch(origin+path,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json',...headers}});
 try{
  assert.deepEqual(await (await get('/trial')).json(),[200,200,200,200,200,200,429,200,200,429,200,202,401,200,401]);
- assert.deepEqual(await (await get('/filters')).json(),[2,58,13,1,0,2,2,0,7,6,6,1,10,6,4,2,1,1,8,2,2,1,10,1,3,9,1,10,1,1,1,6,5,1,1,1,0,true,true,'torrent','model',null,null,['Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M'],0,true,null,null,null]);
+ assert.deepEqual(await (await get('/filters')).json(),[2,68,14,1,0,2,2,0,7,6,6,1,10,6,4,2,1,1,8,2,2,1,10,1,3,9,1,10,1,2,1,10,1,1,1,6,5,1,1,1,0,true,true,'torrent','model',null,null,['Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M'],0,true,null,null,null]);
  const missing=await (await get('/api/torrent/status')).json();
  assert.equal(missing.hosted.entries[row.infohash],false);
- for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/'+legacyClient.r2_key,'/motor']){
+ for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/'+previousClient.r2_key,'/'+legacyClient.r2_key,'/motor']){
   for(const method of ['GET','HEAD'])assert.equal((await get(path,range,method)).status,401,path);
  }
  assert.equal((await get('/'+row.key,{...user,...range,'sec-fetch-site':'cross-site'})).status,401);
@@ -129,7 +133,7 @@ try{
  };
  await checkRange('/'+row.proofKey,{});
  await checkRange('/'+row.key,user);
- for(const m of rows.filter(r=>r.id.startsWith('Mistral-')||r.id.startsWith('Dory2.0-')||r.id.startsWith('Inkling-2-Mini-')||r.id.startsWith('Qwen3.5-4B-')||r.id.startsWith('Ornith-1.5-9B-')||r.id.startsWith('MiniCPM5-2B-')||r.id.startsWith('Gemma-4-E4B-'))){
+ for(const m of rows.filter(r=>r.id.startsWith('Mistral-')||r.id.startsWith('Dory2.0-')||r.id.startsWith('Inkling-2-Mini-')||r.id.startsWith('Qwen3.5-4B-')||r.id.startsWith('Ornith-1.5-9B-')||r.id.startsWith('MiniCPM5-2B-')||r.id.startsWith('GPT-OSS-20B-')||r.id.startsWith('Gemma-4-E4B-'))){
   const member={'x-fixture-user':'member-'+m.id,origin};
   await checkRange('/'+m.proofKey,{});
   await checkRange('/'+m.key,member);
@@ -176,6 +180,7 @@ try{
  assert.equal((await get('/'+row.key,{...range,...device})).status,401);
  assert.equal((await get('/motor',device)).status,401);
  await checkRange('/'+client.r2_key,device);
+ await checkRange('/'+previousClient.r2_key,device);
  await checkRange('/'+legacyClient.r2_key,device);
  await checkRange('/'+rows.find(r=>r.kind==='siis').key,device);
  console.log('Sii transfers passed in workerd: real SQLite limits, expiry, device approval, scoped seeds, authenticated ranges and catalogue filters.');
