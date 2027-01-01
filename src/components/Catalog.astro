@@ -1,7 +1,7 @@
 ---
 import { publicMotorRows, motorReleaseSupports } from '@/lib/sii-motor';
 import TransferCards from '@/components/TransferCards.astro';
-import {matchedReleases} from '@/lib/transfer-catalog';
+import {matchedReleases,matchedDeepSeekSources} from '@/lib/transfer-catalog';
 import InfoTip from '@/components/InfoTip.astro';
 import NativeWorkCard from '@/components/NativeWorkCard.astro';
 import LinkedWorkCard from '@/components/LinkedWorkCard.astro';
@@ -56,6 +56,7 @@ const hasNextPage = page < totalPages;
 const totalCount = result.items.length;
 const hasAdvancedFilters = origin !== 'all' || Object.entries(filters).some(([key, value]) => !['query', 'sort'].includes(key) && value !== undefined && value !== '');
 const hasFilters = hasAdvancedFilters || Boolean(filters.query);
+const testSources=kind==='models'&&page===1?matchedDeepSeekSources(filters,edition,origin):[];
 const items=kind==='models'&&page===1?matchedReleases(filters,edition,origin):[];
 const emptyState = {
   models: {
@@ -177,8 +178,8 @@ const createAction = memberAction(Astro.locals, Astro.locals.locale ?? 'en', {
     </div>
   </details>
   <div class="catalog-main" id="catalog-results">
-    {kind==='models'&&page===1&&<TransferCards items={items} edition={edition} featured={!edition&&!hasFilters&&(!filters.sort||filters.sort==='trending')} />}
-    {!edition&&(!items.length||totalCount>0||result.state==='error')&&<>
+    {kind==='models'&&page===1&&<TransferCards sources={testSources} items={items} edition={edition} featured={!edition&&!hasFilters&&(!filters.sort||filters.sort==='trending')} />}
+    {!edition&&((!items.length&&!testSources.length)||totalCount>0||result.state==='error')&&<>
     <p class="catalog-count">{result.total} <span>results</span> · <span>Source dates and sizes when known. Unknown values sort last.</span></p>
 
     {totalCount ? (

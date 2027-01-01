@@ -45,7 +45,7 @@ const title=t('Open a Capsule','Открыть капсулу','打开胶囊');
   </article>)}
   {singleFileBases.map(base=><article class="tx-match" data-id={base.id} hidden>
    <h2>{base.title}</h2>
-   <p class="tx-digest">GGUF · SHA-256 · <code>{base.target}</code></p>
+   <p class="tx-digest">{base.output.endsWith('.safetensors')?'MLX':'GGUF'} · SHA-256 · <code>{base.target}</code></p>
    <div class="tx-after" hidden><a class="tx-btn" href={'/models/releases/sii/'+base.id}>{t('Open model','Открыть модель','打开模型')} ↗</a></div>
   </article>)}
   <TorrentSetup />

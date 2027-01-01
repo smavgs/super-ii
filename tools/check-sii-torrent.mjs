@@ -12,7 +12,7 @@ const output=await build({
   b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:"export const runtimeBinding=locals=>locals.bucket;export const sameOrigin=r=>r.headers.get('origin')===new URL(r.url).origin"}));
  }}]
 });
-const {rows,editions,transferLabel,files,client,previousClient,legacyClient,upstream,finetune,mistralBase,mistral,qwen35,qwen35Bases,ornith,ornithBases,gptoss,gptossBases,minicpm,miniBases,gemma4,gemma4Bases,communityGroup,communityDetails,inkling,inklingBase,mb,transferRatio,savingsPercent,formattedDuration,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
+const {rows,editions,transferLabel,files,client,previousClient,legacyClient,upstream,finetune,mistralBase,mistral,qwen35,qwen35Bases,deepseek,deepseekBases,ornith,ornithBases,gptoss,gptossBases,minicpm,miniBases,gemma4,gemma4Bases,communityGroup,communityDetails,inkling,inklingBase,mb,transferRatio,savingsPercent,formattedDuration,dory,doryBases,doryGroup,variant,licenseOf,possibleReleases,localChatCommand,baseOf,firstBytes,originalFirstBytes,rawHash,compactAddress,announceResponse,byteRange,torrentDownload,verifyLocalFile,previewRelease,GET,POST}=await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'));
 const read=p=>readFile(p,'utf8');
 const digest=(data,kind='sha256')=>createHash(kind).update(data).digest('hex');
 const metainfo=JSON.parse(await read('src/data/sii-torrent/metainfo.json'));
@@ -35,7 +35,7 @@ assert.equal(digest(await readFile('public/capsules/LFM3-1.7B/LICENSE.txt')),'4d
 for(const ref of [catalog.client_installer,catalog.browser_inspector]){
  const data=await readFile('public/'+ref.r2_key);assert.equal(data.length,ref.size_bytes);assert.equal(digest(data),ref.sha256);
 }
-assert.equal(new Set(rows.map(r=>r.infohash)).size,71);
+assert.equal(new Set(rows.map(r=>r.infohash)).size,72);
 assert.equal(m7.capsules.length,6);
 assert.equal(m7.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
 assert.equal(m7.client_binaries[0].sha256,client.sha256);
@@ -320,6 +320,71 @@ for(const [family,bases,matches,pins,targets,helper] of [
  }
 }
 assert.equal(new Set(communityItems.map(c=>c.target_sha256)).size,44);
+const mlxGroup=communityGroup(deepseekBases[0]).slice(1);
+const mlxChat=await read('public/clients/deepseek-chat.py');
+const mlxCatalog=JSON.parse(await read('public/'+mlxGroup+'/catalog.json'));
+const mlxTerms=await read('public/'+mlxGroup+'/LICENSE.txt');
+const mlxBase=deepseekBases[0];
+const mlxRows=rows.filter(deepseek);
+assert.equal(mlxGroup,'capsules/DeepSeek-VL2-Tiny-MLX-4bit');
+assert.equal(deepseekBases.length,1);
+assert.equal(mlxRows.length,1);
+assert.equal(mlxRows.reduce((sum,v)=>sum+v.size,0),201779118);
+assert.equal(mlxBase.size,2099712075);
+assert.equal(mlxBase.target,'b7afb62609eae2cfa0d1b79cbf9e72c2c80fd376ba783e730d24d89e47ce5a35');
+assert.equal(mlxBase.url,'https://huggingface.co/mlx-community/deepseek-vl2-tiny-4bit/resolve/4772de7c997d0b115d14593051621bcf0fdcce84/model.safetensors');
+assert.equal(mlxCatalog.base_sponge_direct.hosted_on_r2,false);
+assert.deepEqual(mlxCatalog.base_sponge_direct.shards.map(s=>s.direct_url),[mlxBase.url]);
+assert.equal(mlxCatalog.signer_pubkey_ed25519,catalog.signer_pubkey_ed25519);
+assert.equal(mlxCatalog.client_binaries[0].sha256,client.sha256);
+assert.ok(![...files].some(([key,v])=>key.endsWith('.safetensors')||v.hash===mlxBase.target));
+assert.equal(digest(mlxTerms),'66861539952f0952910ae8c60242720295454c186202e08719b997517cff0b91');
+assert.ok(mlxTerms.includes('Attachment A')&&mlxTerms.includes('DEEPSEEK LICENSE AGREEMENT'));
+assert.equal(mlxCatalog.chat_helper.sha256,digest(mlxChat));
+assert.equal(mlxCatalog.chat_helper.path,'/clients/deepseek-chat.py');
+assert.equal(digest(JSON.stringify(mlxRows.map(r=>[r.id,r.target]).sort())),'fc5d155ef507218ad0e6bb9c596870e90140cfc79fdfcc45193b51792a14a986');
+permitted.add('clients/deepseek-chat.py');
+for(const f of ['LICENSE.txt','NOTICE.txt','catalog.json'])permitted.add(mlxGroup+'/'+f);
+for(const c of mlxCatalog.capsules){
+ const r=mlxRows.find(r=>r.id===c.id);
+ assert.ok(r&&c.target_sha256===r.target&&r.target!==mlxBase.target);
+ assert.equal(baseOf(r).target,mlxBase.target);
+ assert.equal(c.required_sponge_sha256,mlxBase.target);
+ assert.deepEqual(c.sponge_sources.map(s=>s.url),[mlxBase.url]);
+ assert.equal(variant(r),'MLX 4-bit');
+ assert.equal(communityDetails(r).publisher,c.publisher);
+ assert.equal(licenseOf(r).href,'/'+mlxGroup+'/LICENSE.txt');
+ assert.equal(licenseOf(r).name,c.license);
+ assert.equal(c.first_use_bytes,firstBytes(r));
+ assert.equal(c.source_file,'model.safetensors.index.json');
+ assert.equal(c.source_revision,r.revision);
+ assert.equal(c.upstream_url,'https://huggingface.co/'+r.repo+'/tree/'+r.revision);
+ assert.ok(mlxTerms.includes(c.upstream_url)&&mlxTerms.includes(r.target));
+ assert.equal(c.source_files.length,2);
+ assert.deepEqual(c.source_files,communitySources[r.id].shards);
+ assert.ok(c.source_files.every(s=>s.url===c.upstream_url.replace('/tree/','/resolve/')+'/'+s.filename));
+ assert.equal(c.target_filename,r.output);
+ assert.equal(c.chat_checks.image_color_checks,2);
+ assert.ok(c.chat_checks.first_token_scores_match&&c.chat_checks.text_smoke_test);
+ assert.ok(possibleReleases(r.original).some(x=>x.id===r.id));
+ assert.ok(mlxChat.includes(r.target)&&mlxChat.includes(r.output));
+ assert.ok(Buffer.from(metainfo[r.file],'base64').includes(Buffer.from(mlxTerms)));
+ const cmd=localChatCommand(r.output,mlxCatalog.chat_helper.sha256,'deepseek');
+ assert.ok(cmd.includes('./'+r.output)&&cmd.includes(mlxCatalog.chat_helper.sha256));
+ assert.ok(cmd.indexOf('shasum -a 256 -c -')>=0&&cmd.indexOf('uv run')>cmd.indexOf('shasum -a 256 -c -'));
+}
+for(const file of ['../oops.safetensors','DeepSeek-VL2-Tiny-$(id)-MLX-4bit.safetensors','file.gguf']){
+ assert.throws(()=>localChatCommand(file,mlxCatalog.chat_helper.sha256,'deepseek'));
+}
+
+const labResults=JSON.parse(await read('src/data/sii-torrent/deepseek-sources.json'));
+assert.equal(labResults.length,2);
+for(const preview of labResults){
+ assert.ok(!editions.some(x=>x.id===preview.id));
+ assert.ok(![...files.keys()].some(key=>key.includes(preview.id)));
+ assert.ok(!communitySources[preview.id]&&!metainfo[preview.id+'.siic']);
+ assert.ok(preview.url.startsWith('https://huggingface.co/'+preview.repo+'/tree/'));
+}
 const doryItems=[];
 const doryHelper=await read('public/clients/dory-chat.py');
 permitted.add('clients/dory-chat.py');
@@ -390,12 +455,13 @@ for(const part of upstream.shards){
 assert.ok((await read('public/capsules/Qwen4-35B-A3B/LICENSE.txt')).includes('Copyright 2026 Alibaba Cloud'));
 assert.equal(files.size,2*rows.length+3);
 for(const r of rows){
- if(ornith(r))assert.match(r.file,/^Ornith-1\.5-9B-[\w-]+-Q4_K_M\.siic$/);
+ if(deepseek(r))assert.match(r.file,/^DeepSeek-VL2-Tiny-[\w-]+-MLX-4bit\.siic$/);
+ else if(ornith(r))assert.match(r.file,/^Ornith-1\.5-9B-[\w-]+-Q4_K_M\.siic$/);
  else if(gptoss(r))assert.match(r.file,/^GPT-OSS-20B-(?:[\w-]+|GLM-4\.6-Distill)-MXFP4\.siic$/);
  else if(minicpm(r))assert.match(r.file,/^MiniCPM5-2B-(?:[\w-]+|SRIQ-v1\.5)-Q4_K_M\.siic$/);
  else assert.match(r.file,/^(?:LFM3-1\.7B|Qwen4-35B-A3B|Mistral-7B-Instruct-v0\.3|Dory2\.0-4B|Inkling-2-Mini|Qwen3\.5-4B|Gemma-4-E4B)-[\w-]+\.sii[cs]$/);
  assert.ok(r.key.endsWith('/'+r.file));
- const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules,...m7.capsules,...doryItems,...communityItems,ic].find(entry=>entry.id===r.id);
+ const item=[...catalog.capsules,...catalog.sponges,...qwen.capsules,...m7.capsules,...doryItems,...mlxCatalog.capsules,...communityItems,ic].find(entry=>entry.id===r.id);
  assert.ok(item.ed25519_signed&&item.bit_exact_verified);
  assert.equal(item[r.kind+'_sha256'],r.sha);assert.equal(item.target_sha256,r.target);
  assert.ok(proofs.some(p=>p.id===r.id&&p.matches&&p.target_sha256===r.target));

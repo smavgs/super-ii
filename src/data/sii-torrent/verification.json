@@ -783,5 +783,16 @@
     "median_seconds": 50.02,
     "matches": true,
     "scope": "One offline Apple Silicon restore with Sii Unfold v0.5.2. Complete GGUF SHA-256 matched the pinned community file."
+  },
+  {
+    "id": "DeepSeek-VL2-Tiny-Fire-MLX-4bit",
+    "source": "DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic",
+    "target_sha256": "fe0f3b8880b513acbcd024470e2e494fb2df32373b900a91c99e73b6c4de04a3",
+    "seconds": [
+      7.721
+    ],
+    "median_seconds": 7.721,
+    "matches": true,
+    "scope": "One offline Sii Unfold 0.5.1 restore on M1 Pro. Compared byte for byte with the local MLX 4-bit conversion."
   }
 ]

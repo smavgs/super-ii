@@ -1,0 +1,24 @@
+[
+  {
+    "id": "DeepSeek-VL2-Tiny-Tech4Humans-RSLoRA-MLX-4bit",
+    "title": "DeepSeek VL2 Tiny · Tech4Humans RSLoRA · MLX 4-bit",
+    "publisher": "tech4humans",
+    "edition": "Tech4Humans RSLoRA",
+    "repo": "tech4humans/deepseek-vl2-tiny-swift-r2-rslora-bf16-merged-tuned",
+    "url": "https://huggingface.co/tech4humans/deepseek-vl2-tiny-swift-r2-rslora-bf16-merged-tuned/tree/aa79c9f74dd35367a628a61f5bd749d1d806f7f7",
+    "size": 152780668,
+    "original": 2099712075,
+    "target": "f4cb588da9dc6674da4a94c4da7dcf8438e5f40d00c0ae24692d3c7573d44115"
+  },
+  {
+    "id": "DeepSeek-VL2-Tiny-TW-Longtail-MLX-4bit",
+    "title": "DeepSeek VL2 Tiny · TW Longtail · MLX 4-bit",
+    "publisher": "yzhang0112",
+    "edition": "TW Longtail",
+    "repo": "yzhang0112/tw-longtail-recall-deepseek-vl2-tiny-lora",
+    "url": "https://huggingface.co/yzhang0112/tw-longtail-recall-deepseek-vl2-tiny-lora/tree/de56737fb7619c8849540a619984e4c888b08008",
+    "size": 381647419,
+    "original": 2099712075,
+    "target": "46e2ee801b0c43c69641ba5f2d4f145aa9af3eaecdab5169f37e1ff1e3c68c07"
+  }
+]

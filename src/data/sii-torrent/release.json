@@ -1632,6 +1632,29 @@
       "infohash": "56679a895aa6f272a3a82d622a11534b187b45b9",
       "magnet": "magnet:?xt=urn:btih:56679a895aa6f272a3a82d622a11534b187b45b9&dn=GPT-OSS-20B-Roleplay-SFT-MXFP4.siic&tr=https%3A%2F%2Fsuperii.site%2Fapi%2Ftorrent%2Fannounce&xs=https%3A%2F%2Fsuperii.site%2Ftorrents%2FGPT-OSS-20B-MXFP4%2FGPT-OSS-20B-Roleplay-SFT-MXFP4.siic.torrent&ws=https%3A%2F%2Fsuperii.site%2Fcapsules%2FGPT-OSS-20B-MXFP4%2FGPT-OSS-20B-Roleplay-SFT-MXFP4.siic",
       "seconds": 50.02
+    },
+    {
+      "id": "DeepSeek-VL2-Tiny-Fire-MLX-4bit",
+      "file": "DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic",
+      "kind": "siic",
+      "repo": "gaoqie/DeepSeekVL2-Tiny-fire",
+      "revision": "daa6857703258099a579b3ab72a71eaa4fd114a3",
+      "title": "DeepSeek VL2 Tiny \u00b7 Fire \u00b7 MLX 4-bit",
+      "output": "DeepSeek-VL2-Tiny-Fire-MLX-4bit.safetensors",
+      "original": 2099712075,
+      "size": 201779118,
+      "sha": "3769155c2adffbace0286262d1a5862c2528654dfbde443c681ccb08fd89fb18",
+      "target": "fe0f3b8880b513acbcd024470e2e494fb2df32373b900a91c99e73b6c4de04a3",
+      "base": "b7afb62609eae2cfa0d1b79cbf9e72c2c80fd376ba783e730d24d89e47ce5a35",
+      "key": "capsules/DeepSeek-VL2-Tiny-MLX-4bit/DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic",
+      "proofKey": "torrents/DeepSeek-VL2-Tiny-MLX-4bit/DeepSeek-VL2-Tiny-Fire-MLX-4bit.siit",
+      "proofSha": "82d84c397c9534d817d14dec5f8a6bf8ea8c4818daae7493ce50cb2f47383053",
+      "proofSize": 4728,
+      "prefixSha": "d7b82041cf00beeb062f8a8e37212582485ca814aa716cb80c4319e663835812",
+      "torrent": "/torrents/DeepSeek-VL2-Tiny-MLX-4bit/DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic.torrent",
+      "infohash": "c3b19ca8bde11566f0b13a4e169d71f490cadc62",
+      "magnet": "magnet:?xt=urn:btih:c3b19ca8bde11566f0b13a4e169d71f490cadc62&dn=DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic&tr=https%3A%2F%2Fsuperii.site%2Fapi%2Ftorrent%2Fannounce&xs=https%3A%2F%2Fsuperii.site%2Ftorrents%2FDeepSeek-VL2-Tiny-MLX-4bit%2FDeepSeek-VL2-Tiny-Fire-MLX-4bit.siic.torrent&ws=https%3A%2F%2Fsuperii.site%2Fcapsules%2FDeepSeek-VL2-Tiny-MLX-4bit%2FDeepSeek-VL2-Tiny-Fire-MLX-4bit.siic",
+      "seconds": 7.721
     }
   ],
   "client": {

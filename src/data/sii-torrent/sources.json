@@ -357,5 +357,25 @@
     "revision": "20d5b8421dedfeb3e59ea70b1ddf835085f2fddf",
     "file": "GPT-oss-20B-RoleplaySFT-mxfp4.MXFP4_MOE.gguf",
     "target": "7bd806ea4af4a165d15bd336ca26d8ebb48005b43a3a2e87b1eb992e58d2416e"
+  },
+  "DeepSeek-VL2-Tiny-Fire-MLX-4bit": {
+    "revision": "daa6857703258099a579b3ab72a71eaa4fd114a3",
+    "file": "model.safetensors.index.json",
+    "target": "fe0f3b8880b513acbcd024470e2e494fb2df32373b900a91c99e73b6c4de04a3",
+    "converted": true,
+    "shards": [
+      {
+        "filename": "model-00001-of-00002.safetensors",
+        "sha256": "3cb9ed4375049703b335d2656f225adb2c10a8a76e378abbe3f6829905e8f8ad",
+        "size_bytes": 4998791376,
+        "url": "https://huggingface.co/gaoqie/DeepSeekVL2-Tiny-fire/resolve/daa6857703258099a579b3ab72a71eaa4fd114a3/model-00001-of-00002.safetensors"
+      },
+      {
+        "filename": "model-00002-of-00002.safetensors",
+        "sha256": "ab907d94054d3e658c87809ab28eb057e11debb0231af69292688d4a1cdd879b",
+        "size_bytes": 1742542000,
+        "url": "https://huggingface.co/gaoqie/DeepSeekVL2-Tiny-fire/resolve/daa6857703258099a579b3ab72a71eaa4fd114a3/model-00002-of-00002.safetensors"
+      }
+    ]
   }
 }

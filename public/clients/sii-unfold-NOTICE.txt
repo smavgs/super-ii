@@ -23,6 +23,9 @@ https://superii.site/capsules/Dory2.0-4B-Q8_0/LICENSE.txt
 Mistral 7B Instruct v0.3 credits and terms for each variant are at
 https://superii.site/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt
 
+DeepSeek VL2 Tiny · MLX 4-bit · DeepSeek Model License, section 5 and Attachment A apply
+https://superii.site/capsules/DeepSeek-VL2-Tiny-MLX-4bit/LICENSE.txt
+
 GPT-OSS 20B community editions · OpenAI, ggml-org and community publishers
 https://superii.site/capsules/GPT-OSS-20B-MXFP4/LICENSE.txt
 

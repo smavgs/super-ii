@@ -1,0 +1,150 @@
+{
+  "schema": "superii-capsule-catalog/v2",
+  "brand": {
+    "base_model_term": "Sii Sponge (shared MLX weights)",
+    "shareable_model_term": "Sii Capsule (.siic)",
+    "compress_verb": "Shrink",
+    "reconstruct_verb": "Unfold",
+    "library_term": "Sii Shelf",
+    "compression_engine": "Sii Press"
+  },
+  "signer_pubkey_ed25519": "95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55",
+  "browser_inspector": {
+    "module_file": "inspect_capsule_browser.mjs",
+    "sha256": "879fb5f8d9085a3a971e36479dc5accc3585325adef97ed2ba87dcd64e1e8348",
+    "size_bytes": 392,
+    "r2_key": "capsules/LFM3-1.7B/inspect_capsule_browser.mjs",
+    "slice_bytes": 4096,
+    "zero_upload": true
+  },
+  "client_binaries": [
+    {
+      "platform": "macos-arm64",
+      "version": "0.5.2",
+      "filename": "sii-unfold-macos-arm64",
+      "size_bytes": 835712,
+      "sha256": "32ac42dabd3a7ddb29d475407a2a0d1298faba6f078fcd328860fc6ba1644dd7",
+      "r2_key": "clients/sii-unfold/v0.5.2/sii-unfold-macos-arm64",
+      "decode_only_verified": true,
+      "hardened": true
+    }
+  ],
+  "client_installer": {
+    "filename": "install-unfold.sh",
+    "size_bytes": 4803,
+    "sha256": "80572a04a3ff798228d78b08ba8b3994bf6568958c7fa81eca7b6cecb9f9c30f",
+    "r2_key": "install-unfold.sh",
+    "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
+  },
+  "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt",
+  "model_family": "DeepSeek-VL2-Tiny-MLX-4bit",
+  "generated_at": "2026-12-31",
+  "base_sponge_direct": {
+    "id": "DeepSeek-VL2-Tiny-MLX-4bit-mlx-community",
+    "title": "DeepSeek VL2 Tiny · MLX Community · MLX 4-bit",
+    "upstream_repo": "mlx-community/deepseek-vl2-tiny-4bit",
+    "hosted_on_r2": false,
+    "revision": "4772de7c997d0b115d14593051621bcf0fdcce84",
+    "shards": [
+      {
+        "filename": "model.safetensors",
+        "size_bytes": 2099712075,
+        "sha256": "b7afb62609eae2cfa0d1b79cbf9e72c2c80fd376ba783e730d24d89e47ce5a35",
+        "direct_url": "https://huggingface.co/mlx-community/deepseek-vl2-tiny-4bit/resolve/4772de7c997d0b115d14593051621bcf0fdcce84/model.safetensors"
+      }
+    ],
+    "model_page": "https://superii.site/models/releases/sii/DeepSeek-VL2-Tiny-MLX-4bit-mlx-community"
+  },
+  "capsules": [
+    {
+      "id": "DeepSeek-VL2-Tiny-Fire-MLX-4bit",
+      "title": "DeepSeek VL2 Tiny · Fire · MLX 4-bit",
+      "upstream_repo": "gaoqie/DeepSeekVL2-Tiny-fire",
+      "upstream_revision": "daa6857703258099a579b3ab72a71eaa4fd114a3",
+      "upstream_url": "https://huggingface.co/gaoqie/DeepSeekVL2-Tiny-fire/tree/daa6857703258099a579b3ab72a71eaa4fd114a3",
+      "source_files": [
+        {
+          "filename": "model-00001-of-00002.safetensors",
+          "sha256": "3cb9ed4375049703b335d2656f225adb2c10a8a76e378abbe3f6829905e8f8ad",
+          "size_bytes": 4998791376,
+          "url": "https://huggingface.co/gaoqie/DeepSeekVL2-Tiny-fire/resolve/daa6857703258099a579b3ab72a71eaa4fd114a3/model-00001-of-00002.safetensors"
+        },
+        {
+          "filename": "model-00002-of-00002.safetensors",
+          "sha256": "ab907d94054d3e658c87809ab28eb057e11debb0231af69292688d4a1cdd879b",
+          "size_bytes": 1742542000,
+          "url": "https://huggingface.co/gaoqie/DeepSeekVL2-Tiny-fire/resolve/daa6857703258099a579b3ab72a71eaa4fd114a3/model-00002-of-00002.safetensors"
+        }
+      ],
+      "target_filename": "DeepSeek-VL2-Tiny-Fire-MLX-4bit.safetensors",
+      "tags": [
+        "deepseek-vl2-tiny",
+        "mlx",
+        "4-bit",
+        "image-text-to-text"
+      ],
+      "target_sha256": "fe0f3b8880b513acbcd024470e2e494fb2df32373b900a91c99e73b6c4de04a3",
+      "siic_file": "DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic",
+      "siit_file": "DeepSeek-VL2-Tiny-Fire-MLX-4bit.siit",
+      "original_size_bytes": 2099712075,
+      "required_sponge_name": "DeepSeek-VL2-Tiny-MLX-4bit-4772de7c.safetensors",
+      "required_sponge_size_bytes": 2099712075,
+      "required_sponge_sha256": "b7afb62609eae2cfa0d1b79cbf9e72c2c80fd376ba783e730d24d89e47ce5a35",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "mlx-community DeepSeek VL2 Tiny MLX-4bit 4772de7c",
+          "url": "https://huggingface.co/mlx-community/deepseek-vl2-tiny-4bit/resolve/4772de7c997d0b115d14593051621bcf0fdcce84/model.safetensors"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 201779118,
+      "siic_sha256": "3769155c2adffbace0286262d1a5862c2528654dfbde443c681ccb08fd89fb18",
+      "siit_size_bytes": 4728,
+      "siit_sha256": "82d84c397c9534d817d14dec5f8a6bf8ea8c4818daae7493ce50cb2f47383053",
+      "unfold_seconds_m1_pro": 7.721,
+      "license": "DeepSeek Model License + Apache-2.0",
+      "attribution": "DeepSeek · Fine-tune by gaoqie · MLX 4-bit conversion and Capsule by Super ii lab",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "MLX 4-bit",
+      "infohash": "c3b19ca8bde11566f0b13a4e169d71f490cadc62",
+      "chat_checks": {
+        "backend": "MLX-VLM 0.8.6",
+        "image_color_checks": 2,
+        "first_token_scores_match": true,
+        "text_smoke_test": true
+      },
+      "edition": "Fire",
+      "publisher": "gaoqie",
+      "task": "Fire detection research",
+      "upstream_model": "https://huggingface.co/gaoqie/DeepSeekVL2-Tiny-fire/tree/daa6857703258099a579b3ab72a71eaa4fd114a3",
+      "r2_siic_key": "capsules/DeepSeek-VL2-Tiny-MLX-4bit/DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic",
+      "r2_siit_key": "torrents/DeepSeek-VL2-Tiny-MLX-4bit/DeepSeek-VL2-Tiny-Fire-MLX-4bit.siit",
+      "first_use_bytes": 2301491193,
+      "public_url": "https://superii.site/capsules/DeepSeek-VL2-Tiny-MLX-4bit/DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic",
+      "source_revision": "daa6857703258099a579b3ab72a71eaa4fd114a3",
+      "source_file": "model.safetensors.index.json",
+      "download_page": "https://superii.site/torrent#DeepSeek-VL2-Tiny-Fire-MLX-4bit",
+      "torrent_url": "https://superii.site/torrents/DeepSeek-VL2-Tiny-MLX-4bit/DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic.torrent",
+      "prefix_sha256": "d7b82041cf00beeb062f8a8e37212582485ca814aa716cb80c4319e663835812",
+      "model_page": "https://superii.site/models/releases/sii/DeepSeek-VL2-Tiny-Fire-MLX-4bit",
+      "unfold_command": "sii-open \"DeepSeek-VL2-Tiny-Fire-MLX-4bit.siic\""
+    }
+  ],
+  "sponges": [],
+  "upstream_models": [],
+  "packaging": "Super ii converted each third-party BF16 fine-tune to MLX 4-bit. A signed Capsule restores that 4-bit weight file byte for byte. The comparison uses the converted file and assumes a cached base. Separate tokenizer and configuration files are needed for inference.",
+  "hardware_requirement": "Apple Silicon Mac for Sii Unfold. Local chat uses MLX-VLM with Python 3.12.",
+  "runtime_url": "https://github.com/Blaizzy/mlx-vlm",
+  "configuration_source": "https://huggingface.co/mlx-community/deepseek-vl2-tiny-4bit/tree/4772de7c997d0b115d14593051621bcf0fdcce84",
+  "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
+  "license": "https://superii.site/capsules/DeepSeek-VL2-Tiny-MLX-4bit/LICENSE.txt",
+  "chat_helper": {
+    "path": "/clients/deepseek-chat.py",
+    "sha256": "28bf6ec5fd491d3b67dafb00d6664dea93e4f8c4b014c82de62f6a6de8e970f8"
+  }
+}

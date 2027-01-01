@@ -70,6 +70,10 @@ const {outputFiles}=await build({
     matchedReleases({query:'Gemma4',author:'MuXodious'},'capsules','all').length,
     matchedReleases({query:'Gemma 4 E4B',maxSizeBytes:200000000},'capsules','all').length,
     matchedReleases({query:'Google DeepMind Arabic Max'},'capsules','all').length,
+    matchedReleases({query:'DeepSeek VL2 Tiny',format:'MLX',modality:'image'},'capsules','all').length,
+    matchedReleases({query:'DeepSeek-VL2-Tiny',author:'gaoqie',license:'Apache'},'capsules','all').length,
+    matchedReleases({query:'DeepSeekVL2',author:'mlx-community'},'sponges','all').length,
+    matchedReleases({query:'DeepSeek',format:'GGUF'},'capsules','all').length,
     matchedReleases({query:'GPT-OSS 20B',license:'Apache-2.0'},'capsules','all').length,
     matchedReleases({query:'gpt-oss-20b',author:'ggml-org'},'sponges','all').length,
     matchedReleases({query:'OpenAI GPT OSS MXFP4',maxSizeBytes:6000000},'capsules','all').length,
@@ -115,7 +119,7 @@ const get=(path,headers={},method='GET')=>runtime.dispatchFetch(origin+path,{hea
 const post=(path,body,headers={})=>runtime.dispatchFetch(origin+path,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json',...headers}});
 try{
  assert.deepEqual(await (await get('/trial')).json(),[200,200,200,200,200,200,429,200,200,429,200,202,401,200,401]);
- assert.deepEqual(await (await get('/filters')).json(),[2,68,14,1,0,2,2,0,7,6,6,1,10,6,4,2,1,1,8,2,2,1,10,1,3,9,1,10,1,2,1,10,1,1,1,6,5,1,1,1,0,true,true,'torrent','model',null,null,['Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M'],0,true,null,null,null]);
+ assert.deepEqual(await (await get('/filters')).json(),[2,69,15,3,0,2,2,0,7,6,6,1,10,6,4,2,1,1,8,2,2,1,10,1,3,9,1,1,1,1,0,10,1,2,1,10,1,1,1,6,5,1,1,1,0,true,true,'torrent','model',null,null,['Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M'],0,true,null,null,null]);
  const missing=await (await get('/api/torrent/status')).json();
  assert.equal(missing.hosted.entries[row.infohash],false);
  for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/'+previousClient.r2_key,'/'+legacyClient.r2_key,'/motor']){
@@ -133,7 +137,7 @@ try{
  };
  await checkRange('/'+row.proofKey,{});
  await checkRange('/'+row.key,user);
- for(const m of rows.filter(r=>r.id.startsWith('Mistral-')||r.id.startsWith('Dory2.0-')||r.id.startsWith('Inkling-2-Mini-')||r.id.startsWith('Qwen3.5-4B-')||r.id.startsWith('Ornith-1.5-9B-')||r.id.startsWith('MiniCPM5-2B-')||r.id.startsWith('GPT-OSS-20B-')||r.id.startsWith('Gemma-4-E4B-'))){
+ for(const m of rows.filter(r=>r.id.startsWith('Mistral-')||r.id.startsWith('Dory2.0-')||r.id.startsWith('Inkling-2-Mini-')||r.id.startsWith('Qwen3.5-4B-')||r.id.startsWith('Ornith-1.5-9B-')||r.id.startsWith('MiniCPM5-2B-')||r.id.startsWith('DeepSeek-VL2-Tiny-')||r.id.startsWith('GPT-OSS-20B-')||r.id.startsWith('Gemma-4-E4B-'))){
   const member={'x-fixture-user':'member-'+m.id,origin};
   await checkRange('/'+m.proofKey,{});
   await checkRange('/'+m.key,member);
