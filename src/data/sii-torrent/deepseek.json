@@ -1,0 +1,29 @@
+{
+  "bases": [
+    {
+      "family": "DeepSeek-VL2-Tiny-MLX-4bit",
+      "id": "DeepSeek-VL2-Tiny-MLX-4bit-mlx-community",
+      "title": "DeepSeek VL2 Tiny · MLX Community · MLX 4-bit",
+      "repo": "mlx-community/deepseek-vl2-tiny-4bit",
+      "revision": "4772de7c997d0b115d14593051621bcf0fdcce84",
+      "output": "model.safetensors",
+      "file": "model.safetensors",
+      "size": 2099712075,
+      "target": "b7afb62609eae2cfa0d1b79cbf9e72c2c80fd376ba783e730d24d89e47ce5a35",
+      "url": "https://huggingface.co/mlx-community/deepseek-vl2-tiny-4bit/resolve/4772de7c997d0b115d14593051621bcf0fdcce84/model.safetensors"
+    }
+  ],
+  "variants": {
+    "DeepSeek-VL2-Tiny-Fire-MLX-4bit": {
+      "publisher": "gaoqie",
+      "task": "Fire detection research",
+      "upstream_model": "https://huggingface.co/gaoqie/DeepSeekVL2-Tiny-fire/tree/daa6857703258099a579b3ab72a71eaa4fd114a3",
+      "license": "DeepSeek Model License + Apache-2.0"
+    }
+  },
+  "chat": {
+    "path": "/clients/deepseek-chat.py",
+    "sha256": "28bf6ec5fd491d3b67dafb00d6664dea93e4f8c4b014c82de62f6a6de8e970f8"
+  },
+  "runtime": "https://github.com/Blaizzy/mlx-vlm"
+}

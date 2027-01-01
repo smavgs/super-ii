@@ -67,17 +67,27 @@ gptoss_groups = {'GPT-OSS-20B-MXFP4': (
     12109566624,
     '27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901',
     '50e53174d2c20537d861a40959b04b02edb2f506303398ae9d675b0575c498c4')}
+deepseek_groups = {'DeepSeek-VL2-Tiny-MLX-4bit': (
+    1,
+    'mlx-community/deepseek-vl2-tiny-4bit',
+    '4772de7c997d0b115d14593051621bcf0fdcce84',
+    'model.safetensors',
+    2099712075,
+    'b7afb62609eae2cfa0d1b79cbf9e72c2c80fd376ba783e730d24d89e47ce5a35',
+    '66861539952f0952910ae8c60242720295454c186202e08719b997517cff0b91')}
+
 group_name, family_prefix, community_groups = next((
     (name, prefix, groups) for name, prefix, groups in (
         ('qwen35', 'Qwen3.5-4B', qwen35_groups),
         ('ornith', 'Ornith-1.5-9B', ornith_groups),
+        ('deepseek', 'DeepSeek-VL2-Tiny', deepseek_groups),
         ('gptoss', 'GPT-OSS-20B', gptoss_groups),
         ('minicpm5', 'MiniCPM5-2B', minicpm_groups),
         ('gemma4', 'Gemma-4-E4B', gemma4_groups),
     ) if family in groups
 ), (None, None, {}))
 community = group_name is not None
-families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups, *minicpm_groups, *ornith_groups, *gptoss_groups)
+families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups, *minicpm_groups, *ornith_groups, *gptoss_groups, *deepseek_groups)
 inkling = family == 'Inkling-2-Mini'
 dory = family in dory_groups
 assert family in families
@@ -196,9 +206,23 @@ for c in catalog['capsules'] + catalog['sponges']:
             if group_name == 'ornith' and c['id'] != 'Ornith-1.5-9B-Junafinity-Uncensored-Q4_K_M':
                 expected_license = 'MIT'
             quant = 'MXFP4' if group_name == 'gptoss' else 'Q4_K_M'
+            if group_name == 'deepseek':
+                expected_license = 'DeepSeek Model License' + (' + Apache-2.0' if c['publisher'] == 'gaoqie' else '')
+                quant = 'MLX 4-bit'
             assert c['license'] == expected_license and c['quant'] == quant
-            assert file.endswith('-'+quant+'.siic')
-            assert c['upstream_url'] == 'https://huggingface.co/'+c['upstream_repo']+'/resolve/'+pin['revision']+'/'+pin['file']
+            if group_name == 'deepseek':
+                assert pin['converted'] and file.endswith('-MLX-4bit.siic')
+                assert c['target_filename'] == c['id']+'.safetensors'
+                assert pin['file'] == 'model.safetensors.index.json' and pin['shards'] == c['source_files']
+                assert c['upstream_url'] == 'https://huggingface.co/'+c['upstream_repo']+'/tree/'+pin['revision']
+                assert len(pin['shards']) == 2
+                for idx, source in enumerate(pin['shards'], 1):
+                    assert source['filename'] == f'model-{idx:05d}-of-00002.safetensors'
+                    assert source['url'] == c['upstream_url'].replace('/tree/', '/resolve/')+'/'+source['filename']
+                    assert re.fullmatch('[a-f0-9]{64}', source['sha256'])
+            else:
+                assert file.endswith('-'+quant+'.siic')
+                assert c['upstream_url'] == 'https://huggingface.co/'+c['upstream_repo']+'/resolve/'+pin['revision']+'/'+pin['file']
             assert c['upstream_model'].encode() in license_text
         elif inkling:
             assert c['license'] == 'Apache-2.0' and c['quant'] == 'Q8_0'
@@ -215,7 +239,8 @@ for c in catalog['capsules'] + catalog['sponges']:
         assert c['upstream_revision'] == pin['revision']
         # Only the Jafra release lives under gguf/ in its source repository.
         folder = 'gguf/' if group_name == 'minicpm5' and c['id'] == 'MiniCPM5-2B-Jafra-Z-v2-Q4_K_M' else ''
-        assert '/' not in c['target_filename'] and pin['file'] == folder + c['target_filename']
+        if group_name != 'deepseek':
+            assert '/' not in c['target_filename'] and pin['file'] == folder + c['target_filename']
         comment = comment.replace('LFM Open License v1.0', c['license'])
     if mistral:
         if c['id'] == finetune_id:
@@ -236,7 +261,11 @@ for c in catalog['capsules'] + catalog['sponges']:
         assert c['original_size_bytes'] == sum(part['size_bytes'] for part in base['shards'])
         assert [c['sponge_sources'][0]['url'],c['companion_files'][0]['sources'][0]['url']] == [part['direct_url'] for part in base['shards']]
         assert all('/resolve/'+base['revision']+'/' in part['direct_url'] for part in base['shards'])
-    if pin.get('converted'):
+    if group_name == 'deepseek':
+        comment = ('Super ii converted BF16 to MLX 4-bit. The Capsule restores the converted file exactly. '
+                   + c['upstream_url'] + '. DeepSeek Model License section 5 and Attachment A apply. '
+                   + origin+'/capsules/'+family+'/LICENSE.txt. SHA-256 '+c['siic_sha256'])
+    elif pin.get('converted'):
         comment = 'Super ii converted this BF16 model to GGUF Q4_0 before packaging. See https://superii.site/torrents/benchmark.json. ' + comment
     torrent = encode({'info':info,'announce':announce,'url-list':c['public_url'],'comment':comment,'license':license_text})
     torrent_path = 'torrents/'+family+'/'+file+'.torrent'
@@ -325,7 +354,7 @@ if community:
             output=part['filename'],file=part['filename'],size=part['size_bytes'],target=part['sha256'],url=part['direct_url']))
         for entry in group['capsules']:
             variants[entry['id']] = {key:entry[key] for key in ('publisher','task','upstream_model')}
-            if group_name == 'ornith':
+            if group_name in ('ornith', 'deepseek'):
                 variants[entry['id']]['license'] = entry['license']
     (registry/f'{group_name}.json').write_text(json.dumps(dict(bases=bases,variants=variants,chat=catalog['chat_helper'],
         runtime=catalog['runtime_url']),indent=2,ensure_ascii=False)+'\n')

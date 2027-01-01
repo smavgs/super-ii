@@ -1,0 +1,21 @@
+DeepSeek VL2 Tiny · Super ii lab · 31 December 2026
+
+Original model by DeepSeek
+https://huggingface.co/deepseek-ai/deepseek-vl2-tiny
+https://github.com/deepseek-ai/DeepSeek-VL2/blob/main/LICENSE-MODEL
+
+Use of the model and its derivatives is subject to the DeepSeek Model License, including section 5 and all use restrictions in Attachment A. Those restrictions also apply to recipients of the Capsules and restored weights. Include this license and notices when redistributing under the applicable terms.
+
+MLX Community supplied the reference weights and model configuration.
+https://huggingface.co/mlx-community/deepseek-vl2-tiny-4bit/tree/4772de7c997d0b115d14593051621bcf0fdcce84
+https://huggingface.co/mlx-community/deepseek-vl2-tiny-4bit/resolve/4772de7c997d0b115d14593051621bcf0fdcce84/model.safetensors
+b7afb62609eae2cfa0d1b79cbf9e72c2c80fd376ba783e730d24d89e47ce5a35
+
+Super ii lab converted each fine-tune from two BF16 files to a single MLX 4-bit weight file using affine groups of 64 and packaged the changes with Sii Press. Model authors retain credit. No affiliation or endorsement is implied.
+Verification compares the restored weights to the converted MLX file. The conversion changes precision. Basic image and text tests measure functionality only.
+
+Fire · Fine-tune by gaoqie
+https://huggingface.co/gaoqie/DeepSeekVL2-Tiny-fire/tree/daa6857703258099a579b3ab72a71eaa4fd114a3
+The Fire model card lists Apache-2.0. The DeepSeek Model License applies to the underlying model.
+Modification by Super ii lab · BF16 to MLX 4-bit · DeepSeek-VL2-Tiny-Fire-MLX-4bit.safetensors
+fe0f3b8880b513acbcd024470e2e494fb2df32373b900a91c99e73b6c4de04a3

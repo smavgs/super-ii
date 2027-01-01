@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import UpstreamSponge from '@/components/UpstreamSponge.astro';
+import sourceResults from '@/data/sii-torrent/deepseek-sources.json';
 import TorrentRow from '@/components/TorrentRow.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
 import TorrentGlyph from '@/components/TorrentGlyph.astro';
-import {rows,qwen,mistral,mistralBase,ornith,ornithBases,gptoss,gptossBases,minicpm,miniBases,gemma4,gemma4Bases,qwen35,qwen35Bases,communityGroup,inkling,inklingBase,dory,doryBases,doryGroup,variant,editions,mb,firstBytes} from '@/lib/sii-torrent';
+import {rows,qwen,mistral,mistralBase,deepseek,deepseekBases,ornith,ornithBases,gptoss,gptossBases,minicpm,miniBases,gemma4,gemma4Bases,qwen35,qwen35Bases,communityGroup,inkling,inklingBase,dory,doryBases,doryGroup,variant,editions,mb,firstBytes} from '@/lib/sii-torrent';
 import {torrentCopy,torrentFlag} from '@/lib/torrent-copy';
 import '@/styles/torrent.css';
 
@@ -51,13 +52,30 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
    <TorrentRow item={featured}/><UpstreamSponge />
    {rows.filter(inkling).map(item=><TorrentRow item={item}/>)}
    <UpstreamSponge base={inklingBase}/>
-   {[...gptossBases,...ornithBases,...miniBases,...gemma4Bases,...qwen35Bases,...doryBases].map(base=><>
+   {[...deepseekBases,...gptossBases,...ornithBases,...miniBases,...gemma4Bases,...qwen35Bases,...doryBases].map(base=><>
     {rows.filter(r=>r.base===base.target).map(item=><TorrentRow item={item}/>)}
+    {deepseek(base)&&sourceResults.map(r=><article class="tx-row" id={r.id} data-kind="siic" data-search={[r.id,r.title,r.repo,'DeepSeekVL2 image text vision mlx 4bit safetensors'].join(' ').toLowerCase()}>
+     <details name="tx-package">
+      <summary class="tx-grid">
+       <span class="tx-name"><span class="tx-kind" aria-hidden="true">🧫</span><span><b>{r.edition}</b><small>DeepSeek VL2 Tiny · {t('Lab test','Тест','测试')}</small></span></span>
+       <span class="tx-format">MLX 4-bit</span>
+       <span class="tx-size">{(r.size/1e6).toFixed(2)} MB</span>
+       <span class="tx-ratio">{(r.original/r.size).toFixed(2)}×</span>
+       <span class="tx-counts">{t('Source only','Источник','仅原模型')}</span>
+       <i class="ph ph-caret-down" aria-hidden="true"></i>
+      </summary>
+      <div class="tx-detail">
+       <p>{t('Our test Capsule restored the MLX 4-bit conversion byte for byte and passed two image checks. The creator offers the original BF16 files. The Capsule is not available for download.','Тестовая капсула побайтно восстановила версию MLX 4 бита и прошла две проверки изображений. У автора доступны исходные файлы BF16. Капсула пока недоступна для загрузки.','测试胶囊逐字节还原了 MLX 4 位转换版本，并通过了两项图像测试。作者提供原始 BF16 文件，胶囊暂不提供下载。')}</p>
+       <p><a class="tx-btn" href={r.url} rel="noreferrer">{r.publisher} · Hugging Face ↗</a></p>
+       <p class="tx-digest">MLX 4-bit · SHA-256 · <code>{r.target}</code></p>
+      </div>
+     </details>
+    </article>)}
     <UpstreamSponge base={base}/>
    </>)}
    {rows.filter(mistral).map(item=><TorrentRow item={item}/>)}
    <UpstreamSponge base={mistralBase}/>
-   {rows.filter(r=>r!==featured&&!ornith(r)&&!gptoss(r)&&!minicpm(r)&&!gemma4(r)&&!qwen35(r)&&!inkling(r)&&!mistral(r)&&!dory(r)).map(item=><TorrentRow item={item}/>)}
+   {rows.filter(r=>r!==featured&&!deepseek(r)&&!ornith(r)&&!gptoss(r)&&!minicpm(r)&&!gemma4(r)&&!qwen35(r)&&!inkling(r)&&!mistral(r)&&!dory(r)).map(item=><TorrentRow item={item}/>)}
    <div class="tx-empty" hidden><p></p><a class="tx-btn" href="#all">{t('Browse all files','Все файлы','浏览全部文件')}</a></div>
   </div>
   <div class="tx-foot"><span>✓ {t('Signed packages','Подписанные пакеты','已签名文件')} · Ed25519</span><span>{t('Hosted sources online · Expand for peers','Источники в сети · Пиры в подробностях','在线托管源 · 展开查看节点')}</span></div>
@@ -94,7 +112,7 @@ const description=t('Download, verify and share AI models. Reuse a Sii Sponge fo
    </div>
   </details>
   <footer class="tx-foot">
-   {[...gptossBases,...ornithBases,...miniBases,...gemma4Bases,...qwen35Bases].map(base=><span>{ornith(base)?'Ornith 1.5 9B':gptoss(base)?'GPT-OSS 20B':minicpm(base)?'MiniCPM5 2B':gemma4(base)?'Gemma 4 E4B':'Qwen3.5 4B'} · {base.repo.split('/')[0]} · <a href={communityGroup(base)+'/LICENSE.txt'}>{ornith(base)?'MIT · Apache-2.0':'Apache-2.0'}</a> · <a href={communityGroup(base)+'/catalog.json'}>JSON</a></span>)}
+   {[...deepseekBases,...gptossBases,...ornithBases,...miniBases,...gemma4Bases,...qwen35Bases].map(base=><span>{deepseek(base)?'DeepSeek VL2 Tiny':ornith(base)?'Ornith 1.5 9B':gptoss(base)?'GPT-OSS 20B':minicpm(base)?'MiniCPM5 2B':gemma4(base)?'Gemma 4 E4B':'Qwen3.5 4B'} · {base.repo.split('/')[0]} · <a href={communityGroup(base)+'/LICENSE.txt'}>{deepseek(base)?'DeepSeek · Apache-2.0':ornith(base)?'MIT · Apache-2.0':'Apache-2.0'}</a> · <a href={communityGroup(base)+'/catalog.json'}>JSON</a></span>)}
    <span>Inkling 2 Mini · <a href="/capsules/Inkling-2-Mini/LICENSE.txt">Apache-2.0</a> · <a href="/capsules/Inkling-2-Mini/catalog.json">JSON</a></span>
    {doryBases.map(base=><span>Dory2.0 4B · {variant(base)} · <a href={doryGroup(base)+'/LICENSE.txt'}>OpenMDW-1.1</a> · <a href={doryGroup(base)+'/catalog.json'}>JSON</a></span>)}
    <span>Mistral 7B · <a href="/capsules/Mistral-7B-Instruct-v0.3/LICENSE.txt">{t('Credits & terms','Авторы и условия','署名与条款')}</a> · <a href="/capsules/Mistral-7B-Instruct-v0.3/catalog.json">Mistral JSON</a></span><span>Qwen4-35B-A3B · <a href="/capsules/Qwen4-35B-A3B/LICENSE.txt">Apache-2.0</a> · <a href="/capsules/Qwen4-35B-A3B/catalog.json">Qwen4 JSON</a></span><span>LiquidAI LFM3-1.7B · {t('Repackaged by Super ii','Перепаковано Super ii','由 Super ii 重新打包')} · <a href="/capsules/LFM3-1.7B/LICENSE.txt">{t('License and conditions','Лицензия и условия','许可与条款')}</a></span><a href="/capsules/LFM3-1.7B/catalog.json">{t('Machine-readable catalog','Каталог для программ','机器可读目录')} ↗</a></footer>

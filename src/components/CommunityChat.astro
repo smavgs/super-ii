@@ -1,24 +1,32 @@
 ---
 import {localChatCommand} from '@/lib/torrent-commands';
+import deepseek from '@/data/sii-torrent/deepseek.json';
 import ornith from '@/data/sii-torrent/ornith.json';
 import gptoss from '@/data/sii-torrent/gptoss.json';
 import mini from '@/data/sii-torrent/minicpm5.json';
 import gemma from '@/data/sii-torrent/gemma4.json';
 import qwen from '@/data/sii-torrent/qwen35.json';
 import {torrentCopy} from '@/lib/torrent-copy';
-interface Props {output:string;family:'gptoss'|'ornith'|'minicpm5'|'gemma4'|'qwen35'}
+interface Props {output:string;family:'deepseek'|'gptoss'|'ornith'|'minicpm5'|'gemma4'|'qwen35'}
 const {family,output}=Astro.props;
-const {chat,runtime}={gptoss,ornith,minicpm5:mini,gemma4:gemma,qwen35:qwen}[family];
-const name={gptoss:'GPT-OSS 20B',ornith:'Ornith 1.5 9B',minicpm5:'MiniCPM5 2B',gemma4:'Gemma 4 E4B',qwen35:'Qwen3.5 4B'}[family];
+const {chat,runtime}={deepseek,gptoss,ornith,minicpm5:mini,gemma4:gemma,qwen35:qwen}[family];
+const name={deepseek:'DeepSeek VL2 Tiny',gptoss:'GPT-OSS 20B',ornith:'Ornith 1.5 9B',minicpm5:'MiniCPM5 2B',gemma4:'Gemma 4 E4B',qwen35:'Qwen3.5 4B'}[family];
 const variable=family.toUpperCase()+'_SERVER';
 const t=torrentCopy(Astro.locals.locale);
 const command=localChatCommand(output,chat.sha256,family);
 ---
 <details class="tx-proof">
  <summary>👾 {t('Chat on your Mac','Чат на Mac','在 Mac 上聊天')} · {name}</summary>
+ {family==='deepseek'?<>
+  <p>{t('Keep the restored file in Downloads. Run this in Terminal on Apple Silicon with','Оставьте файл в «Загрузках». Запустите команду в Терминале на Apple Silicon с','请将还原后的文件留在下载目录。在 Apple 芯片 Mac 的终端中运行，需安装')} <a href="https://docs.astral.sh/uv/getting-started/installation/" rel="noreferrer">uv ↗</a>.</p>
+  <p>{t('First run downloads MLX-VLM and verified model settings. Questions and images stay on your Mac.','При первом запуске загрузятся MLX-VLM и проверенные настройки. Вопросы и изображения остаются на Mac.','首次运行会下载 MLX-VLM 和已验证的配置。提问和图片留在本机。')} <a href={runtime} rel="noreferrer">MLX-VLM ↗</a></p>
+  <div class="tx-command"><code>{command}</code><button class="tx-btn" data-copy={command}>{t('Copy','Копировать','复制')}</button></div>
+  <p><code>/image</code> {t('Ask about a local image','Задать вопрос об изображении','提问本地图片')} · <code>/quit</code> {t('Exit','Выход','退出')} · <a href={chat.path} download>{t('Download script','Скачать скрипт','下载脚本')}</a></p>
+ </>:<>
  <p>{t('Use Python 3.9+ and a '+name+' compatible llama-server. Tested with build 12977 on Apple Silicon.','Нужны Python 3.9+ и llama-server с поддержкой '+name+'. Проверено со сборкой 12977 на Apple Silicon.','需要 Python 3.9+ 和支持 '+name+' 的 llama-server。已在 Apple Silicon 上使用构建版本 12977 测试。')} <a href={runtime} rel="noreferrer">llama.cpp ↗</a></p>
  <p>{t('Keep the restored GGUF in Downloads and paste this command into Terminal. If needed, set '+variable+' to the full path of llama-server.','Оставьте восстановленный GGUF в «Загрузках» и вставьте команду в Терминал. При необходимости задайте полный путь к llama-server в '+variable+'.','请将还原的 GGUF 保留在下载目录，然后将此命令粘贴到终端。如有需要，请将 '+variable+' 设为 llama-server 的完整路径。')}</p>
  <div class="tx-command"><code>{command}</code><button class="tx-btn" data-copy={command}>{t('Copy','Копировать','复制')}</button></div>
  <p><code>/new</code> {t('New chat','Новый чат','新对话')} · <code>/quit</code> {t('Exit','Выход','退出')} · <a href={chat.path} download>{t('Download script','Скачать скрипт','下载脚本')}</a></p>
  <p class="tx-note">{t('The script verifies your GGUF and runs text chat locally.','Скрипт проверяет GGUF и запускает локальный текстовый чат.','脚本会验证 GGUF 并在本地运行文本聊天。')}</p>
+ </>}
 </details>
