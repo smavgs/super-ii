@@ -36,6 +36,10 @@ export function machineResources(url: URL): string {
   const path = stripLocalePrefix(url.pathname);
   const links: Array<readonly [string, string]> = [...protocolLinks];
   if (path==='/torrent'||path==='/unfold')links.unshift(
+    ['Microsoft Phi 3.5 Mini (JSON)', '/capsules/Phi-3.5-Mini-Instruct-Q4_K_M/catalog.json'],
+    ['Meta Llama 3.2 1B (JSON)', '/capsules/Llama-3.2-1B-Instruct-Q4_K_M/catalog.json'],
+    ['Hugging Face SmolLM3 3B (JSON)', '/capsules/SmolLM3-3B-Q4_K_M/catalog.json'],
+    ['IBM Granite 3.3 2B (JSON)', '/capsules/Granite-3.3-2B-Instruct-Q4_K_M/catalog.json'],
     ['Ornith 1.5 9B · protoLabsAI (JSON)', '/capsules/Ornith-1.5-9B-Q4_K_M/catalog.json'],
     ['DeepSeek VL2 Tiny · MLX 4-bit (JSON)', '/capsules/DeepSeek-VL2-Tiny-MLX-4bit/catalog.json'],
     ['GPT-OSS 20B · OpenAI community editions (JSON)', '/capsules/GPT-OSS-20B-MXFP4/catalog.json'],

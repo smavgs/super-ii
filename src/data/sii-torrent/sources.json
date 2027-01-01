@@ -377,5 +377,75 @@
         "url": "https://huggingface.co/gaoqie/DeepSeekVL2-Tiny-fire/resolve/daa6857703258099a579b3ab72a71eaa4fd114a3/model-00002-of-00002.safetensors"
       }
     ]
+  },
+  "Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M": {
+    "revision": "986745648fb2ac16623c5c6867cc54696d74907e",
+    "file": "Borea-Phi-3.5-mini-Instruct-Jp.Q4_K_M.gguf",
+    "target": "2fae549217939b01b15817da0abde8ba1f9f5c5c7d70c365c997583dc9836aaf"
+  },
+  "Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M": {
+    "revision": "653e0b162f19ab983142c18abebfc03f8f3b7778",
+    "file": "Borea-Phi-3.5-mini-Instruct-Coding.Q4_K_M.gguf",
+    "target": "8868a6bbadaed45a4d1f141ff0d4e33d3b6679fe6d6ababe7f80fd8b18d7ac97"
+  },
+  "Phi-3.5-Mini-Instruct-ITA-Q4_K_M": {
+    "revision": "8419bd07761f7b40f47f372b7cd0dec7f9974b1e",
+    "file": "Phi-3.5-mini-ITA.Q4_K_M.gguf",
+    "target": "264820c45b90f37c0c50f15086c2674968b0e4966a61bb44722495cd864b6a1e"
+  },
+  "Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M": {
+    "revision": "e10e7662f94306fa0daaf1c4b3a2cfedb514f925",
+    "file": "Borea-Phi-3.5-mini-Instruct-Common.Q4_K_M.gguf",
+    "target": "bc093a4f25bca6d00c15e7dca0a2480830363cab2889bc1e18316e7ffd30b6a3"
+  },
+  "Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M": {
+    "revision": "9b61514f35af4007de0977432d398e4d011ec034",
+    "file": "Distil-PII-Llama-3.2-1B-Instruct.Q4_K_M.gguf",
+    "target": "51cf3b881d389eb57548099bb55e993d6afd8f98efb068b332637a858394f99a"
+  },
+  "Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M": {
+    "revision": "e23432f5b346ba2be19d0973739af3f20dcb0cc9",
+    "file": "Llama-3.2-1B-it-chinese-kyara.i1-Q4_K_M.gguf",
+    "target": "9bbd35938c7f908138587dceeec877fb59e53c176ebc80941eb0f6c82b19b0b3"
+  },
+  "Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M": {
+    "revision": "633b513923b1f505113c1349704a684577b57e5d",
+    "file": "model_q4_k_m.gguf",
+    "target": "a58ce8280224431299af413ff8aba671a8f91eec73d6b093617dfbe54d7923b1"
+  },
+  "Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M": {
+    "revision": "912905d82e2790461d055440565323e55778a6ae",
+    "file": "Llama_3.2_1B_Intruct_Tool_Calling_V2.Q4_K_M.gguf",
+    "target": "6a13da69b498c560965ad15b5eede6dffacd5eb985759070a5b35575ed6a801c"
+  },
+  "SmolLM3-3B-CySent-Q4_K_M": {
+    "revision": "a55fdeb4093c0a4a280e7268eaf86371986a8f2f",
+    "file": "CySent-SmolLM3-3B.Q4_K_M.gguf",
+    "target": "b9b9f7677219bb9fd817ddb155bca6b55ea1ee3d02a41603d614be3106971db8"
+  },
+  "SmolLM3-3B-ReqLint-Q4_K_M": {
+    "revision": "58e2beab82b261778ee654c6f6fe1fb3b74efb53",
+    "file": "reqlint-smollm3-3b.Q4_K_M.gguf",
+    "target": "fc18c77a8583eaa9405a971caea1282aa7e5abf69b01fa7a4166689d44f0c74f"
+  },
+  "SmolLM3-3B-Pirate-Q4_K_M": {
+    "revision": "570be325ac6933e40e85c7fffa909b02563d25bd",
+    "file": "smollm3-pirate.Q4_K_M.gguf",
+    "target": "9f0917deeaf31163f3fd3d9a6d100c833b85a49c8c9ab3a2ee2e8cccbc478961"
+  },
+  "Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M": {
+    "revision": "e9e44e2488acee54b544663079c2cbc019a27c54",
+    "file": "granite-3.3-2b-instruct-critical-thinking.Q4_K_M.gguf",
+    "target": "de2cf986967ca0b8a842c176e941ed7b6cd781bf3c6542856df01a3eb6cdffe7"
+  },
+  "Granite-3.3-2B-Instruct-Ethics-Q4_K_M": {
+    "revision": "03160340d3cf7dd6bb874bef3db59625bc7d318f",
+    "file": "granite-3.3-2b-instruct-ethics.Q4_K_M.gguf",
+    "target": "3963c17a9b69b383973671c5c4b8bab70593bfd6e35791b536667e63001696f3"
+  },
+  "Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M": {
+    "revision": "25d44482b503e1d62913bbd090bec75a6f706e3d",
+    "file": "granite-3.3-2b-instruct-literary-writer-v0.1.Q4_K_M.gguf",
+    "target": "2367acc0f292b923b50f4ab89f7fa787b8aa230e680a5bea8be8c52c733fdfaf"
   }
 }

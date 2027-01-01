@@ -1,0 +1,31 @@
+SmolLM3 3B  |  Super ii community Capsules
+
+Hugging Face model family · shared GGUF by mradermacher on Hugging Face.
+Each Capsule requires its exact shared base and restores the credited GGUF.
+
+SmolLM3 3B · CySent · Q4_K_M
+No affiliation or endorsement is implied.
+Apache-2.0
+Original work by RamzyBakir/Secure-SmolLM3-3B · https://huggingface.co/RamzyBakir/Secure-SmolLM3-3B/tree/fbda548667e807a15e305da2b69a11e7aa9364dc
+GGUF by mradermacher/CySent-SmolLM3-3B-GGUF · https://huggingface.co/mradermacher/CySent-SmolLM3-3B-GGUF/resolve/a55fdeb4093c0a4a280e7268eaf86371986a8f2f/CySent-SmolLM3-3B.Q4_K_M.gguf
+Reference from mradermacher/SmolLM3-3B-GGUF · https://huggingface.co/mradermacher/SmolLM3-3B-GGUF/resolve/a7c128fcc24fe261e0692d865a98064a63ed77f5/SmolLM3-3B.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 b9b9f7677219bb9fd817ddb155bca6b55ea1ee3d02a41603d614be3106971db8
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+
+SmolLM3 3B · ReqLint · Q4_K_M
+No affiliation or endorsement is implied.
+Apache-2.0
+Original work by jgalego/reqlint-smollm3-3b · https://huggingface.co/jgalego/reqlint-smollm3-3b/tree/39d58f17431f26ab50c99a537db72b7463bc0b42
+GGUF by mradermacher/reqlint-smollm3-3b-GGUF · https://huggingface.co/mradermacher/reqlint-smollm3-3b-GGUF/resolve/58e2beab82b261778ee654c6f6fe1fb3b74efb53/reqlint-smollm3-3b.Q4_K_M.gguf
+Reference from mradermacher/SmolLM3-3B-GGUF · https://huggingface.co/mradermacher/SmolLM3-3B-GGUF/resolve/a7c128fcc24fe261e0692d865a98064a63ed77f5/SmolLM3-3B.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 fc18c77a8583eaa9405a971caea1282aa7e5abf69b01fa7a4166689d44f0c74f
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+
+SmolLM3 3B · Pirate SmolLM · Q4_K_M
+No affiliation or endorsement is implied.
+Apache-2.0
+Original work by wuhuaxiaohaixing/smollm3-pirate · https://huggingface.co/wuhuaxiaohaixing/smollm3-pirate/tree/75d834d0293bbfdecaf8547856907326d1f7548a
+GGUF by mradermacher/smollm3-pirate-GGUF · https://huggingface.co/mradermacher/smollm3-pirate-GGUF/resolve/570be325ac6933e40e85c7fffa909b02563d25bd/smollm3-pirate.Q4_K_M.gguf
+Reference from mradermacher/SmolLM3-3B-GGUF · https://huggingface.co/mradermacher/SmolLM3-3B-GGUF/resolve/a7c128fcc24fe261e0692d865a98064a63ed77f5/SmolLM3-3B.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 9f0917deeaf31163f3fd3d9a6d100c833b85a49c8c9ab3a2ee2e8cccbc478961
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.

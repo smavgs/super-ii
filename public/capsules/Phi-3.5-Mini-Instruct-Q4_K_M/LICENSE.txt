@@ -1,0 +1,105 @@
+Microsoft.
+Copyright (c) Microsoft Corporation.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED *AS IS*, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+NOTICES AND INFORMATION
+Do Not Translate or Localize
+
+This software incorporates material from third parties.
+
+**Component.** https://github.com/Dao-AILab/flash-attention
+
+**Open Source License/Copyright Notice.**
+
+BSD 3-Clause License
+
+Copyright (c) 2022, the respective contributors, as shown by the AUTHORS file.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the copyright holder nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Phi 3.5 Mini  |  Super ii community Capsules
+
+Microsoft model family · shared GGUF by QuantFactory on Hugging Face.
+Each Capsule requires its exact shared base and restores the credited GGUF.
+
+Phi 3.5 Mini · Borea JP · Q4_K_M
+No affiliation or endorsement is implied.
+MIT
+Original work by AXCXEPT/Borea-Phi-3.5-mini-Instruct-Jp · https://huggingface.co/AXCXEPT/Borea-Phi-3.5-mini-Instruct-Jp/tree/3d014beed88fbc08c2998f25385a3811c4323954
+GGUF by mradermacher/Borea-Phi-3.5-mini-Instruct-Jp-GGUF · https://huggingface.co/mradermacher/Borea-Phi-3.5-mini-Instruct-Jp-GGUF/resolve/986745648fb2ac16623c5c6867cc54696d74907e/Borea-Phi-3.5-mini-Instruct-Jp.Q4_K_M.gguf
+Reference from QuantFactory/Phi-3.5-mini-instruct-GGUF · https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 2fae549217939b01b15817da0abde8ba1f9f5c5c7d70c365c997583dc9836aaf
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+Based on Phi-3.5-mini-Instruct and fine-tuned by Axcxept co., ltd.
+
+Phi 3.5 Mini · Borea Coding · Q4_K_M
+No affiliation or endorsement is implied.
+MIT
+Original work by AXCXEPT/Borea-Phi-3.5-mini-Instruct-Coding · https://huggingface.co/AXCXEPT/Borea-Phi-3.5-mini-Instruct-Coding/tree/ec37bf12f47a2c07f2edce76b69a5f1817a60651
+GGUF by mradermacher/Borea-Phi-3.5-mini-Instruct-Coding-GGUF · https://huggingface.co/mradermacher/Borea-Phi-3.5-mini-Instruct-Coding-GGUF/resolve/653e0b162f19ab983142c18abebfc03f8f3b7778/Borea-Phi-3.5-mini-Instruct-Coding.Q4_K_M.gguf
+Reference from QuantFactory/Phi-3.5-mini-instruct-GGUF · https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 8868a6bbadaed45a4d1f141ff0d4e33d3b6679fe6d6ababe7f80fd8b18d7ac97
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+Based on Phi-3.5-mini-Instruct and fine-tuned by Axcxept co., ltd.
+
+Phi 3.5 Mini · Phi ITA · Q4_K_M
+No affiliation or endorsement is implied.
+MIT
+Original work by anakin87/Phi-3.5-mini-ITA · https://huggingface.co/anakin87/Phi-3.5-mini-ITA/tree/3058a5d0ce080781062c67ec94fde5a28edbad6b
+GGUF by QuantFactory/Phi-3.5-mini-ITA-GGUF · https://huggingface.co/QuantFactory/Phi-3.5-mini-ITA-GGUF/resolve/8419bd07761f7b40f47f372b7cd0dec7f9974b1e/Phi-3.5-mini-ITA.Q4_K_M.gguf
+Reference from QuantFactory/Phi-3.5-mini-instruct-GGUF · https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 264820c45b90f37c0c50f15086c2674968b0e4966a61bb44722495cd864b6a1e
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+
+Phi 3.5 Mini · Borea Common · Q4_K_M
+No affiliation or endorsement is implied.
+MIT
+Original work by AXCXEPT/Borea-Phi-3.5-mini-Instruct-Common · https://huggingface.co/AXCXEPT/Borea-Phi-3.5-mini-Instruct-Common/tree/95c97b5598d37ab82694b6203abb85dfbe34195d
+GGUF by mradermacher/Borea-Phi-3.5-mini-Instruct-Common-GGUF · https://huggingface.co/mradermacher/Borea-Phi-3.5-mini-Instruct-Common-GGUF/resolve/e10e7662f94306fa0daaf1c4b3a2cfedb514f925/Borea-Phi-3.5-mini-Instruct-Common.Q4_K_M.gguf
+Reference from QuantFactory/Phi-3.5-mini-instruct-GGUF · https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 bc093a4f25bca6d00c15e7dca0a2480830363cab2889bc1e18316e7ffd30b6a3
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+Based on Phi-3.5-mini-Instruct and fine-tuned by Axcxept co., ltd.

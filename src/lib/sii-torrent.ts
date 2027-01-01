@@ -1,3 +1,4 @@
+import communityData from '../data/sii-torrent/communityq4.json';
 import deepseekData from '../data/sii-torrent/deepseek.json';
 import ornithData from '../data/sii-torrent/ornith.json';
 import gptossData from '../data/sii-torrent/gptoss.json';
@@ -27,7 +28,22 @@ export const deepseekBases=deepseekData.bases.map(base=>({...base,kind:'upstream
 export const gptossBases=gptossData.bases.map(base=>({...base,kind:'upstream' as const}));
 export const miniBases=miniData.bases.map(base=>({...base,kind:'upstream' as const}));
 export const gemma4Bases=gemma4Data.bases.map(base=>({...base,kind:'upstream' as const}));
-export const singleFileBases=[mistralBase,...doryBases,inklingBase,...qwen35Bases,...gemma4Bases,...miniBases,...ornithBases,...gptossBases,...deepseekBases];
+const q4Groups = new Map([
+ ['Phi-3.5-Mini-Instruct-Q4_K_M', {label:'Phi 3.5 Mini',vendor:'Microsoft',query:'Phi-3.5-Mini-Instruct',license:'MIT'}],
+ ['Llama-3.2-1B-Instruct-Q4_K_M', {label:'Llama 3.2 1B',vendor:'Meta',query:'Llama-3.2-1B-Instruct',license:'Llama 3.2 Community License'}],
+ ['SmolLM3-3B-Q4_K_M', {label:'SmolLM3 3B',vendor:'Hugging Face',query:'SmolLM3-3B',license:'Apache-2.0'}],
+ ['Granite-3.3-2B-Instruct-Q4_K_M', {label:'Granite 3.3 2B',vendor:'IBM',query:'Granite-3.3-2B-Instruct',license:'Apache-2.0'}],
+]);
+export const communityBases=communityData.bases.map(base=>({...base,kind:'upstream' as const}));
+const communityRefs=new Map(communityBases.map(b=>[b.target,b]));
+const communityVariants=new Map(Object.entries(communityData.variants));
+export const communityQ4=(r:Edition)=>communityRefs.has(r.kind==='upstream'?r.target:r.base);
+export function q4Group(r:Edition){
+ const base=communityRefs.get(r.kind==='upstream'?r.target:r.base);
+ return base?q4Groups.get(base.family):undefined;
+}
+export const q4Collection=(r:Edition)=>'/models?q='+q4Group(r)!.query+'&edition=capsules#catalog-results';
+export const singleFileBases=[mistralBase,...doryBases,inklingBase,...qwen35Bases,...gemma4Bases,...miniBases,...ornithBases,...gptossBases,...deepseekBases,...communityBases];
 export const external=[upstream,...singleFileBases];
 export type Edition=Package|typeof external[number];
 export const editions:Edition[]=[...rows,...external];
@@ -48,11 +64,11 @@ export const qwen35=(r:Edition)=>r.id.startsWith('Qwen3.5-4B-');
 export const qwen35Collection='/models?q=Qwen3.5+4B&edition=capsules#catalog-results';
 const deepseekDetails=new Map(Object.entries(deepseekData.variants));
 const ornithDetails=new Map(Object.entries(ornithData.variants));
-const variants=new Map(Object.entries({...qwen35Data.variants,...gemma4Data.variants,...miniData.variants,...gptossData.variants,...ornithData.variants,...deepseekData.variants}));
+const variants=new Map(Object.entries({...qwen35Data.variants,...gemma4Data.variants,...miniData.variants,...gptossData.variants,...ornithData.variants,...deepseekData.variants,...communityData.variants}));
 export const communityDetails=(r:Edition)=>variants.get(r.id);
 export const communityGroup=(r:Edition)=>{
  const digest=r.kind==='upstream'?r.target:r.base;
- const source=(deepseek(r)?deepseekBases:gptoss(r)?gptossBases:ornith(r)?ornithBases:minicpm(r)?miniBases:gemma4(r)?gemma4Bases:qwen35Bases).find(ref=>ref.target===digest);
+ const source=(communityQ4(r)?communityBases:deepseek(r)?deepseekBases:gptoss(r)?gptossBases:ornith(r)?ornithBases:minicpm(r)?miniBases:gemma4(r)?gemma4Bases:qwen35Bases).find(ref=>ref.target===digest);
  if(!source)throw Error('Unknown community reference');
  return '/capsules/'+source.family;
 };
@@ -61,7 +77,9 @@ export const inklingCollection='/models?q=Inkling+2+Mini&edition=capsules#catalo
 export const doryPrecision=(r:Edition)=>r.id.endsWith('-Q8_0')?'Q8_0':'Q4_K_M';
 export const doryGroup=(r:Edition)=>'/capsules/Dory2.0-4B-'+doryPrecision(r);
 export const doryCollection='/models?q=Dory2.0&edition=capsules#catalog-results';
-export const licenseOf=(r:Edition)=>deepseek(r)
+export const licenseOf=(r:Edition)=>communityQ4(r)
+ ?{href:communityGroup(r)+'/LICENSE.txt',name:r.kind==='upstream'?q4Group(r)!.license:communityVariants.get(r.id)!.license}
+ :deepseek(r)
  ?{href:communityGroup(r)+'/LICENSE.txt',name:r.kind==='upstream'?'DeepSeek Model License':deepseekDetails.get(r.id)!.license}
  :ornith(r)
  ?{href:communityGroup(r)+'/LICENSE.txt',name:r.kind==='upstream'?'MIT':ornithDetails.get(r.id)!.license}
@@ -90,7 +108,7 @@ export const mb=(bytes:number)=>bytes>=1e9?(bytes/1e9).toFixed(2)+' GB':bytes>=1
 // Keep large relative transfer ratios inside the narrow Torrent column.
 export const transferRatio=(r:Package)=>r.original/r.size>=1e4?Math.round(r.original/r.size).toString():(r.original/r.size).toFixed(2);
 export const savingsPercent=(r:Package)=>((1-r.size/r.original)*100).toFixed(r.size/r.original<0.00005?5:2);
-export const variant=(r:Edition)=>deepseek(r)?'MLX 4-bit':gptoss(r)?'MXFP4':ornith(r)||minicpm(r)||gemma4(r)||qwen35(r)?'Q4_K_M':inkling(r)?'Q8_0':dory(r)?doryPrecision(r):mistral(r)?'Q4_K_M':qwen(r)?'UD-Q4_K_M':r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
+export const variant=(r:Edition)=>deepseek(r)?'MLX 4-bit':gptoss(r)?'MXFP4':communityQ4(r)||ornith(r)||minicpm(r)||gemma4(r)||qwen35(r)?'Q4_K_M':inkling(r)?'Q8_0':dory(r)?doryPrecision(r):mistral(r)?'Q4_K_M':qwen(r)?'UD-Q4_K_M':r.kind==='siis'?r.output.replace('LFM3-1.7B-','').replace('Turkish-','').replace('.gguf',''):
   r.output.endsWith('.safetensors')?'MLX 4-bit':r.title.split('(').pop()!.replace(')','');
 export const shaHex=(bytes:Uint8Array)=>Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
 export const files = new Map<string,{bytes:number;hash:string}>();

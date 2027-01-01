@@ -76,9 +76,45 @@ deepseek_groups = {'DeepSeek-VL2-Tiny-MLX-4bit': (
     'b7afb62609eae2cfa0d1b79cbf9e72c2c80fd376ba783e730d24d89e47ce5a35',
     '66861539952f0952910ae8c60242720295454c186202e08719b997517cff0b91')}
 
+community_q4_groups = {
+    'Phi-3.5-Mini-Instruct-Q4_K_M': (
+        4,
+        'QuantFactory/Phi-3.5-mini-instruct-GGUF',
+        'cb88a6c948766fc240bc811bf4d7f2f4ba94afaf',
+        'Phi-3.5-mini-instruct.Q4_K_M.gguf',
+        2393232384,
+        '3ef532675b6684b28e0a1a0dca8b3bf4132673bf2294b7d87b41b1d64bb03bca',
+        'e774736f4a40194a1e7bf9a62d6f7723649688c756598a3053260fe8541d27dd'),
+    'Llama-3.2-1B-Instruct-Q4_K_M': (
+        4,
+        'second-state/Llama-3.2-1B-Instruct-GGUF',
+        'ffae973dc8b47a497fae462fc1f882437e258bbf',
+        'Llama-3.2-1B-Instruct-Q4_K_M.gguf',
+        807694176,
+        '26bac8efd811cb41a80db4393dbe5c8360abd54b98954ec766aa4ba7dacc0bc5',
+        '9e0e10b0934da632e2ac2272078566c58e2da01325a88659ad8da7384b8775d2'),
+    'SmolLM3-3B-Q4_K_M': (
+        3,
+        'mradermacher/SmolLM3-3B-GGUF',
+        'a7c128fcc24fe261e0692d865a98064a63ed77f5',
+        'SmolLM3-3B.Q4_K_M.gguf',
+        1915305952,
+        'a9cd572c1ea1eac5f3441ee90c536f02e646a8bb743f40f2f850d8ae954f48c2',
+        'aa0c0bfd93278339a49cf07b0959e9d8091c17ccc286677c8c11165d411112ec'),
+    'Granite-3.3-2B-Instruct-Q4_K_M': (
+        3,
+        'mradermacher/granite-3.3-2b-instruct-GGUF',
+        'dcd0828c0264d0e5e64f5117be7054ffc49e475e',
+        'granite-3.3-2b-instruct.Q4_K_M.gguf',
+        1545303776,
+        '036d39caab1cac79934ef8c1b03f67b8756a960d9205ee5571d395007986ff28',
+        'f93aaede34f1846282e956b61fef2acfecadbbc8a639c0994568e7e32cdaa39d'),
+}
+
 group_name, family_prefix, community_groups = next((
     (name, prefix, groups) for name, prefix, groups in (
         ('qwen35', 'Qwen3.5-4B', qwen35_groups),
+        ('communityq4', family.removesuffix('-Q4_K_M'), community_q4_groups),
         ('ornith', 'Ornith-1.5-9B', ornith_groups),
         ('deepseek', 'DeepSeek-VL2-Tiny', deepseek_groups),
         ('gptoss', 'GPT-OSS-20B', gptoss_groups),
@@ -87,7 +123,7 @@ group_name, family_prefix, community_groups = next((
     ) if family in groups
 ), (None, None, {}))
 community = group_name is not None
-families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups, *minicpm_groups, *ornith_groups, *gptoss_groups, *deepseek_groups)
+families = ('LFM3-1.7B', 'Qwen4-35B-A3B', 'Mistral-7B-Instruct-v0.3', *dory_groups, 'Inkling-2-Mini', *qwen35_groups, *gemma4_groups, *minicpm_groups, *ornith_groups, *gptoss_groups, *deepseek_groups, *community_q4_groups)
 inkling = family == 'Inkling-2-Mini'
 dory = family in dory_groups
 assert family in families
@@ -169,6 +205,8 @@ for c in catalog['capsules'] + catalog['sponges']:
     file = c[kind+'_file']
     prefix_id = 'Dory2.0-4B' if dory else family_prefix if community else family
     suffix = r'-(?:[A-Za-z0-9_-]+|SRIQ-v1[.]5-Q4_K_M)' if group_name == 'minicpm5' else r'-[A-Za-z0-9_-]+'
+    if group_name == 'communityq4' and c['id'] == 'Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M':
+        suffix = r'-Literary-Writer-v0[.]1-Q4_K_M'
     if group_name == 'gptoss':
         suffix = r'-(?:[A-Za-z0-9_-]+|GLM-4[.]6-Distill)-MXFP4'
     assert re.fullmatch(re.escape(prefix_id)+suffix+r'\.sii[cs]',file)
@@ -205,6 +243,15 @@ for c in catalog['capsules'] + catalog['sponges']:
             expected_license = 'Apache-2.0'
             if group_name == 'ornith' and c['id'] != 'Ornith-1.5-9B-Junafinity-Uncensored-Q4_K_M':
                 expected_license = 'MIT'
+            if group_name == 'communityq4':
+                if family == 'Phi-3.5-Mini-Instruct-Q4_K_M':
+                    expected_license = 'MIT'
+                if family == 'Llama-3.2-1B-Instruct-Q4_K_M':
+                    assert 'Built with Llama' in license_text.decode()
+                    expected_license = {
+                        'Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M': 'Llama 3.2 + Distil Labs terms',
+                        'Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M': 'Llama 3.2 and Apache-2.0 fine-tune',
+                    }.get(c['id'], 'Llama 3.2 Community License')
             quant = 'MXFP4' if group_name == 'gptoss' else 'Q4_K_M'
             if group_name == 'deepseek':
                 expected_license = 'DeepSeek Model License' + (' + Apache-2.0' if c['publisher'] == 'gaoqie' else '')
@@ -354,7 +401,7 @@ if community:
             output=part['filename'],file=part['filename'],size=part['size_bytes'],target=part['sha256'],url=part['direct_url']))
         for entry in group['capsules']:
             variants[entry['id']] = {key:entry[key] for key in ('publisher','task','upstream_model')}
-            if group_name in ('ornith', 'deepseek'):
+            if group_name in ('ornith', 'deepseek', 'communityq4'):
                 variants[entry['id']]['license'] = entry['license']
     (registry/f'{group_name}.json').write_text(json.dumps(dict(bases=bases,variants=variants,chat=catalog['chat_helper'],
         runtime=catalog['runtime_url']),indent=2,ensure_ascii=False)+'\n')

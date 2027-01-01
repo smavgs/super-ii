@@ -1,5 +1,6 @@
 ---
 import {localChatCommand} from '@/lib/torrent-commands';
+import communityq4 from '@/data/sii-torrent/communityq4.json';
 import deepseek from '@/data/sii-torrent/deepseek.json';
 import ornith from '@/data/sii-torrent/ornith.json';
 import gptoss from '@/data/sii-torrent/gptoss.json';
@@ -7,10 +8,10 @@ import mini from '@/data/sii-torrent/minicpm5.json';
 import gemma from '@/data/sii-torrent/gemma4.json';
 import qwen from '@/data/sii-torrent/qwen35.json';
 import {torrentCopy} from '@/lib/torrent-copy';
-interface Props {output:string;family:'deepseek'|'gptoss'|'ornith'|'minicpm5'|'gemma4'|'qwen35'}
-const {family,output}=Astro.props;
-const {chat,runtime}={deepseek,gptoss,ornith,minicpm5:mini,gemma4:gemma,qwen35:qwen}[family];
-const name={deepseek:'DeepSeek VL2 Tiny',gptoss:'GPT-OSS 20B',ornith:'Ornith 1.5 9B',minicpm5:'MiniCPM5 2B',gemma4:'Gemma 4 E4B',qwen35:'Qwen3.5 4B'}[family];
+interface Props {output:string;label?:string;family:'communityq4'|'deepseek'|'gptoss'|'ornith'|'minicpm5'|'gemma4'|'qwen35'}
+const {family,output,label}=Astro.props;
+const {chat,runtime}={communityq4,deepseek,gptoss,ornith,minicpm5:mini,gemma4:gemma,qwen35:qwen}[family];
+const name={communityq4:label??'GGUF',deepseek:'DeepSeek VL2 Tiny',gptoss:'GPT-OSS 20B',ornith:'Ornith 1.5 9B',minicpm5:'MiniCPM5 2B',gemma4:'Gemma 4 E4B',qwen35:'Qwen3.5 4B'}[family];
 const variable=family.toUpperCase()+'_SERVER';
 const t=torrentCopy(Astro.locals.locale);
 const command=localChatCommand(output,chat.sha256,family);

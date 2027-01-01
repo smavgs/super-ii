@@ -1,0 +1,256 @@
+{
+  "schema": "superii-capsule-catalog/v2",
+  "brand": {
+    "base_model_term": "Sii Sponge (original GGUF)",
+    "shareable_model_term": "Sii Capsule (.siic)",
+    "compress_verb": "Shrink",
+    "reconstruct_verb": "Unfold",
+    "library_term": "Sii Shelf",
+    "compression_engine": "Sii Press"
+  },
+  "signer_pubkey_ed25519": "95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55",
+  "client_binaries": [
+    {
+      "platform": "macos-arm64",
+      "version": "0.5.2",
+      "filename": "sii-unfold-macos-arm64",
+      "size_bytes": 835712,
+      "sha256": "32ac42dabd3a7ddb29d475407a2a0d1298faba6f078fcd328860fc6ba1644dd7",
+      "r2_key": "clients/sii-unfold/v0.5.2/sii-unfold-macos-arm64",
+      "decode_only_verified": true,
+      "hardened": true
+    }
+  ],
+  "browser_inspector": {
+    "module_file": "inspect_capsule_browser.mjs",
+    "sha256": "879fb5f8d9085a3a971e36479dc5accc3585325adef97ed2ba87dcd64e1e8348",
+    "size_bytes": 392,
+    "r2_key": "capsules/LFM3-1.7B/inspect_capsule_browser.mjs",
+    "slice_bytes": 4096,
+    "zero_upload": true
+  },
+  "client_installer": {
+    "filename": "install-unfold.sh",
+    "size_bytes": 4803,
+    "sha256": "80572a04a3ff798228d78b08ba8b3994bf6568958c7fa81eca7b6cecb9f9c30f",
+    "r2_key": "install-unfold.sh",
+    "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
+  },
+  "model_family": "Granite-3.3-2B-Instruct-Q4_K_M",
+  "generated_at": "2027-01-01",
+  "base_sponge_direct": {
+    "id": "Granite-3.3-2B-Instruct-Q4_K_M-mradermacher",
+    "title": "Granite 3.3 2B · mradermacher · Q4_K_M",
+    "upstream_repo": "mradermacher/granite-3.3-2b-instruct-GGUF",
+    "hosted_on_r2": false,
+    "revision": "dcd0828c0264d0e5e64f5117be7054ffc49e475e",
+    "shards": [
+      {
+        "filename": "granite-3.3-2b-instruct.Q4_K_M.gguf",
+        "size_bytes": 1545303776,
+        "sha256": "036d39caab1cac79934ef8c1b03f67b8756a960d9205ee5571d395007986ff28",
+        "direct_url": "https://huggingface.co/mradermacher/granite-3.3-2b-instruct-GGUF/resolve/dcd0828c0264d0e5e64f5117be7054ffc49e475e/granite-3.3-2b-instruct.Q4_K_M.gguf"
+      }
+    ],
+    "model_page": "https://superii.site/models/releases/sii/Granite-3.3-2B-Instruct-Q4_K_M-mradermacher"
+  },
+  "capsules": [
+    {
+      "id": "Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M",
+      "title": "Granite 3.3 2B · Critical Thinking · Q4_K_M",
+      "upstream_repo": "mradermacher/granite-3.3-2b-instruct-critical-thinking-GGUF",
+      "upstream_revision": "e9e44e2488acee54b544663079c2cbc019a27c54",
+      "upstream_url": "https://huggingface.co/mradermacher/granite-3.3-2b-instruct-critical-thinking-GGUF/resolve/e9e44e2488acee54b544663079c2cbc019a27c54/granite-3.3-2b-instruct-critical-thinking.Q4_K_M.gguf",
+      "target_filename": "granite-3.3-2b-instruct-critical-thinking.Q4_K_M.gguf",
+      "tags": [
+        "granite",
+        "gguf"
+      ],
+      "target_sha256": "de2cf986967ca0b8a842c176e941ed7b6cd781bf3c6542856df01a3eb6cdffe7",
+      "siic_file": "Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M.siic",
+      "siit_file": "Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M.siit",
+      "original_size_bytes": 1545300192,
+      "required_sponge_name": "mradermacher-Granite-3.3-2B-Instruct-Q4_K_M-dcd0828c.gguf",
+      "required_sponge_size_bytes": 1545303776,
+      "required_sponge_sha256": "036d39caab1cac79934ef8c1b03f67b8756a960d9205ee5571d395007986ff28",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "mradermacher Granite-3.3-2B-Instruct Q4_K_M · dcd0828c",
+          "url": "https://huggingface.co/mradermacher/granite-3.3-2b-instruct-GGUF/resolve/dcd0828c0264d0e5e64f5117be7054ffc49e475e/granite-3.3-2b-instruct.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 206250186,
+      "siic_sha256": "5ec5867903d90f844ac1f98205f018c9987b6e5406b23c01bc4150f85592265c",
+      "siit_sha256": "24613cd983262e6d9467120c9a614ba23cdbc3a236f00791dcf743a08944ce15",
+      "r2_siic_key": "capsules/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 9.65,
+      "license": "Apache-2.0",
+      "attribution": "ibm-granite/granite-3.3-2b-instruct · agentlans/granite-3.3-2b-instruct-critical-thinking · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "aa966ed41fc0f1ef4d95de65bc0f6e4b4275017a",
+      "first_use_bytes": 1751553962,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Critical Thinking",
+      "publisher": "agentlans",
+      "task": "Argument review",
+      "upstream_model": "https://huggingface.co/agentlans/granite-3.3-2b-instruct-critical-thinking/tree/15075abf707d29c118093caa235fe5d8a24b7049",
+      "public_url": "https://superii.site/capsules/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M.siic",
+      "source_revision": "e9e44e2488acee54b544663079c2cbc019a27c54",
+      "source_file": "granite-3.3-2b-instruct-critical-thinking.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M.siic.torrent",
+      "prefix_sha256": "9bb636f009c82f539ad9da53da8c08c96abac5afd3c35569fc39a994e3c854c9",
+      "model_page": "https://superii.site/models/releases/sii/Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M",
+      "unfold_command": "sii-open \"Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M.siic\""
+    },
+    {
+      "id": "Granite-3.3-2B-Instruct-Ethics-Q4_K_M",
+      "title": "Granite 3.3 2B · Ethics · Q4_K_M",
+      "upstream_repo": "mradermacher/granite-3.3-2b-instruct-ethics-GGUF",
+      "upstream_revision": "03160340d3cf7dd6bb874bef3db59625bc7d318f",
+      "upstream_url": "https://huggingface.co/mradermacher/granite-3.3-2b-instruct-ethics-GGUF/resolve/03160340d3cf7dd6bb874bef3db59625bc7d318f/granite-3.3-2b-instruct-ethics.Q4_K_M.gguf",
+      "target_filename": "granite-3.3-2b-instruct-ethics.Q4_K_M.gguf",
+      "tags": [
+        "granite",
+        "gguf"
+      ],
+      "target_sha256": "3963c17a9b69b383973671c5c4b8bab70593bfd6e35791b536667e63001696f3",
+      "siic_file": "Granite-3.3-2B-Instruct-Ethics-Q4_K_M.siic",
+      "siit_file": "Granite-3.3-2B-Instruct-Ethics-Q4_K_M.siit",
+      "original_size_bytes": 1545300224,
+      "required_sponge_name": "mradermacher-Granite-3.3-2B-Instruct-Q4_K_M-dcd0828c.gguf",
+      "required_sponge_size_bytes": 1545303776,
+      "required_sponge_sha256": "036d39caab1cac79934ef8c1b03f67b8756a960d9205ee5571d395007986ff28",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "mradermacher Granite-3.3-2B-Instruct Q4_K_M · dcd0828c",
+          "url": "https://huggingface.co/mradermacher/granite-3.3-2b-instruct-GGUF/resolve/dcd0828c0264d0e5e64f5117be7054ffc49e475e/granite-3.3-2b-instruct.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 185098182,
+      "siic_sha256": "bf741660adce97f572fdab6a71664fe9280202b6f8cc6c468f7cdcca9cd84667",
+      "siit_sha256": "ecc153694061eca238f0ee5553b62f0eaa3278bb65fe6c073b8b84c555bb9db9",
+      "r2_siic_key": "capsules/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Ethics-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Ethics-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 8.87,
+      "license": "Apache-2.0",
+      "attribution": "ibm-granite/granite-3.3-2b-instruct · agentlans/granite-3.3-2b-instruct-ethics · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "13369fa83b38e283fb28f1537ab819d5cf3be097",
+      "first_use_bytes": 1730401958,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Ethics",
+      "publisher": "agentlans",
+      "task": "Everyday ethical dilemmas",
+      "upstream_model": "https://huggingface.co/agentlans/granite-3.3-2b-instruct-ethics/tree/60102a9479be7d0de90b3aba324169545a3a4c75",
+      "public_url": "https://superii.site/capsules/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Ethics-Q4_K_M.siic",
+      "source_revision": "03160340d3cf7dd6bb874bef3db59625bc7d318f",
+      "source_file": "granite-3.3-2b-instruct-ethics.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Granite-3.3-2B-Instruct-Ethics-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Ethics-Q4_K_M.siic.torrent",
+      "prefix_sha256": "f420827f9eb442b3a629d1c2d80ca78ff651c3b987a1e9532c7873265a32c377",
+      "model_page": "https://superii.site/models/releases/sii/Granite-3.3-2B-Instruct-Ethics-Q4_K_M",
+      "unfold_command": "sii-open \"Granite-3.3-2B-Instruct-Ethics-Q4_K_M.siic\""
+    },
+    {
+      "id": "Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M",
+      "title": "Granite 3.3 2B · Literary Writer v0.1 · Q4_K_M",
+      "upstream_repo": "mradermacher/granite-3.3-2b-instruct-literary-writer-v0.1-GGUF",
+      "upstream_revision": "25d44482b503e1d62913bbd090bec75a6f706e3d",
+      "upstream_url": "https://huggingface.co/mradermacher/granite-3.3-2b-instruct-literary-writer-v0.1-GGUF/resolve/25d44482b503e1d62913bbd090bec75a6f706e3d/granite-3.3-2b-instruct-literary-writer-v0.1.Q4_K_M.gguf",
+      "target_filename": "granite-3.3-2b-instruct-literary-writer-v0.1.Q4_K_M.gguf",
+      "tags": [
+        "granite",
+        "gguf"
+      ],
+      "target_sha256": "2367acc0f292b923b50f4ab89f7fa787b8aa230e680a5bea8be8c52c733fdfaf",
+      "siic_file": "Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M.siic",
+      "siit_file": "Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M.siit",
+      "original_size_bytes": 1545300352,
+      "required_sponge_name": "mradermacher-Granite-3.3-2B-Instruct-Q4_K_M-dcd0828c.gguf",
+      "required_sponge_size_bytes": 1545303776,
+      "required_sponge_sha256": "036d39caab1cac79934ef8c1b03f67b8756a960d9205ee5571d395007986ff28",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "mradermacher Granite-3.3-2B-Instruct Q4_K_M · dcd0828c",
+          "url": "https://huggingface.co/mradermacher/granite-3.3-2b-instruct-GGUF/resolve/dcd0828c0264d0e5e64f5117be7054ffc49e475e/granite-3.3-2b-instruct.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 369193819,
+      "siic_sha256": "4c3de3f331f00390108afd7f0a4fb14863ac4ad14c668718bb4e7169af0f3de1",
+      "siit_sha256": "9d808115e7884360c4d5fa935cfb9b092161250eb12f67bbe9e254df13a8a07b",
+      "r2_siic_key": "capsules/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 12.56,
+      "license": "Apache-2.0",
+      "attribution": "ibm-granite/granite-3.3-2b-instruct · agentlans/granite-3.3-2b-instruct-literary-writer-v0.1 · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "3597de584078fe354c6999c91771f51fda8f1ef1",
+      "first_use_bytes": 1914497595,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Literary Writer v0.1",
+      "publisher": "agentlans",
+      "task": "Short creative writing",
+      "upstream_model": "https://huggingface.co/agentlans/granite-3.3-2b-instruct-literary-writer-v0.1/tree/c1cb23b84d2ef9ec3d322e9d1d2b79459d226128",
+      "usage_note": "For creative writing. The original and the restored model both answered 8 + 7 with 9.",
+      "public_url": "https://superii.site/capsules/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M.siic",
+      "source_revision": "25d44482b503e1d62913bbd090bec75a6f706e3d",
+      "source_file": "granite-3.3-2b-instruct-literary-writer-v0.1.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Granite-3.3-2B-Instruct-Q4_K_M/Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M.siic.torrent",
+      "prefix_sha256": "a549a6e0eeaaef6b510c0c111cd7a0709a3eecca898f0828bf47cab257cfe4ed",
+      "model_page": "https://superii.site/models/releases/sii/Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M",
+      "unfold_command": "sii-open \"Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M.siic\""
+    }
+  ],
+  "sponges": [],
+  "upstream_models": [],
+  "packaging": "Signed GGUF Capsules. See LICENSE.txt and NOTICE.txt for credits and license terms.",
+  "hardware_requirement": "Tested using Sii Unfold v0.5.2 on Apple Silicon and llama.cpp build 12977 for text chat.",
+  "llama_cpp_revision": "1579b0254",
+  "runtime_url": "https://github.com/ggml-org/llama.cpp",
+  "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
+  "license": "https://superii.site/capsules/Granite-3.3-2B-Instruct-Q4_K_M/LICENSE.txt",
+  "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt",
+  "chat_helper": {
+    "path": "/clients/communityq4-chat.py",
+    "sha256": "53abcdca24923d0f5d12a611e9e914ad820ee710c877f10b95e5326c32d71abb"
+  }
+}

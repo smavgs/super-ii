@@ -1,0 +1,316 @@
+{
+  "schema": "superii-capsule-catalog/v2",
+  "brand": {
+    "base_model_term": "Sii Sponge (original GGUF)",
+    "shareable_model_term": "Sii Capsule (.siic)",
+    "compress_verb": "Shrink",
+    "reconstruct_verb": "Unfold",
+    "library_term": "Sii Shelf",
+    "compression_engine": "Sii Press"
+  },
+  "signer_pubkey_ed25519": "95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55",
+  "client_binaries": [
+    {
+      "platform": "macos-arm64",
+      "version": "0.5.2",
+      "filename": "sii-unfold-macos-arm64",
+      "size_bytes": 835712,
+      "sha256": "32ac42dabd3a7ddb29d475407a2a0d1298faba6f078fcd328860fc6ba1644dd7",
+      "r2_key": "clients/sii-unfold/v0.5.2/sii-unfold-macos-arm64",
+      "decode_only_verified": true,
+      "hardened": true
+    }
+  ],
+  "browser_inspector": {
+    "module_file": "inspect_capsule_browser.mjs",
+    "sha256": "879fb5f8d9085a3a971e36479dc5accc3585325adef97ed2ba87dcd64e1e8348",
+    "size_bytes": 392,
+    "r2_key": "capsules/LFM3-1.7B/inspect_capsule_browser.mjs",
+    "slice_bytes": 4096,
+    "zero_upload": true
+  },
+  "client_installer": {
+    "filename": "install-unfold.sh",
+    "size_bytes": 4803,
+    "sha256": "80572a04a3ff798228d78b08ba8b3994bf6568958c7fa81eca7b6cecb9f9c30f",
+    "r2_key": "install-unfold.sh",
+    "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
+  },
+  "model_family": "Phi-3.5-Mini-Instruct-Q4_K_M",
+  "generated_at": "2027-01-01",
+  "base_sponge_direct": {
+    "id": "Phi-3.5-Mini-Instruct-Q4_K_M-QuantFactory",
+    "title": "Phi 3.5 Mini · QuantFactory · Q4_K_M",
+    "upstream_repo": "QuantFactory/Phi-3.5-mini-instruct-GGUF",
+    "hosted_on_r2": false,
+    "revision": "cb88a6c948766fc240bc811bf4d7f2f4ba94afaf",
+    "shards": [
+      {
+        "filename": "Phi-3.5-mini-instruct.Q4_K_M.gguf",
+        "size_bytes": 2393232384,
+        "sha256": "3ef532675b6684b28e0a1a0dca8b3bf4132673bf2294b7d87b41b1d64bb03bca",
+        "direct_url": "https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf"
+      }
+    ],
+    "model_page": "https://superii.site/models/releases/sii/Phi-3.5-Mini-Instruct-Q4_K_M-QuantFactory"
+  },
+  "capsules": [
+    {
+      "id": "Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M",
+      "title": "Phi 3.5 Mini · Borea JP · Q4_K_M",
+      "upstream_repo": "mradermacher/Borea-Phi-3.5-mini-Instruct-Jp-GGUF",
+      "upstream_revision": "986745648fb2ac16623c5c6867cc54696d74907e",
+      "upstream_url": "https://huggingface.co/mradermacher/Borea-Phi-3.5-mini-Instruct-Jp-GGUF/resolve/986745648fb2ac16623c5c6867cc54696d74907e/Borea-Phi-3.5-mini-Instruct-Jp.Q4_K_M.gguf",
+      "target_filename": "Borea-Phi-3.5-mini-Instruct-Jp.Q4_K_M.gguf",
+      "tags": [
+        "phi3",
+        "gguf"
+      ],
+      "target_sha256": "2fae549217939b01b15817da0abde8ba1f9f5c5c7d70c365c997583dc9836aaf",
+      "siic_file": "Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M.siic",
+      "siit_file": "Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M.siit",
+      "original_size_bytes": 2393232704,
+      "required_sponge_name": "QuantFactory-Phi-3.5-Mini-Instruct-Q4_K_M-cb88a6c9.gguf",
+      "required_sponge_size_bytes": 2393232384,
+      "required_sponge_sha256": "3ef532675b6684b28e0a1a0dca8b3bf4132673bf2294b7d87b41b1d64bb03bca",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "QuantFactory Phi-3.5-Mini-Instruct Q4_K_M · cb88a6c9",
+          "url": "https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 6277080,
+      "siic_sha256": "8964e1e4eee3306a2f2147dc6a7b7af4b076691047035ae1f69f90ba619cc4b5",
+      "siit_sha256": "3d9157aad7fab00a36e697c7214b657cba012572cb0eb771bf9c6eddaf3cff8e",
+      "r2_siic_key": "capsules/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 3.89,
+      "license": "MIT",
+      "attribution": "microsoft/Phi-3.5-mini-instruct · AXCXEPT/Borea-Phi-3.5-mini-Instruct-Jp · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "7d331dc241340c7c6419a491efe29a0655977f19",
+      "first_use_bytes": 2399509464,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Borea JP",
+      "publisher": "AXCXEPT",
+      "task": "Japanese conversation",
+      "upstream_model": "https://huggingface.co/AXCXEPT/Borea-Phi-3.5-mini-Instruct-Jp/tree/3d014beed88fbc08c2998f25385a3811c4323954",
+      "public_url": "https://superii.site/capsules/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M.siic",
+      "source_revision": "986745648fb2ac16623c5c6867cc54696d74907e",
+      "source_file": "Borea-Phi-3.5-mini-Instruct-Jp.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M.siic.torrent",
+      "prefix_sha256": "c262f2f1339fb972d2c4697ecf7e1538704408acb4116604c3c4f2353dbe037c",
+      "model_page": "https://superii.site/models/releases/sii/Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M",
+      "unfold_command": "sii-open \"Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M.siic\""
+    },
+    {
+      "id": "Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M",
+      "title": "Phi 3.5 Mini · Borea Coding · Q4_K_M",
+      "upstream_repo": "mradermacher/Borea-Phi-3.5-mini-Instruct-Coding-GGUF",
+      "upstream_revision": "653e0b162f19ab983142c18abebfc03f8f3b7778",
+      "upstream_url": "https://huggingface.co/mradermacher/Borea-Phi-3.5-mini-Instruct-Coding-GGUF/resolve/653e0b162f19ab983142c18abebfc03f8f3b7778/Borea-Phi-3.5-mini-Instruct-Coding.Q4_K_M.gguf",
+      "target_filename": "Borea-Phi-3.5-mini-Instruct-Coding.Q4_K_M.gguf",
+      "tags": [
+        "phi3",
+        "gguf"
+      ],
+      "target_sha256": "8868a6bbadaed45a4d1f141ff0d4e33d3b6679fe6d6ababe7f80fd8b18d7ac97",
+      "siic_file": "Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M.siic",
+      "siit_file": "Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M.siit",
+      "original_size_bytes": 2393232768,
+      "required_sponge_name": "QuantFactory-Phi-3.5-Mini-Instruct-Q4_K_M-cb88a6c9.gguf",
+      "required_sponge_size_bytes": 2393232384,
+      "required_sponge_sha256": "3ef532675b6684b28e0a1a0dca8b3bf4132673bf2294b7d87b41b1d64bb03bca",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "QuantFactory Phi-3.5-Mini-Instruct Q4_K_M · cb88a6c9",
+          "url": "https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 23540908,
+      "siic_sha256": "f4c9cbb6a8c15ea87e05507d784cf2568e8f279968344c94308891472e29dc81",
+      "siit_sha256": "08c4de07fa9db818b6e46569fce9fad4fcb229be05acef538c4d80f7f2dd5851",
+      "r2_siic_key": "capsules/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 5.03,
+      "license": "MIT",
+      "attribution": "microsoft/Phi-3.5-mini-instruct · AXCXEPT/Borea-Phi-3.5-mini-Instruct-Coding · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "8bc31d301d48f24ed3b5eb332a90d81c1def0fca",
+      "first_use_bytes": 2416773292,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Borea Coding",
+      "publisher": "AXCXEPT",
+      "task": "Code and data extraction",
+      "upstream_model": "https://huggingface.co/AXCXEPT/Borea-Phi-3.5-mini-Instruct-Coding/tree/ec37bf12f47a2c07f2edce76b69a5f1817a60651",
+      "public_url": "https://superii.site/capsules/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M.siic",
+      "source_revision": "653e0b162f19ab983142c18abebfc03f8f3b7778",
+      "source_file": "Borea-Phi-3.5-mini-Instruct-Coding.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M.siic.torrent",
+      "prefix_sha256": "43c0e100015cbb492b0697c12c48bf8e3cfeea6ea5f97d051bd7ae2725b887af",
+      "model_page": "https://superii.site/models/releases/sii/Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M",
+      "unfold_command": "sii-open \"Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M.siic\""
+    },
+    {
+      "id": "Phi-3.5-Mini-Instruct-ITA-Q4_K_M",
+      "title": "Phi 3.5 Mini · Phi ITA · Q4_K_M",
+      "upstream_repo": "QuantFactory/Phi-3.5-mini-ITA-GGUF",
+      "upstream_revision": "8419bd07761f7b40f47f372b7cd0dec7f9974b1e",
+      "upstream_url": "https://huggingface.co/QuantFactory/Phi-3.5-mini-ITA-GGUF/resolve/8419bd07761f7b40f47f372b7cd0dec7f9974b1e/Phi-3.5-mini-ITA.Q4_K_M.gguf",
+      "target_filename": "Phi-3.5-mini-ITA.Q4_K_M.gguf",
+      "tags": [
+        "phi3",
+        "gguf"
+      ],
+      "target_sha256": "264820c45b90f37c0c50f15086c2674968b0e4966a61bb44722495cd864b6a1e",
+      "siic_file": "Phi-3.5-Mini-Instruct-ITA-Q4_K_M.siic",
+      "siit_file": "Phi-3.5-Mini-Instruct-ITA-Q4_K_M.siit",
+      "original_size_bytes": 2393232704,
+      "required_sponge_name": "QuantFactory-Phi-3.5-Mini-Instruct-Q4_K_M-cb88a6c9.gguf",
+      "required_sponge_size_bytes": 2393232384,
+      "required_sponge_sha256": "3ef532675b6684b28e0a1a0dca8b3bf4132673bf2294b7d87b41b1d64bb03bca",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "QuantFactory Phi-3.5-Mini-Instruct Q4_K_M · cb88a6c9",
+          "url": "https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 13407521,
+      "siic_sha256": "1559836c40d9386d7c7656480600d991873f5123c451f8d429a4b12af7a4c9ac",
+      "siit_sha256": "5f4856c43c0ae7de18fee56b34956a1a7651bc0b175ea6f6f70a319ca0f6e3f5",
+      "r2_siic_key": "capsules/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-ITA-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-ITA-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 4.26,
+      "license": "MIT",
+      "attribution": "microsoft/Phi-3.5-mini-instruct · anakin87/Phi-3.5-mini-ITA · GGUF by QuantFactory · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "5e01bb4896f0a85befa9c91b9153154a827810b8",
+      "first_use_bytes": 2406639905,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Phi ITA",
+      "publisher": "anakin87",
+      "task": "Italian conversation",
+      "upstream_model": "https://huggingface.co/anakin87/Phi-3.5-mini-ITA/tree/3058a5d0ce080781062c67ec94fde5a28edbad6b",
+      "public_url": "https://superii.site/capsules/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-ITA-Q4_K_M.siic",
+      "source_revision": "8419bd07761f7b40f47f372b7cd0dec7f9974b1e",
+      "source_file": "Phi-3.5-mini-ITA.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Phi-3.5-Mini-Instruct-ITA-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-ITA-Q4_K_M.siic.torrent",
+      "prefix_sha256": "db7d827d50b6e47e0928b35992928ad211698e81b8ba72d91bb81b85e4958c26",
+      "model_page": "https://superii.site/models/releases/sii/Phi-3.5-Mini-Instruct-ITA-Q4_K_M",
+      "unfold_command": "sii-open \"Phi-3.5-Mini-Instruct-ITA-Q4_K_M.siic\""
+    },
+    {
+      "id": "Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M",
+      "title": "Phi 3.5 Mini · Borea Common · Q4_K_M",
+      "upstream_repo": "mradermacher/Borea-Phi-3.5-mini-Instruct-Common-GGUF",
+      "upstream_revision": "e10e7662f94306fa0daaf1c4b3a2cfedb514f925",
+      "upstream_url": "https://huggingface.co/mradermacher/Borea-Phi-3.5-mini-Instruct-Common-GGUF/resolve/e10e7662f94306fa0daaf1c4b3a2cfedb514f925/Borea-Phi-3.5-mini-Instruct-Common.Q4_K_M.gguf",
+      "target_filename": "Borea-Phi-3.5-mini-Instruct-Common.Q4_K_M.gguf",
+      "tags": [
+        "phi3",
+        "gguf"
+      ],
+      "target_sha256": "bc093a4f25bca6d00c15e7dca0a2480830363cab2889bc1e18316e7ffd30b6a3",
+      "siic_file": "Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M.siic",
+      "siit_file": "Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M.siit",
+      "original_size_bytes": 2393232768,
+      "required_sponge_name": "QuantFactory-Phi-3.5-Mini-Instruct-Q4_K_M-cb88a6c9.gguf",
+      "required_sponge_size_bytes": 2393232384,
+      "required_sponge_sha256": "3ef532675b6684b28e0a1a0dca8b3bf4132673bf2294b7d87b41b1d64bb03bca",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "QuantFactory Phi-3.5-Mini-Instruct Q4_K_M · cb88a6c9",
+          "url": "https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 21230237,
+      "siic_sha256": "bae659030a7f6ebd3333b82c701c78b4f799a250a24e51867df37dd50e0c0a39",
+      "siit_sha256": "3a407142453b466a5f788402d880491874b5c7b5856e08d8c3da6550c87ba2df",
+      "r2_siic_key": "capsules/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 4.53,
+      "license": "MIT",
+      "attribution": "microsoft/Phi-3.5-mini-instruct · AXCXEPT/Borea-Phi-3.5-mini-Instruct-Common · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "ae573e9bf0c51d7e8e235f4eca702a74f4047750",
+      "first_use_bytes": 2414462621,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Borea Common",
+      "publisher": "AXCXEPT",
+      "task": "Everyday questions",
+      "upstream_model": "https://huggingface.co/AXCXEPT/Borea-Phi-3.5-mini-Instruct-Common/tree/95c97b5598d37ab82694b6203abb85dfbe34195d",
+      "public_url": "https://superii.site/capsules/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M.siic",
+      "source_revision": "e10e7662f94306fa0daaf1c4b3a2cfedb514f925",
+      "source_file": "Borea-Phi-3.5-mini-Instruct-Common.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Phi-3.5-Mini-Instruct-Q4_K_M/Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M.siic.torrent",
+      "prefix_sha256": "2ea76d14489e704833246bdbb8fb6eae705ecfe528c71dea56eaf75156eb2fad",
+      "model_page": "https://superii.site/models/releases/sii/Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M",
+      "unfold_command": "sii-open \"Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M.siic\""
+    }
+  ],
+  "sponges": [],
+  "upstream_models": [],
+  "packaging": "Signed GGUF Capsules. See LICENSE.txt and NOTICE.txt for credits and license terms.",
+  "hardware_requirement": "Tested using Sii Unfold v0.5.2 on Apple Silicon and llama.cpp build 12977 for text chat.",
+  "llama_cpp_revision": "1579b0254",
+  "runtime_url": "https://github.com/ggml-org/llama.cpp",
+  "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
+  "license": "https://superii.site/capsules/Phi-3.5-Mini-Instruct-Q4_K_M/LICENSE.txt",
+  "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt",
+  "chat_helper": {
+    "path": "/clients/communityq4-chat.py",
+    "sha256": "53abcdca24923d0f5d12a611e9e914ad820ee710c877f10b95e5326c32d71abb"
+  }
+}

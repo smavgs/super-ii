@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import UpstreamSponge from '@/components/UpstreamSponge.astro';
 import TorrentRow from '@/components/TorrentRow.astro';
 import TorrentSetup from '@/components/TorrentSetup.astro';
-import {rows,editions,licenseOf,baseOf,mb,qwen,deepseek,deepseekCollection,ornith,ornithCollection,gptoss,gptossCollection,minicpm,miniCollection,gemma4,gemma4Collection,qwen35,qwen35Collection,mistral,dory,doryCollection,inkling,inklingCollection,finetune} from '@/lib/sii-torrent';
+import {rows,editions,licenseOf,baseOf,mb,qwen,deepseek,deepseekCollection,q4Group,q4Collection,ornith,ornithCollection,gptoss,gptossCollection,minicpm,miniCollection,gemma4,gemma4Collection,qwen35,qwen35Collection,mistral,dory,doryCollection,inkling,inklingCollection,finetune} from '@/lib/sii-torrent';
 import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
 import '@/styles/torrent.css';
 export const prerender=false;
@@ -16,7 +16,7 @@ const description=inkling(item)&&base?item.title+' · Sii Capsule · '+mb(item.s
 ---
 <BaseLayout title={item.title} className="explore-skin torrent-skin" description={description} titleNoTranslate descriptionNoTranslate>
  <div class="tx shell" data-no-translate>
-  <nav class="tx-kicker"><a href="/models">{t('Models','Модели','模型')}</a> / <a href={deepseek(item)?deepseekCollection:ornith(item)?ornithCollection:gptoss(item)?gptossCollection:minicpm(item)?miniCollection:gemma4(item)?gemma4Collection:qwen35(item)?qwen35Collection:inkling(item)?inklingCollection:dory(item)?doryCollection:mistral(item)?'/models?q=Mistral+7B+v0.3#catalog-results':'/models?edition='+(base?'capsules':'sponges')+'#catalog-results'}>{deepseek(item)?'DeepSeek VL2 Tiny':ornith(item)?'Ornith 1.5 9B':gptoss(item)?'GPT-OSS 20B':minicpm(item)?'MiniCPM5 2B':gemma4(item)?'Gemma 4 E4B':qwen35(item)?'Qwen3.5 4B':inkling(item)?'Inkling 2 Mini':dory(item)?'Dory2.0 4B':mistral(item)?'Mistral 7B v0.3':base?'💊 Sii Capsule':'🍰 Sii Sponge'}</a></nav>
+  <nav class="tx-kicker"><a href="/models">{t('Models','Модели','模型')}</a> / <a href={q4Group(item)?q4Collection(item):deepseek(item)?deepseekCollection:ornith(item)?ornithCollection:gptoss(item)?gptossCollection:minicpm(item)?miniCollection:gemma4(item)?gemma4Collection:qwen35(item)?qwen35Collection:inkling(item)?inklingCollection:dory(item)?doryCollection:mistral(item)?'/models?q=Mistral+7B+v0.3#catalog-results':'/models?edition='+(base?'capsules':'sponges')+'#catalog-results'}>{q4Group(item)?.label??(deepseek(item)?'DeepSeek VL2 Tiny':ornith(item)?'Ornith 1.5 9B':gptoss(item)?'GPT-OSS 20B':minicpm(item)?'MiniCPM5 2B':gemma4(item)?'Gemma 4 E4B':qwen35(item)?'Qwen3.5 4B':inkling(item)?'Inkling 2 Mini':dory(item)?'Dory2.0 4B':mistral(item)?'Mistral 7B v0.3':base?'💊 Sii Capsule':'🍰 Sii Sponge')}</a></nav>
   <h1>{item.title}</h1>
   {inkling(item)&&base&&<p>{t('A community edit of Thinking Machines Lab’s Inkling 2 Mini. Deloop aims to reduce repeated text while keeping all three passes.','Версия Inkling 2 Mini от сообщества на основе модели Thinking Machines Lab. Deloop нацелена на сокращение повторов текста и сохраняет все три прохода.','基于 Thinking Machines Lab 的 Inkling 2 Mini 的社区版本。Deloop 旨在减少文本重复，同时保留全部三次计算。')}</p>}
   {dory(item)&&base&&<p>{t('Community edition of NVIDIA Nemotron Labs Dory2.0. Chat requires a Dory2-enabled llama-server.','Версия NVIDIA Nemotron Labs Dory2.0 от сообщества. Для чата нужен llama-server с поддержкой Dory2.','NVIDIA Nemotron Labs Dory2.0 社区版本。聊天需要支持 Dory2 的 llama-server。')}</p>}
