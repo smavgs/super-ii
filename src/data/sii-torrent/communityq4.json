@@ -1,0 +1,143 @@
+{
+  "bases": [
+    {
+      "family": "Phi-3.5-Mini-Instruct-Q4_K_M",
+      "id": "Phi-3.5-Mini-Instruct-Q4_K_M-QuantFactory",
+      "title": "Phi 3.5 Mini · QuantFactory · Q4_K_M",
+      "repo": "QuantFactory/Phi-3.5-mini-instruct-GGUF",
+      "revision": "cb88a6c948766fc240bc811bf4d7f2f4ba94afaf",
+      "output": "Phi-3.5-mini-instruct.Q4_K_M.gguf",
+      "file": "Phi-3.5-mini-instruct.Q4_K_M.gguf",
+      "size": 2393232384,
+      "target": "3ef532675b6684b28e0a1a0dca8b3bf4132673bf2294b7d87b41b1d64bb03bca",
+      "url": "https://huggingface.co/QuantFactory/Phi-3.5-mini-instruct-GGUF/resolve/cb88a6c948766fc240bc811bf4d7f2f4ba94afaf/Phi-3.5-mini-instruct.Q4_K_M.gguf"
+    },
+    {
+      "family": "Llama-3.2-1B-Instruct-Q4_K_M",
+      "id": "Llama-3.2-1B-Instruct-Q4_K_M-second-state",
+      "title": "Llama 3.2 1B · second-state · Q4_K_M",
+      "repo": "second-state/Llama-3.2-1B-Instruct-GGUF",
+      "revision": "ffae973dc8b47a497fae462fc1f882437e258bbf",
+      "output": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+      "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+      "size": 807694176,
+      "target": "26bac8efd811cb41a80db4393dbe5c8360abd54b98954ec766aa4ba7dacc0bc5",
+      "url": "https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+    },
+    {
+      "family": "SmolLM3-3B-Q4_K_M",
+      "id": "SmolLM3-3B-Q4_K_M-mradermacher",
+      "title": "SmolLM3 3B · mradermacher · Q4_K_M",
+      "repo": "mradermacher/SmolLM3-3B-GGUF",
+      "revision": "a7c128fcc24fe261e0692d865a98064a63ed77f5",
+      "output": "SmolLM3-3B.Q4_K_M.gguf",
+      "file": "SmolLM3-3B.Q4_K_M.gguf",
+      "size": 1915305952,
+      "target": "a9cd572c1ea1eac5f3441ee90c536f02e646a8bb743f40f2f850d8ae954f48c2",
+      "url": "https://huggingface.co/mradermacher/SmolLM3-3B-GGUF/resolve/a7c128fcc24fe261e0692d865a98064a63ed77f5/SmolLM3-3B.Q4_K_M.gguf"
+    },
+    {
+      "family": "Granite-3.3-2B-Instruct-Q4_K_M",
+      "id": "Granite-3.3-2B-Instruct-Q4_K_M-mradermacher",
+      "title": "Granite 3.3 2B · mradermacher · Q4_K_M",
+      "repo": "mradermacher/granite-3.3-2b-instruct-GGUF",
+      "revision": "dcd0828c0264d0e5e64f5117be7054ffc49e475e",
+      "output": "granite-3.3-2b-instruct.Q4_K_M.gguf",
+      "file": "granite-3.3-2b-instruct.Q4_K_M.gguf",
+      "size": 1545303776,
+      "target": "036d39caab1cac79934ef8c1b03f67b8756a960d9205ee5571d395007986ff28",
+      "url": "https://huggingface.co/mradermacher/granite-3.3-2b-instruct-GGUF/resolve/dcd0828c0264d0e5e64f5117be7054ffc49e475e/granite-3.3-2b-instruct.Q4_K_M.gguf"
+    }
+  ],
+  "variants": {
+    "Phi-3.5-Mini-Instruct-Borea-JP-Q4_K_M": {
+      "publisher": "AXCXEPT",
+      "task": "Japanese conversation",
+      "upstream_model": "https://huggingface.co/AXCXEPT/Borea-Phi-3.5-mini-Instruct-Jp/tree/3d014beed88fbc08c2998f25385a3811c4323954",
+      "license": "MIT"
+    },
+    "Phi-3.5-Mini-Instruct-Borea-Coding-Q4_K_M": {
+      "publisher": "AXCXEPT",
+      "task": "Code and data extraction",
+      "upstream_model": "https://huggingface.co/AXCXEPT/Borea-Phi-3.5-mini-Instruct-Coding/tree/ec37bf12f47a2c07f2edce76b69a5f1817a60651",
+      "license": "MIT"
+    },
+    "Phi-3.5-Mini-Instruct-ITA-Q4_K_M": {
+      "publisher": "anakin87",
+      "task": "Italian conversation",
+      "upstream_model": "https://huggingface.co/anakin87/Phi-3.5-mini-ITA/tree/3058a5d0ce080781062c67ec94fde5a28edbad6b",
+      "license": "MIT"
+    },
+    "Phi-3.5-Mini-Instruct-Borea-Common-Q4_K_M": {
+      "publisher": "AXCXEPT",
+      "task": "Everyday questions",
+      "upstream_model": "https://huggingface.co/AXCXEPT/Borea-Phi-3.5-mini-Instruct-Common/tree/95c97b5598d37ab82694b6203abb85dfbe34195d",
+      "license": "MIT"
+    },
+    "Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M": {
+      "publisher": "distil-labs",
+      "task": "Personal data redaction",
+      "upstream_model": "https://huggingface.co/distil-labs/Distil-PII-Llama-3.2-1B-Instruct/tree/e88053c82b0dd2fb40a4d1d8f5d43eca8b0bd251",
+      "license": "Llama 3.2 + Distil Labs terms"
+    },
+    "Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M": {
+      "publisher": "zake7749",
+      "task": "Chinese and English",
+      "upstream_model": "https://huggingface.co/zake7749/Llama-3.2-1B-it-chinese-kyara/tree/b85f5c6f3167c138e0f04df3f69b03c0a1c29ac9",
+      "license": "Llama 3.2 Community License"
+    },
+    "Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M": {
+      "publisher": "Vikhrmodels",
+      "task": "Russian and English",
+      "upstream_model": "https://huggingface.co/Vikhrmodels/Vikhr-Llama-3.2-1B-Instruct/tree/7fa9d06a59246629244cdd3b6b92e4fc756baa0f",
+      "license": "Llama 3.2 Community License"
+    },
+    "Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M": {
+      "publisher": "nguyenthanhthuan",
+      "task": "Choosing a tool",
+      "upstream_model": "https://huggingface.co/nguyenthanhthuan/Llama_3.2_1B_Intruct_Tool_Calling_V2/tree/ea7d42055f52440bccff078627dbdfbd1221325a",
+      "license": "Llama 3.2 and Apache-2.0 fine-tune"
+    },
+    "SmolLM3-3B-CySent-Q4_K_M": {
+      "publisher": "RamzyBakir",
+      "task": "Defensive security education",
+      "upstream_model": "https://huggingface.co/RamzyBakir/Secure-SmolLM3-3B/tree/fbda548667e807a15e305da2b69a11e7aa9364dc",
+      "license": "Apache-2.0"
+    },
+    "SmolLM3-3B-ReqLint-Q4_K_M": {
+      "publisher": "jgalego",
+      "task": "Engineering requirements review",
+      "upstream_model": "https://huggingface.co/jgalego/reqlint-smollm3-3b/tree/39d58f17431f26ab50c99a537db72b7463bc0b42",
+      "license": "Apache-2.0"
+    },
+    "SmolLM3-3B-Pirate-Q4_K_M": {
+      "publisher": "wuhuaxiaohaixing",
+      "task": "Playful dialogue",
+      "upstream_model": "https://huggingface.co/wuhuaxiaohaixing/smollm3-pirate/tree/75d834d0293bbfdecaf8547856907326d1f7548a",
+      "license": "Apache-2.0"
+    },
+    "Granite-3.3-2B-Instruct-Critical-Thinking-Q4_K_M": {
+      "publisher": "agentlans",
+      "task": "Argument review",
+      "upstream_model": "https://huggingface.co/agentlans/granite-3.3-2b-instruct-critical-thinking/tree/15075abf707d29c118093caa235fe5d8a24b7049",
+      "license": "Apache-2.0"
+    },
+    "Granite-3.3-2B-Instruct-Ethics-Q4_K_M": {
+      "publisher": "agentlans",
+      "task": "Everyday ethical dilemmas",
+      "upstream_model": "https://huggingface.co/agentlans/granite-3.3-2b-instruct-ethics/tree/60102a9479be7d0de90b3aba324169545a3a4c75",
+      "license": "Apache-2.0"
+    },
+    "Granite-3.3-2B-Instruct-Literary-Writer-v0.1-Q4_K_M": {
+      "publisher": "agentlans",
+      "task": "Short creative writing",
+      "upstream_model": "https://huggingface.co/agentlans/granite-3.3-2b-instruct-literary-writer-v0.1/tree/c1cb23b84d2ef9ec3d322e9d1d2b79459d226128",
+      "license": "Apache-2.0"
+    }
+  },
+  "chat": {
+    "path": "/clients/communityq4-chat.py",
+    "sha256": "53abcdca24923d0f5d12a611e9e914ad820ee710c877f10b95e5326c32d71abb"
+  },
+  "runtime": "https://github.com/ggml-org/llama.cpp"
+}

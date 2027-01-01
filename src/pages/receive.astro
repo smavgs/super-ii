@@ -4,7 +4,7 @@ import {localizedHref} from '@/lib/i18n';
 import {transferIntent,welcome,receive} from '@/lib/transfer-intent';
 import {torrentCopy,torrentLabel} from '@/lib/torrent-copy';
 import {isSignedInUser} from '@/lib/member-actions';
-import {rows,baseOf,mb,licenseOf,qwen,mistral,inkling,deepseek,ornith,gptoss,minicpm,qwen35,gemma4,dory,finetune,firstBytes,originalFirstBytes} from '@/lib/sii-torrent';
+import {rows,baseOf,mb,licenseOf,qwen,mistral,inkling,deepseek,communityQ4,q4Group,ornith,gptoss,minicpm,qwen35,gemma4,dory,finetune,firstBytes,originalFirstBytes} from '@/lib/sii-torrent';
 import '@/styles/torrent.css';
 export const prerender=false;
 const path='/receive'+Astro.url.search;
@@ -36,6 +36,7 @@ const back=kind==='motor'?'/models#sii-motor':kind==='unfold'?'/unfold':row||sav
    {base&&row&&!mistral(row)&&!dory(row)&&!inkling(row)&&!qwen35(row)&&!gemma4(row)&&<p>{t('First use with','При первом запуске с','首次使用时包含')} <a href={'/torrent#'+base.id}>{base.title}</a> · {mb(firstBytes(row))}{withOriginal&&<> · {mb(withOriginal)} {t('via Hugging Face','через Hugging Face','通过 Hugging Face')}</>}</p>}
    {share&&<p>{t('Share the file using your device. If the app cannot attach it, save it first or send the link.','Отправьте файл с устройства. Если приложение его не принимает, сохраните файл или отправьте ссылку.','通过设备分享文件。若应用不接受该附件，请先保存或发送链接。')}</p>}
    {row&&deepseek(row)&&<p>{t('Sii Unfold gets the shared MLX base from Hugging Face once. Section 5 and Attachment A of the DeepSeek Model License apply.','Sii Unfold один раз скачает общую базу MLX с Hugging Face. Применяются раздел 5 и приложение A лицензии DeepSeek.','Sii Unfold 从 Hugging Face 下载一次共享 MLX 底模。适用 DeepSeek 模型许可第 5 条及附件 A。')} <a href={licenseOf(row).href}>{t('Read terms','Прочитать условия','查看条款')}</a></p>}
+   {base&&row&&communityQ4(row)&&<p>{t('Sii Unfold gets the matching base once from Hugging Face.','Sii Unfold один раз скачает нужную базу с Hugging Face.','Sii Unfold 会从 Hugging Face 下载一次匹配的底模。')} {q4Group(row)?.label} · {base.repo.split('/')[0]} · {mb(base.size)}</p>}
    {base&&row&&ornith(row)&&<p>{t('Sii Unfold gets the shared base once from protoLabsAI on Hugging Face.','Sii Unfold один раз скачает общую базу protoLabsAI с Hugging Face.','Sii Unfold 只需从 Hugging Face 下载一次 protoLabsAI 共享底模。')}</p>}
    {base&&row&&minicpm(row)&&<p>{t('Sii Unfold gets the shared base once from OpenBMB on Hugging Face.','Sii Unfold один раз скачает общую базу OpenBMB с Hugging Face.','Sii Unfold 只需从 Hugging Face 下载一次 OpenBMB 共享底模。')}</p>}
    {row&&qwen(row)&&<p>{t('The two base files come directly from Unsloth on Hugging Face. Only the Capsule counts toward your Super ii transfer allowance.','Оба файла базы загружаются с Hugging Face от Unsloth. В лимит Super ii входит только капсула.','两个底模文件直接来自 Hugging Face 上的 Unsloth。只有胶囊计入 Super ii 流量额度。')}</p>}

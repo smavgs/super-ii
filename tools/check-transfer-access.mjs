@@ -46,6 +46,12 @@ const {outputFiles}=await build({
    }}};
   if(path==='/trial')return env.TRIAL.get(env.TRIAL.idFromName('ledger')).fetch(request);
   if(path==='/filters')return Response.json([
+    matchedReleases({query:'Phi-3.5-Mini-Instruct',license:'MIT'},'capsules','all').length,
+    matchedReleases({query:'Meta Llama 3.2 1B'},'capsules','all').length,
+    matchedReleases({query:'Granite',author:'IBM'},'capsules','all').length,
+    matchedReleases({query:'SmolLM3',author:'Hugging Face'},'capsules','all').length,
+    matchedReleases({query:'Llama-3.2-1B-Instruct',author:'distil-labs'},'capsules','all').length,
+    matchedReleases({query:'Granite-3.3-2B-Instruct'},'sponges','all').length,
     matchedReleases({query:'Turkish'},'','all').length,matchedReleases({},'capsules','all').length,
     matchedReleases({},'sponges','all').length,matchedReleases({format:'MLX'},'','all').length,
     matchedReleases({},'','external').length,matchedReleases({maxSizeBytes:4000000},'','all').length,
@@ -119,7 +125,7 @@ const get=(path,headers={},method='GET')=>runtime.dispatchFetch(origin+path,{hea
 const post=(path,body,headers={})=>runtime.dispatchFetch(origin+path,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json',...headers}});
 try{
  assert.deepEqual(await (await get('/trial')).json(),[200,200,200,200,200,200,429,200,200,429,200,202,401,200,401]);
- assert.deepEqual(await (await get('/filters')).json(),[2,69,15,3,0,2,2,0,7,6,6,1,10,6,4,2,1,1,8,2,2,1,10,1,3,9,1,1,1,1,0,10,1,2,1,10,1,1,1,6,5,1,1,1,0,true,true,'torrent','model',null,null,['Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M'],0,true,null,null,null]);
+ assert.deepEqual(await (await get('/filters')).json(),[4,4,3,3,1,1,2,83,19,3,0,2,2,0,7,6,6,1,10,6,4,2,1,1,8,2,2,1,10,1,3,9,1,1,1,1,0,10,1,2,1,10,1,1,1,6,5,1,1,1,0,true,true,'torrent','model',null,null,['Mistral-7B-Instruct-v0.3-Finetune-Q4_K_M'],0,true,null,null,null]);
  const missing=await (await get('/api/torrent/status')).json();
  assert.equal(missing.hosted.entries[row.infohash],false);
  for(const path of [...rows.flatMap(r=>['/'+r.key,r.torrent]),'/'+client.r2_key,'/'+previousClient.r2_key,'/'+legacyClient.r2_key,'/motor']){

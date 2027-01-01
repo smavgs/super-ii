@@ -46,3 +46,15 @@ https://superii.site/capsules/MiniCPM5-2B-Q4_K_M/LICENSE.txt
 
 Ornith 1.5 9B community editions · Ornith Team and community publishers · MIT and Apache 2.0 by edition
 https://superii.site/capsules/Ornith-1.5-9B-Q4_K_M/LICENSE.txt
+
+Phi 3.5 Mini community editions · MIT
+https://superii.site/capsules/Phi-3.5-Mini-Instruct-Q4_K_M/LICENSE.txt
+
+Llama 3.2 1B community editions · Built with Llama · Llama 3.2 and edition-specific terms
+https://superii.site/capsules/Llama-3.2-1B-Instruct-Q4_K_M/LICENSE.txt
+
+SmolLM3 3B community editions · Apache-2.0
+https://superii.site/capsules/SmolLM3-3B-Q4_K_M/LICENSE.txt
+
+Granite 3.3 2B community editions · Apache-2.0
+https://superii.site/capsules/Granite-3.3-2B-Instruct-Q4_K_M/LICENSE.txt

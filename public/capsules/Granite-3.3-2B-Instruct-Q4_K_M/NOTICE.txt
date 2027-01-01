@@ -1,0 +1,32 @@
+Granite 3.3 2B  |  Super ii community Capsules
+
+IBM model family · shared GGUF by mradermacher on Hugging Face.
+Each Capsule requires its exact shared base and restores the credited GGUF.
+Literary Writer v0.1 is for creative writing. Both the original and restored files failed a simple arithmetic check.
+
+Granite 3.3 2B · Critical Thinking · Q4_K_M
+No affiliation or endorsement is implied.
+Apache-2.0
+Original work by agentlans/granite-3.3-2b-instruct-critical-thinking · https://huggingface.co/agentlans/granite-3.3-2b-instruct-critical-thinking/tree/15075abf707d29c118093caa235fe5d8a24b7049
+GGUF by mradermacher/granite-3.3-2b-instruct-critical-thinking-GGUF · https://huggingface.co/mradermacher/granite-3.3-2b-instruct-critical-thinking-GGUF/resolve/e9e44e2488acee54b544663079c2cbc019a27c54/granite-3.3-2b-instruct-critical-thinking.Q4_K_M.gguf
+Reference from mradermacher/granite-3.3-2b-instruct-GGUF · https://huggingface.co/mradermacher/granite-3.3-2b-instruct-GGUF/resolve/dcd0828c0264d0e5e64f5117be7054ffc49e475e/granite-3.3-2b-instruct.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 de2cf986967ca0b8a842c176e941ed7b6cd781bf3c6542856df01a3eb6cdffe7
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+
+Granite 3.3 2B · Ethics · Q4_K_M
+No affiliation or endorsement is implied.
+Apache-2.0
+Original work by agentlans/granite-3.3-2b-instruct-ethics · https://huggingface.co/agentlans/granite-3.3-2b-instruct-ethics/tree/60102a9479be7d0de90b3aba324169545a3a4c75
+GGUF by mradermacher/granite-3.3-2b-instruct-ethics-GGUF · https://huggingface.co/mradermacher/granite-3.3-2b-instruct-ethics-GGUF/resolve/03160340d3cf7dd6bb874bef3db59625bc7d318f/granite-3.3-2b-instruct-ethics.Q4_K_M.gguf
+Reference from mradermacher/granite-3.3-2b-instruct-GGUF · https://huggingface.co/mradermacher/granite-3.3-2b-instruct-GGUF/resolve/dcd0828c0264d0e5e64f5117be7054ffc49e475e/granite-3.3-2b-instruct.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 3963c17a9b69b383973671c5c4b8bab70593bfd6e35791b536667e63001696f3
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+
+Granite 3.3 2B · Literary Writer v0.1 · Q4_K_M
+No affiliation or endorsement is implied.
+Apache-2.0
+Original work by agentlans/granite-3.3-2b-instruct-literary-writer-v0.1 · https://huggingface.co/agentlans/granite-3.3-2b-instruct-literary-writer-v0.1/tree/c1cb23b84d2ef9ec3d322e9d1d2b79459d226128
+GGUF by mradermacher/granite-3.3-2b-instruct-literary-writer-v0.1-GGUF · https://huggingface.co/mradermacher/granite-3.3-2b-instruct-literary-writer-v0.1-GGUF/resolve/25d44482b503e1d62913bbd090bec75a6f706e3d/granite-3.3-2b-instruct-literary-writer-v0.1.Q4_K_M.gguf
+Reference from mradermacher/granite-3.3-2b-instruct-GGUF · https://huggingface.co/mradermacher/granite-3.3-2b-instruct-GGUF/resolve/dcd0828c0264d0e5e64f5117be7054ffc49e475e/granite-3.3-2b-instruct.Q4_K_M.gguf
+Reconstructed GGUF SHA-256 2367acc0f292b923b50f4ab89f7fa787b8aa230e680a5bea8be8c52c733fdfaf
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.

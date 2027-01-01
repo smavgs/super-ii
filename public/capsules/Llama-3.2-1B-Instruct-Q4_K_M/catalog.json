@@ -1,0 +1,317 @@
+{
+  "schema": "superii-capsule-catalog/v2",
+  "brand": {
+    "base_model_term": "Sii Sponge (original GGUF)",
+    "shareable_model_term": "Sii Capsule (.siic)",
+    "compress_verb": "Shrink",
+    "reconstruct_verb": "Unfold",
+    "library_term": "Sii Shelf",
+    "compression_engine": "Sii Press"
+  },
+  "signer_pubkey_ed25519": "95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55",
+  "client_binaries": [
+    {
+      "platform": "macos-arm64",
+      "version": "0.5.2",
+      "filename": "sii-unfold-macos-arm64",
+      "size_bytes": 835712,
+      "sha256": "32ac42dabd3a7ddb29d475407a2a0d1298faba6f078fcd328860fc6ba1644dd7",
+      "r2_key": "clients/sii-unfold/v0.5.2/sii-unfold-macos-arm64",
+      "decode_only_verified": true,
+      "hardened": true
+    }
+  ],
+  "browser_inspector": {
+    "module_file": "inspect_capsule_browser.mjs",
+    "sha256": "879fb5f8d9085a3a971e36479dc5accc3585325adef97ed2ba87dcd64e1e8348",
+    "size_bytes": 392,
+    "r2_key": "capsules/LFM3-1.7B/inspect_capsule_browser.mjs",
+    "slice_bytes": 4096,
+    "zero_upload": true
+  },
+  "client_installer": {
+    "filename": "install-unfold.sh",
+    "size_bytes": 4803,
+    "sha256": "80572a04a3ff798228d78b08ba8b3994bf6568958c7fa81eca7b6cecb9f9c30f",
+    "r2_key": "install-unfold.sh",
+    "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
+  },
+  "model_family": "Llama-3.2-1B-Instruct-Q4_K_M",
+  "generated_at": "2027-01-01",
+  "base_sponge_direct": {
+    "id": "Llama-3.2-1B-Instruct-Q4_K_M-second-state",
+    "title": "Llama 3.2 1B · second-state · Q4_K_M",
+    "upstream_repo": "second-state/Llama-3.2-1B-Instruct-GGUF",
+    "hosted_on_r2": false,
+    "revision": "ffae973dc8b47a497fae462fc1f882437e258bbf",
+    "shards": [
+      {
+        "filename": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+        "size_bytes": 807694176,
+        "sha256": "26bac8efd811cb41a80db4393dbe5c8360abd54b98954ec766aa4ba7dacc0bc5",
+        "direct_url": "https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+      }
+    ],
+    "model_page": "https://superii.site/models/releases/sii/Llama-3.2-1B-Instruct-Q4_K_M-second-state"
+  },
+  "capsules": [
+    {
+      "id": "Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M",
+      "title": "Llama 3.2 1B · Distil PII · Q4_K_M",
+      "upstream_repo": "mradermacher/Distil-PII-Llama-3.2-1B-Instruct-GGUF",
+      "upstream_revision": "9b61514f35af4007de0977432d398e4d011ec034",
+      "upstream_url": "https://huggingface.co/mradermacher/Distil-PII-Llama-3.2-1B-Instruct-GGUF/resolve/9b61514f35af4007de0977432d398e4d011ec034/Distil-PII-Llama-3.2-1B-Instruct.Q4_K_M.gguf",
+      "target_filename": "Distil-PII-Llama-3.2-1B-Instruct.Q4_K_M.gguf",
+      "tags": [
+        "llama",
+        "gguf"
+      ],
+      "target_sha256": "51cf3b881d389eb57548099bb55e993d6afd8f98efb068b332637a858394f99a",
+      "siic_file": "Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M.siic",
+      "siit_file": "Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M.siit",
+      "original_size_bytes": 807695008,
+      "required_sponge_name": "second-state-Llama-3.2-1B-Instruct-Q4_K_M-ffae973d.gguf",
+      "required_sponge_size_bytes": 807694176,
+      "required_sponge_sha256": "26bac8efd811cb41a80db4393dbe5c8360abd54b98954ec766aa4ba7dacc0bc5",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "second-state Llama-3.2-1B-Instruct Q4_K_M · ffae973d",
+          "url": "https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 15298550,
+      "siic_sha256": "89bd048bce65e12616cc6c0645a60f2a6d586ef95678d3029cfe13e049f14d41",
+      "siit_sha256": "dce129735c7efe9498b9bb63602ffc82f766bb34d6efc66b3966cae3de575673",
+      "r2_siic_key": "capsules/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 1.61,
+      "license": "Llama 3.2 + Distil Labs terms",
+      "attribution": "meta-llama/Llama-3.2-1B-Instruct · distil-labs/Distil-PII-Llama-3.2-1B-Instruct · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "52b2cf8c06ee769cd7dbbaf6e20145fcddfdc619",
+      "first_use_bytes": 822992726,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Distil PII",
+      "publisher": "distil-labs",
+      "task": "Personal data redaction",
+      "upstream_model": "https://huggingface.co/distil-labs/Distil-PII-Llama-3.2-1B-Instruct/tree/e88053c82b0dd2fb40a4d1d8f5d43eca8b0bd251",
+      "distribution": "Distributed by Super ii with permission from Distil Labs. Separate use terms apply.",
+      "public_url": "https://superii.site/capsules/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M.siic",
+      "source_revision": "9b61514f35af4007de0977432d398e4d011ec034",
+      "source_file": "Distil-PII-Llama-3.2-1B-Instruct.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M.siic.torrent",
+      "prefix_sha256": "f2997a469c79fa56eb59729152328b21e26f388bf7fdd574f0da18260cf9b28b",
+      "model_page": "https://superii.site/models/releases/sii/Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M",
+      "unfold_command": "sii-open \"Llama-3.2-1B-Instruct-Distil-PII-Q4_K_M.siic\""
+    },
+    {
+      "id": "Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M",
+      "title": "Llama 3.2 1B · Kyara · Q4_K_M",
+      "upstream_repo": "mradermacher/Llama-3.2-1B-it-chinese-kyara-i1-GGUF",
+      "upstream_revision": "e23432f5b346ba2be19d0973739af3f20dcb0cc9",
+      "upstream_url": "https://huggingface.co/mradermacher/Llama-3.2-1B-it-chinese-kyara-i1-GGUF/resolve/e23432f5b346ba2be19d0973739af3f20dcb0cc9/Llama-3.2-1B-it-chinese-kyara.i1-Q4_K_M.gguf",
+      "target_filename": "Llama-3.2-1B-it-chinese-kyara.i1-Q4_K_M.gguf",
+      "tags": [
+        "llama",
+        "gguf"
+      ],
+      "target_sha256": "9bbd35938c7f908138587dceeec877fb59e53c176ebc80941eb0f6c82b19b0b3",
+      "siic_file": "Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M.siic",
+      "siit_file": "Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M.siit",
+      "original_size_bytes": 807691776,
+      "required_sponge_name": "second-state-Llama-3.2-1B-Instruct-Q4_K_M-ffae973d.gguf",
+      "required_sponge_size_bytes": 807694176,
+      "required_sponge_sha256": "26bac8efd811cb41a80db4393dbe5c8360abd54b98954ec766aa4ba7dacc0bc5",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "second-state Llama-3.2-1B-Instruct Q4_K_M · ffae973d",
+          "url": "https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 181558076,
+      "siic_sha256": "ed2d462d3a025ec6a3ceb868d7ca5a20409b8339982250e70b7c17a3d1663e11",
+      "siit_sha256": "93e232a2fcac83de2011bc3e4982442a61ee6d0948aa6fe170e28047129eade8",
+      "r2_siic_key": "capsules/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 9.46,
+      "license": "Llama 3.2 Community License",
+      "attribution": "meta-llama/Llama-3.2-1B-Instruct · zake7749/Llama-3.2-1B-it-chinese-kyara · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "22fe90aa63a564070809605744b48bdac258a1aa",
+      "first_use_bytes": 989252252,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Kyara",
+      "publisher": "zake7749",
+      "task": "Chinese and English",
+      "upstream_model": "https://huggingface.co/zake7749/Llama-3.2-1B-it-chinese-kyara/tree/b85f5c6f3167c138e0f04df3f69b03c0a1c29ac9",
+      "public_url": "https://superii.site/capsules/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M.siic",
+      "source_revision": "e23432f5b346ba2be19d0973739af3f20dcb0cc9",
+      "source_file": "Llama-3.2-1B-it-chinese-kyara.i1-Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M.siic.torrent",
+      "prefix_sha256": "125f4655ab5cc6f8d4e0670588210517a56d1709eecadd7496d976ed91a566b8",
+      "model_page": "https://superii.site/models/releases/sii/Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M",
+      "unfold_command": "sii-open \"Llama-3.2-1B-Instruct-Kyara-Chinese-Q4_K_M.siic\""
+    },
+    {
+      "id": "Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M",
+      "title": "Llama 3.2 1B · Vikhr · Q4_K_M",
+      "upstream_repo": "tinyopsec/Vikhr-Llama-3.2-1B-Instruct-GGUF",
+      "upstream_revision": "633b513923b1f505113c1349704a684577b57e5d",
+      "upstream_url": "https://huggingface.co/tinyopsec/Vikhr-Llama-3.2-1B-Instruct-GGUF/resolve/633b513923b1f505113c1349704a684577b57e5d/model_q4_k_m.gguf",
+      "target_filename": "model_q4_k_m.gguf",
+      "tags": [
+        "llama",
+        "gguf"
+      ],
+      "target_sha256": "a58ce8280224431299af413ff8aba671a8f91eec73d6b093617dfbe54d7923b1",
+      "siic_file": "Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M.siic",
+      "siit_file": "Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M.siit",
+      "original_size_bytes": 807694784,
+      "required_sponge_name": "second-state-Llama-3.2-1B-Instruct-Q4_K_M-ffae973d.gguf",
+      "required_sponge_size_bytes": 807694176,
+      "required_sponge_sha256": "26bac8efd811cb41a80db4393dbe5c8360abd54b98954ec766aa4ba7dacc0bc5",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "second-state Llama-3.2-1B-Instruct Q4_K_M · ffae973d",
+          "url": "https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 129021112,
+      "siic_sha256": "cf235d093e535d75bfcfd8dd44a7bedca2da89dba94e90b545a224cfc59098f0",
+      "siit_sha256": "2bfcee881101dcc9d6a68fd262d5f0aad8479b272115ad11078ce50dca5ef36d",
+      "r2_siic_key": "capsules/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 4.91,
+      "license": "Llama 3.2 Community License",
+      "attribution": "meta-llama/Llama-3.2-1B-Instruct · Vikhrmodels/Vikhr-Llama-3.2-1B-Instruct · GGUF by tinyopsec · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "ad00829eca73a8c2d9f3597dfcedecdb891ca2f0",
+      "first_use_bytes": 936715288,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Vikhr",
+      "publisher": "Vikhrmodels",
+      "task": "Russian and English",
+      "upstream_model": "https://huggingface.co/Vikhrmodels/Vikhr-Llama-3.2-1B-Instruct/tree/7fa9d06a59246629244cdd3b6b92e4fc756baa0f",
+      "public_url": "https://superii.site/capsules/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M.siic",
+      "source_revision": "633b513923b1f505113c1349704a684577b57e5d",
+      "source_file": "model_q4_k_m.gguf",
+      "download_page": "https://superii.site/torrent#Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M.siic.torrent",
+      "prefix_sha256": "ddafceaade1c9f37ff7df3cc892d33c2a45e48cce8bf5abbeb2995b91ab030c6",
+      "model_page": "https://superii.site/models/releases/sii/Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M",
+      "unfold_command": "sii-open \"Llama-3.2-1B-Instruct-Vikhr-Russian-Q4_K_M.siic\""
+    },
+    {
+      "id": "Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M",
+      "title": "Llama 3.2 1B · Tool Calling V2 · Q4_K_M",
+      "upstream_repo": "mradermacher/Llama_3.2_1B_Intruct_Tool_Calling_V2-GGUF",
+      "upstream_revision": "912905d82e2790461d055440565323e55778a6ae",
+      "upstream_url": "https://huggingface.co/mradermacher/Llama_3.2_1B_Intruct_Tool_Calling_V2-GGUF/resolve/912905d82e2790461d055440565323e55778a6ae/Llama_3.2_1B_Intruct_Tool_Calling_V2.Q4_K_M.gguf",
+      "target_filename": "Llama_3.2_1B_Intruct_Tool_Calling_V2.Q4_K_M.gguf",
+      "tags": [
+        "llama",
+        "gguf"
+      ],
+      "target_sha256": "6a13da69b498c560965ad15b5eede6dffacd5eb985759070a5b35575ed6a801c",
+      "siic_file": "Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M.siic",
+      "siit_file": "Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M.siit",
+      "original_size_bytes": 807692320,
+      "required_sponge_name": "second-state-Llama-3.2-1B-Instruct-Q4_K_M-ffae973d.gguf",
+      "required_sponge_size_bytes": 807694176,
+      "required_sponge_sha256": "26bac8efd811cb41a80db4393dbe5c8360abd54b98954ec766aa4ba7dacc0bc5",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "second-state Llama-3.2-1B-Instruct Q4_K_M · ffae973d",
+          "url": "https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 186665730,
+      "siic_sha256": "0670f0ed371bf725e8b12b1b63eed079665c3ecc9e8339f271f175f6beff2105",
+      "siit_sha256": "60834d5a03a09cc0a0d9aac8ef0cdc3b1b9043ebbc007c758581a67d83287de9",
+      "r2_siic_key": "capsules/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M.siic",
+      "r2_siit_key": "torrents/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 5.49,
+      "license": "Llama 3.2 and Apache-2.0 fine-tune",
+      "attribution": "meta-llama/Llama-3.2-1B-Instruct · nguyenthanhthuan/Llama_3.2_1B_Intruct_Tool_Calling_V2 · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "178b52892d4b73ae8ad38b7031a2b0bf1523d9e2",
+      "first_use_bytes": 994359906,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Tool Calling V2",
+      "publisher": "nguyenthanhthuan",
+      "task": "Choosing a tool",
+      "upstream_model": "https://huggingface.co/nguyenthanhthuan/Llama_3.2_1B_Intruct_Tool_Calling_V2/tree/ea7d42055f52440bccff078627dbdfbd1221325a",
+      "public_url": "https://superii.site/capsules/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M.siic",
+      "source_revision": "912905d82e2790461d055440565323e55778a6ae",
+      "source_file": "Llama_3.2_1B_Intruct_Tool_Calling_V2.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/Llama-3.2-1B-Instruct-Q4_K_M/Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M.siic.torrent",
+      "prefix_sha256": "2d032cfedef08fd5d53923ec82473e8175c5436aca1dcffd5c434f62f59990f9",
+      "model_page": "https://superii.site/models/releases/sii/Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M",
+      "unfold_command": "sii-open \"Llama-3.2-1B-Instruct-Tool-Calling-V2-Q4_K_M.siic\""
+    }
+  ],
+  "sponges": [],
+  "upstream_models": [],
+  "packaging": "Signed GGUF Capsules. See LICENSE.txt and NOTICE.txt for credits and license terms.",
+  "hardware_requirement": "Tested using Sii Unfold v0.5.2 on Apple Silicon and llama.cpp build 12977 for text chat.",
+  "llama_cpp_revision": "1579b0254",
+  "runtime_url": "https://github.com/ggml-org/llama.cpp",
+  "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
+  "license": "https://superii.site/capsules/Llama-3.2-1B-Instruct-Q4_K_M/LICENSE.txt",
+  "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt",
+  "chat_helper": {
+    "path": "/clients/communityq4-chat.py",
+    "sha256": "53abcdca24923d0f5d12a611e9e914ad820ee710c877f10b95e5326c32d71abb"
+  }
+}

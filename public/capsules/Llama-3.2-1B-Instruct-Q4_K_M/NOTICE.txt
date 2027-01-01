@@ -1,0 +1,49 @@
+Llama 3.2 1B  |  Super ii community Capsules
+
+Meta model family · shared GGUF by second-state on Hugging Face.
+Each Capsule requires its exact shared base and restores the credited GGUF.
+
+Llama 3.2 1B · Distil PII · Q4_K_M
+No affiliation or endorsement is implied.
+Llama 3.2 + Distil Labs terms
+Original work by distil-labs/Distil-PII-Llama-3.2-1B-Instruct · https://huggingface.co/distil-labs/Distil-PII-Llama-3.2-1B-Instruct/tree/e88053c82b0dd2fb40a4d1d8f5d43eca8b0bd251
+GGUF by mradermacher/Distil-PII-Llama-3.2-1B-Instruct-GGUF · https://huggingface.co/mradermacher/Distil-PII-Llama-3.2-1B-Instruct-GGUF/resolve/9b61514f35af4007de0977432d398e4d011ec034/Distil-PII-Llama-3.2-1B-Instruct.Q4_K_M.gguf
+Reference from second-state/Llama-3.2-1B-Instruct-GGUF · https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf
+Reconstructed GGUF SHA-256 51cf3b881d389eb57548099bb55e993d6afd8f98efb068b332637a858394f99a
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+Built with Llama
+Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+Distributed by Super ii under separate permission from Distil Labs. See the Distil Labs terms for use of this edition. Ask Distil Labs about commercial use.
+
+Llama 3.2 1B · Kyara · Q4_K_M
+No affiliation or endorsement is implied.
+Llama 3.2 Community License
+Original work by zake7749/Llama-3.2-1B-it-chinese-kyara · https://huggingface.co/zake7749/Llama-3.2-1B-it-chinese-kyara/tree/b85f5c6f3167c138e0f04df3f69b03c0a1c29ac9
+GGUF by mradermacher/Llama-3.2-1B-it-chinese-kyara-i1-GGUF · https://huggingface.co/mradermacher/Llama-3.2-1B-it-chinese-kyara-i1-GGUF/resolve/e23432f5b346ba2be19d0973739af3f20dcb0cc9/Llama-3.2-1B-it-chinese-kyara.i1-Q4_K_M.gguf
+Reference from second-state/Llama-3.2-1B-Instruct-GGUF · https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf
+Reconstructed GGUF SHA-256 9bbd35938c7f908138587dceeec877fb59e53c176ebc80941eb0f6c82b19b0b3
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+Built with Llama
+Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+
+Llama 3.2 1B · Vikhr · Q4_K_M
+No affiliation or endorsement is implied.
+Llama 3.2 Community License
+Original work by Vikhrmodels/Vikhr-Llama-3.2-1B-Instruct · https://huggingface.co/Vikhrmodels/Vikhr-Llama-3.2-1B-Instruct/tree/7fa9d06a59246629244cdd3b6b92e4fc756baa0f
+GGUF by tinyopsec/Vikhr-Llama-3.2-1B-Instruct-GGUF · https://huggingface.co/tinyopsec/Vikhr-Llama-3.2-1B-Instruct-GGUF/resolve/633b513923b1f505113c1349704a684577b57e5d/model_q4_k_m.gguf
+Reference from second-state/Llama-3.2-1B-Instruct-GGUF · https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf
+Reconstructed GGUF SHA-256 a58ce8280224431299af413ff8aba671a8f91eec73d6b093617dfbe54d7923b1
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+Built with Llama
+Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+
+Llama 3.2 1B · Tool Calling V2 · Q4_K_M
+No affiliation or endorsement is implied.
+Llama 3.2 and Apache-2.0 fine-tune
+Original work by nguyenthanhthuan/Llama_3.2_1B_Intruct_Tool_Calling_V2 · https://huggingface.co/nguyenthanhthuan/Llama_3.2_1B_Intruct_Tool_Calling_V2/tree/ea7d42055f52440bccff078627dbdfbd1221325a
+GGUF by mradermacher/Llama_3.2_1B_Intruct_Tool_Calling_V2-GGUF · https://huggingface.co/mradermacher/Llama_3.2_1B_Intruct_Tool_Calling_V2-GGUF/resolve/912905d82e2790461d055440565323e55778a6ae/Llama_3.2_1B_Intruct_Tool_Calling_V2.Q4_K_M.gguf
+Reference from second-state/Llama-3.2-1B-Instruct-GGUF · https://huggingface.co/second-state/Llama-3.2-1B-Instruct-GGUF/resolve/ffae973dc8b47a497fae462fc1f882437e258bbf/Llama-3.2-1B-Instruct-Q4_K_M.gguf
+Reconstructed GGUF SHA-256 6a13da69b498c560965ad15b5eede6dffacd5eb985759070a5b35575ed6a801c
+Super ii lab · Stored as a Sii Capsule. Restores the published Q4_K_M GGUF exactly.
+Built with Llama
+Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.

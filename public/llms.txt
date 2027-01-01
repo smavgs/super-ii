@@ -100,3 +100,9 @@ Build & Ship: https://superii.site/build — immutable engineering recipes, RAG,
 - [Signed local releases](https://superii.site/motor/manifest.json): available engines and certified models; unavailable releases return 503.
 - [Benchmark evidence](https://superii.site/api/benchmarks/sii-motor): publisher measurements scoped to model, hardware and workload.
 - Public MCP tools: list_sii_motor_models, get_verified_benchmarks, get_sii_motor_setup. Work MCP request_sii_model_conversion requires repository:create and existing storage quotas.
+
+Fourteen community Q4_K_M Capsules use shared GGUF bases from Hugging Face. Each catalogue pins the base, source, restore digest, receipt and terms. Built with Llama.
+- Microsoft Phi 3.5 Mini https://superii.site/capsules/Phi-3.5-Mini-Instruct-Q4_K_M/catalog.json
+- Meta Llama 3.2 1B https://superii.site/capsules/Llama-3.2-1B-Instruct-Q4_K_M/catalog.json
+- Hugging Face SmolLM3 3B https://superii.site/capsules/SmolLM3-3B-Q4_K_M/catalog.json
+- IBM Granite 3.3 2B https://superii.site/capsules/Granite-3.3-2B-Instruct-Q4_K_M/catalog.json

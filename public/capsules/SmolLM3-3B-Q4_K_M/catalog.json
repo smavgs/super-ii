@@ -1,0 +1,255 @@
+{
+  "schema": "superii-capsule-catalog/v2",
+  "brand": {
+    "base_model_term": "Sii Sponge (original GGUF)",
+    "shareable_model_term": "Sii Capsule (.siic)",
+    "compress_verb": "Shrink",
+    "reconstruct_verb": "Unfold",
+    "library_term": "Sii Shelf",
+    "compression_engine": "Sii Press"
+  },
+  "signer_pubkey_ed25519": "95947ce1dd2ce1c5305a7dcc06bf47cc014b844a1b8e721c0bc5ed3c0097ef55",
+  "client_binaries": [
+    {
+      "platform": "macos-arm64",
+      "version": "0.5.2",
+      "filename": "sii-unfold-macos-arm64",
+      "size_bytes": 835712,
+      "sha256": "32ac42dabd3a7ddb29d475407a2a0d1298faba6f078fcd328860fc6ba1644dd7",
+      "r2_key": "clients/sii-unfold/v0.5.2/sii-unfold-macos-arm64",
+      "decode_only_verified": true,
+      "hardened": true
+    }
+  ],
+  "browser_inspector": {
+    "module_file": "inspect_capsule_browser.mjs",
+    "sha256": "879fb5f8d9085a3a971e36479dc5accc3585325adef97ed2ba87dcd64e1e8348",
+    "size_bytes": 392,
+    "r2_key": "capsules/LFM3-1.7B/inspect_capsule_browser.mjs",
+    "slice_bytes": 4096,
+    "zero_upload": true
+  },
+  "client_installer": {
+    "filename": "install-unfold.sh",
+    "size_bytes": 4803,
+    "sha256": "80572a04a3ff798228d78b08ba8b3994bf6568958c7fa81eca7b6cecb9f9c30f",
+    "r2_key": "install-unfold.sh",
+    "one_liner": "curl -fsSL https://superii.site/install-unfold.sh | sh"
+  },
+  "model_family": "SmolLM3-3B-Q4_K_M",
+  "generated_at": "2027-01-01",
+  "base_sponge_direct": {
+    "id": "SmolLM3-3B-Q4_K_M-mradermacher",
+    "title": "SmolLM3 3B · mradermacher · Q4_K_M",
+    "upstream_repo": "mradermacher/SmolLM3-3B-GGUF",
+    "hosted_on_r2": false,
+    "revision": "a7c128fcc24fe261e0692d865a98064a63ed77f5",
+    "shards": [
+      {
+        "filename": "SmolLM3-3B.Q4_K_M.gguf",
+        "size_bytes": 1915305952,
+        "sha256": "a9cd572c1ea1eac5f3441ee90c536f02e646a8bb743f40f2f850d8ae954f48c2",
+        "direct_url": "https://huggingface.co/mradermacher/SmolLM3-3B-GGUF/resolve/a7c128fcc24fe261e0692d865a98064a63ed77f5/SmolLM3-3B.Q4_K_M.gguf"
+      }
+    ],
+    "model_page": "https://superii.site/models/releases/sii/SmolLM3-3B-Q4_K_M-mradermacher"
+  },
+  "capsules": [
+    {
+      "id": "SmolLM3-3B-CySent-Q4_K_M",
+      "title": "SmolLM3 3B · CySent · Q4_K_M",
+      "upstream_repo": "mradermacher/CySent-SmolLM3-3B-GGUF",
+      "upstream_revision": "a55fdeb4093c0a4a280e7268eaf86371986a8f2f",
+      "upstream_url": "https://huggingface.co/mradermacher/CySent-SmolLM3-3B-GGUF/resolve/a55fdeb4093c0a4a280e7268eaf86371986a8f2f/CySent-SmolLM3-3B.Q4_K_M.gguf",
+      "target_filename": "CySent-SmolLM3-3B.Q4_K_M.gguf",
+      "tags": [
+        "smollm3",
+        "gguf"
+      ],
+      "target_sha256": "b9b9f7677219bb9fd817ddb155bca6b55ea1ee3d02a41603d614be3106971db8",
+      "siic_file": "SmolLM3-3B-CySent-Q4_K_M.siic",
+      "siit_file": "SmolLM3-3B-CySent-Q4_K_M.siit",
+      "original_size_bytes": 1915306560,
+      "required_sponge_name": "mradermacher-SmolLM3-3B-Q4_K_M-a7c128fc.gguf",
+      "required_sponge_size_bytes": 1915305952,
+      "required_sponge_sha256": "a9cd572c1ea1eac5f3441ee90c536f02e646a8bb743f40f2f850d8ae954f48c2",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "mradermacher SmolLM3-3B Q4_K_M · a7c128fc",
+          "url": "https://huggingface.co/mradermacher/SmolLM3-3B-GGUF/resolve/a7c128fcc24fe261e0692d865a98064a63ed77f5/SmolLM3-3B.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 51751807,
+      "siic_sha256": "4b9e5b4935a22eeaea2e600cd7cea0c18d74d84c70fb807c8914c224ea1c655e",
+      "siit_sha256": "4d7fc7ccbfca4e2835d0672188c8afefdbca7fc05a370d9caf0f8c56f35438f3",
+      "r2_siic_key": "capsules/SmolLM3-3B-Q4_K_M/SmolLM3-3B-CySent-Q4_K_M.siic",
+      "r2_siit_key": "torrents/SmolLM3-3B-Q4_K_M/SmolLM3-3B-CySent-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 3.84,
+      "license": "Apache-2.0",
+      "attribution": "HuggingFaceTB/SmolLM3-3B · RamzyBakir/Secure-SmolLM3-3B · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "71488b9c22bdd71505dcb91ea096c0ba925f0117",
+      "first_use_bytes": 1967057759,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "CySent",
+      "publisher": "RamzyBakir",
+      "task": "Defensive security education",
+      "upstream_model": "https://huggingface.co/RamzyBakir/Secure-SmolLM3-3B/tree/fbda548667e807a15e305da2b69a11e7aa9364dc",
+      "public_url": "https://superii.site/capsules/SmolLM3-3B-Q4_K_M/SmolLM3-3B-CySent-Q4_K_M.siic",
+      "source_revision": "a55fdeb4093c0a4a280e7268eaf86371986a8f2f",
+      "source_file": "CySent-SmolLM3-3B.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#SmolLM3-3B-CySent-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/SmolLM3-3B-Q4_K_M/SmolLM3-3B-CySent-Q4_K_M.siic.torrent",
+      "prefix_sha256": "f30d99938b1bb4b2ca2caa662e702d37d47753f506d93ef9b416bd102696bb2a",
+      "model_page": "https://superii.site/models/releases/sii/SmolLM3-3B-CySent-Q4_K_M",
+      "unfold_command": "sii-open \"SmolLM3-3B-CySent-Q4_K_M.siic\""
+    },
+    {
+      "id": "SmolLM3-3B-ReqLint-Q4_K_M",
+      "title": "SmolLM3 3B · ReqLint · Q4_K_M",
+      "upstream_repo": "mradermacher/reqlint-smollm3-3b-GGUF",
+      "upstream_revision": "58e2beab82b261778ee654c6f6fe1fb3b74efb53",
+      "upstream_url": "https://huggingface.co/mradermacher/reqlint-smollm3-3b-GGUF/resolve/58e2beab82b261778ee654c6f6fe1fb3b74efb53/reqlint-smollm3-3b.Q4_K_M.gguf",
+      "target_filename": "reqlint-smollm3-3b.Q4_K_M.gguf",
+      "tags": [
+        "smollm3",
+        "gguf"
+      ],
+      "target_sha256": "fc18c77a8583eaa9405a971caea1282aa7e5abf69b01fa7a4166689d44f0c74f",
+      "siic_file": "SmolLM3-3B-ReqLint-Q4_K_M.siic",
+      "siit_file": "SmolLM3-3B-ReqLint-Q4_K_M.siit",
+      "original_size_bytes": 1915306592,
+      "required_sponge_name": "mradermacher-SmolLM3-3B-Q4_K_M-a7c128fc.gguf",
+      "required_sponge_size_bytes": 1915305952,
+      "required_sponge_sha256": "a9cd572c1ea1eac5f3441ee90c536f02e646a8bb743f40f2f850d8ae954f48c2",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "mradermacher SmolLM3-3B Q4_K_M · a7c128fc",
+          "url": "https://huggingface.co/mradermacher/SmolLM3-3B-GGUF/resolve/a7c128fcc24fe261e0692d865a98064a63ed77f5/SmolLM3-3B.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 177056359,
+      "siic_sha256": "4a0d455be46131e127699a83a7ae4d280fbab4e48ffe79965e39213f8703da23",
+      "siit_sha256": "8f75c704fc0469e36e50368f77ce6956a3d4b4b3287c0060b0ce3e245bc0c008",
+      "r2_siic_key": "capsules/SmolLM3-3B-Q4_K_M/SmolLM3-3B-ReqLint-Q4_K_M.siic",
+      "r2_siit_key": "torrents/SmolLM3-3B-Q4_K_M/SmolLM3-3B-ReqLint-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 9.7,
+      "license": "Apache-2.0",
+      "attribution": "HuggingFaceTB/SmolLM3-3B · jgalego/reqlint-smollm3-3b · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "05d5b8fdf8b9e7a9e6ac6c1774904d4c9485c8c7",
+      "first_use_bytes": 2092362311,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "ReqLint",
+      "publisher": "jgalego",
+      "task": "Engineering requirements review",
+      "upstream_model": "https://huggingface.co/jgalego/reqlint-smollm3-3b/tree/39d58f17431f26ab50c99a537db72b7463bc0b42",
+      "public_url": "https://superii.site/capsules/SmolLM3-3B-Q4_K_M/SmolLM3-3B-ReqLint-Q4_K_M.siic",
+      "source_revision": "58e2beab82b261778ee654c6f6fe1fb3b74efb53",
+      "source_file": "reqlint-smollm3-3b.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#SmolLM3-3B-ReqLint-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/SmolLM3-3B-Q4_K_M/SmolLM3-3B-ReqLint-Q4_K_M.siic.torrent",
+      "prefix_sha256": "fda9fc91591dfd829c3b6f5e6390da8eb1be7de0a8f9037567ff7762110abe06",
+      "model_page": "https://superii.site/models/releases/sii/SmolLM3-3B-ReqLint-Q4_K_M",
+      "unfold_command": "sii-open \"SmolLM3-3B-ReqLint-Q4_K_M.siic\""
+    },
+    {
+      "id": "SmolLM3-3B-Pirate-Q4_K_M",
+      "title": "SmolLM3 3B · Pirate SmolLM · Q4_K_M",
+      "upstream_repo": "mradermacher/smollm3-pirate-GGUF",
+      "upstream_revision": "570be325ac6933e40e85c7fffa909b02563d25bd",
+      "upstream_url": "https://huggingface.co/mradermacher/smollm3-pirate-GGUF/resolve/570be325ac6933e40e85c7fffa909b02563d25bd/smollm3-pirate.Q4_K_M.gguf",
+      "target_filename": "smollm3-pirate.Q4_K_M.gguf",
+      "tags": [
+        "smollm3",
+        "gguf"
+      ],
+      "target_sha256": "9f0917deeaf31163f3fd3d9a6d100c833b85a49c8c9ab3a2ee2e8cccbc478961",
+      "siic_file": "SmolLM3-3B-Pirate-Q4_K_M.siic",
+      "siit_file": "SmolLM3-3B-Pirate-Q4_K_M.siit",
+      "original_size_bytes": 1915306624,
+      "required_sponge_name": "mradermacher-SmolLM3-3B-Q4_K_M-a7c128fc.gguf",
+      "required_sponge_size_bytes": 1915305952,
+      "required_sponge_sha256": "a9cd572c1ea1eac5f3441ee90c536f02e646a8bb743f40f2f850d8ae954f48c2",
+      "sponge_sources": [
+        {
+          "provider": "huggingface",
+          "format": "raw",
+          "label": "mradermacher SmolLM3-3B Q4_K_M · a7c128fc",
+          "url": "https://huggingface.co/mradermacher/SmolLM3-3B-GGUF/resolve/a7c128fcc24fe261e0692d865a98064a63ed77f5/SmolLM3-3B.Q4_K_M.gguf"
+        }
+      ],
+      "companion_files": [],
+      "ed25519_signed": true,
+      "bit_exact_verified": true,
+      "siic_size_bytes": 141128830,
+      "siic_sha256": "151e830baf3e1748aa9ae1b6a6c31f54f2a5a9a8e4b7a59321ed9651f9d160fe",
+      "siit_sha256": "c2b70acde07ff75a7796790564b26797059bd6331bc18c17dc2ab8a3ec7991c4",
+      "r2_siic_key": "capsules/SmolLM3-3B-Q4_K_M/SmolLM3-3B-Pirate-Q4_K_M.siic",
+      "r2_siit_key": "torrents/SmolLM3-3B-Q4_K_M/SmolLM3-3B-Pirate-Q4_K_M.siit",
+      "unfold_seconds_m1_pro": 8.63,
+      "license": "Apache-2.0",
+      "attribution": "HuggingFaceTB/SmolLM3-3B · wuhuaxiaohaixing/smollm3-pirate · GGUF by mradermacher · Sii Capsule by Super ii",
+      "license_file": "LICENSE.txt",
+      "notice_file": "NOTICE.txt",
+      "quant": "Q4_K_M",
+      "infohash": "5881d92a0eb7d115cc7e99a3d6eeb75b3fe5c6d8",
+      "first_use_bytes": 2056434782,
+      "chat_checks": {
+        "backend_commit": "1579b0254",
+        "matched_text_replies": 3,
+        "backend": "metal",
+        "template": "Embedded chat template"
+      },
+      "edition": "Pirate SmolLM",
+      "publisher": "wuhuaxiaohaixing",
+      "task": "Playful dialogue",
+      "upstream_model": "https://huggingface.co/wuhuaxiaohaixing/smollm3-pirate/tree/75d834d0293bbfdecaf8547856907326d1f7548a",
+      "public_url": "https://superii.site/capsules/SmolLM3-3B-Q4_K_M/SmolLM3-3B-Pirate-Q4_K_M.siic",
+      "source_revision": "570be325ac6933e40e85c7fffa909b02563d25bd",
+      "source_file": "smollm3-pirate.Q4_K_M.gguf",
+      "download_page": "https://superii.site/torrent#SmolLM3-3B-Pirate-Q4_K_M",
+      "torrent_url": "https://superii.site/torrents/SmolLM3-3B-Q4_K_M/SmolLM3-3B-Pirate-Q4_K_M.siic.torrent",
+      "prefix_sha256": "3a44e9d691e3d5c05153b721a925f52a23d3c68ae82b6f29195f6320bc406f37",
+      "model_page": "https://superii.site/models/releases/sii/SmolLM3-3B-Pirate-Q4_K_M",
+      "unfold_command": "sii-open \"SmolLM3-3B-Pirate-Q4_K_M.siic\""
+    }
+  ],
+  "sponges": [],
+  "upstream_models": [],
+  "packaging": "Signed GGUF Capsules. See LICENSE.txt and NOTICE.txt for credits and license terms.",
+  "hardware_requirement": "Tested using Sii Unfold v0.5.2 on Apple Silicon and llama.cpp build 12977 for text chat.",
+  "llama_cpp_revision": "1579b0254",
+  "runtime_url": "https://github.com/ggml-org/llama.cpp",
+  "access": "Free membership for hosted downloads. Open a release page to get current web seeds.",
+  "license": "https://superii.site/capsules/SmolLM3-3B-Q4_K_M/LICENSE.txt",
+  "client_notice": "https://superii.site/clients/sii-unfold-NOTICE.txt",
+  "chat_helper": {
+    "path": "/clients/communityq4-chat.py",
+    "sha256": "53abcdca24923d0f5d12a611e9e914ad820ee710c877f10b95e5326c32d71abb"
+  }
+}
